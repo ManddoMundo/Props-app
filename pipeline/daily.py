@@ -638,11 +638,9 @@ def eligible(b):
     return CFG["min_edge"] <= b["edge"] <= CFG["max_edge"] and b["adj"] >= CFG["min_adj_ev"]
 
 
-def cmd_pick(date, lg):
-    h = history()
-    if any(b["date"] == date and b["lg"] == lg and not b.get("superseded") and b.get("lane") != "confident" for b in h["bets"]):
-        print("already picked for", lg, date); return
-    priced = json.load(open(O + f"priced/{lg}_{date}.json"))
+def select_picks(priced):
+    """The pick rule on one priced board: (sides that cleared, best first; the picks; how many were held for too large an edge).
+    v4.2.5: lifted out of cmd_pick word for word so `repick` can read the same rule without writing anything. No rule changed."""
     pool = sorted([b for b in priced if eligible(b)], key=lambda b: -b["adj"])
     big = sum(1 for b in priced if b["edge"] > CFG["max_edge"] or b.get("edgec", 0) > CFG["hold_edge"].get(b["lg"], CFG["max_edge"]))
     picks, per_game, seen = [], {}, set()
@@ -653,6 +651,50 @@ def cmd_pick(date, lg):
         picks.append(b)
         if len(picks) == CFG["max_picks"]:
             break
+    return pool, picks, big
+
+
+def cmd_repick(date, lg, force=False):
+    """v4.2.5 a what-if, READ ONLY: what the midday pick rule would choose on the midday board now on file, beside the
+    tickets the desk actually holds. For a day when the pick ran on a small pull and the full board came later. It writes
+    nothing: no ticket is added, changed or removed, and the day record is left alone. Prints nothing when the board on
+    file is the one the pick was made from, unless forced."""
+    fp = O + f"priced/{lg}_{date}.json"
+    if not os.path.exists(fp):
+        if force: print(f"WHAT-IF {lg} {date}: no midday board on file")
+        return
+    priced = json.load(open(fp)); h = history()
+    rec = next((d for d in h["days"] if d["date"] == date and d["lg"] == lg), None)
+    held = [b for b in h["bets"] if b["date"] == date and b["lg"] == lg and not b.get("superseded") and b.get("lane") != "confident"]
+    if not force and (rec is None or rec.get("sides_priced") == len(priced)):
+        return
+    pool, picks, big = select_picks(priced)
+    key = lambda b: (b["pid"], b["mkt"], b["side"], b["line"])
+    line = lambda b: f'{b["name"]} {b["side"]} {b["line"]} {b["mkt"]} {b["odds"]:+d}, chance {b["p"] * 100:.1f}%, edge {b["edge"] * 100:+.1f}'
+    print(f"WHAT-IF {lg} {date} (read only, nothing logged): the midday pick rule on the board now on file")
+    print(f"  board at pick time: {rec.get('sides_priced') if rec else 'no pick yet'} sides, {rec.get('cleared_bar') if rec else 0} cleared. Board now: {len(priced)} sides, {len(pool)} cleared, {big} held for an edge too large to trust")
+    hk = {key(b): b for b in held}
+    for i, b in enumerate(picks):
+        same = key(b) in hk; player = any(x["pid"] == b["pid"] for x in held)
+        print(f"  would pick {i + 1}: {line(b)}  [{'same ticket the desk holds' if same else 'same player, different side or line' if player else 'NOT on the card'}]")
+    if not picks: print("  would pick: nothing clears")
+    pk = {key(b) for b in picks}; now = {key(b): b for b in priced}
+    for b in held:
+        if key(b) in pk: continue
+        cur = now.get(key(b))
+        why = "no longer quoted at this line" if cur is None else ("still clears, ranked below the three" if eligible(cur) else f"no longer clears: edge now {cur['edge'] * 100:+.1f} at {cur['odds']:+d}")
+        print(f"  held, not in the what-if: {b['name']} {b['side']} {b['line']} {b['mkt']} {b['odds']:+d}  ({why})")
+    for b in [x for x in pool if key(x) not in pk][:5]:
+        print(f"  also cleared: {line(b)}")
+    print(f"  same picks: {'yes' if pk == set(hk) else 'no'}. The evening pass decides any new ticket under its own rules; this changes nothing.")
+
+
+def cmd_pick(date, lg):
+    h = history()
+    if any(b["date"] == date and b["lg"] == lg and not b.get("superseded") and b.get("lane") != "confident" for b in h["bets"]):
+        print("already picked for", lg, date); return
+    priced = json.load(open(O + f"priced/{lg}_{date}.json"))
+    pool, picks, big = select_picks(priced)
     logged = 0
     for i, b in enumerate(picks):
         b = dict(b); b.update(best=(logged == 0), status="open", result=None, lane="edge")
@@ -1758,6 +1800,7 @@ if __name__ == "__main__":
     elif a[0] == "explain": cmd_explain(a[1], a[2])
     elif a[0] == "close": cmd_close(a[1], a[2], a[3], a[4:])
     elif a[0] == "pick": cmd_pick(a[1], a[2])
+    elif a[0] == "repick": cmd_repick(a[1], a[2], force=len(a) > 3 and a[3] == "force")
     elif a[0] == "evening": cmd_evening(a[1], a[2], "_late" if len(a) > 3 and a[3] == "late" else "_pm")
     elif a[0] == "scratch": cmd_scratch(a[1], a[2])
     elif a[0] == "confident": cmd_confident(a[1], a[2], a[3:])

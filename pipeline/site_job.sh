@@ -70,6 +70,8 @@ esac
 python3 build.py; python3 site.py
 mkdir -p "$R/docs" "$R/state"; cp -r $P/site/docs/. "$R/docs/"
 python3 daily.py report > "$R/state/report.txt" 2>/dev/null || true
+# v4.2.5: read-only what-if. Only prints when today's midday board was repriced after the pick was made (a rerun on a fuller pull).
+for LG in NBA NFL; do python3 daily.py repick "$D" $LG >> "$R/state/report.txt" 2>/dev/null || true; done
 python3 daily.py summary "$D" "$KIND" "$NOTE" > "$R/state/summary.json"
 # v4.2: append game price lane & wallet board reports (stderr printed to job log, never fatal) and update summary counts
 { timeout 60 python3 gline.py report; timeout 60 python3 sharps.py report; } >> "$R/state/report.txt" || echo "GAME PRICE REPORT FAILED"
