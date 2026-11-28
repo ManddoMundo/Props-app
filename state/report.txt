@@ -1,4 +1,4 @@
-bets 62, open 3
+bets 63, open 4
   all            27-24  hit 52.9%  units +6.08  dollars +149.05  avg model prob 57.9%
   best bets      10-8  hit 55.6%  units +4.88  dollars +131.51  avg model prob 56.8%
   edge lane      26-24  hit 52.0%  units +5.55  dollars +135.72  avg model prob 57.4%
@@ -125,7 +125,7 @@ GAME PRICE LANE (v4.2 shadow, not staked). Hard Rock's price against the sharp-w
   fair number check, 36 graded Hard Rock markets (72 sides): log-loss 0.68422 vs HR 0.68555 | Brier 0.24666 vs HR 0.24716
     value -100% to -4%: 49 sides, hit 44.9% (avg EV -5.9%), return -6.2%
     value -4% to +0%: 23 sides, hit 60.9% (avg EV -2.7%), return +4.5%
-  FL EXCHANGES (shadow): novig 4-2 (+1.23u, 2 open, CLV -1.8%/8); kalshi 3-2 (+0.29u, 2 open, CLV -4.8%/5)
+  FL EXCHANGES (shadow): novig 4-2 (+1.23u, 2 open, CLV -1.8%/8); kalshi 3-2 (+0.29u, 2 open, CLV -4.5%/7)
   does the fair chance come true (1 canonical side/market): said 51% hit 40% [23-59%] (25); said 58% hit 0% [0-66%] (2); said 65% hit 50% [15-85%] (4); said 79% hit 80% [38-96%] (5)
   PROMOTION TEST: not met
     -- graded sides: 0 (needs >= 200)
@@ -135,5 +135,5 @@ GAME PRICE LANE (v4.2 shadow, not staked). Hard Rock's price against the sharp-w
     -- share that beat the close: None (needs >= 0.5)
     -- ROI z-score guard: None (needs >= -2.0)
 POLYMARKET WALLET BOARD (v4.2 tracking only). 289 wallets seen, 0 with 60+ directional NFL/NBA games.
-  last pull: 2026-11-28 13:04 ET, tracked list: 150 wallets from Polymarket sports leaderboard; errors: none
+  last pull: 2026-11-28 18:43 ET, tracked list: 150 wallets from Polymarket sports leaderboard; errors: none
   no wallet has enough directional scored games yet. The board fills as games are played.
