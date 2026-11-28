@@ -434,13 +434,2524 @@
    "rows": 577,
    "credits": 80,
    "listed": 2
+  },
+  "NFL_2026-11-26": {
+   "games": 3,
+   "rows": 652,
+   "credits": 120,
+   "listed": 3,
+   "hr": 113
+  },
+  "NFL_2026-11-23": {
+   "games": 1,
+   "rows": 238,
+   "credits": 40,
+   "listed": 1,
+   "hr": 41
+  },
+  "NFL_2026-11-22": {
+   "games": 11,
+   "rows": 2218,
+   "credits": 440,
+   "listed": 11,
+   "hr": 372
+  },
+  "NFL_2026-11-21": {
+   "games": 0,
+   "rows": 0,
+   "credits": 0
+  },
+  "NFL_2026-11-20": {
+   "games": 0,
+   "rows": 0,
+   "credits": 0
+  },
+  "NFL_2026-11-19": {
+   "games": 1,
+   "rows": 213,
+   "credits": 40,
+   "listed": 1,
+   "hr": 36
+  },
+  "NBA_2026-11-26": {
+   "games": 0,
+   "rows": 0,
+   "credits": 0
+  },
+  "NBA_2026-11-25": {
+   "games": 9,
+   "rows": 3420,
+   "credits": 360,
+   "listed": 9,
+   "hr": 454
+  },
+  "NBA_2026-11-24": {
+   "games": 3,
+   "rows": 1075,
+   "credits": 120,
+   "listed": 3,
+   "hr": 138
+  },
+  "NBA_2026-11-23": {
+   "games": 10,
+   "rows": 3698,
+   "credits": 400,
+   "listed": 10,
+   "hr": 489
+  },
+  "NBA_2026-11-22": {
+   "games": 7,
+   "rows": 2452,
+   "credits": 280,
+   "listed": 7,
+   "hr": 320
+  },
+  "NBA_2026-11-21": {
+   "games": 6,
+   "rows": 2158,
+   "credits": 240,
+   "listed": 6,
+   "hr": 279
+  },
+  "NBA_2026-11-20": {
+   "games": 9,
+   "rows": 3348,
+   "credits": 360,
+   "listed": 9,
+   "hr": 453
+  },
+  "NBA_2026-11-19": {
+   "games": 4,
+   "rows": 1495,
+   "credits": 160,
+   "listed": 4,
+   "hr": 201
+  },
+  "NBA_2026-11-18": {
+   "games": 12,
+   "rows": 4404,
+   "credits": 480,
+   "listed": 12,
+   "hr": 594
+  },
+  "NBA_2026-11-17": {
+   "games": 5,
+   "rows": 1808,
+   "credits": 200,
+   "listed": 5,
+   "hr": 240
+  },
+  "NBA_2026-10-21": {
+   "games": 11,
+   "rows": 3837,
+   "credits": 440,
+   "listed": 11,
+   "hr": 555
+  },
+  "NBA_2026-10-20": {
+   "games": 3,
+   "rows": 1100,
+   "credits": 120,
+   "listed": 3,
+   "hr": 135
+  },
+  "NFL_2026-02-08": {
+   "games": 1,
+   "rows": 262,
+   "credits": 40,
+   "listed": 1,
+   "hr": 44
+  },
+  "NFL_2026-02-07": {
+   "games": 0,
+   "rows": 0,
+   "credits": 0
+  },
+  "NFL_2026-02-06": {
+   "games": 0,
+   "rows": 0,
+   "credits": 0
+  },
+  "NFL_2026-02-05": {
+   "games": 0,
+   "rows": 0,
+   "credits": 0
+  },
+  "NFL_2026-02-02": {
+   "games": 0,
+   "rows": 0,
+   "credits": 0
+  },
+  "NFL_2026-02-01": {
+   "games": 0,
+   "rows": 0,
+   "credits": 0
+  },
+  "NFL_2026-01-31": {
+   "games": 0,
+   "rows": 0,
+   "credits": 0
+  },
+  "NFL_2026-01-30": {
+   "games": 0,
+   "rows": 0,
+   "credits": 0
+  },
+  "NFL_2026-01-29": {
+   "games": 0,
+   "rows": 0,
+   "credits": 0
+  },
+  "NFL_2026-01-26": {
+   "games": 0,
+   "rows": 0,
+   "credits": 0
+  },
+  "NFL_2026-01-25": {
+   "games": 2,
+   "rows": 599,
+   "credits": 80,
+   "listed": 2,
+   "hr": 74
+  },
+  "NFL_2026-01-24": {
+   "games": 0,
+   "rows": 0,
+   "credits": 0
+  },
+  "NFL_2026-01-23": {
+   "games": 0,
+   "rows": 0,
+   "credits": 0
+  },
+  "NFL_2026-01-22": {
+   "games": 0,
+   "rows": 0,
+   "credits": 0
+  },
+  "NFL_2026-01-19": {
+   "games": 0,
+   "rows": 0,
+   "credits": 0
+  },
+  "NFL_2026-01-18": {
+   "games": 2,
+   "rows": 588,
+   "credits": 80,
+   "listed": 2,
+   "hr": 72
+  },
+  "NFL_2026-01-17": {
+   "games": 2,
+   "rows": 561,
+   "credits": 80,
+   "listed": 2,
+   "hr": 69
+  },
+  "NFL_2026-01-16": {
+   "games": 0,
+   "rows": 0,
+   "credits": 0
+  },
+  "NFL_2026-01-15": {
+   "games": 0,
+   "rows": 0,
+   "credits": 0
+  },
+  "NFL_2026-01-12": {
+   "games": 1,
+   "rows": 310,
+   "credits": 40,
+   "listed": 1,
+   "hr": 40
+  },
+  "NFL_2026-01-11": {
+   "games": 3,
+   "rows": 820,
+   "credits": 120,
+   "listed": 3,
+   "hr": 99
+  },
+  "NFL_2026-01-10": {
+   "games": 2,
+   "rows": 585,
+   "credits": 80,
+   "listed": 2,
+   "hr": 74
+  },
+  "NFL_2026-01-09": {
+   "games": 0,
+   "rows": 0,
+   "credits": 0
+  },
+  "NFL_2026-01-08": {
+   "games": 0,
+   "rows": 0,
+   "credits": 0
+  },
+  "NFL_2026-01-05": {
+   "games": 0,
+   "rows": 0,
+   "credits": 0
+  },
+  "NFL_2026-01-04": {
+   "games": 14,
+   "rows": 1508,
+   "credits": 530,
+   "listed": 14,
+   "hr": 182
+  },
+  "NFL_2026-01-03": {
+   "games": 2,
+   "rows": 544,
+   "credits": 80,
+   "listed": 2,
+   "hr": 66
+  },
+  "NFL_2026-01-02": {
+   "games": 0,
+   "rows": 0,
+   "credits": 0
+  },
+  "NFL_2026-01-01": {
+   "games": 0,
+   "rows": 0,
+   "credits": 0
+  },
+  "NFL_2025-12-29": {
+   "games": 1,
+   "rows": 243,
+   "credits": 40,
+   "listed": 1,
+   "hr": 30
+  },
+  "NFL_2025-12-28": {
+   "games": 10,
+   "rows": 2311,
+   "credits": 400,
+   "listed": 10,
+   "hr": 281
+  },
+  "NFL_2025-12-27": {
+   "games": 2,
+   "rows": 530,
+   "credits": 80,
+   "listed": 2,
+   "hr": 66
+  },
+  "NFL_2025-12-26": {
+   "games": 0,
+   "rows": 0,
+   "credits": 0
+  },
+  "NFL_2025-12-25": {
+   "games": 3,
+   "rows": 697,
+   "credits": 120,
+   "listed": 3,
+   "hr": 85
+  },
+  "NFL_2025-12-22": {
+   "games": 1,
+   "rows": 230,
+   "credits": 40,
+   "listed": 1,
+   "hr": 28
+  },
+  "NFL_2025-12-21": {
+   "games": 12,
+   "rows": 2832,
+   "credits": 480,
+   "listed": 12,
+   "hr": 347
+  },
+  "NFL_2025-12-20": {
+   "games": 2,
+   "rows": 532,
+   "credits": 80,
+   "listed": 2,
+   "hr": 69
+  },
+  "NFL_2025-12-19": {
+   "games": 0,
+   "rows": 0,
+   "credits": 0
+  },
+  "NFL_2025-12-18": {
+   "games": 1,
+   "rows": 252,
+   "credits": 40,
+   "listed": 1,
+   "hr": 31
+  },
+  "NFL_2025-12-15": {
+   "games": 1,
+   "rows": 266,
+   "credits": 40,
+   "listed": 1,
+   "hr": 35
+  },
+  "NFL_2025-12-14": {
+   "games": 14,
+   "rows": 3712,
+   "credits": 560,
+   "listed": 14,
+   "hr": 409
+  },
+  "NFL_2025-12-13": {
+   "games": 0,
+   "rows": 0,
+   "credits": 0
+  },
+  "NFL_2025-12-12": {
+   "games": 0,
+   "rows": 0,
+   "credits": 0
+  },
+  "NFL_2025-12-11": {
+   "games": 1,
+   "rows": 301,
+   "credits": 40,
+   "listed": 1,
+   "hr": 34
+  },
+  "NFL_2025-12-08": {
+   "games": 1,
+   "rows": 268,
+   "credits": 40,
+   "listed": 1,
+   "hr": 30
+  },
+  "NFL_2025-12-07": {
+   "games": 12,
+   "rows": 3261,
+   "credits": 480,
+   "listed": 12,
+   "hr": 330
+  },
+  "NFL_2025-12-06": {
+   "games": 0,
+   "rows": 0,
+   "credits": 0
+  },
+  "NFL_2025-12-05": {
+   "games": 0,
+   "rows": 0,
+   "credits": 0
+  },
+  "NFL_2025-12-04": {
+   "games": 1,
+   "rows": 305,
+   "credits": 40,
+   "listed": 1,
+   "hr": 34
+  },
+  "NFL_2025-12-01": {
+   "games": 1,
+   "rows": 298,
+   "credits": 40,
+   "listed": 1,
+   "hr": 35
+  },
+  "NFL_2025-11-30": {
+   "games": 11,
+   "rows": 2964,
+   "credits": 440,
+   "listed": 11,
+   "hr": 351
+  },
+  "NFL_2025-11-29": {
+   "games": 0,
+   "rows": 0,
+   "credits": 0
+  },
+  "NFL_2025-11-28": {
+   "games": 1,
+   "rows": 286,
+   "credits": 40,
+   "listed": 1,
+   "hr": 35
+  },
+  "NFL_2025-11-27": {
+   "games": 3,
+   "rows": 908,
+   "credits": 120,
+   "listed": 3,
+   "hr": 105
+  },
+  "NFL_2025-11-24": {
+   "games": 1,
+   "rows": 263,
+   "credits": 40,
+   "listed": 1,
+   "hr": 33
+  },
+  "NFL_2025-11-23": {
+   "games": 12,
+   "rows": 3195,
+   "credits": 480,
+   "listed": 12,
+   "hr": 388
+  },
+  "NFL_2025-11-22": {
+   "games": 0,
+   "rows": 0,
+   "credits": 0
+  },
+  "NFL_2025-11-21": {
+   "games": 0,
+   "rows": 0,
+   "credits": 0
+  },
+  "NFL_2025-11-20": {
+   "games": 1,
+   "rows": 317,
+   "credits": 40,
+   "listed": 1,
+   "hr": 37
+  },
+  "NFL_2025-11-17": {
+   "games": 1,
+   "rows": 274,
+   "credits": 40,
+   "listed": 1,
+   "hr": 39
+  },
+  "NFL_2025-11-16": {
+   "games": 13,
+   "rows": 2986,
+   "credits": 520,
+   "listed": 13,
+   "hr": 457
+  },
+  "NFL_2025-11-15": {
+   "games": 0,
+   "rows": 0,
+   "credits": 0
+  },
+  "NFL_2025-11-14": {
+   "games": 0,
+   "rows": 0,
+   "credits": 0
+  },
+  "NFL_2025-11-13": {
+   "games": 1,
+   "rows": 288,
+   "credits": 40,
+   "listed": 1,
+   "hr": 35
+  },
+  "NFL_2025-11-10": {
+   "games": 1,
+   "rows": 257,
+   "credits": 40,
+   "listed": 1,
+   "hr": 38
+  },
+  "NFL_2025-11-09": {
+   "games": 12,
+   "rows": 3070,
+   "credits": 480,
+   "listed": 12,
+   "hr": 370
+  },
+  "NFL_2025-11-08": {
+   "games": 0,
+   "rows": 0,
+   "credits": 0
+  },
+  "NFL_2025-11-07": {
+   "games": 0,
+   "rows": 0,
+   "credits": 0
+  },
+  "NFL_2025-11-06": {
+   "games": 1,
+   "rows": 280,
+   "credits": 40,
+   "listed": 1,
+   "hr": 34
+  },
+  "NFL_2025-11-03": {
+   "games": 1,
+   "rows": 292,
+   "credits": 40,
+   "listed": 1,
+   "hr": 39
+  },
+  "NFL_2025-11-02": {
+   "games": 12,
+   "rows": 3324,
+   "credits": 480,
+   "listed": 12,
+   "hr": 426
+  },
+  "NFL_2025-11-01": {
+   "games": 0,
+   "rows": 0,
+   "credits": 0
+  },
+  "NFL_2025-10-31": {
+   "games": 0,
+   "rows": 0,
+   "credits": 0
+  },
+  "NFL_2025-10-30": {
+   "games": 1,
+   "rows": 311,
+   "credits": 40,
+   "listed": 1,
+   "hr": 39
+  },
+  "NFL_2025-10-27": {
+   "games": 1,
+   "rows": 331,
+   "credits": 40,
+   "listed": 1,
+   "hr": 46
+  },
+  "NFL_2025-10-26": {
+   "games": 11,
+   "rows": 2825,
+   "credits": 440,
+   "listed": 11,
+   "hr": 383
+  },
+  "NFL_2025-10-25": {
+   "games": 0,
+   "rows": 0,
+   "credits": 0
+  },
+  "NFL_2025-10-24": {
+   "games": 0,
+   "rows": 0,
+   "credits": 0
+  },
+  "NFL_2025-10-23": {
+   "games": 1,
+   "rows": 280,
+   "credits": 40,
+   "listed": 1,
+   "hr": 37
+  },
+  "NFL_2025-10-20": {
+   "games": 2,
+   "rows": 550,
+   "credits": 80,
+   "listed": 2,
+   "hr": 75
+  },
+  "NFL_2025-10-19": {
+   "games": 12,
+   "rows": 3020,
+   "credits": 480,
+   "listed": 12,
+   "hr": 406
+  },
+  "NFL_2025-10-18": {
+   "games": 0,
+   "rows": 0,
+   "credits": 0
+  },
+  "NFL_2025-10-17": {
+   "games": 0,
+   "rows": 0,
+   "credits": 0
+  },
+  "NFL_2025-10-16": {
+   "games": 1,
+   "rows": 304,
+   "credits": 40,
+   "listed": 1,
+   "hr": 39
+  },
+  "NFL_2025-10-13": {
+   "games": 2,
+   "rows": 536,
+   "credits": 80,
+   "listed": 2,
+   "hr": 76
+  },
+  "NFL_2025-10-12": {
+   "games": 12,
+   "rows": 3169,
+   "credits": 480,
+   "listed": 12,
+   "hr": 444
+  },
+  "NFL_2025-10-11": {
+   "games": 0,
+   "rows": 0,
+   "credits": 0
+  },
+  "NFL_2025-10-10": {
+   "games": 0,
+   "rows": 0,
+   "credits": 0
+  },
+  "NFL_2025-10-09": {
+   "games": 1,
+   "rows": 283,
+   "credits": 40,
+   "listed": 1,
+   "hr": 32
+  },
+  "NFL_2025-10-06": {
+   "games": 1,
+   "rows": 354,
+   "credits": 40,
+   "listed": 1,
+   "hr": 43
+  },
+  "NFL_2025-10-05": {
+   "games": 12,
+   "rows": 3044,
+   "credits": 480,
+   "listed": 12,
+   "hr": 266
+  },
+  "NFL_2025-10-04": {
+   "games": 0,
+   "rows": 0,
+   "credits": 0
+  },
+  "NFL_2025-10-03": {
+   "games": 0,
+   "rows": 0,
+   "credits": 0
+  },
+  "NFL_2025-10-02": {
+   "games": 1,
+   "rows": 278,
+   "credits": 40,
+   "listed": 1,
+   "hr": 42
+  },
+  "NFL_2025-09-29": {
+   "games": 2,
+   "rows": 535,
+   "credits": 80,
+   "listed": 2,
+   "hr": 68
+  },
+  "NFL_2025-09-28": {
+   "games": 13,
+   "rows": 3278,
+   "credits": 520,
+   "listed": 13,
+   "hr": 419
+  },
+  "NFL_2025-09-27": {
+   "games": 0,
+   "rows": 0,
+   "credits": 0
+  },
+  "NFL_2025-09-26": {
+   "games": 0,
+   "rows": 0,
+   "credits": 0
+  },
+  "NFL_2025-09-25": {
+   "games": 1,
+   "rows": 261,
+   "credits": 40,
+   "listed": 1,
+   "hr": 32
+  },
+  "NFL_2025-09-22": {
+   "games": 1,
+   "rows": 294,
+   "credits": 40,
+   "listed": 1,
+   "hr": 39
+  },
+  "NFL_2025-09-21": {
+   "games": 14,
+   "rows": 3477,
+   "credits": 560,
+   "listed": 14,
+   "hr": 452
+  },
+  "NFL_2025-09-20": {
+   "games": 0,
+   "rows": 0,
+   "credits": 0
+  },
+  "NFL_2025-09-19": {
+   "games": 0,
+   "rows": 0,
+   "credits": 0
+  },
+  "NFL_2025-09-18": {
+   "games": 1,
+   "rows": 281,
+   "credits": 40,
+   "listed": 1,
+   "hr": 40
+  },
+  "NFL_2025-09-15": {
+   "games": 2,
+   "rows": 527,
+   "credits": 80,
+   "listed": 2,
+   "hr": 71
+  },
+  "NFL_2025-09-14": {
+   "games": 13,
+   "rows": 2927,
+   "credits": 520,
+   "listed": 13,
+   "hr": 390
+  },
+  "NFL_2025-09-13": {
+   "games": 0,
+   "rows": 0,
+   "credits": 0
+  },
+  "NFL_2025-09-12": {
+   "games": 0,
+   "rows": 0,
+   "credits": 0
+  },
+  "NFL_2025-09-11": {
+   "games": 1,
+   "rows": 291,
+   "credits": 40,
+   "listed": 1,
+   "hr": 39
+  },
+  "NFL_2025-09-08": {
+   "games": 1,
+   "rows": 267,
+   "credits": 40,
+   "listed": 1,
+   "hr": 36
+  },
+  "NFL_2025-09-07": {
+   "games": 13,
+   "rows": 3093,
+   "credits": 520,
+   "listed": 13,
+   "hr": 431
+  },
+  "NFL_2025-09-06": {
+   "games": 0,
+   "rows": 0,
+   "credits": 0
+  },
+  "NFL_2025-09-05": {
+   "games": 1,
+   "rows": 299,
+   "credits": 40,
+   "listed": 1,
+   "hr": 40
+  },
+  "NFL_2025-09-04": {
+   "games": 1,
+   "rows": 251,
+   "credits": 40,
+   "listed": 1,
+   "hr": 37
+  },
+  "NBA_2026-06-30": {
+   "games": 0,
+   "rows": 0,
+   "credits": 0
+  },
+  "NBA_2026-06-29": {
+   "games": 0,
+   "rows": 0,
+   "credits": 0
+  },
+  "NBA_2026-06-28": {
+   "games": 0,
+   "rows": 0,
+   "credits": 0
+  },
+  "NBA_2026-06-27": {
+   "games": 0,
+   "rows": 0,
+   "credits": 0
+  },
+  "NBA_2026-06-26": {
+   "games": 0,
+   "rows": 0,
+   "credits": 0
+  },
+  "NBA_2026-06-25": {
+   "games": 0,
+   "rows": 0,
+   "credits": 0
+  },
+  "NBA_2026-06-24": {
+   "games": 0,
+   "rows": 0,
+   "credits": 0
+  },
+  "NBA_2026-06-23": {
+   "games": 0,
+   "rows": 0,
+   "credits": 0
+  },
+  "NBA_2026-06-22": {
+   "games": 0,
+   "rows": 0,
+   "credits": 0
+  },
+  "NBA_2026-06-21": {
+   "games": 0,
+   "rows": 0,
+   "credits": 0
+  },
+  "NBA_2026-06-20": {
+   "games": 0,
+   "rows": 0,
+   "credits": 0
+  },
+  "NBA_2026-06-19": {
+   "games": 0,
+   "rows": 0,
+   "credits": 0
+  },
+  "NBA_2026-06-18": {
+   "games": 0,
+   "rows": 0,
+   "credits": 0
+  },
+  "NBA_2026-06-17": {
+   "games": 0,
+   "rows": 0,
+   "credits": 0
+  },
+  "NBA_2026-06-16": {
+   "games": 0,
+   "rows": 0,
+   "credits": 0
+  },
+  "NBA_2026-06-15": {
+   "games": 0,
+   "rows": 0,
+   "credits": 0
+  },
+  "NBA_2026-06-14": {
+   "games": 0,
+   "rows": 0,
+   "credits": 0
+  },
+  "NBA_2026-06-13": {
+   "games": 1,
+   "rows": 477,
+   "credits": 40,
+   "listed": 1,
+   "hr": 70
+  },
+  "NBA_2026-06-12": {
+   "games": 0,
+   "rows": 0,
+   "credits": 0
+  },
+  "NBA_2026-06-11": {
+   "games": 0,
+   "rows": 0,
+   "credits": 0
+  },
+  "NBA_2026-06-10": {
+   "games": 1,
+   "rows": 482,
+   "credits": 40,
+   "listed": 1,
+   "hr": 69
+  },
+  "NBA_2026-06-09": {
+   "games": 0,
+   "rows": 0,
+   "credits": 0
+  },
+  "NBA_2026-06-08": {
+   "games": 1,
+   "rows": 463,
+   "credits": 40,
+   "listed": 1,
+   "hr": 66
+  },
+  "NBA_2026-06-07": {
+   "games": 0,
+   "rows": 0,
+   "credits": 0
+  },
+  "NBA_2026-06-06": {
+   "games": 0,
+   "rows": 0,
+   "credits": 0
+  },
+  "NBA_2026-06-05": {
+   "games": 1,
+   "rows": 466,
+   "credits": 40,
+   "listed": 1,
+   "hr": 66
+  },
+  "NBA_2026-06-04": {
+   "games": 0,
+   "rows": 0,
+   "credits": 0
+  },
+  "NBA_2026-06-03": {
+   "games": 1,
+   "rows": 458,
+   "credits": 40,
+   "listed": 1,
+   "hr": 65
+  },
+  "NBA_2026-06-02": {
+   "games": 0,
+   "rows": 0,
+   "credits": 0
+  },
+  "NBA_2026-06-01": {
+   "games": 0,
+   "rows": 0,
+   "credits": 0
+  },
+  "NBA_2026-05-31": {
+   "games": 0,
+   "rows": 0,
+   "credits": 0
+  },
+  "NBA_2026-05-30": {
+   "games": 1,
+   "rows": 471,
+   "credits": 40,
+   "listed": 1,
+   "hr": 67
+  },
+  "NBA_2026-05-29": {
+   "games": 0,
+   "rows": 0,
+   "credits": 0
+  },
+  "NBA_2026-05-28": {
+   "games": 1,
+   "rows": 433,
+   "credits": 40,
+   "listed": 1,
+   "hr": 61
+  },
+  "NBA_2026-05-27": {
+   "games": 0,
+   "rows": 0,
+   "credits": 0
+  },
+  "NBA_2026-05-26": {
+   "games": 1,
+   "rows": 460,
+   "credits": 40,
+   "listed": 1,
+   "hr": 65
+  },
+  "NBA_2026-05-25": {
+   "games": 1,
+   "rows": 430,
+   "credits": 40,
+   "listed": 1,
+   "hr": 62
+  },
+  "NBA_2026-05-24": {
+   "games": 1,
+   "rows": 463,
+   "credits": 40,
+   "listed": 1,
+   "hr": 67
+  },
+  "NBA_2026-05-23": {
+   "games": 1,
+   "rows": 425,
+   "credits": 40,
+   "listed": 1,
+   "hr": 57
+  },
+  "NBA_2026-05-22": {
+   "games": 1,
+   "rows": 460,
+   "credits": 40,
+   "listed": 1,
+   "hr": 68
+  },
+  "NBA_2026-05-21": {
+   "games": 1,
+   "rows": 444,
+   "credits": 40,
+   "listed": 1,
+   "hr": 62
+  },
+  "NBA_2026-05-20": {
+   "games": 1,
+   "rows": 397,
+   "credits": 40,
+   "listed": 1,
+   "hr": 65
+  },
+  "NBA_2026-05-19": {
+   "games": 1,
+   "rows": 331,
+   "credits": 40,
+   "listed": 1,
+   "hr": 61
+  },
+  "NBA_2026-05-18": {
+   "games": 1,
+   "rows": 396,
+   "credits": 40,
+   "listed": 1,
+   "hr": 63
+  },
+  "NBA_2026-05-17": {
+   "games": 1,
+   "rows": 340,
+   "credits": 40,
+   "listed": 1,
+   "hr": 57
+  },
+  "NBA_2026-05-16": {
+   "games": 0,
+   "rows": 0,
+   "credits": 0
+  },
+  "NBA_2026-05-15": {
+   "games": 2,
+   "rows": 748,
+   "credits": 80,
+   "listed": 2,
+   "hr": 118
+  },
+  "NBA_2026-05-14": {
+   "games": 0,
+   "rows": 0,
+   "credits": 0
+  },
+  "NBA_2026-05-13": {
+   "games": 1,
+   "rows": 351,
+   "credits": 40,
+   "listed": 1,
+   "hr": 54
+  },
+  "NBA_2026-05-12": {
+   "games": 1,
+   "rows": 375,
+   "credits": 40,
+   "listed": 1,
+   "hr": 60
+  },
+  "NBA_2026-05-11": {
+   "games": 2,
+   "rows": 686,
+   "credits": 80,
+   "listed": 2,
+   "hr": 113
+  },
+  "NBA_2026-05-10": {
+   "games": 2,
+   "rows": 655,
+   "credits": 80,
+   "listed": 2,
+   "hr": 102
+  },
+  "NBA_2026-05-09": {
+   "games": 2,
+   "rows": 780,
+   "credits": 80,
+   "listed": 2,
+   "hr": 115
+  },
+  "NBA_2026-05-08": {
+   "games": 2,
+   "rows": 774,
+   "credits": 80,
+   "listed": 2,
+   "hr": 107
+  },
+  "NBA_2026-05-07": {
+   "games": 1,
+   "rows": 396,
+   "credits": 40,
+   "listed": 2,
+   "hr": 57
+  },
+  "NBA_2026-05-06": {
+   "games": 2,
+   "rows": 665,
+   "credits": 80,
+   "listed": 2,
+   "hr": 0
+  },
+  "NBA_2026-05-05": {
+   "games": 2,
+   "rows": 689,
+   "credits": 80,
+   "listed": 2,
+   "hr": 0
+  },
+  "NBA_2026-05-04": {
+   "games": 2,
+   "rows": 673,
+   "credits": 80,
+   "listed": 2,
+   "hr": 0
+  },
+  "NBA_2026-05-03": {
+   "games": 2,
+   "rows": 735,
+   "credits": 80,
+   "listed": 2,
+   "hr": 109
+  },
+  "NBA_2026-05-02": {
+   "games": 1,
+   "rows": 376,
+   "credits": 40,
+   "listed": 1,
+   "hr": 54
+  },
+  "NBA_2026-05-01": {
+   "games": 3,
+   "rows": 1127,
+   "credits": 120,
+   "listed": 3,
+   "hr": 158
+  },
+  "NBA_2026-04-30": {
+   "games": 3,
+   "rows": 1153,
+   "credits": 120,
+   "listed": 3,
+   "hr": 165
+  },
+  "NBA_2026-04-29": {
+   "games": 3,
+   "rows": 1037,
+   "credits": 120,
+   "listed": 3,
+   "hr": 161
+  },
+  "NBA_2026-04-28": {
+   "games": 3,
+   "rows": 1166,
+   "credits": 120,
+   "listed": 3,
+   "hr": 169
+  },
+  "NBA_2026-04-27": {
+   "games": 3,
+   "rows": 1195,
+   "credits": 120,
+   "listed": 3,
+   "hr": 165
+  },
+  "NBA_2026-04-26": {
+   "games": 4,
+   "rows": 1491,
+   "credits": 160,
+   "listed": 4,
+   "hr": 206
+  },
+  "NBA_2026-04-25": {
+   "games": 4,
+   "rows": 1529,
+   "credits": 160,
+   "listed": 4,
+   "hr": 221
+  },
+  "NBA_2026-04-24": {
+   "games": 3,
+   "rows": 1147,
+   "credits": 120,
+   "listed": 3,
+   "hr": 165
+  },
+  "NBA_2026-04-23": {
+   "games": 3,
+   "rows": 1171,
+   "credits": 120,
+   "listed": 3,
+   "hr": 165
+  },
+  "NBA_2026-04-22": {
+   "games": 2,
+   "rows": 805,
+   "credits": 80,
+   "listed": 2,
+   "hr": 118
+  },
+  "NBA_2026-04-21": {
+   "games": 3,
+   "rows": 1179,
+   "credits": 120,
+   "listed": 3,
+   "hr": 170
+  },
+  "NBA_2026-04-20": {
+   "games": 3,
+   "rows": 1169,
+   "credits": 120,
+   "listed": 3,
+   "hr": 160
+  },
+  "NBA_2026-04-19": {
+   "games": 4,
+   "rows": 1553,
+   "credits": 160,
+   "listed": 4,
+   "hr": 237
+  },
+  "NBA_2026-04-18": {
+   "games": 4,
+   "rows": 1328,
+   "credits": 160,
+   "listed": 4,
+   "hr": 214
+  },
+  "NBA_2026-04-17": {
+   "games": 2,
+   "rows": 690,
+   "credits": 80,
+   "listed": 2,
+   "hr": 111
+  },
+  "NBA_2026-04-16": {
+   "games": 0,
+   "rows": 0,
+   "credits": 0
+  },
+  "NBA_2026-04-15": {
+   "games": 2,
+   "rows": 707,
+   "credits": 80,
+   "listed": 2,
+   "hr": 117
+  },
+  "NBA_2026-04-14": {
+   "games": 2,
+   "rows": 702,
+   "credits": 80,
+   "listed": 2,
+   "hr": 113
+  },
+  "NBA_2026-04-13": {
+   "games": 0,
+   "rows": 0,
+   "credits": 0
+  },
+  "NBA_2026-04-12": {
+   "games": 15,
+   "rows": 513,
+   "credits": 600,
+   "listed": 15,
+   "hr": 199
+  },
+  "NBA_2026-04-11": {
+   "games": 0,
+   "rows": 0,
+   "credits": 0
+  },
+  "NBA_2026-04-10": {
+   "games": 15,
+   "rows": 1971,
+   "credits": 600,
+   "listed": 15,
+   "hr": 339
+  },
+  "NBA_2026-04-09": {
+   "games": 6,
+   "rows": 1336,
+   "credits": 240,
+   "listed": 6,
+   "hr": 196
+  },
+  "NBA_2026-04-08": {
+   "games": 7,
+   "rows": 1596,
+   "credits": 280,
+   "listed": 7,
+   "hr": 261
+  },
+  "NBA_2026-04-07": {
+   "games": 10,
+   "rows": 2767,
+   "credits": 400,
+   "listed": 10,
+   "hr": 418
+  },
+  "NBA_2026-04-06": {
+   "games": 5,
+   "rows": 1571,
+   "credits": 200,
+   "listed": 5,
+   "hr": 231
+  },
+  "NBA_2026-04-05": {
+   "games": 11,
+   "rows": 3404,
+   "credits": 440,
+   "listed": 11,
+   "hr": 494
+  },
+  "NBA_2026-04-04": {
+   "games": 3,
+   "rows": 942,
+   "credits": 120,
+   "listed": 3,
+   "hr": 129
+  },
+  "NBA_2026-04-03": {
+   "games": 9,
+   "rows": 2531,
+   "credits": 360,
+   "listed": 9,
+   "hr": 48
+  },
+  "NBA_2026-04-02": {
+   "games": 6,
+   "rows": 2011,
+   "credits": 240,
+   "listed": 6,
+   "hr": 0
+  },
+  "NBA_2026-04-01": {
+   "games": 9,
+   "rows": 2745,
+   "credits": 360,
+   "listed": 9,
+   "hr": 389
+  },
+  "NBA_2026-03-31": {
+   "games": 7,
+   "rows": 2184,
+   "credits": 280,
+   "listed": 7,
+   "hr": 270
+  },
+  "NBA_2026-03-30": {
+   "games": 8,
+   "rows": 2710,
+   "credits": 320,
+   "listed": 8,
+   "hr": 378
+  },
+  "NBA_2026-03-29": {
+   "games": 9,
+   "rows": 2801,
+   "credits": 360,
+   "listed": 9,
+   "hr": 388
+  },
+  "NBA_2026-03-28": {
+   "games": 6,
+   "rows": 2005,
+   "credits": 240,
+   "listed": 6,
+   "hr": 272
+  },
+  "NBA_2026-03-27": {
+   "games": 10,
+   "rows": 3429,
+   "credits": 400,
+   "listed": 10,
+   "hr": 463
+  },
+  "NBA_2026-03-26": {
+   "games": 3,
+   "rows": 972,
+   "credits": 120,
+   "listed": 3,
+   "hr": 133
+  },
+  "NBA_2026-03-25": {
+   "games": 12,
+   "rows": 3872,
+   "credits": 480,
+   "listed": 12,
+   "hr": 521
+  },
+  "NBA_2026-03-24": {
+   "games": 4,
+   "rows": 1382,
+   "credits": 160,
+   "listed": 4,
+   "hr": 195
+  },
+  "NBA_2026-03-23": {
+   "games": 10,
+   "rows": 3211,
+   "credits": 400,
+   "listed": 10,
+   "hr": 454
+  },
+  "NBA_2026-03-22": {
+   "games": 5,
+   "rows": 1590,
+   "credits": 200,
+   "listed": 5,
+   "hr": 236
+  },
+  "NBA_2026-03-21": {
+   "games": 10,
+   "rows": 3243,
+   "credits": 400,
+   "listed": 10,
+   "hr": 466
+  },
+  "NBA_2026-03-20": {
+   "games": 6,
+   "rows": 2044,
+   "credits": 240,
+   "listed": 6,
+   "hr": 275
+  },
+  "NBA_2026-03-19": {
+   "games": 8,
+   "rows": 2655,
+   "credits": 320,
+   "listed": 8,
+   "hr": 383
+  },
+  "NBA_2026-03-18": {
+   "games": 9,
+   "rows": 2950,
+   "credits": 360,
+   "listed": 9,
+   "hr": 397
+  },
+  "NBA_2026-03-17": {
+   "games": 8,
+   "rows": 2424,
+   "credits": 320,
+   "listed": 8,
+   "hr": 367
+  },
+  "NBA_2026-03-16": {
+   "games": 8,
+   "rows": 2832,
+   "credits": 320,
+   "listed": 8,
+   "hr": 376
+  },
+  "NBA_2026-03-15": {
+   "games": 7,
+   "rows": 2214,
+   "credits": 280,
+   "listed": 7,
+   "hr": 295
+  },
+  "NBA_2026-03-14": {
+   "games": 7,
+   "rows": 2315,
+   "credits": 280,
+   "listed": 7,
+   "hr": 321
+  },
+  "NBA_2026-03-13": {
+   "games": 8,
+   "rows": 2695,
+   "credits": 320,
+   "listed": 8,
+   "hr": 362
+  },
+  "NBA_2026-03-12": {
+   "games": 9,
+   "rows": 3079,
+   "credits": 360,
+   "listed": 9,
+   "hr": 411
+  },
+  "NBA_2026-03-11": {
+   "games": 6,
+   "rows": 2134,
+   "credits": 240,
+   "listed": 6,
+   "hr": 278
+  },
+  "NBA_2026-03-10": {
+   "games": 11,
+   "rows": 3632,
+   "credits": 440,
+   "listed": 11,
+   "hr": 522
+  },
+  "NBA_2026-03-09": {
+   "games": 5,
+   "rows": 1649,
+   "credits": 200,
+   "listed": 5,
+   "hr": 229
+  },
+  "NBA_2026-03-08": {
+   "games": 10,
+   "rows": 3427,
+   "credits": 400,
+   "listed": 10,
+   "hr": 463
+  },
+  "NBA_2026-03-07": {
+   "games": 6,
+   "rows": 1956,
+   "credits": 240,
+   "listed": 6,
+   "hr": 296
+  },
+  "NBA_2026-03-06": {
+   "games": 7,
+   "rows": 2345,
+   "credits": 280,
+   "listed": 7,
+   "hr": 337
+  },
+  "NBA_2026-03-05": {
+   "games": 9,
+   "rows": 2903,
+   "credits": 360,
+   "listed": 9,
+   "hr": 404
+  },
+  "NBA_2026-03-04": {
+   "games": 6,
+   "rows": 2122,
+   "credits": 240,
+   "listed": 6,
+   "hr": 284
+  },
+  "NBA_2026-03-03": {
+   "games": 10,
+   "rows": 3451,
+   "credits": 400,
+   "listed": 10,
+   "hr": 481
+  },
+  "NBA_2026-03-02": {
+   "games": 4,
+   "rows": 1341,
+   "credits": 160,
+   "listed": 4,
+   "hr": 182
+  },
+  "NBA_2026-03-01": {
+   "games": 11,
+   "rows": 3915,
+   "credits": 440,
+   "listed": 11,
+   "hr": 505
+  },
+  "NBA_2026-02-28": {
+   "games": 5,
+   "rows": 1907,
+   "credits": 200,
+   "listed": 5,
+   "hr": 245
+  },
+  "NBA_2026-02-27": {
+   "games": 5,
+   "rows": 1820,
+   "credits": 200,
+   "listed": 5,
+   "hr": 239
+  },
+  "NBA_2026-02-26": {
+   "games": 10,
+   "rows": 3577,
+   "credits": 400,
+   "listed": 10,
+   "hr": 468
+  },
+  "NBA_2026-02-25": {
+   "games": 6,
+   "rows": 2167,
+   "credits": 240,
+   "listed": 6,
+   "hr": 287
+  },
+  "NBA_2026-02-24": {
+   "games": 11,
+   "rows": 3984,
+   "credits": 440,
+   "listed": 11,
+   "hr": 527
+  },
+  "NBA_2026-02-23": {
+   "games": 3,
+   "rows": 1071,
+   "credits": 120,
+   "listed": 3,
+   "hr": 139
+  },
+  "NBA_2026-02-22": {
+   "games": 11,
+   "rows": 3919,
+   "credits": 440,
+   "listed": 11,
+   "hr": 529
+  },
+  "NBA_2026-02-21": {
+   "games": 6,
+   "rows": 2210,
+   "credits": 240,
+   "listed": 6,
+   "hr": 285
+  },
+  "NBA_2026-02-20": {
+   "games": 9,
+   "rows": 3023,
+   "credits": 360,
+   "listed": 9,
+   "hr": 413
+  },
+  "NBA_2026-02-19": {
+   "games": 10,
+   "rows": 3605,
+   "credits": 400,
+   "listed": 10,
+   "hr": 470
+  },
+  "NBA_2026-02-18": {
+   "games": 0,
+   "rows": 0,
+   "credits": 0
+  },
+  "NBA_2026-02-17": {
+   "games": 0,
+   "rows": 0,
+   "credits": 0
+  },
+  "NBA_2026-02-16": {
+   "games": 0,
+   "rows": 0,
+   "credits": 0
+  },
+  "NBA_2026-02-15": {
+   "games": 0,
+   "rows": 0,
+   "credits": 0
+  },
+  "NBA_2026-02-14": {
+   "games": 0,
+   "rows": 0,
+   "credits": 0
+  },
+  "NBA_2026-02-13": {
+   "games": 0,
+   "rows": 0,
+   "credits": 0
+  },
+  "NBA_2026-02-12": {
+   "games": 3,
+   "rows": 1032,
+   "credits": 120,
+   "listed": 3,
+   "hr": 133
+  },
+  "NBA_2026-02-11": {
+   "games": 14,
+   "rows": 4768,
+   "credits": 560,
+   "listed": 14,
+   "hr": 621
+  },
+  "NBA_2026-02-10": {
+   "games": 4,
+   "rows": 1339,
+   "credits": 160,
+   "listed": 4,
+   "hr": 169
+  },
+  "NBA_2026-02-09": {
+   "games": 10,
+   "rows": 3615,
+   "credits": 400,
+   "listed": 10,
+   "hr": 455
+  },
+  "NBA_2026-02-08": {
+   "games": 4,
+   "rows": 1333,
+   "credits": 160,
+   "listed": 4,
+   "hr": 174
+  },
+  "NBA_2026-02-07": {
+   "games": 10,
+   "rows": 3318,
+   "credits": 400,
+   "listed": 10,
+   "hr": 425
+  },
+  "NBA_2026-02-06": {
+   "games": 6,
+   "rows": 1949,
+   "credits": 240,
+   "listed": 6,
+   "hr": 248
+  },
+  "NBA_2026-02-05": {
+   "games": 8,
+   "rows": 2730,
+   "credits": 320,
+   "listed": 8,
+   "hr": 348
+  },
+  "NBA_2026-02-04": {
+   "games": 7,
+   "rows": 2264,
+   "credits": 280,
+   "listed": 7,
+   "hr": 129
+  },
+  "NBA_2026-02-03": {
+   "games": 10,
+   "rows": 3465,
+   "credits": 400,
+   "listed": 10,
+   "hr": 454
+  },
+  "NBA_2026-02-02": {
+   "games": 4,
+   "rows": 944,
+   "credits": 160,
+   "listed": 4,
+   "hr": 40
+  },
+  "NBA_2026-02-01": {
+   "games": 10,
+   "rows": 3511,
+   "credits": 400,
+   "listed": 10,
+   "hr": 452
+  },
+  "NBA_2026-01-31": {
+   "games": 6,
+   "rows": 2242,
+   "credits": 240,
+   "listed": 6,
+   "hr": 291
+  },
+  "NBA_2026-01-30": {
+   "games": 9,
+   "rows": 3236,
+   "credits": 360,
+   "listed": 9,
+   "hr": 418
+  },
+  "NBA_2026-01-29": {
+   "games": 8,
+   "rows": 2884,
+   "credits": 320,
+   "listed": 8,
+   "hr": 369
+  },
+  "NBA_2026-01-28": {
+   "games": 9,
+   "rows": 3063,
+   "credits": 360,
+   "listed": 9,
+   "hr": 94
+  },
+  "NBA_2026-01-27": {
+   "games": 7,
+   "rows": 2506,
+   "credits": 280,
+   "listed": 7,
+   "hr": 313
+  },
+  "NBA_2026-01-26": {
+   "games": 7,
+   "rows": 2552,
+   "credits": 280,
+   "listed": 7,
+   "hr": 330
+  },
+  "NBA_2026-01-25": {
+   "games": 6,
+   "rows": 2193,
+   "credits": 240,
+   "listed": 8,
+   "hr": 283
+  },
+  "NBA_2026-01-24": {
+   "games": 6,
+   "rows": 2229,
+   "credits": 240,
+   "listed": 7,
+   "hr": 286
+  },
+  "NBA_2026-01-23": {
+   "games": 8,
+   "rows": 2639,
+   "credits": 320,
+   "listed": 8,
+   "hr": 355
+  },
+  "NBA_2026-01-22": {
+   "games": 8,
+   "rows": 2997,
+   "credits": 320,
+   "listed": 8,
+   "hr": 373
+  },
+  "NBA_2026-01-21": {
+   "games": 7,
+   "rows": 2572,
+   "credits": 280,
+   "listed": 7,
+   "hr": 329
+  },
+  "NBA_2026-01-20": {
+   "games": 7,
+   "rows": 2574,
+   "credits": 280,
+   "listed": 7,
+   "hr": 328
+  },
+  "NBA_2026-01-19": {
+   "games": 9,
+   "rows": 3310,
+   "credits": 360,
+   "listed": 9,
+   "hr": 431
+  },
+  "NBA_2026-01-18": {
+   "games": 6,
+   "rows": 2200,
+   "credits": 240,
+   "listed": 6,
+   "hr": 272
+  },
+  "NBA_2026-01-17": {
+   "games": 9,
+   "rows": 3166,
+   "credits": 360,
+   "listed": 9,
+   "hr": 411
+  },
+  "NBA_2026-01-16": {
+   "games": 6,
+   "rows": 2143,
+   "credits": 240,
+   "listed": 6,
+   "hr": 274
+  },
+  "NBA_2026-01-15": {
+   "games": 9,
+   "rows": 3396,
+   "credits": 360,
+   "listed": 9,
+   "hr": 416
+  },
+  "NBA_2026-01-14": {
+   "games": 7,
+   "rows": 2381,
+   "credits": 280,
+   "listed": 7,
+   "hr": 313
+  },
+  "NBA_2026-01-13": {
+   "games": 7,
+   "rows": 2575,
+   "credits": 280,
+   "listed": 7,
+   "hr": 328
+  },
+  "NBA_2026-01-12": {
+   "games": 6,
+   "rows": 2073,
+   "credits": 240,
+   "listed": 6,
+   "hr": 265
+  },
+  "NBA_2026-01-11": {
+   "games": 10,
+   "rows": 3687,
+   "credits": 400,
+   "listed": 10,
+   "hr": 453
+  },
+  "NBA_2026-01-10": {
+   "games": 6,
+   "rows": 2189,
+   "credits": 240,
+   "listed": 6,
+   "hr": 275
+  },
+  "NBA_2026-01-09": {
+   "games": 10,
+   "rows": 3701,
+   "credits": 400,
+   "listed": 10,
+   "hr": 471
+  },
+  "NBA_2026-01-08": {
+   "games": 4,
+   "rows": 1601,
+   "credits": 160,
+   "listed": 4,
+   "hr": 193
+  },
+  "NBA_2026-01-07": {
+   "games": 12,
+   "rows": 4494,
+   "credits": 480,
+   "listed": 12,
+   "hr": 559
+  },
+  "NBA_2026-01-06": {
+   "games": 6,
+   "rows": 2339,
+   "credits": 240,
+   "listed": 6,
+   "hr": 294
+  },
+  "NBA_2026-01-05": {
+   "games": 8,
+   "rows": 2969,
+   "credits": 320,
+   "listed": 8,
+   "hr": 359
+  },
+  "NBA_2026-01-04": {
+   "games": 8,
+   "rows": 2990,
+   "credits": 320,
+   "listed": 8,
+   "hr": 361
+  },
+  "NBA_2026-01-03": {
+   "games": 8,
+   "rows": 3061,
+   "credits": 320,
+   "listed": 8,
+   "hr": 373
+  },
+  "NBA_2026-01-02": {
+   "games": 10,
+   "rows": 3655,
+   "credits": 400,
+   "listed": 10,
+   "hr": 438
+  },
+  "NBA_2026-01-01": {
+   "games": 5,
+   "rows": 1844,
+   "credits": 200,
+   "listed": 5,
+   "hr": 218
+  },
+  "NBA_2025-12-31": {
+   "games": 9,
+   "rows": 3505,
+   "credits": 360,
+   "listed": 9,
+   "hr": 420
+  },
+  "NBA_2025-12-30": {
+   "games": 4,
+   "rows": 1555,
+   "credits": 160,
+   "listed": 4,
+   "hr": 177
+  },
+  "NBA_2025-12-29": {
+   "games": 11,
+   "rows": 4305,
+   "credits": 440,
+   "listed": 11,
+   "hr": 512
+  },
+  "NBA_2025-12-28": {
+   "games": 6,
+   "rows": 2241,
+   "credits": 240,
+   "listed": 6,
+   "hr": 264
+  },
+  "NBA_2025-12-27": {
+   "games": 9,
+   "rows": 3402,
+   "credits": 360,
+   "listed": 9,
+   "hr": 413
+  },
+  "NBA_2025-12-26": {
+   "games": 9,
+   "rows": 3427,
+   "credits": 360,
+   "listed": 9,
+   "hr": 412
+  },
+  "NBA_2025-12-25": {
+   "games": 5,
+   "rows": 1956,
+   "credits": 200,
+   "listed": 5,
+   "hr": 234
+  },
+  "NBA_2025-12-24": {
+   "games": 0,
+   "rows": 0,
+   "credits": 0
+  },
+  "NBA_2025-12-23": {
+   "games": 14,
+   "rows": 5012,
+   "credits": 560,
+   "listed": 14,
+   "hr": 619
+  },
+  "NBA_2025-12-22": {
+   "games": 7,
+   "rows": 2666,
+   "credits": 280,
+   "listed": 7,
+   "hr": 317
+  },
+  "NBA_2025-12-21": {
+   "games": 6,
+   "rows": 2340,
+   "credits": 240,
+   "listed": 6,
+   "hr": 281
+  },
+  "NBA_2025-12-20": {
+   "games": 10,
+   "rows": 3757,
+   "credits": 400,
+   "listed": 10,
+   "hr": 451
+  },
+  "NBA_2025-12-19": {
+   "games": 5,
+   "rows": 1844,
+   "credits": 200,
+   "listed": 5,
+   "hr": 235
+  },
+  "NBA_2025-12-18": {
+   "games": 12,
+   "rows": 4518,
+   "credits": 480,
+   "listed": 12,
+   "hr": 549
+  },
+  "NBA_2025-12-17": {
+   "games": 2,
+   "rows": 732,
+   "credits": 80,
+   "listed": 2,
+   "hr": 99
+  },
+  "NBA_2025-12-16": {
+   "games": 1,
+   "rows": 418,
+   "credits": 40,
+   "listed": 1,
+   "hr": 47
+  },
+  "NBA_2025-12-15": {
+   "games": 5,
+   "rows": 1862,
+   "credits": 200,
+   "listed": 5,
+   "hr": 231
+  },
+  "NBA_2025-12-14": {
+   "games": 8,
+   "rows": 2987,
+   "credits": 320,
+   "listed": 8,
+   "hr": 364
+  },
+  "NBA_2025-12-13": {
+   "games": 2,
+   "rows": 836,
+   "credits": 80,
+   "listed": 2,
+   "hr": 99
+  },
+  "NBA_2025-12-12": {
+   "games": 7,
+   "rows": 2698,
+   "credits": 280,
+   "listed": 7,
+   "hr": 324
+  },
+  "NBA_2025-12-11": {
+   "games": 4,
+   "rows": 1483,
+   "credits": 160,
+   "listed": 4,
+   "hr": 177
+  },
+  "NBA_2025-12-10": {
+   "games": 2,
+   "rows": 904,
+   "credits": 80,
+   "listed": 2,
+   "hr": 91
+  },
+  "NBA_2025-12-09": {
+   "games": 2,
+   "rows": 928,
+   "credits": 80,
+   "listed": 2,
+   "hr": 94
+  },
+  "NBA_2025-12-08": {
+   "games": 3,
+   "rows": 1314,
+   "credits": 120,
+   "listed": 3,
+   "hr": 143
+  },
+  "NBA_2025-12-07": {
+   "games": 7,
+   "rows": 3054,
+   "credits": 280,
+   "listed": 7,
+   "hr": 318
+  },
+  "NBA_2025-12-06": {
+   "games": 7,
+   "rows": 3009,
+   "credits": 280,
+   "listed": 7,
+   "hr": 322
+  },
+  "NBA_2025-12-05": {
+   "games": 12,
+   "rows": 5175,
+   "credits": 480,
+   "listed": 12,
+   "hr": 551
+  },
+  "NBA_2025-12-04": {
+   "games": 5,
+   "rows": 2182,
+   "credits": 200,
+   "listed": 5,
+   "hr": 237
+  },
+  "NBA_2025-12-03": {
+   "games": 9,
+   "rows": 3933,
+   "credits": 360,
+   "listed": 9,
+   "hr": 414
+  },
+  "NBA_2025-12-02": {
+   "games": 6,
+   "rows": 2617,
+   "credits": 240,
+   "listed": 6,
+   "hr": 271
+  },
+  "NBA_2025-12-01": {
+   "games": 9,
+   "rows": 3903,
+   "credits": 360,
+   "listed": 9,
+   "hr": 414
+  },
+  "NBA_2025-11-30": {
+   "games": 8,
+   "rows": 3340,
+   "credits": 320,
+   "listed": 8,
+   "hr": 357
+  },
+  "NBA_2025-11-29": {
+   "games": 8,
+   "rows": 3426,
+   "credits": 320,
+   "listed": 8,
+   "hr": 370
+  },
+  "NBA_2025-11-28": {
+   "games": 11,
+   "rows": 4895,
+   "credits": 440,
+   "listed": 11,
+   "hr": 532
+  },
+  "NBA_2025-11-27": {
+   "games": 0,
+   "rows": 0,
+   "credits": 0
+  },
+  "NBA_2025-11-26": {
+   "games": 9,
+   "rows": 3908,
+   "credits": 360,
+   "listed": 9,
+   "hr": 423
+  },
+  "NBA_2025-11-25": {
+   "games": 3,
+   "rows": 1306,
+   "credits": 120,
+   "listed": 3,
+   "hr": 135
+  },
+  "NBA_2025-11-24": {
+   "games": 10,
+   "rows": 4259,
+   "credits": 400,
+   "listed": 10,
+   "hr": 472
+  },
+  "NBA_2025-11-23": {
+   "games": 8,
+   "rows": 3238,
+   "credits": 320,
+   "listed": 8,
+   "hr": 349
+  },
+  "NBA_2025-11-22": {
+   "games": 7,
+   "rows": 3095,
+   "credits": 280,
+   "listed": 7,
+   "hr": 327
+  },
+  "NBA_2025-11-21": {
+   "games": 9,
+   "rows": 3997,
+   "credits": 360,
+   "listed": 9,
+   "hr": 432
+  },
+  "NBA_2025-11-20": {
+   "games": 4,
+   "rows": 1776,
+   "credits": 160,
+   "listed": 4,
+   "hr": 195
+  },
+  "NBA_2025-11-19": {
+   "games": 9,
+   "rows": 3863,
+   "credits": 360,
+   "listed": 9,
+   "hr": 423
+  },
+  "NBA_2025-11-18": {
+   "games": 6,
+   "rows": 2465,
+   "credits": 240,
+   "listed": 6,
+   "hr": 292
+  },
+  "NBA_2025-11-17": {
+   "games": 8,
+   "rows": 3431,
+   "credits": 320,
+   "listed": 8,
+   "hr": 379
+  },
+  "NBA_2025-11-16": {
+   "games": 8,
+   "rows": 3502,
+   "credits": 320,
+   "listed": 8,
+   "hr": 388
+  },
+  "NBA_2025-11-15": {
+   "games": 5,
+   "rows": 2240,
+   "credits": 200,
+   "listed": 5,
+   "hr": 236
+  },
+  "NBA_2025-11-14": {
+   "games": 9,
+   "rows": 3944,
+   "credits": 360,
+   "listed": 9,
+   "hr": 420
+  },
+  "NBA_2025-11-13": {
+   "games": 3,
+   "rows": 1318,
+   "credits": 120,
+   "listed": 3,
+   "hr": 141
+  },
+  "NBA_2025-11-12": {
+   "games": 12,
+   "rows": 5243,
+   "credits": 480,
+   "listed": 12,
+   "hr": 576
+  },
+  "NBA_2025-11-11": {
+   "games": 6,
+   "rows": 2679,
+   "credits": 240,
+   "listed": 6,
+   "hr": 293
+  },
+  "NBA_2025-11-10": {
+   "games": 9,
+   "rows": 4028,
+   "credits": 360,
+   "listed": 9,
+   "hr": 436
+  },
+  "NBA_2025-11-09": {
+   "games": 7,
+   "rows": 3111,
+   "credits": 280,
+   "listed": 7,
+   "hr": 334
+  },
+  "NBA_2025-11-08": {
+   "games": 8,
+   "rows": 3596,
+   "credits": 320,
+   "listed": 8,
+   "hr": 390
+  },
+  "NBA_2025-11-07": {
+   "games": 11,
+   "rows": 5144,
+   "credits": 440,
+   "listed": 11,
+   "hr": 548
+  },
+  "NBA_2025-11-06": {
+   "games": 1,
+   "rows": 477,
+   "credits": 40,
+   "listed": 1,
+   "hr": 51
+  },
+  "NBA_2025-11-05": {
+   "games": 11,
+   "rows": 4231,
+   "credits": 440,
+   "listed": 11,
+   "hr": 513
+  },
+  "NBA_2025-11-04": {
+   "games": 6,
+   "rows": 2758,
+   "credits": 240,
+   "listed": 6,
+   "hr": 296
+  },
+  "NBA_2025-11-03": {
+   "games": 9,
+   "rows": 3946,
+   "credits": 360,
+   "listed": 9,
+   "hr": 430
+  },
+  "NBA_2025-11-02": {
+   "games": 8,
+   "rows": 3481,
+   "credits": 320,
+   "listed": 8,
+   "hr": 392
+  },
+  "NBA_2025-11-01": {
+   "games": 6,
+   "rows": 2644,
+   "credits": 240,
+   "listed": 6,
+   "hr": 291
+  },
+  "NBA_2025-10-31": {
+   "games": 8,
+   "rows": 3611,
+   "credits": 320,
+   "listed": 8,
+   "hr": 377
+  },
+  "NBA_2025-10-30": {
+   "games": 4,
+   "rows": 1926,
+   "credits": 160,
+   "listed": 4,
+   "hr": 216
+  },
+  "NBA_2025-10-29": {
+   "games": 10,
+   "rows": 4279,
+   "credits": 400,
+   "listed": 10,
+   "hr": 460
+  },
+  "NBA_2025-10-28": {
+   "games": 5,
+   "rows": 2177,
+   "credits": 200,
+   "listed": 5,
+   "hr": 249
+  },
+  "NBA_2025-10-27": {
+   "games": 11,
+   "rows": 4668,
+   "credits": 440,
+   "listed": 11,
+   "hr": 517
+  },
+  "NBA_2025-10-26": {
+   "games": 9,
+   "rows": 3657,
+   "credits": 360,
+   "listed": 9,
+   "hr": 418
+  },
+  "NBA_2025-10-25": {
+   "games": 5,
+   "rows": 1902,
+   "credits": 200,
+   "listed": 5,
+   "hr": 232
+  },
+  "NBA_2025-10-24": {
+   "games": 12,
+   "rows": 5215,
+   "credits": 480,
+   "listed": 12,
+   "hr": 581
+  },
+  "NBA_2025-10-23": {
+   "games": 2,
+   "rows": 845,
+   "credits": 80,
+   "listed": 2,
+   "hr": 94
+  },
+  "NBA_2025-10-22": {
+   "games": 12,
+   "rows": 4977,
+   "credits": 480,
+   "listed": 12,
+   "hr": 578
+  },
+  "NBA_2025-10-21": {
+   "games": 2,
+   "rows": 859,
+   "credits": 80,
+   "listed": 2,
+   "hr": 87
   }
  },
- "updated_utc": "2026-11-18 15:23",
- "last_spent": 13656,
- "remaining": 6151,
- "errors": [],
+ "updated_utc": "2026-11-28 16:02",
+ "last_spent": 68341,
+ "remaining": 31659,
+ "errors": [
+  "NBA 2026-01-25 DAL @ MIL: HTTP 404 {\"message\":\"Event not found. The event may have expired or the event id is invalid.\",\"error_code\":\"EVENT_NOT_FOUND\",\"details_url\":\"https://the-odds-api.com/liveapi/guides/v4/api-error-codes.html#event",
+  "NBA 2026-01-25 DEN @ MEM: HTTP 404 {\"message\":\"Event not found. The event may have expired or the event id is invalid.\",\"error_code\":\"EVENT_NOT_FOUND\",\"details_url\":\"https://the-odds-api.com/liveapi/guides/v4/api-error-codes.html#event",
+  "NBA 2026-01-24 GS @ MIN: HTTP 404 {\"message\":\"Event not found. The event may have expired or the event id is invalid.\",\"error_code\":\"EVENT_NOT_FOUND\",\"details_url\":\"https://the-odds-api.com/liveapi/guides/v4/api-error-codes.html#event"
+ ],
  "notes": [
-  "NBA 2026-10-21: stopped before this day, it needs about 440 credits and 344 are left under the cap and reserve"
+  "Every day back to the start dates is saved. Nothing left to pull."
  ]
 }
