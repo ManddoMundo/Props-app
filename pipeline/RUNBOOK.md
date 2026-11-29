@@ -288,3 +288,10 @@ GitHub starts scheduled runs late and drops some. lines.yml adds second and thir
 - Polymarket wallet board: directional filter (`min_dir_ratio = 0.70`, `max_trades_game = 50`) drops arb bots & flat scalpers; CLV prefers Pinnacle close when available; own-board graduation requires `min_games = 60`, `min_neff = 40`, `min_t_clv = 2.0`, `min_cohort = 3` (paginated leaderboard `limit=50` stands in until then). Check `summary.json` `poly.shapes` and `poly.errors` after first live run.
 - Testing: run `python3 test_gline.py` (unittest suite covering math, power/additive de-vig, push EV, B2B collisions, neutral flips, in-play guards, Polymarket alt-total/arb-bot/adversarial trades, and full NBA+NFL lifecycle) before any upload.
 
+## Combined fair price, shadow book (fairshadow.py, v4.2.9)
+- Tracking only. `site_job.sh` calls it: `log <date>` at midday after the game price lane, `close <date> <label> <file>` in the evening run (NBA_<date>_pm_today.txt) and in a lineups run with a fresh late pull (NBA_<date>_late_today.txt), then `grade` and `report` in the report step. The book is out/fshadow.json, saved with the encrypted state. Each call is time-limited and never fatal.
+- It reads out/priced/NBA_<date>.json (the desk's centred projection) and out/lines/NBA_<date>_today.txt (the seven sportsbooks and Pinnacle). It writes nothing else. It must never write history.json or audit.json.
+- Settings are constants at the top of the file (WP, WM, SHIFT, LO, HI, PX), fixed from 2025-26. Do not tune them on the shadow record. A change is a new test under claude/6_HISTORY_TEST_CHARTER.md.
+- Reading the report: four fair prices, each as best-of-seven and Hard Rock only. The row to judge is "+ all three" at 200 graded sides. If "+ over shift" does as well, Pinnacle and the model are adding nothing to the bets.
+- By hand: `python3 fairshadow.py report`. To rebuild a day that was missed, `python3 fairshadow.py log <date>` while that day's priced and lines files are still on file (lines are kept 6 days).
+
