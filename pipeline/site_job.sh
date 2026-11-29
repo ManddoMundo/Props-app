@@ -1,5 +1,5 @@
 #!/bin/bash
-# Fair Line daily job (v4.2). Runs inside GitHub Actions, from the repo root.
+# Fair Line daily job (v4.2.9). Runs inside GitHub Actions, from the repo root.
 #   site_job.sh open   make the fixed work folders, install what the models need, unlock yesterday's books
 #   site_job.sh run    run the day (kind comes from the relay step: early, midday, evening, close, lineups, or FORCE=build), rebuild the app, lock the books
 # The books (bets, audit, priced lines) are stored encrypted with RELAY_PASS because they hold sportsbook prices.
@@ -32,7 +32,9 @@ case "$KIND" in
       python3 games.py && python3 daily.py gpicks $D log || echo "GAME PICKS STEP FAILED"
       # v4.2 game price lane (shadow, bounded wall-clock timeout so a stalled external API can never kill the daily job)
       timeout 180 python3 sharps.py pull $D || echo "POLYMARKET STEP FAILED"
-      timeout 60 python3 gline.py log $D || echo "GAME PRICE LANE FAILED"; fi ;;
+      timeout 60 python3 gline.py log $D || echo "GAME PRICE LANE FAILED"
+      # v4.2.9 combined fair price, shadow book (tracking only: its own file, never the bets). Logged once, from the midday prices.
+      timeout 180 python3 fairshadow.py log $D || echo "FAIR SHADOW FAILED"; fi ;;
   evening)      # v3.17: about 6 PM. Fresh injuries into the model, closing numbers for the midday bets, then a second look under the same rules
     for LG in NBA NFL; do L=$P/out/lines/${LG}_${D}_pm.txt; N=$P/out/news/${LG}_$D.txt
       if [ -f "$L" ] || [ -f "$N" ]; then python3 daily.py news $D $LG "$([ -f "$N" ] && echo "$N" || echo -)" $([ -f "$L" ] && echo "$L"); fi; done
@@ -46,7 +48,9 @@ case "$KIND" in
       else NOTE="$NOTE $LG: no evening Hard Rock lines for games still to come."; fi; done
     python3 games.py || echo "GAME MODEL STEP FAILED"
     timeout 180 python3 sharps.py pull $D || echo "POLYMARKET STEP FAILED"
-    timeout 60 python3 gline.py close $D || echo "GAME PRICE LANE FAILED" ;;       # v4.2: bounded closing numbers
+    timeout 60 python3 gline.py close $D || echo "GAME PRICE LANE FAILED"       # v4.2: bounded closing numbers
+    # v4.2.9: a later price for the shadow book's open sides
+    F=$P/out/lines/NBA_${D}_pm_today.txt; if [ -f "$F" ]; then timeout 120 python3 fairshadow.py close $D "$(TZ=America/New_York date '+%-I:%M %p ET'), evening" "$F" || echo "FAIR SHADOW CLOSE FAILED"; fi ;;
   close|lineups)
     # v3.24/v3.39: close (Sunday ~12:30 PM) and lineups (~6:40 and ~9:15 PM): fresh injuries, NBA starting lineups, late prices.
     fresh(){ [ -f "$1" ] && [ -n "$(find "$1" -mmin -25)" ]; }
@@ -64,7 +68,9 @@ case "$KIND" in
       elif [ -f "$L" ] && python3 daily.py today $D "$L" "$T" && grep -qE '^(hardrockbet|draftkings|fanduel|betmgm|williamhill_us|betrivers|fanatics)\|' "$T"; then FL_RUN=late python3 daily.py lines $D $LG "$T" || echo "LATE PRICING FAILED for $LG"; fi; done
     # v4.2: capture real pre-kickoff Sunday NFL closes (12:30 PM) and late NBA pre-tip closes (6:40 / 9:15 PM) + final Polymarket trades
     timeout 180 python3 sharps.py pull $D || echo "POLYMARKET STEP FAILED"
-    timeout 60 python3 gline.py close $D || echo "GAME PRICE LANE CLOSE FAILED" ;;
+    timeout 60 python3 gline.py close $D || echo "GAME PRICE LANE CLOSE FAILED"
+    # v4.2.9: the shadow book's open sides against the late prices, only when a late pull is fresh
+    F=$P/out/lines/NBA_${D}_late_today.txt; if fresh "$P/out/lines/NBA_${D}_late.txt" && [ -f "$F" ]; then timeout 120 python3 fairshadow.py close $D "$(TZ=America/New_York date '+%-I:%M %p ET'), late" "$F" || echo "FAIR SHADOW CLOSE FAILED"; fi ;;
   *) echo "nothing to build ($KIND)"; exit 0 ;;
 esac
 python3 build.py; python3 site.py
@@ -75,6 +81,9 @@ for LG in NBA NFL; do python3 daily.py repick "$D" $LG >> "$R/state/report.txt" 
 python3 daily.py summary "$D" "$KIND" "$NOTE" > "$R/state/summary.json"
 # v4.2: append game price lane & wallet board reports (stderr printed to job log, never fatal) and update summary counts
 { timeout 60 python3 gline.py report; timeout 60 python3 sharps.py report; } >> "$R/state/report.txt" || echo "GAME PRICE REPORT FAILED"
+# v4.2.9: grade the combined fair price shadow book and add it to the report (tracking only, never fatal)
+timeout 120 python3 fairshadow.py grade || echo "FAIR SHADOW GRADE FAILED"
+timeout 60 python3 fairshadow.py report >> "$R/state/report.txt" || echo "FAIR SHADOW REPORT FAILED"
 timeout 60 python3 gline.py summary "$R/state/summary.json" || echo "GAME PRICE SUMMARY FAILED"
 # v4.2: prune all daily state files including out/poly and out/sharps/<date>.json so encrypted state stays bounded
 find $P/out/priced -name '*.json' -mtime +21 -delete 2>/dev/null || true
