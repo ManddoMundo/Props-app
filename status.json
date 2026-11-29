@@ -1,56 +1,6 @@
 {
  "files": [
   {
-   "path": "data/lines/NBA_2026-11-20_late.txt.enc",
-   "what": "lines",
-   "lg": "NBA",
-   "date": "2026-11-20",
-   "kind": "lineups",
-   "et": "2026-11-20 21:53",
-   "rows": 1221,
-   "games": 2,
-   "books": {
-    "draftkings": 180,
-    "novig": 191,
-    "fanduel": 163,
-    "williamhill_us": 102,
-    "betmgm": 141,
-    "betrivers": 166,
-    "hardrockbet": 185,
-    "fanatics": 10,
-    "pinnacle": 83
-   },
-   "markets": 8
-  },
-  {
-   "path": "data/news/NBA_2026-11-20.txt.enc",
-   "what": "news",
-   "lg": "NBA",
-   "date": "2026-11-20",
-   "kind": "lineups",
-   "et": "2026-11-20 21:53",
-   "rows": 105
-  },
-  {
-   "path": "data/news/NFL_2026-11-20.txt.enc",
-   "what": "news",
-   "lg": "NFL",
-   "date": "2026-11-20",
-   "kind": "lineups",
-   "et": "2026-11-20 21:53",
-   "rows": 800
-  },
-  {
-   "path": "data/lineups/NBA_2026-11-20.txt.enc",
-   "what": "lineups",
-   "lg": "NBA",
-   "date": "2026-11-20",
-   "kind": "lineups",
-   "et": "2026-11-20 21:53",
-   "rows": 316,
-   "confirmed": 316
-  },
-  {
    "path": "data/lines/NBA_2026-11-21.txt.enc",
    "what": "lines",
    "lg": "NBA",
@@ -1301,6 +1251,44 @@
    "et": "2026-11-28 21:42",
    "rows": 176,
    "confirmed": 176
+  },
+  {
+   "path": "data/games/NBA_2026-11-29_close05.txt.enc",
+   "what": "games",
+   "lg": "NBA",
+   "date": "2026-11-29",
+   "kind": "close",
+   "et": "2026-11-29 05:47",
+   "rows": 618,
+   "games": 10
+  },
+  {
+   "path": "data/games/NFL_2026-11-29_close05.txt.enc",
+   "what": "games",
+   "lg": "NFL",
+   "date": "2026-11-29",
+   "kind": "close",
+   "et": "2026-11-29 05:47",
+   "rows": 1018,
+   "games": 21
+  },
+  {
+   "path": "data/news/NBA_2026-11-29.txt.enc",
+   "what": "news",
+   "lg": "NBA",
+   "date": "2026-11-29",
+   "kind": "close",
+   "et": "2026-11-29 05:47",
+   "rows": 112
+  },
+  {
+   "path": "data/news/NFL_2026-11-29.txt.enc",
+   "what": "news",
+   "lg": "NFL",
+   "date": "2026-11-29",
+   "kind": "close",
+   "et": "2026-11-29 05:47",
+   "rows": 800
   }
  ],
  "done": {
@@ -1309,15 +1297,15 @@
   "lineups_a": "2026-11-27",
   "lineups_b": "2026-11-28",
   "early": "2026-11-28",
-  "close_early": "2026-11-22"
+  "close_early": "2026-11-29"
  },
  "quota": {
-  "remaining": 9976,
-  "used": 90024
+  "remaining": 9970,
+  "used": 90030
  },
- "updated_utc": "2026-11-29 02:42",
- "et": "2026-11-28 21:42",
- "kind": "lineups",
+ "updated_utc": "2026-11-29 10:47",
+ "et": "2026-11-29 05:47",
+ "kind": "close",
  "tier": "full",
  "spent": 6,
  "errors": [],
