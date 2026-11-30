@@ -1509,6 +1509,46 @@ body.memo-open .verdict .seal.shine::after{animation:shine .9s cubic-bezier(.23,
 @media (max-width:379px){.wx-ns{grid-template-columns:repeat(2,minmax(0,1fr))}.wx-s b{font-size:18px}.wx-m b{font-size:19px}}
 @media (prefers-reduced-motion:reduce){.wxg.in{animation:none!important}}
 .gp-note{margin:0;padding:0 14px 10px;font:11.5px var(--mono);color:var(--mute)}
+/* v4.4 five sections: section pages, link rows, and the two cards that moved from the old opening page */
+:root{--c-today:var(--c-desk)}
+.subnav{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-top:10px;padding-bottom:10px}
+.pv-top{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin:14px 0 12px}
+.pv-top h1{margin:0;font:400 30px/1 var(--display);letter-spacing:.01em}
+.pv-top span{font:12px var(--mono);color:var(--mute);text-align:right}
+.subnav[hidden]{display:none}
+.subnav button{flex:0 0 auto;min-height:36px;padding:6px 14px;border:1px solid var(--rule);border-radius:999px;background:none;color:var(--mute);font:600 11.5px var(--mono);letter-spacing:.05em;text-transform:uppercase;transition:background var(--t1),color var(--t1),transform var(--t2) var(--thunk)}
+.subnav button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.subnav button:active{transform:scale(.96)}
+.subnav button:focus-visible,.pv-link:focus-visible,.pv-q button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.pv-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:12px;align-items:start}
+.pv-c{padding:14px 14px 6px;min-width:0}
+.pv-c h2{margin:2px 0 8px;font:400 20px/1.15 var(--display);letter-spacing:.01em}
+.pv-k{font:600 10.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.pv-k2{margin-top:10px}
+.pv-p{margin:0 0 8px;font:13.5px/1.45 var(--text);color:var(--mute)}
+.pv-sh{font:11px var(--mono);margin-top:6px}
+.pv-l{list-style:none;margin:0 0 4px;padding:0}
+.pv-l li{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--rule);min-width:0}
+.pv-l li[data-desk]{cursor:pointer}
+.pv-l li div{flex:1 1 auto;min-width:0}
+.pv-l li b{display:block;font:600 14.5px/1.25 var(--text);overflow-wrap:anywhere}
+.pv-l li b i{font:400 12px var(--mono);font-style:normal;color:var(--mute)}
+.pv-l li span{display:block;font:11.5px var(--mono);color:var(--mute);overflow-wrap:anywhere}
+.pv-l li em{flex:0 0 auto;font:600 14px var(--mono);font-style:normal;font-variant-numeric:tabular-nums;text-transform:capitalize}
+.pv-l li em.g,.pv-led b.g{color:var(--good)} .pv-l li em.r,.pv-led b.r{color:var(--bad)}
+.pv-led{display:flex;gap:8px;margin:0 0 6px}
+.pv-led span{flex:1 1 0;border:1px solid var(--rule);border-radius:8px;padding:7px 10px}
+.pv-led small{display:block;font:10.5px var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--mute)}
+.pv-led b{font:600 18px var(--mono);font-variant-numeric:tabular-nums}
+.pv-link{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:44px;margin:0;padding:8px 0;border:0;border-top:1px solid var(--rule);background:none;color:var(--accent);text-align:left}
+.pv-link b{font:600 13px var(--text)} .pv-link span{font:600 10.5px var(--mono);letter-spacing:.06em;text-transform:uppercase}
+.pv-link span::after{content:' \2192'}
+.gpl + .pv-link,.gl + .pv-link{margin:10px 0 0;padding:8px 14px;border:1px solid var(--rule);border-radius:10px}
+.pv-q{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0 0 10px}
+.pv-q button{min-height:44px;border:1px solid var(--rule);border-radius:10px;background:none;color:var(--ink);font:600 13.5px var(--text);transition:transform var(--t2) var(--thunk)}
+.pv-q button:active{transform:scale(.97)}
+@media (prefers-reduced-motion:reduce){.subnav button,.pv-q button{transition:none}}
+
 /* v4.2 the game price lane (shadow): Hard Rock's game prices against the sharp-weighted market */
 .gl{margin-top:14px}
 .gl .gl-intro{max-width:66ch;margin:0 0 8px}
@@ -2094,6 +2134,92 @@ button.row.pl:hover .tg{animation:numpop .44s var(--thunk) .06s}
 @media(max-width:760px){.cells.c4{grid-template-columns:repeat(3,1fr)}.cells.c4>:nth-child(4){grid-column:1/-1}}
 /*__SIM_CSS__*/
 /*__FX_CSS__*/
+
+/* ===== v4.4 layout: Record color, console page switch, desktop rail ===== */
+/* The Desk now opens the app, so the Record section takes its own color (the audit purple). */
+:root{--c-grec:var(--c-model)}
+[data-tab="grec"]{--tc:var(--c-model)}
+.pv-two{margin-bottom:6px}
+
+/* ==========================================================================
+   SECTION PAGES SWITCH (all screen sizes)
+   The Board / Parlay style choices were small outline pills and easy to miss.
+   They are now a full-width console switch in the tote-board black, with the
+   lit key in the section's own color. Display only.
+   ========================================================================== */
+.subnav{--sn:var(--led);display:flex;gap:4px;margin:10px max(16px,env(safe-area-inset-left,0px)) 12px;padding:4px!important;border:2px solid var(--ink);border-radius:12px;background:var(--tote);box-shadow:inset 0 2px 6px rgba(0,0,0,.55);overflow-x:auto}
+.subnav[hidden]{display:none}
+body:has(#tabs [data-sec="props"][aria-selected="true"]) .subnav{--sn:var(--c-board)}
+body:has(#tabs [data-sec="games"][aria-selected="true"]) .subnav{--sn:var(--c-games)}
+body:has(#tabs [data-sec="research"][aria-selected="true"]) .subnav{--sn:var(--c-research)}
+body:has(#tabs [data-sec="record"][aria-selected="true"]) .subnav{--sn:var(--c-model)}
+.subnav button{flex:1 1 0;min-width:max-content;min-height:46px;padding:8px 14px;border:1px solid var(--tote-rule);border-radius:8px;background:var(--tote-2);color:var(--led-mute);font:700 13px var(--mono);letter-spacing:.1em;text-transform:uppercase;white-space:nowrap}
+.subnav button[aria-pressed="true"]{background:var(--sn);border-color:var(--sn);color:var(--tab-ink);box-shadow:0 0 0 1px rgba(0,0,0,.4),0 0 14px -2px var(--sn)}
+.subnav button[aria-pressed="false"]::after{content:"";display:inline-block;width:6px;height:6px;margin-left:8px;border-radius:50%;background:var(--sn);opacity:.75;vertical-align:middle}
+.subnav button:active{transform:translateY(1px)}
+.subnav button:focus-visible{outline:2px solid var(--led);outline-offset:2px}
+/* three or four pages: every key stays on screen on a phone, no sideways scrolling to find the last one */
+@media (max-width:700px){
+  .subnav:has(button:nth-child(3)){gap:3px}
+  .subnav:has(button:nth-child(3)) button{min-width:0;padding:6px 4px;font-size:11px;letter-spacing:.04em;line-height:1.15;white-space:normal}
+  .subnav:has(button:nth-child(3)) button::after{display:none}
+}
+@media (hover:hover) and (pointer:fine){.subnav button[aria-pressed="false"]:hover{color:var(--chalk);border-color:var(--sn)}}
+
+/* ==========================================================================
+   DESKTOP SHELL (1180px and wider). Phones and folds are untouched below that.
+   The letterhead becomes a standing rail on the left: mark, league switch,
+   the five sections, and the run stamp at the foot. Section pages ride a bar
+   that stays at the top of the sheet. Display only: no data or pick changes.
+   ========================================================================== */
+@media (min-width:1180px){
+  :root{--rail:248px}
+  body{padding-left:var(--rail)}
+  header.top{position:fixed;left:0;top:0;bottom:0;width:var(--rail);border-bottom:0;border-right:2px solid var(--ink);transform:none!important;overflow:hidden auto;scrollbar-width:none;display:flex;flex-direction:column}
+  header.top::-webkit-scrollbar{display:none}
+  header.top .band{flex:0 0 auto}
+  header.top .top-in{flex:1 1 auto;flex-direction:column;flex-wrap:nowrap;align-items:stretch;gap:16px;max-width:none;margin:0;padding:20px 16px 16px!important}
+  header.top .brand{font-size:27px;padding:2px 2px 0}
+  header.top .lg{min-width:0;width:100%}
+  /* sections, stacked */
+  header.top .tabs{flex:0 0 auto;flex-direction:column;gap:5px;overflow:visible;margin:6px 0 0;padding:14px 0 0;border-top:1px solid var(--rule);counter-reset:sec}
+  header.top .tab-ink{display:none}
+  header.top .tabs button{counter-increment:sec;width:100%;justify-content:flex-start;gap:11px;padding:12px 12px 12px 16px;border:2px solid transparent;border-radius:10px;font-size:16px}
+  header.top .tabs button svg{width:19px;height:19px}
+  header.top .tabs button::before{left:5px;right:auto;top:9px;bottom:9px;width:4px;height:auto;border-radius:2px}
+  header.top .tabs button::after{content:counter(sec);margin-left:auto;min-width:20px;padding:2px 0;border:1px solid var(--rule);border-radius:4px;font:600 10.5px/1.2 var(--mono);font-style:normal;text-align:center;color:var(--mute);background:var(--paper)}
+  header.top .tabs button[aria-selected="true"]{background:var(--tc,var(--c-desk));border-color:var(--ink);box-shadow:0 3px 0 var(--ink)}
+  header.top .tabs button[aria-selected="true"]::after{border-color:var(--tab-ink);color:var(--tab-ink);background:transparent}
+  /* run stamp sits at the foot of the rail */
+  header.top .hud{order:9;flex:0 0 auto;margin-top:auto;align-self:stretch;min-height:var(--ah,58px);padding-top:12px;border-top:1px solid var(--rule)}
+  header.top .hud{display:block;height:auto}
+  header.top .hud #stamp{display:grid!important;grid-template-columns:1fr 1fr;gap:6px;width:100%;white-space:normal;overflow:visible;-webkit-mask-image:none!important;mask-image:none!important;border:0;background:none;padding:0}
+  header.top .hud #stamp .sc{min-width:0;border:1px solid var(--rule)!important;border-radius:6px;padding:5px 8px;display:flex;flex-direction:column;align-items:flex-start;background:var(--paper)}
+  header.top .hud #stamp .sc.bad{background:var(--bad-soft);border-color:var(--bad)!important}
+  header.top .hud #stamp .sc b{white-space:normal;font-size:12px}
+  /* the sheet */
+  .subnav{position:sticky;top:0;z-index:15;margin:0;border-width:0 0 2px;border-radius:0;padding:8px 28px;justify-content:flex-start}
+  .subnav button{flex:0 0 auto;min-width:168px;min-height:42px}
+  main{max-width:1600px;margin:0 auto;padding-left:28px!important;padding-right:28px!important}
+  .siderail{display:none}
+  /* Today: two clean rows of two, four across once there is room */
+  .pv-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+  .pv-top{margin-top:14px}
+  /* long explanations read in two columns, not one thin strip */
+  main > p.prose{max-width:none;columns:2 400px;column-gap:44px;font-size:15.5px}
+  main > p.prose + p.prose{margin-top:14px}
+  .memo{z-index:60}
+}
+@media (min-width:1180px) and (hover:hover) and (pointer:fine){
+  header.top .tabs button:not([aria-selected="true"]):hover{background:var(--paper);border-color:var(--rule);color:var(--ink)}
+}
+@media (min-width:1640px){.pv-grid:not(.pv-two){grid-template-columns:repeat(4,minmax(0,1fr))}}
+/* very wide monitors: a roomier rail. No page scaling: it broke fixed panels and drew streaks on some screens. */
+@media (min-width:1900px){
+  :root{--rail:280px}
+  header.top .tabs button{font-size:17px;padding-block:14px}
+  header.top .brand{font-size:30px}
+}
 </style>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
   <pattern id="hOver" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" fill="var(--accent-soft)"/><rect width="2.6" height="5" fill="var(--accent)"/></pattern>
@@ -2108,17 +2234,14 @@ button.row.pl:hover .tg{animation:numpop .44s var(--thunk) .06s}
     <button id="lgNFL" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><g transform="rotate(-32 12 12)"><path d="M1.5 12C5 5.5 19 5.5 22.5 12 19 18.5 5 18.5 1.5 12Z" fill="var(--pig)" stroke="var(--wood-ink)" stroke-width="1.5"/><path d="M8 12h8M9.5 10.4v3.2M12 10.4v3.2M14.5 10.4v3.2" fill="none" stroke="var(--turf-ink)" stroke-width="1.3" stroke-linecap="round"/></g></svg><span>NFL</span></button></div>
   <div class="hud" id="hud"><span class="stamp" id="stamp" role="status" aria-live="polite"></span><div class="arc" id="arc" aria-hidden="true"></div></div>
   <nav class="tabs" role="tablist" id="tabs"><span class="tab-ink" id="tabInk" aria-hidden="true"></span>
-    <button role="tab" data-tab="desk" aria-selected="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v4a2 2 0 0 0 0 4v4H4v-4a2 2 0 0 0 0-4z"/><path d="M14.5 8.5v7" stroke-dasharray="1.5 2.5"/></svg>The desk</button>
-    <button role="tab" data-tab="board" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="1.5"/><path d="M7 9h10M7 13h6M8 21l1.2-4M16 21l-1.2-4"/></svg>Board</button>
-    <button role="tab" data-tab="games" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="13" rx="2"/><path d="M12 5v13M6 9.5h2.5M6 13h2.5M15.5 9.5H18M15.5 13H18"/></svg>Games</button>
-    <button role="tab" data-tab="sim" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3"/><path d="M4 3.5v3.7h3.7"/><path d="M10.2 9v6l5-3z" fill="currentColor" stroke="none"/></svg>Sim</button>
-    <button role="tab" data-tab="parlay" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 6.5V4h13v11h-2.5"/><rect x="3.5" y="8" width="13" height="12" rx="1.5"/><path d="M6.5 12h7M6.5 15.5h4.5"/></svg>Parlay</button>
-    <button role="tab" data-tab="research" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5.5 5.5"/></svg>Research</button>
-    <button role="tab" data-tab="stress" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 13h4l2-6 4 12 2-6h7"/></svg>Stress test</button>
-    <button role="tab" data-tab="book" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5c-2-1.5-5-1.8-8-1.3v12.6c3-.5 6-.2 8 1.2 2-1.400 5-1.700 8-1.2V5.2c-3-.5-6-.2-8 1.3zM12 6.5V19"/></svg>Your book</button>
-    <button role="tab" data-tab="model" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9.5" r="5.5"/><path d="M9 14.2L7.5 21l4.5-2.5 4.5 2.5-1.5-6.8M9.700 9.6l1.6 1.6 3-3.2"/></svg>Model</button>
+    <button role="tab" data-tab="desk" data-sec="today" aria-selected="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v4a2 2 0 0 0 0 4v4H4v-4a2 2 0 0 0 0-4z"/><path d="M14.5 8.5v7" stroke-dasharray="1.5 2.5"/></svg>Desk</button>
+    <button role="tab" data-tab="board" data-sec="props" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="1.5"/><path d="M7 9h10M7 13h6M8 21l1.2-4M16 21l-1.2-4"/></svg>Props</button>
+    <button role="tab" data-tab="games" data-sec="games" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="13" rx="2"/><path d="M12 5v13M6 9.5h2.5M6 13h2.5M15.5 9.5H18M15.5 13H18"/></svg>Games</button>
+    <button role="tab" data-tab="research" data-sec="research" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5.5 5.5"/></svg>Research</button>
+    <button role="tab" data-tab="grec" data-sec="record" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h11a2 2 0 0 1 2 2v14H8a2 2 0 0 1-2-2z"/><path d="M10 8.500h5M10 12h5M6 17.500h13"/></svg>Record</button>
   </nav>
 </div></header>
+<div id="subnav" class="gut subnav" role="group" aria-label="Section pages"></div>
 <main id="main" class="gut"></main>
 <button class="memo-back" data-act="close" aria-label="Close the credit memo" tabindex="-1"></button>
 <aside class="memo" id="memo" aria-label="Credit memo"></aside>
@@ -2146,7 +2269,11 @@ const MK = {
 };
 const MAX_EDGE = 0.12;   // keep in step with CFG max_edge in daily.py
 const TIERS = [[.08,'AAA','g','Approve'],[.06,'AA','g','Approve'],[.04,'A','g','Approve'],[.025,'BBB','g','Approve'],[.01,'BB','w','Watch'],[0,'B','w','Watch'],[-9,'C','b','Decline']];
-const TABS = ['desk','board','games','sim','parlay','research','stress','book','model'];
+const TABS = ['desk','board','parlay','games','research','sim','stress','grec','book','model'];
+/* v4.4 five sections. Each section remembers the page you last had open in it. */
+const SECS = { today: [['desk', 'The desk']], props: [['board', 'Board'], ['parlay', 'Parlay']], games: [['games', 'Games']],
+  research: [['research', 'Matchups'], ['sim', 'Sim'], ['stress', 'Stress test']], record: [['grec', 'Game record'], ['book', 'Your book'], ['model', 'Model']] };
+const secOf = t => Object.keys(SECS).find(k => SECS[k].some(x => x[0] === t)) || 'today', SLAST = {};
 
 /* ---------- state ---------- */
 const S = { lg:'NBA', tab:'board', memo:null, game:'all', mkt:'pts', q:'', sort:'rated', limit:40, stressSide:null, relMkt:null,
@@ -2154,7 +2281,7 @@ const S = { lg:'NBA', tab:'board', memo:null, game:'all', mkt:'pts', q:'', sort:
             fresh:true, enter:true, open:new Set(), tote:{}, tapePaused:false, flapped:false, memoShown:null,
             rs:{ tool:'role', game:null, lens:'rec', per:'Full', side:'off', grp:'all', sort:null, hg:'all', hm:'all', hs:'over', hv:'list', gs:'best', sp:'over', sq:'', ng:'' } };
 const DESK = DATA.desk || { bets:[], days:[], unit:.5, bankroll:25 };
-if (DESK.bets.length) S.tab = 'desk';
+S.tab = 'desk';
 const IDX = {};
 for (const lg of ['NBA','NFL']) {
   const L = DATA[lg]; const byId = {}, byTeam = {}, games = {};
@@ -3500,6 +3627,10 @@ function gamesHtml() {
       </div>
     </section>
     ${wxHtml(G)}`;
+  if (S.tab === 'grec') return `${mast('games', 'Game record', lg + ' game picks, tested and logged')}
+    ${trackHtml(lg, G)}
+    ${movesHtml(lg, G)}
+    <div class="card prose gp-honest"><b>How much to trust it.</b> ${lg === 'NFL' ? `Every game from 2015 on was priced using only what was known before it, then checked against the closing line. Winners: the line's favourite won ${pct(bt.su_mkt || 0)}, our ratings ${pct(bt.su || 0)}, and mixing our ratings into the line made it worse at every weight, so the projected score and the winner now follow the line. Spread: our ratings went ${rec(ats.All)} (${pc(ats.All)}), a coin flip; adding rest, division games, home underdogs, quarterback changes and recent form did not change that. Only the Edge spots, 4.5+ points off the line, have cleared 52.4%: ${rec(ats.Strong)} (${pc(ats.Strong)}), on a sample small enough to be luck. Totals: ${rec((bt.ou || {}).All)}, weather included. Moneylines: backing every price our ratings liked lost ${bt.ml_value ? Math.abs(bt.ml_value[1] * 100).toFixed(1) : '5.6'}% a bet. These are tracked, not staked.` : `Last season and this one were priced game by game and checked against DraftKings' closing numbers (${bt.n_mkt || 0} games with a line). Winners: the line's favourite won ${pct(bt.su_mkt || 0)}, our ratings ${pct(bt.su || 0)}. Spread: our ratings went ${rec(ats.All)} (${pc(ats.All)}), below a coin flip, so NBA spreads carry no Edge or Lean tag. Totals ${rec((bt.ou || {}).All)}. Moneylines: backing every price our ratings liked lost ${bt.ml_value ? Math.abs(bt.ml_value[1] * 100).toFixed(1) : '15'}% a bet. The books know who is injured or resting; our ratings do not. Projections follow the line when there is one.`}</div>`;
   return `${mast('games', 'Game picks', hd)}
     <section class="wr fr2 gpw" aria-label="Game picks record">
       ${vcrHtml('games|' + lg, lg + ' game picks record', tick(th.su_mkt != null ? pct(th.su_mkt) : pct(th.su || 0), 'Winners, this season', th.su_mkt != null ? `the line's favourite · our ratings ${pct(th.su || 0)}` : `${th.n || 0} games, our ratings`) + tick(pc(tats.All) || 'New', 'Spread, this season', tats.All && tats.All[0] + tats.All[1] ? `${rec(tats.All)} our ratings vs the line` : 'starts with the daily game lines') + (lg === 'NFL' ? tick(pc(ats.Strong) || 'New', 'Edge spots since 2015', ats.Strong ? `${rec(ats.Strong)} · needs 52.4%` : '', 'show') : tick(pc(ats.All) || 'New', 'Spread, tested', ats.All ? `${rec(ats.All)} since 2025-26 · needs 52.4%` : '', '')) + tick(pw + pl ? `${pw}-${pl}` : String(PL), pw + pl ? 'Logged picks, to win' : 'Logged picks', cw + cl ? `spread ${cw}-${cl}` : 'graded as games finish'), esc(lg))}
@@ -3512,9 +3643,7 @@ function gamesHtml() {
     </section>
     <div class="gpl">${games.map(fin ? fcard : card).join('') || '<p class="prose">No games match.</p>'}</div>
     ${priceLaneHtml(lg)}
-    ${trackHtml(lg, G)}
-    ${movesHtml(lg, G)}
-    <div class="card prose gp-honest"><b>How much to trust it.</b> ${lg === 'NFL' ? `Every game from 2015 on was priced using only what was known before it, then checked against the closing line. Winners: the line's favourite won ${pct(bt.su_mkt || 0)}, our ratings ${pct(bt.su || 0)}, and mixing our ratings into the line made it worse at every weight, so the projected score and the winner now follow the line. Spread: our ratings went ${rec(ats.All)} (${pc(ats.All)}), a coin flip; adding rest, division games, home underdogs, quarterback changes and recent form did not change that. Only the Edge spots, 4.5+ points off the line, have cleared 52.4%: ${rec(ats.Strong)} (${pc(ats.Strong)}), on a sample small enough to be luck. Totals: ${rec((bt.ou || {}).All)}, weather included. Moneylines: backing every price our ratings liked lost ${bt.ml_value ? Math.abs(bt.ml_value[1] * 100).toFixed(1) : '5.6'}% a bet. These are tracked, not staked.` : `Last season and this one were priced game by game and checked against DraftKings' closing numbers (${bt.n_mkt || 0} games with a line). Winners: the line's favourite won ${pct(bt.su_mkt || 0)}, our ratings ${pct(bt.su || 0)}. Spread: our ratings went ${rec(ats.All)} (${pc(ats.All)}), below a coin flip, so NBA spreads carry no Edge or Lean tag. Totals ${rec((bt.ou || {}).All)}. Moneylines: backing every price our ratings liked lost ${bt.ml_value ? Math.abs(bt.ml_value[1] * 100).toFixed(1) : '15'}% a bet. The books know who is injured or resting; our ratings do not. Projections follow the line when there is one.`}</div>`;
+    <button class="pv-link" data-go="grec"><b>Track record and how far to trust it</b><span>Record</span></button>`;
 }
 
 /* ---------- v4.2: the game price lane (shadow, not staked). Display only: every number comes from out/gline.json ---------- */
@@ -4534,6 +4663,45 @@ addEventListener('resize', () => { if (S.tab === 'model') requestAnimationFrame(
 
 /*__SIM_JS__*/
 /*__FX_JS__*/
+/* ---------- v4.4: the summary cards. The Desk shows two of them under its board. Reads the same data as every other page; changes nothing ---------- */
+function todayHtml() {
+  const lg = S.lg, am = v => (v > 0 ? '+' : '') + Math.round(v), p1 = v => (v * 100).toFixed(1) + '%', sg = v => (v >= 0 ? '+' : '') + (v * 100).toFixed(1) + '%';
+  const B = (DESK.bets || []).filter(b => !b.superseded), done = B.filter(b => b.status !== 'open'), last = done.map(b => b.date).sort().pop();
+  const N = done.filter(b => b.date === last), uOf = b => b.status === 'won' ? (E.dec(b.odds) - 1) * b.units : b.status === 'lost' ? -b.units : 0;
+  const w = N.filter(b => b.status === 'won').length, l = N.filter(b => b.status === 'lost').length, u = N.reduce((a, b) => a + uOf(b), 0);
+  const open = B.filter(b => b.status === 'open' && b.lg === lg);
+  const dl = d => { const t = new Date(d + 'T12:00:00'); return isNaN(t) ? d : t.toLocaleDateString([], { weekday: 'long', month: 'short', day: 'numeric' }); };
+  const GL = DATA.gline || {}, G = ((GL.lg || {})[lg] || {}).games || [], sides = G.flatMap(g => g.sides.map(s => ({ g, s }))).sort((a, b) => b.s.ev - a.s.ev);
+  const lbl = s => s.mkt === 'h2h' ? `${esc(s.side)} to win` : s.mkt === 'spreads' ? `${esc(s.side)} ${s.line > 0 ? '+' : ''}${s.line}` : `${esc(s.side)} ${s.line}`;
+  const logged = sides.filter(x => x.s.ok).slice(0, 3), lk = sides.filter(x => x.s.lk).sort((a, b) => b.s.p - a.s.p)[0];
+  const row = (t, sub, r, cls, attr) => `<li${attr || ''}><div><b>${t}</b><span>${sub}</span></div><em class="${cls || ''}">${r}</em></li>`;
+  const paused = lg === 'NFL' && !open.length;
+  const card = (kick, title, body, go, golbl) => `<section class="card pv-c"><div class="pv-k">${kick}</div><h2>${title}</h2>${body}${go ? `<button class="pv-link" data-go="${go}"><b>${golbl}</b><span>Open</span></button>` : ''}</section>`;
+  return `<header class="pv-top"><div><div class="pv-k">${esc(lg)}</div><h1>Today</h1></div><span>${dl(new Date().toLocaleDateString('en-CA'))}</span></header>
+    <div class="pv-grid">
+    ${card('Prop tickets', open.length ? `${open.length} open in the ${lg}` : `No ${lg} prop tickets open`,
+      open.length ? `<ul class="pv-l">${open.slice(0, 5).map(b => row(`${esc(b.name)} ${esc(b.side)} ${b.line}`, `${esc(b.gl || '')} · ${am(b.odds)} · ${b.units}u`, p1(b.p), '', ` data-desk="${esc(b.lg + '|' + b.pid + '|' + b.mkt)}"`)).join('')}</ul>`
+        : `<p class="pv-p">${paused ? 'NFL props are on hold while the model is rechecked.' : 'The pick rules found nothing to log yet. Lines come with the late morning run.'}</p>`, 'board', 'See every prop on the Board')}
+    ${card('Game prices at Hard Rock', logged.length ? `${logged.length} side${logged.length > 1 ? 's' : ''} beat the market` : 'No game price beat the market',
+      (logged.length ? `<ul class="pv-l">${logged.map(x => row(`${lbl(x.s)} <i>(${am(x.s.px)})</i>`, `${esc(x.g.away)} at ${esc(x.g.home)} · fair ${p1(x.s.p)} / needs ${p1(x.s.be)}`, sg(x.s.ev), 'g')).join('')}</ul>` : `<p class="pv-p">${sides.length ? `${sides.length} Hard Rock sides checked on this pull.` : 'Game prices come with the late morning run.'}</p>`)
+      + (lk ? `<div class="pv-k pv-k2">Most likely</div><ul class="pv-l">${row(`${lbl(lk.s)} <i>(${am(lk.s.px)})</i>`, `${esc(lk.g.away)} at ${esc(lk.g.home)} · needs ${p1(lk.s.be)}`, p1(lk.s.p), '')}</ul>` : '') + '<p class="pv-p pv-sh">Shadow, not staked.</p>', 'games', 'See the ranked board')}
+    ${card('Last graded', last ? dl(last) : 'Nothing graded yet', last ? `<div class="pv-led"><span><small>Record</small><b>${w}-${l}</b></span><span><small>Units</small><b class="${u >= 0 ? 'g' : 'r'}">${u >= 0 ? '+' : ''}${u.toFixed(2)}</b></span></div>
+      <ul class="pv-l">${N.slice(0, 4).map(b => row(`${esc(b.name)} ${esc(b.side)} ${b.line}`, `${esc(b.lg)} · ${am(b.odds)}${b.result != null ? ' · finished with ' + b.result : ''}`, esc(b.status), b.status === 'won' ? 'g' : b.status === 'lost' ? 'r' : '')).join('')}</ul>` : '', 'desk', 'See the full record')}
+    ${card('Dig in', 'Research', `<div class="pv-q"><button data-go="research">Matchups</button><button data-go="sim">Sim</button><button data-go="stress">Stress test</button><button data-go="parlay">Parlay</button></div>`, '', '')}
+    </div>`;
+}
+function deskOpenHtml() {          // the Desk, plus the game-price and research cards
+  const d = document.createElement('template'), t = document.createElement('template');
+  d.innerHTML = deskHtml(); t.innerHTML = todayHtml();
+  const cards = [...t.content.querySelectorAll('.pv-grid > *')], keep = [cards[1], cards[3]].filter(Boolean), tote = d.content.querySelector('.tote');
+  if (!keep.length || !tote) return d.innerHTML;
+  const wrap = document.createElement('template');
+  wrap.innerHTML = `<div class="hd"><h2>Also on the slate</h2><span>game prices and the research rooms</span></div><div class="pv-grid pv-two">${keep.map(c => c.outerHTML).join('')}</div>`;
+  const heads = [...d.content.children].filter(el => el.classList.contains('hd'));   // tonight's tickets stay directly under the board
+  if (heads[1]) heads[1].before(wrap.content); else tote.after(wrap.content);
+  return d.innerHTML;
+}
+
 /* ---------- render + events ---------- */
 function render() {
   $('#lgNBA').setAttribute('aria-pressed', S.lg === 'NBA'); $('#lgNFL').setAttribute('aria-pressed', S.lg === 'NFL');
@@ -4548,7 +4716,9 @@ function render() {
   const seg = (k, v, c) => `<span class="sc${c ? ' ' + c : ''}"><small>${k}</small><b>${esc(v)}</b></span>`;
   $('#stamp').innerHTML = (ageH > 40 ? seg('Stale', Math.floor(ageH / 24) + ' day' + (ageH >= 48 ? 's' : ''), 'bad') : '') + seg('Slate', slate) + seg('Stats through', thru) + seg('Updated', tm);
   $('#stamp').setAttribute('aria-label', `${S.lg} slate ${slate}, stats through ${thru}, updated ${tm}${ageH > 40 ? ', stale' : ''}`);
-  document.querySelectorAll('#tabs button').forEach(b => b.setAttribute('aria-selected', b.dataset.tab === S.tab)); placeInk(); requestAnimationFrame(edgeFade);
+  { const sc = secOf(S.tab); SLAST[sc] = S.tab; document.querySelectorAll('#tabs button').forEach(b => b.setAttribute('aria-selected', b.dataset.sec === sc));
+    const sn = $('#subnav'), P = SECS[sc]; sn.hidden = P.length < 2; sn.innerHTML = P.length < 2 ? '' : P.map(([t, n]) => `<button data-go="${t}" aria-pressed="${t === S.tab}">${n}</button>`).join(''); }
+  placeInk(); requestAnimationFrame(edgeFade);
   buildProps();
   if (S.memo && !PMAP[S.memo]) S.memo = null;
   refreshMain();
@@ -4561,7 +4731,7 @@ function render() {
   if (S.tab === 'model') requestAnimationFrame(storyMount);
   if (S.tab === 'sim') requestAnimationFrame(() => simAfter(wasEnter)); else simStop();
   if (S.tab === 'parlay') requestAnimationFrame(() => parlayAfter(wasEnter));
-  if (S.tab === 'games') requestAnimationFrame(() => { document.querySelectorAll('#main .seg').forEach(sg => placeSeg(sg, false)); jbRun(); });
+  if (S.tab === 'games' || S.tab === 'grec') requestAnimationFrame(() => { document.querySelectorAll('#main .seg').forEach(sg => placeSeg(sg, false)); jbRun(); });
   beamWatch();
 }
 let beamIO = null;
@@ -4570,7 +4740,7 @@ function beamWatch() {      // the border beam only runs while the ticket is on 
   if (!beamIO) beamIO = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('bb-off', !e.isIntersecting)));
   beamIO.disconnect(); els.forEach(el => { el.classList.add('bb-off'); beamIO.observe(el); });
 }
-function refreshMain() { $('#main').innerHTML = S.tab === 'board' ? boardHtml() : S.tab === 'desk' ? deskHtml() : S.tab === 'stress' ? stressHtml() : S.tab === 'book' ? bookHtml() : S.tab === 'games' ? gamesHtml() : S.tab === 'research' ? researchHtml() : S.tab === 'sim' ? simHtml() : S.tab === 'parlay' ? parlayHtml() : modelHtml(); }
+function refreshMain() { $('#main').innerHTML = S.tab === 'board' ? boardHtml() : S.tab === 'desk' ? deskOpenHtml() : S.tab === 'stress' ? stressHtml() : S.tab === 'book' ? bookHtml() : (S.tab === 'games' || S.tab === 'grec') ? gamesHtml() : S.tab === 'research' ? researchHtml() : S.tab === 'sim' ? simHtml() : S.tab === 'parlay' ? parlayHtml() : modelHtml(); }
 function setLeague(lg) { if (S.lg === lg || S.irisBusy) return;
   const pk = document.querySelector('.lg-puck');      // v3.18: the puck stretches as it travels and settles like jelly (after libraries.dev Gooey, MIT; scale only, so it stays on the compositor)
   if (pk && pk.animate && !RM()) pk.animate([{ scale: '1 1' }, { scale: '1.24 .86', offset: .32 }, { scale: '.95 1.05', offset: .64 }, { scale: '1.02 .98', offset: .84 }, { scale: '1 1' }], { duration: 560, easing: 'cubic-bezier(.33,0,.2,1)' });
@@ -4579,8 +4749,9 @@ function setLeague(lg) { if (S.lg === lg || S.irisBusy) return;
   // Safari can hold the screen still for a moment before a page change shows. Starting the scene only once the change is ready keeps the ball in view.
   if (vt && vt.ready) { let done = false; const play = () => { if (!done) { done = true; arcade(lg); } }; vt.ready.then(play, play); setTimeout(play, 1500); } else arcade(lg); }
 $('#lgNBA').onclick = () => setLeague('NBA'); $('#lgNFL').onclick = () => setLeague('NFL');
-$('#tabs').onclick = e => { const b = e.target.closest('button'); if (!b || b.dataset.tab === S.tab) return; const dir = TABS.indexOf(b.dataset.tab) > TABS.indexOf(S.tab) ? 'fwd' : 'back';
-  go(() => { S.tab = b.dataset.tab; render(); window.scrollTo(0, 0); }, dir); };
+const goTab = t => { if (!t || t === S.tab || !TABS.includes(t)) return; const dir = TABS.indexOf(t) > TABS.indexOf(S.tab) ? 'fwd' : 'back'; go(() => { S.tab = t; render(); window.scrollTo(0, 0); }, dir); };
+$('#tabs').onclick = e => { const b = e.target.closest('button'); if (!b || b.dataset.sec === secOf(S.tab)) return; goTab(SLAST[b.dataset.sec] || b.dataset.tab); };
+document.addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b) { e.preventDefault(); goTab(b.dataset.go); } });
 
 document.addEventListener('pointerdown', e => { const p = document.getElementById('bkpPop'); if (p && !p.hidden && !e.target.closest('#bkp')) bkOpen(false); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') { const p = document.getElementById('bkpPop'); if (p && !p.hidden) { bkOpen(false); const b = document.querySelector('#bkp .bkp-b'); if (b) b.focus(); } } });
@@ -4658,5 +4829,19 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape' && S.memo) cl
 
 grade(); render(); enhance(); cloud(true); watchTop(); FX.boot();
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(placeInk);
+})();
+
+/* Desktop: number keys 1 to 5 jump between sections. Ignored while typing or with a modifier held. */
+(function(){
+  addEventListener('keydown', function(e){
+    if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey) return;
+    if (!window.matchMedia || !matchMedia('(min-width:1180px)').matches) return;
+    var t = e.target;
+    if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
+    var n = '12345'.indexOf(e.key);
+    if (n < 0) return;
+    var tabs = document.querySelectorAll('#tabs [role="tab"]');
+    if (tabs[n]) { e.preventDefault(); tabs[n].click(); }
+  });
 })();
 </script>
