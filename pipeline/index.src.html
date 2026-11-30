@@ -389,6 +389,28 @@ button.pn{border:0;background:none;padding:0;text-align:left;color:var(--accent)
 .tabs button:active{transform:translateY(1px)}
 .tabs button[aria-selected="true"]{color:var(--tab-ink);font-weight:800;font-style:italic}
 .tabs button[aria-selected="true"]::before{opacity:0}
+.tab-s{display:none}
+/* v4.6.1 unfolded phones and small tablets (760 to 1179 wide): the five tabs were phone-sized and left half the row empty.
+   Here they are index tabs the full width of the row: bigger icon and name, the pages inside each one listed under it, and a
+   file number in the tab's own colour. Phones and the desktop rail are untouched. */
+@media (min-width:760px) and (max-width:1179px){
+  .tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;overflow:visible;padding-top:8px;counter-reset:tabn;-webkit-mask-image:none!important;mask-image:none!important}
+  .tab-ink{top:8px;border-radius:12px 12px 0 0}
+  .tabs button{counter-increment:tabn;display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-areas:"i l" "s s";align-items:center;gap:5px 9px;padding:19px 14px 11px;text-align:left;font-size:18px;min-width:0}
+  .tabs button svg{grid-area:i;width:21px;height:21px}
+  .tabs button .tab-l{grid-area:l;min-width:0;overflow:hidden;text-overflow:ellipsis}
+  .tabs button::before{left:14px;right:14px;top:3px}
+  .tabs button::after{content:"0" counter(tabn);position:absolute;right:13px;top:11px;font:700 10px/1 var(--mono);font-style:normal;letter-spacing:.12em;color:var(--tc);opacity:.9}
+  .tabs button[aria-selected="true"]::after{color:var(--tab-ink);opacity:.6}
+  .tab-s{grid-area:s;display:block;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:600 9.5px/1.3 var(--mono);font-style:normal;letter-spacing:.07em;text-transform:uppercase;color:var(--mute)}
+  .tab-s i{font-style:normal;margin:0 4px;opacity:.7}
+  .tabs button[aria-selected="true"] .tab-s{color:var(--tab-ink);opacity:.72}
+}
+@media (min-width:760px) and (max-width:899px){      /* the narrow end: tighter type so no page name is cut short, in Spanish too */
+  .tabs button{padding-left:11px;padding-right:11px;font-size:17px;gap:5px 7px}
+  .tabs button::before{left:11px;right:11px} .tabs button::after{right:10px}
+  .tab-s{font-size:8.5px;letter-spacing:.02em} .tab-s i{margin:0 2px}
+}
 .tabs.live button[aria-selected="true"] svg{animation:tabpop .42s var(--thunk)}
 @keyframes tabpop{from{transform:scale(.55) rotate(-16deg)}to{transform:none}}
 main{max-width:1500px;margin:0 auto;padding-block:0 90px;min-height:100vh;min-height:100dvh;background:var(--desk)}
@@ -636,7 +658,7 @@ button.row.pl:active{transform:translateX(5px) scale(.992)}
 .memo.swap .mt[aria-pressed="true"] b,.memo.swap .mt[aria-pressed="true"] small{animation:lit .34s steps(1,end)}
 @keyframes lit{0%{opacity:.25}30%{opacity:1}55%{opacity:.5}80%{opacity:1}}
 /* ---------- v2.3 side rail: on a phone with a status strip down one side (iPhone Duo), that strip becomes the court or field ---------- */
-.siderail{position:absolute;top:0;bottom:0;right:0;width:var(--sar);z-index:4;pointer-events:none;overflow:clip;border-left:2px solid var(--ink)}
+.siderail{position:absolute;top:0;bottom:0;right:0;width:var(--sar);z-index:4;pointer-events:none;overflow:clip;border-left:2px solid var(--ink);border-left-width:min(2px,var(--sar))}
 .siderail::before,.siderail::after{content:"";position:absolute;inset:0;transition:opacity .45s ease-out}
 .siderail::before{opacity:.42;background:repeating-linear-gradient(90deg,transparent 0 21px,rgba(42,22,8,.45) 21px 22px),repeating-linear-gradient(180deg,transparent 0 118px,rgba(42,22,8,.35) 118px 120px),linear-gradient(90deg,var(--wood-2),var(--wood))}
 .siderail::after{opacity:0;background:repeating-linear-gradient(180deg,transparent 0 58px,rgba(246,247,233,.7) 58px 61px),repeating-linear-gradient(180deg,var(--turf) 0 61px,var(--turf-2) 61px 122px)}
@@ -1590,6 +1612,8 @@ body.memo-open .verdict .seal.shine::after{animation:shine .9s cubic-bezier(.23,
 .gl .gl-b li .gl-sub{grid-column:2/4;grid-row:2;display:flex;flex-wrap:wrap;gap:2px 10px;font-size:11.5px;color:var(--mute)}
 .gl .gl-n{font:11.5px var(--mono);color:var(--mute);margin:4px 0 0}
 /* v4.2.1 screen check on the Model tab */
+/* v4.6.1 the Desk's rules paragraph sits behind this one line, shut until asked for */
+.desk-how{border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);max-width:none!important;columns:auto!important}.desk-how summary{list-style:none;color:var(--mute)}.desk-how summary::-webkit-details-marker{display:none}.desk-how summary::after{content:"+";margin-left:auto;font:700 18px/1 var(--mono)}.desk-how[open] summary::after{content:"\2212"}.desk-how p{margin:0 0 14px;max-width:74ch}
 .scr{margin-top:14px}.scr summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font:600 12px var(--mono);letter-spacing:.08em;text-transform:uppercase}
 .scr-t{width:100%;border-collapse:collapse;font:12px var(--mono);font-variant-numeric:tabular-nums}.scr-t td{padding:6px 0;border-top:1px solid var(--rule)}.scr-t td:last-child{text-align:right}
 .gl .gl-d{margin:2px 0 0;border-top:1px solid var(--rule)}
@@ -2246,11 +2270,11 @@ body:has(#tabs [data-sec="record"][aria-selected="true"]) .subnav{--sn:var(--c-m
     <button id="lgNFL" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><g transform="rotate(-32 12 12)"><path d="M1.5 12C5 5.5 19 5.5 22.5 12 19 18.5 5 18.5 1.5 12Z" fill="var(--pig)" stroke="var(--wood-ink)" stroke-width="1.5"/><path d="M8 12h8M9.5 10.4v3.2M12 10.4v3.2M14.5 10.4v3.2" fill="none" stroke="var(--turf-ink)" stroke-width="1.3" stroke-linecap="round"/></g></svg><span>NFL</span></button></div>
   <div class="hud" id="hud"><span class="stamp" id="stamp" role="status" aria-live="polite"></span><div class="arc" id="arc" aria-hidden="true"></div></div>
   <nav class="tabs" role="tablist" id="tabs"><span class="tab-ink" id="tabInk" aria-hidden="true"></span>
-    <button role="tab" data-tab="desk" data-sec="today" aria-selected="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v4a2 2 0 0 0 0 4v4H4v-4a2 2 0 0 0 0-4z"/><path d="M14.5 8.5v7" stroke-dasharray="1.5 2.5"/></svg>Desk</button>
-    <button role="tab" data-tab="board" data-sec="props" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="1.5"/><path d="M7 9h10M7 13h6M8 21l1.2-4M16 21l-1.2-4"/></svg>Props</button>
-    <button role="tab" data-tab="games" data-sec="games" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="13" rx="2"/><path d="M12 5v13M6 9.5h2.5M6 13h2.5M15.5 9.5H18M15.5 13H18"/></svg>Games</button>
-    <button role="tab" data-tab="research" data-sec="research" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5.5 5.5"/></svg>Research</button>
-    <button role="tab" data-tab="grec" data-sec="record" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h11a2 2 0 0 1 2 2v14H8a2 2 0 0 1-2-2z"/><path d="M10 8.500h5M10 12h5M6 17.500h13"/></svg>Record</button>
+    <button role="tab" data-tab="desk" data-sec="today" aria-selected="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v4a2 2 0 0 0 0 4v4H4v-4a2 2 0 0 0 0-4z"/><path d="M14.5 8.5v7" stroke-dasharray="1.5 2.5"/></svg><span class="tab-l">Desk</span><small class="tab-s" aria-hidden="true"><span>Tonight's card</span></small></button>
+    <button role="tab" data-tab="board" data-sec="props" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="1.5"/><path d="M7 9h10M7 13h6M8 21l1.2-4M16 21l-1.2-4"/></svg><span class="tab-l">Props</span><small class="tab-s" aria-hidden="true"><span>Board</span><i>·</i><span>Parlay</span></small></button>
+    <button role="tab" data-tab="games" data-sec="games" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="13" rx="2"/><path d="M12 5v13M6 9.5h2.5M6 13h2.5M15.5 9.5H18M15.5 13H18"/></svg><span class="tab-l">Games</span><small class="tab-s" aria-hidden="true"><span>Game picks</span></small></button>
+    <button role="tab" data-tab="research" data-sec="research" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5.5 5.5"/></svg><span class="tab-l">Research</span><small class="tab-s" aria-hidden="true"><span>Matchups</span><i>·</i><span>Sim</span><i>·</i><span>Stress</span></small></button>
+    <button role="tab" data-tab="grec" data-sec="record" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h11a2 2 0 0 1 2 2v14H8a2 2 0 0 1-2-2z"/><path d="M10 8.500h5M10 12h5M6 17.500h13"/></svg><span class="tab-l">Record</span><small class="tab-s" aria-hidden="true"><span>Games</span><i>·</i><span>Book</span><i>·</i><span>Model</span></small></button>
   </nav>
 </div></header>
 <div id="subnav" class="gut subnav" role="group" aria-label="Section pages"></div>
@@ -3149,7 +3173,7 @@ function deskHtml() {
     </section>
     <div class="hd"><h2>${open.length ? 'Tonight\'s card' : 'No open tickets'}</h2><span>${eveTxt ? `<b class="eve ${eveMiss ? 'neg' : ''}">${eveTxt}</b> · ` : ''}${dd.map(d => `${esc(d.lg)}: ${d.sides_priced} sides priced, ${d.cleared_bar} cleared every test, ${d.picks} bet${d.conf ? `, ${d.conf.picks} confident of ${d.conf.quotes} likely quotes` : ''}`).join(' · ')}</span></div>
     ${open.length ? `<div class="cards">${open.slice().sort((a, b) => (b.best ? 1 : 0) - (a.best ? 1 : 0)).map(ticketHtml).join('')}</div>` : '<p class="prose">The next daily run posts the card here. A night with no bet is a normal night.</p>'}
-    <p class="prose" style="margin-top:14px">Logged before ${S.lg === 'NFL' ? 'kickoff' : 'tip'} at the best price among seven sportsbooks (Hard Rock only before Nov 18) and graded from the box score. Two lanes. <b>Edge plays</b> need two other books quoting the same prop, an edge of 3 points after the market check, and no open question about the player. <b>Confident plays</b> are outcomes the other books rate at least 72% likely (main or alternate line), that the model agrees with on its own, at a price no worse than that fair chance: heavy prices are fine, overpaying is not. Up to three a league a day, kept on their own record. <b>Stakes</b>: one unit is $25 and each lane has $500. Edge plays: AAA 1½ units, AA 1, A ¾, BBB ½, plus ½ on the day's best bet. Confident plays: ½ to 2 units, more when the price beats the books' fair chance by more and the books rate it more likely. If the lanes log fewer than two bets, the best remaining positive sides go on as <b>leans</b> at a quarter unit; nothing below break-even is ever bet. No bet over 2 units, no day over 10. About 6 PM an <b>evening pass</b> reprices the games still to come with fresh lines and injuries, under the same rules; it never adds a second ticket on a player and never changes a midday ticket.${cenTxt}</p>
+    <details class="prose scr desk-how"><summary>How the desk picks and stakes</summary><p class="mut">Logged before ${S.lg === 'NFL' ? 'kickoff' : 'tip'} at the best price among seven sportsbooks (Hard Rock only before Nov 18) and graded from the box score. Two lanes. <b>Edge plays</b> need two other books quoting the same prop, an edge of 3 points after the market check, and no open question about the player. <b>Confident plays</b> are outcomes the other books rate at least 72% likely (main or alternate line), that the model agrees with on its own, at a price no worse than that fair chance: heavy prices are fine, overpaying is not. Up to three a league a day, kept on their own record. <b>Stakes</b>: one unit is $25 and each lane has $500. Edge plays: AAA 1½ units, AA 1, A ¾, BBB ½, plus ½ on the day's best bet. Confident plays: ½ to 2 units, more when the price beats the books' fair chance by more and the books rate it more likely. If the lanes log fewer than two bets, the best remaining positive sides go on as <b>leans</b> at a quarter unit; nothing below break-even is ever bet. No bet over 2 units, no day over 10. About 6 PM an <b>evening pass</b> reprices the games still to come with fresh lines and injuries, under the same rules; it never adds a second ticket on a player and never changes a midday ticket.${cenTxt}</p></details>
     ${movesHtml}
     ${passed.length ? `<div class="hd"><h2>Passed on</h2><span>the closest calls from ${esc(lastDate)} and the test each one failed${B.some(b => b.lean && b.date === lastDate) ? '. Leans are the exception to the 3-point bar: on a day nothing clears it, the desk logs its top one or two edges of 1 point or more at a quarter unit, so a lean can sit below the bar while a smaller edge here is passed' : ''}</span></div><div class="passes">${passed.map(passHtml).join('')}</div>` : ''}
     <div class="hd"><h2>The ledger</h2><span>${(() => { const g = settled.filter(b => !b.superseded && (st(b) === 'won' || st(b) === 'lost')).length, rp = settled.filter(b => b.superseded).length, ot = settled.length - g - rp; return `${settled.length} settled: ${g} graded${ot ? `, ${ot} push or void` : ''}${rp ? `, ${rp} replaced by a later ticket` : ''}`; })()}</span></div>
