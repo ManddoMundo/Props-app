@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-11-30 v4.4.2 the side strip fix no longer switches itself off (found from Armanddo's screen recording; DISPLAY ONLY: no model, pick policy or tracking change)
+- What happened on 4.4.1: the Screen check on his folded Duo read Screen 466 x 678, Page 382 x 678, side space 0, and "Side strip fix: tried, the phone refused it". His recording shows the truth: after the app reloads, the wood rail and the ball draw in the strip for about half a second, then vanish. The phone did not refuse. The fix worked and then undid itself.
+- Why: the safety check asked whether the page width the phone reports (window.innerWidth) had grown to the screen width. On the Duo that number stays at 382 even when the page is laid out and drawn at 466, so the check read a working fix as a refusal.
+- The fix: the check now measures the layout itself (where the right edge of the page sits), and treats the request as refused only if the layout really stayed narrow. One function in site.py (COLFIX). Nothing else changed; index.src.html is as in 4.4.1.
+- Note for reading the Screen check on the Duo from now on: "Page" may still say 382 with the fix on. "Layout width" and "Rail width" are the rows that show it working (466 and 84 expected).
+- How this build was made: site.py rewrapped the 4.4.1 page; body and data untouched. check.js not rerun (engine and data unchanged; last result 8.97e-4 NFL, 1.71e-4 NBA, v4.3.0).
+- Tested: same runs as 4.4.1. 360, 392, 1148, 1440, light and dark, both leagues: positions identical to 4.4.0, no errors, no overflow. Simulated Duo: fix on and stays on. New case, a phone that widens the layout but keeps reporting the narrow page width: stays on. Simulated real refusal: undoes itself. Full width phone: nothing happens.
+- Not tested: a real Duo beyond his recording of 4.4.1.
+
 ## 2026-11-30 v4.4.1 side rail in the saved app on the folded iPhone Duo, second attempt (reported by Armanddo; DISPLAY ONLY: no model, pick policy or tracking change)
 - The problem: the wood or turf rail with the ball draws in the artifact inside the Claude app but not in the saved home screen app on the folded Duo. v4.2.4 (status area setting) did not bring it back.
 - What his screenshots show: in the saved app the page stops at the edge of the status column and the column is black. The rail's own border line is there at the page edge, so the rail exists with zero width. In the artifact the page runs under the column and the rail fills it.

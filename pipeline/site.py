@@ -13,7 +13,9 @@ v4.4.1: 4.2.4 was not enough. On the folded iPhone Duo, iOS 27.2 lays a saved ap
 status column is left out) and reports no side inset, so the rail has zero width. COLFIX below runs only in the saved app:
 when the page is a column narrower than the screen and no inset is reported, it asks for a viewport as wide as the screen
 and hands the column's width to the page as --cover-col, which the page treats like the inset it used to get. It undoes
-itself if the phone refuses, on unfold or rotation, and can be turned off in Model, Screen check (localStorage fl-covercol)."""
+itself if the phone refuses, on unfold or rotation, and can be turned off in Model, Screen check (localStorage fl-covercol).
+v4.4.2: the 'did the phone refuse' check read window.innerWidth, which stays at the narrow width on the Duo even when the
+page has been laid out at full width, so 4.4.1 drew the rail and took it away 0.6 s later. It now measures the layout itself."""
 import json, os, re, shutil
 O="/home/claude/props/out/"; S="/home/claude/props/src/"; D="/home/claude/props/site/docs/"
 URL="https://manddomundo.github.io/Props-app/"
@@ -40,7 +42,8 @@ if(on){if(on.sw===sw&&on.sh===sh&&ih>=iw)return;clear();setTimeout(check,150);re
 var gap=Math.round(sw-iw);
 if(sh>sw&&sw<=600&&ih>iw&&gap>=40&&gap<=160&&inset()<1){on={sw:sw,sh:sh};vp.content='width='+sw+', height='+sh+', initial-scale=1, viewport-fit=cover';
 R.style.setProperty('--cover-col',gap+'px');R.classList.add('covercol');F.state='on';F.col=gap;setTimeout(verify,600)}}
-function verify(){if(on&&Math.abs(W.innerWidth-on.sw)>2){clear();dead=true;F.state='refused'}}
+function wide(){var q=d.createElement('div');q.style.cssText='position:fixed;top:0;right:0;width:1px;height:1px;visibility:hidden;pointer-events:none';R.appendChild(q);var r=q.getBoundingClientRect().right;R.removeChild(q);return Math.max(r,R.clientWidth,W.innerWidth)}
+function verify(){if(on&&wide()<on.sw-2){clear();dead=true;F.state='refused'}}
 check();d.addEventListener('DOMContentLoaded',check);['load','pageshow','resize','orientationchange'].forEach(function(n){W.addEventListener(n,function(){setTimeout(check,60)})});
 W.addEventListener('scroll',function(){if(on&&W.scrollX&&!(W.visualViewport&&W.visualViewport.scale>1.01))W.scrollTo(0,W.scrollY)},{passive:true});
 }catch(e){}})();</script>"""
