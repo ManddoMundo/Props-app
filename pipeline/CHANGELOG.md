@@ -1,5 +1,24 @@
 # Changelog
 
+## 2026-11-30 v4.7.0 Help adding the app to a phone (asked for by Armanddo; DISPLAY ONLY: no model, pick policy or tracking change)
+What he asked: instructions with pictures for people who have never added a web app to their phone, added now.
+What you see on a phone that has not saved the app yet:
+- A slip above the page: "Add Fair Line to your phone", with a "Show me how" button and "Not now". "Not now" puts it away for 14 days. Once the app is saved the slip never shows again.
+- "Show me how" opens a sheet with three pictured steps for the phone in hand, and an iPhone / Android key to see the other set.
+  - iPhone: Tap Share, tap Add to Home Screen, tap Add. The first step says to tap the three dots first if Share is not showing, which is where iOS 26 and later keep it. The last says to leave "Open as Web App" on.
+  - iPhone in Chrome, Edge or Firefox: the same three steps, with Share drawn beside the address bar.
+  - Android where the browser offers it: one "Install Fair Line" button, and the slip's own button reads "Install". The steps by hand sit underneath.
+  - Android Chrome by hand: three dots, Add to Home screen (or Install app), Install.
+  - Samsung Internet: three lines at the bottom right, Add page to, Home screen, Add.
+- Opened inside X, Instagram, Threads, Facebook, TikTok, LinkedIn or Snapchat: those built-in browsers cannot add apps, so the sheet leads with "First, leave X's browser", a drawing of where Open in Safari (or Chrome) is, and a "Copy the link" button.
+- English and Spanish, following the EN / ES key.
+The pictures are line drawings in the app's ink and stamp red, not screenshots, so they do not go out of date when Apple or Google moves a button, and one set serves both languages.
+It never shows in the saved app, on a computer, or inside the Claude artifact. Adding #install to the end of the app's address opens the sheet at once; the website's account page links that way (site 1.11, same drawings).
+Where it lives: site.py only (the INSTALL block in the page head). Nothing in the page source, the model or the books changed.
+Tested: Chromium made to report itself as iPhone Safari, iPhone Chrome, X on iPhone, Android Chrome (with and without the one-tap offer), Samsung Internet and Instagram on Android, at 360, 392 and 1148 wide, light and dark, English and Spanish, reduced motion on and off, NBA and NFL: the right steps for each, no text cut off, no sideways scroll, every button 40 px or taller, Escape and "Not now" work and stay put after a reload, no page errors, and all five sections open with the slip showing. The page was rebuilt from GitHub's own build of Nov 30 with the new head; apart from the new block it is identical to that build.
+Not tested: real phones. The steps follow Apple's and Samsung's current menus as described in their help pages and in reviews; the browser check is by the name each browser reports. check.js was not rerun here (it needs the encrypted books); engine.js did not change and GitHub's run enforces the check.
+Files: site.py, VERSION, CHANGELOG.md, RUNBOOK.md.
+
 ## 2026-11-30 v4.6.2 Saved app, phone unfolded: the side rail came and went (reported by Armanddo with two screenshots; DISPLAY ONLY: no model, pick policy or tracking change)
 What he saw, a minute apart in the saved app with the Duo unfolded: once with a wood rail squeezed inside the page beside the status column, the header's run stamp cut off and every card narrower; once with no rail and the page at full width. He asked for it to be nailed down.
 What the screenshots show: both are 2853 px wide with a status column of 253 px, so the page is laid out about 101 short of the screen both times. In the first the page also kept about 101 clear on its right, which is the phone reporting that column as a side inset. In the second it reported none. So unfolded, iOS leaves the status column out of the page and only sometimes reports it as an inset. When it did, the page kept clear of a column it was never under.

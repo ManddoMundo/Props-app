@@ -306,3 +306,14 @@ Display only. The page is written in English; `i18n.js` swaps on-screen text for
 - Betting terms stay as US books print them: Over, Under, Parlay, Spread, Moneyline, Props, Pick, PTS, REB, AST and the rest.
 - New on-screen text added in a later release needs an entry here or it will show in English for Spanish readers. Check with the page set to ES before publishing.
 - Do not translate inside `daily.py` or the saved books. Bet write-ups are stored in English and are to be translated at display time.
+
+## Help adding the app to a phone (site.py INSTALL, v4.7.0)
+Display only, and only in the standalone site: the block is written into the page head by site.py, like COLFIX.
+- Who sees it: a phone or tablet (by the browser's reported name) that is not running the saved app. Never a computer, never the saved app, never a page inside another page (the artifact).
+- The slip is put in just above `#main`. "Not now" writes `fl-install-hide` (a time; the slip stays away 14 days). A finished install writes `fl-install-done`. Both are on the device only.
+- The sheet picks its steps from the browser: iPhone Safari, iPhone other browsers, Android with the one-tap offer (`beforeinstallprompt`), Android Chrome by hand, Samsung Internet, and a leave-this-browser card inside X, Instagram, Threads, Facebook, TikTok, LinkedIn and Snapchat.
+- Words: the `T` table in the block holds English and Spanish side by side. It follows `data-fl-lang` on the page, so it does not need entries in i18n.js. Change wording there, in both languages.
+- Drawings: the `P` table. Line art in the page's ink and stamp red. Labels inside a drawing are squeezed to fit (`TX`), so a longer word cannot spill.
+- `#install` at the end of the address opens the sheet on load. `FL_INSTALL.state()` in the console says what the page detected.
+- The website (fairline-site, `src/install.js`) carries the same drawings and wording. If a step changes, change both.
+- When the app moves to its own address, people re-add it once. This slip is what will walk them through it.
