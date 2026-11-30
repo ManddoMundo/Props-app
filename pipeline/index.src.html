@@ -52,6 +52,11 @@ button{cursor:pointer}
 /* v4.4.1 --sar: the space to keep clear on the right. The phone's own figure, or the cover column the saved app found (site.py sets --cover-col) */
 :root{--sar:max(env(safe-area-inset-right,0px),var(--cover-col,0px))}
 html.covercol,html.covercol body{touch-action:pan-y pinch-zoom}
+/* v4.4.3 saved app on the folded Duo: anything pinned to the screen stays out of the status column. A pinned layer that reaches into the column makes the phone blank the whole column while it is up. */
+html.covercol body::before,html.covercol .px-layer,html.covercol .memo-back,html.covercol .fold,html.covercol .iris-w,html.covercol .fx-sign,html.covercol .fx-case,html.covercol .fx-rv,html.covercol .memo{right:var(--cover-col)}
+html.covercol .memo{width:min(calc(100% - var(--cover-col)),500px)}
+html.covercol .tray,html.covercol .pk-pill{left:calc(50% - var(--cover-col)/2)}
+html.covercol .memo-h{padding-right:16px} html.covercol .px-layer.sheet .px-h{padding-right:14px}
 .gut{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,calc(var(--sar) + 16px))}
 
 /* letterhead */
@@ -1932,7 +1937,7 @@ html{scroll-padding-top:calc(var(--top-h,0px) + 10px)}
 .tabs.more-l{-webkit-mask-image:linear-gradient(90deg,transparent,#000 30px);mask-image:linear-gradient(90deg,transparent,#000 30px)}
 .tabs.more-l.more-r{-webkit-mask-image:linear-gradient(90deg,transparent,#000 30px,#000 calc(100% - 46px),transparent);mask-image:linear-gradient(90deg,transparent,#000 30px,#000 calc(100% - 46px),transparent)}
 .tabs-more-r{position:relative}
-.tabs-more-r::after{content:"\203A";position:absolute;right:4px;bottom:10px;font:700 22px/1 var(--mono);color:var(--ink);opacity:.75;pointer-events:none;animation:nudge 1.6s var(--ease) 2}
+.tabs-more-r::after{content:"\203A";position:absolute;right:calc(var(--sar) + 4px);bottom:10px;font:700 22px/1 var(--mono);color:var(--ink);opacity:.75;pointer-events:none;animation:nudge 1.6s var(--ease) 2}
 @keyframes nudge{50%{transform:translateX(4px)}}
 @media (prefers-reduced-motion:reduce){.tabs-more-r::after{animation:none}}
 /* v3.14 break-ui: the narrowest phones (320px) scrolled sideways on the Board and Games tabs */
@@ -2150,7 +2155,7 @@ button.row.pl:hover .tg{animation:numpop .44s var(--thunk) .06s}
    They are now a full-width console switch in the tote-board black, with the
    lit key in the section's own color. Display only.
    ========================================================================== */
-.subnav{--sn:var(--led);display:flex;gap:4px;margin:10px max(16px,env(safe-area-inset-left,0px)) 12px;padding:4px!important;border:2px solid var(--ink);border-radius:12px;background:var(--tote);box-shadow:inset 0 2px 6px rgba(0,0,0,.55);overflow-x:auto}
+.subnav{--sn:var(--led);display:flex;gap:4px;margin:10px max(16px,calc(var(--sar) + 16px)) 12px max(16px,env(safe-area-inset-left,0px));padding:4px!important;border:2px solid var(--ink);border-radius:12px;background:var(--tote);box-shadow:inset 0 2px 6px rgba(0,0,0,.55);overflow-x:auto}
 .subnav[hidden]{display:none}
 body:has(#tabs [data-sec="props"][aria-selected="true"]) .subnav{--sn:var(--c-board)}
 body:has(#tabs [data-sec="games"][aria-selected="true"]) .subnav{--sn:var(--c-games)}
