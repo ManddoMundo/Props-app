@@ -1,4 +1,4 @@
-bets 66, open 0
+bets 69, open 3
   all            32-25  hit 56.1%  units +8.19  dollars +201.67  avg model prob 58.5%
   best bets      11-9  hit 55.0%  units +3.93  dollars +107.73  avg model prob 57.4%
   edge lane      30-25  hit 54.5%  units +7.44  dollars +183.07  avg model prob 57.5%
@@ -128,7 +128,7 @@ GAME PRICE LANE (v4.2 shadow, not staked). Hard Rock's price against the sharp-w
     value -100% to -4%: 138 sides, hit 46.4% (avg EV -6.1%), return -4.9%
     value -4% to +0%: 83 sides, hit 55.4% (avg EV -2.8%), return -3.2%
     value +0% to +2%: 1 sides, hit 100.0% (avg EV +0.1%), return +90.9%
-  FL EXCHANGES (shadow): novig 5-4 (+0.17u, 1 open, CLV -2.4%/9); kalshi 3-4 (-1.71u, 0 open, CLV -5.2%/7)
+  FL EXCHANGES (shadow): novig 5-4 (+0.17u, 1 open, CLV -2.5%/9); kalshi 3-4 (-1.71u, 0 open, CLV -5.2%/7)
   does the fair chance come true (1 canonical side/market): said 51% hit 44% [33-55%] (78); said 58% hit 25% [5-70%] (4); said 65% hit 54% [29-77%] (13); said 78% hit 81% [57-93%] (16)
   PROMOTION TEST: not met
     -- graded sides: 0 (needs >= 200)
@@ -138,20 +138,20 @@ GAME PRICE LANE (v4.2 shadow, not staked). Hard Rock's price against the sharp-w
     -- share that beat the close: None (needs >= 0.5)
     -- ROI z-score guard: None (needs >= -2.0)
 POLYMARKET WALLET BOARD (v4.2 tracking only). 620 wallets seen, 0 with 60+ directional NFL/NBA games.
-  last pull: 2026-11-29 22:01 ET, tracked list: 150 wallets from Polymarket sports leaderboard; errors: none
+  last pull: 2026-11-30 11:56 ET, tracked list: 150 wallets from Polymarket sports leaderboard; errors: none
   no wallet has enough directional scored games yet. The board fills as games are played.
 
 COMBINED FAIR PRICE, SHADOW BOOK (tracking only; settings fixed from 2025-26; judge at 200 graded sides under the full price)
-days logged: 1, first 2026-11-29, last 2026-11-29
+days logged: 2, first 2026-11-29, last 2026-11-30
 Best price at any of the seven books
-  US books only        logged    7 (4 unders)  graded    6  won 33.3%  return -35.2% a unit (-2.1 units)  | against the later price on 4: +3.54%, beat it 100%
-  + over shift         logged   20 (20 unders)  graded   19  won 47.4%  return -2.7% a unit (-0.5 units)  | against the later price on 11: -1.03%, beat it 36%
-  + Pinnacle + model   logged    4 (1 unders)  graded    4  won 50.0%  return +9.3% a unit (+0.4 units)  | against the later price on 3: +3.35%, beat it 67%
-  + all three          logged   27 (27 unders)  graded   26  won 50.0%  return -0.4% a unit (-0.1 units)  | against the later price on 15: -0.30%, beat it 53%
+  US books only        logged   10 (6 unders)  graded    6  won 33.3%  return -35.2% a unit (-2.1 units)  | against the later price on 4: +3.54%, beat it 100%
+  + over shift         logged   28 (27 unders)  graded   19  won 47.4%  return -2.7% a unit (-0.5 units)  | against the later price on 11: -1.03%, beat it 36%
+  + Pinnacle + model   logged    7 (2 unders)  graded    4  won 50.0%  return +9.3% a unit (+0.4 units)  | against the later price on 3: +3.35%, beat it 67%
+  + all three          logged   42 (41 unders)  graded   26  won 50.0%  return -0.4% a unit (-0.1 units)  | against the later price on 15: -0.30%, beat it 53%
 Hard Rock only
   US books only        no sides yet
   + over shift         no sides yet
   + Pinnacle + model   no sides yet
   + all three          no sides yet
-  where the full-price sides were: draftkings 10, betmgm 9, betrivers 5, williamhill_us 2, fanduel 1
-  with Pinnacle on the line: 20 of 27
+  where the full-price sides were: betmgm 13, draftkings 11, betrivers 11, williamhill_us 5, fanduel 2
+  with Pinnacle on the line: 29 of 42
