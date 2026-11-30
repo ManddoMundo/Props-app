@@ -1222,16 +1222,6 @@
    "markets": 8
   },
   {
-   "path": "data/games/NBA_2026-11-29_late.txt.enc",
-   "what": "games",
-   "lg": "NBA",
-   "date": "2026-11-29",
-   "kind": "lineups",
-   "et": "2026-11-29 19:19",
-   "rows": 124,
-   "games": 2
-  },
-  {
    "path": "data/lines/NFL_2026-11-29_late.txt.enc",
    "what": "lines",
    "lg": "NFL",
@@ -1254,14 +1244,24 @@
    "markets": 9
   },
   {
+   "path": "data/games/NBA_2026-11-29_late.txt.enc",
+   "what": "games",
+   "lg": "NBA",
+   "date": "2026-11-29",
+   "kind": "lineups",
+   "et": "2026-11-29 21:59",
+   "rows": 44,
+   "games": 1
+  },
+  {
    "path": "data/games/NFL_2026-11-29_late.txt.enc",
    "what": "games",
    "lg": "NFL",
    "date": "2026-11-29",
    "kind": "lineups",
-   "et": "2026-11-29 19:19",
-   "rows": 632,
-   "games": 15
+   "et": "2026-11-29 21:59",
+   "rows": 768,
+   "games": 14
   },
   {
    "path": "data/news/NBA_2026-11-29.txt.enc",
@@ -1269,8 +1269,8 @@
    "lg": "NBA",
    "date": "2026-11-29",
    "kind": "lineups",
-   "et": "2026-11-29 19:19",
-   "rows": 97
+   "et": "2026-11-29 21:59",
+   "rows": 98
   },
   {
    "path": "data/news/NFL_2026-11-29.txt.enc",
@@ -1278,7 +1278,7 @@
    "lg": "NFL",
    "date": "2026-11-29",
    "kind": "lineups",
-   "et": "2026-11-29 19:19",
+   "et": "2026-11-29 21:59",
    "rows": 800
   },
   {
@@ -1287,28 +1287,31 @@
    "lg": "NBA",
    "date": "2026-11-29",
    "kind": "lineups",
-   "et": "2026-11-29 19:19",
-   "rows": 300,
-   "confirmed": 280
+   "et": "2026-11-29 21:59",
+   "rows": 351,
+   "confirmed": 351
   }
  ],
  "done": {
   "midday": "2026-11-29",
   "evening": "2026-11-29",
   "lineups_a": "2026-11-29",
-  "lineups_b": "2026-11-28",
+  "lineups_b": "2026-11-29",
   "early": "2026-11-29",
   "close_early": "2026-11-29"
  },
  "quota": {
-  "remaining": 9601,
-  "used": 90399
+  "remaining": 9595,
+  "used": 90405
  },
- "updated_utc": "2026-11-30 00:19",
- "et": "2026-11-29 19:19",
+ "updated_utc": "2026-11-30 02:59",
+ "et": "2026-11-29 21:59",
  "kind": "lineups",
  "tier": "full",
- "spent": 31,
+ "spent": 6,
  "errors": [],
- "notes": []
+ "notes": [
+  "NBA: no lines to save (0 games in the window)",
+  "NFL: no lines to save (0 games in the window)"
+ ]
 }
