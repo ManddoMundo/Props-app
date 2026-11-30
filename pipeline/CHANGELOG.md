@@ -1,5 +1,18 @@
 # Changelog
 
+## 2026-11-30 v4.4.3 folded Duo saved app: the page switch, the morning grade and the page-turn sign stay out of the status column (found by Armanddo; DISPLAY ONLY: no model, pick policy or tracking change)
+- Where 4.4.2 landed: the rail and the ball now hold in the saved app on the folded Duo. His screenshots and recording showed three leftovers.
+- 1. Props: the Board / Parlay switch ran under the rail, with "Parlay" partly covered. The switch took its right margin from the left side space. It now clears the right side space the way the rest of the page does. This was also wrong in the artifact and is fixed there too. Same for Research and Record.
+- 2. Opening the app: the morning grade card was drawn for the full screen width and cut off at the column edge (the Paper box, the bin and the Skip button were clipped), and the column showed a flat colour instead of the rail.
+- 3. Every page turn: the column went black and the rail vanished for about a second, then came back.
+- Cause of 2 and 3: on this phone a layer pinned to the screen (the morning grade, the sign that flashes the page name) is cut off at the column edge, and while one reaches into the column the phone blanks the whole column. The recording shows the blackout starting and ending with the sign.
+- The fix: with the side strip fix on, every pinned layer stops at the column edge: the morning grade, the sign, the player memo and its backdrop, the picker sheets, the fold and case effects, the iris wipe, and the two floating trays are centred on the visible page. The memo and picker headers drop the extra right padding they no longer need. All of this applies only when the side strip fix is on; nothing changes for any other phone or the artifact apart from item 1.
+- Also: the small arrow that hints the tab row scrolls now sits inside the page instead of in the column next to the status icons.
+- Files: index.src.html, VERSION, CHANGELOG.md. site.py is unchanged from 4.4.2.
+- How this build was made: display only; the same exact text edits applied to the source and to the built page (each matched once in both), then site.py wrapped it. Data untouched. check.js not rerun (engine and data unchanged; last result 8.97e-4 NFL, 1.71e-4 NBA, v4.3.0).
+- Tested: 360, 392, 1148, 1440, light and dark, both leagues: positions identical to 4.4.0, no errors, no overflow. Simulated folded Duo with the fix on (466 wide, 84 column): at launch with the morning grade up, on every one of the five section turns sampled three times during the turn, and with a player memo open, no pinned layer reaches past 382; the page switch ends at 366; screenshots checked.
+- Not tested: a real Duo. That the blackout is caused by pinned layers reaching into the column is read from the recording, not confirmed on a device.
+
 ## 2026-11-30 v4.4.2 the side strip fix no longer switches itself off (found from Armanddo's screen recording; DISPLAY ONLY: no model, pick policy or tracking change)
 - What happened on 4.4.1: the Screen check on his folded Duo read Screen 466 x 678, Page 382 x 678, side space 0, and "Side strip fix: tried, the phone refused it". His recording shows the truth: after the app reloads, the wood rail and the ball draw in the strip for about half a second, then vanish. The phone did not refuse. The fix worked and then undid itself.
 - Why: the safety check asked whether the page width the phone reports (window.innerWidth) had grown to the screen width. On the Duo that number stays at 382 even when the page is laid out and drawn at 466, so the check read a working fix as a refusal.
