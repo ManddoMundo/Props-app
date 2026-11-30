@@ -298,3 +298,11 @@ GitHub starts scheduled runs late and drops some. lines.yml adds second and thir
 - Reading the report: four fair prices, each as best-of-seven and Hard Rock only. The row to judge is "+ all three" at 200 graded sides. If "+ over shift" does as well, Pinnacle and the model are adding nothing to the bets.
 - By hand: `python3 fairshadow.py report`. To rebuild a day that was missed, `python3 fairshadow.py log <date>` while that day's priced and lines files are still on file (lines are kept 6 days).
 
+## Languages (i18n.js, v4.5.0)
+Display only. The page is written in English; `i18n.js` swaps on-screen text for Spanish when the reader picks ES (the EN / ES key in the header, or the one-time card shown to a browser set to Spanish). The choice is saved on the device as `fl-lang`. `build.py` pours the file into the page at `/*__I18N_JS__*/`.
+- To add or fix a translation, edit `i18n.js` only. `ES` maps the English exactly as it shows on screen to the Spanish; write `#` where a number goes. `RX` holds patterns for text that carries a player or team name. `SUB` holds shorter words for the page switch under the header.
+- v4.5.1: longer text is translated one sentence at a time. Whole sentences go in `ES` like any other entry; sentences that carry a name go in `SX`. Write `{}` where a bold number or word sits inside the sentence. If one sentence of a paragraph has no entry, the whole paragraph stays in English. The case-file sentences mirror `explain()` and `pass_reason()` in `daily.py`: if their English wording changes there, change the matching entry here.
+- Text with no entry stays in English. A word inside an English sentence is left alone so a line never reads half and half.
+- Betting terms stay as US books print them: Over, Under, Parlay, Spread, Moneyline, Props, Pick, PTS, REB, AST and the rest.
+- New on-screen text added in a later release needs an entry here or it will show in English for Spanish readers. Check with the page set to ES before publishing.
+- Do not translate inside `daily.py` or the saved books. Bet write-ups are stored in English and are to be translated at display time.
