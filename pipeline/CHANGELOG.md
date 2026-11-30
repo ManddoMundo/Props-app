@@ -1,5 +1,24 @@
 # Changelog
 
+## 2026-11-30 v4.5.4 Polish pass from Gemini's design and performance audit (asked for by Armanddo; DISPLAY ONLY: no model, pick policy or tracking change)
+Gemini's list was checked item by item against the source. Armanddo approved two groups; a third was held. Nothing here changes what the page shows once it has settled; it changes how it moves and responds.
+Built:
+- Scrolling: two scroll numbers were written on the whole page every frame, so the browser restyled every element while you scrolled. They are now written only on the side rail's ball (and the drifting shapes, which no page draws at present). In the test browser 60 scroll steps took 2.0 s against 5.5 s before. The ball sits where it did.
+- Credit memo sheet (phones): the page behind no longer scrolls when the sheet reaches its end; a second finger no longer restarts the drag (it used to throw the sheet down and close it); the drag keeps following a finger that slides off the handle; and the dimmed page behind lightens as the sheet comes down, then returns if the sheet stays.
+- Dropdowns: 16px on touch screens (they were 14px, which makes Safari zoom the page when one is tapped). Unchanged with a mouse.
+- Desktop number keys 1 to 5: the section changes at once, with no room turn, slide or sign. Clicking a section animates as before.
+- Sim: the hover tint on its ghost buttons is for a mouse only, so it no longer sticks after a tap.
+- Pickers and the book menu are sized by the visible screen (dvh), with the old figure as a fallback.
+Built with care (they change how things feel; Armanddo to judge on the phones):
+- Spotlight: the fan of cards follows the finger sideways while held, with a soft limit, then settles. The swipe distance that changes the card is unchanged (36 px).
+- Pop-ins (research pins, jerseys on rows, the @ badge, Sim dots) start slightly small and faded; they used to grow from nothing.
+- Foil lean and ticket curl: the moving numbers are written on the card and its two sheen layers, and on the curl corner itself, so a lean or a drag no longer restyles the card's contents. Measured the same tilt, sheen position and curl size as before.
+Held, not built: stretching the tab highlight, spotlight dots and tug bar in place of resizing them (it squashes rounded corners and borders); trimming the will-change hints (not measurable here); the keyboard viewport setting (it touches the tag the Duo side strip fix rewrites). The fold-shut easing was already ease-out.
+- Files: index.src.html, fx.js, fx.css, simtab.css, VERSION, CHANGELOG.md.
+- How this build was made: display only, new page files poured over the same data as 4.5.2. check.js not rerun (engine and data unchanged; last result 8.97e-4 NFL, 1.71e-4 NBA, v4.3.0).
+- Tested: the usual sweep (360 dark and light, 392 light, 392 dark reduced motion, 1148 dark and light, 1440 light, 1440 dark reduced motion; both leagues, all ten pages): no page errors, no sideways overflow. Each change was run on the old and new build side by side. The 4.5.3 checks were rerun and still pass. Screenshots checked.
+- Not tested: real touch, 120 Hz feel, or Safari itself. The scroll timing is from a desktop test browser, so read it as a direction, not a phone figure.
+
 ## 2026-11-30 v4.5.3 Fixes from the Gemini audit (asked for by Armanddo; DISPLAY and pipeline safety only: no model, pick policy or tracking change)
 Gemini audited v4.4.1. Each item was checked against the current source before it was touched. What changed, in the order you would notice it:
 - Game record (NFL): with Weather picked on the Games page, tapping Record showed the weather report. Game record now always shows the game record.
