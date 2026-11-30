@@ -1,5 +1,18 @@
 # Changelog
 
+## 2026-11-30 v4.6.1 Unfolded phones: bigger index tabs across the full row (asked for by Armanddo; DISPLAY ONLY: no model, pick policy or tracking change)
+What he asked: with the phone unfolded the five tabs sat phone-sized at the left and half the row was empty. Make them bigger, with some flair of their own, so the space is used.
+What you see between 760 and 1179 wide (unfolded Fold and Duo, small tablets):
+- The five tabs run the full width of the row in five equal parts, about 70 tall where they were 43.
+- Each has a bigger icon and name, the pages inside it listed underneath (Props: Board, Parlay. Research: Matchups, Sim, Stress. Record: Games, Book, Model), and a file number 01 to 05 in the tab's own colour at the corner.
+- The raised coloured tab still slides to the one you pick.
+Phones (under 760) and the desktop side rail (1180 and up) are unchanged.
+Also (asked the same day, from a screenshot of the Desk): the long paragraph of rules under tonight's tickets is now one line, "How the desk picks and stakes", shut until tapped. The wording inside is unchanged. It was the largest block on the Desk and nobody needs it on every visit.
+Also: a rail with no width used to leave a bare 2px line down the right edge of the page (visible in his unfolded screenshot of the saved app). The line now has no width when the rail has none.
+The side rail with the phone unfolded: a fix was drafted to draw it there, and Armanddo said he would sooner not have it unfolded, so it was dropped before it reached GitHub. site.py is unchanged.
+Files: index.src.html, i18n.js (three Spanish labels), VERSION, CHANGELOG.md.
+Tested: Chromium at 760, 778, 856, 1148 and 1179 (new tabs, English and Spanish, light and dark: no name cut short, no sideways scroll, the sliding tab lines up exactly) and at 392, 700 and 1440 (unchanged), plus the full ten-page sweep at six sizes with no page errors. Not tested on the phones themselves.
+
 ## 2026-11-30 v4.6.0 Signature motion: four small effects from Gemini's suite (asked for by Armanddo; DISPLAY ONLY: no model, pick policy or tracking change)
 Armanddo brought Gemini's "Signature Motion Suite v2" (a zip of drop-in CSS and JS, a demo page and a screen recording) and asked for it to be put in. The app half is four effects. Each was checked against the real page first. The look is Gemini's; the wiring was redone, because the drop-in files hooked onto class names and text that the app does not have or that change in Spanish.
 What you see:
