@@ -1446,6 +1446,68 @@ body.memo-open .verdict .seal.shine::after{animation:shine .9s cubic-bezier(.23,
 .gp-slate span{display:grid;gap:1px;padding:6px 10px;border:1.5px solid var(--rule);border-radius:9px;min-width:72px}
 .gp-slate small{font:700 9px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mute)} .gp-slate b{font:700 16px var(--cond)}
 .gp-slate b.g{color:var(--good)} .gp-slate b.h{color:var(--hazard)}
+/* ---------- v4.3.0 the NFL weather report (display only). Cards when the page is narrow, one table row per game when it is wide ---------- */
+.wx-top{background:var(--tote);color:var(--led);border:2px solid #000;border-radius:12px;box-shadow:inset 0 0 0 1px var(--tote-rule),var(--lift-2);padding:13px 15px 12px;margin-top:14px}
+.wx-k{display:flex;justify-content:space-between;flex-wrap:wrap;gap:3px 12px;font:600 10px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--led-mute)}
+.wx-lead{margin:9px 0 11px;font:500 16.5px/1.38 var(--fx-ui);letter-spacing:.015em;color:#e9efe9;text-wrap:pretty}
+.wx-lead b{color:var(--led);font-weight:700;white-space:nowrap}
+.wx-ns{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.wx-n{min-width:0;padding:7px 8px 6px;border:1px solid var(--tote-rule);border-radius:8px;background:var(--tote-2)}
+.wx-n b{display:block;font:800 25px/1 var(--dot);color:var(--led);text-shadow:0 0 12px rgba(255,184,51,.35);font-variant-numeric:tabular-nums}
+.wx-n small{display:block;margin-top:4px;font:600 8.5px/1.25 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--led-mute)}
+.wx-n.wt b{color:var(--led-bad);text-shadow:0 0 12px rgba(255,128,114,.35)} .wx-n.nil b{color:var(--led-mute);text-shadow:none}
+.wx-lg{display:flex;flex-wrap:wrap;gap:5px 14px;margin-top:11px;padding-top:9px;border-top:1px dashed var(--tote-rule);font:500 10.5px var(--mono);color:var(--led-mute)}
+.wx-lg span{display:inline-flex;align-items:center;gap:6px} .wx-lg i{width:10px;height:10px;border-radius:3px;background:var(--led-mute)}
+.wx-lg .wet i{background:var(--led-bad)} .wx-lg .wind i{background:var(--led)} .wx-lg .watch i{background:var(--led-dim);box-shadow:inset 0 0 0 1.5px var(--led)} .wx-lg .in i{background:transparent;box-shadow:inset 0 0 0 1.5px var(--led-mute)}
+.wx{container:wx/inline-size;display:grid;gap:16px;margin-top:16px}
+.wx-w{display:grid;gap:8px;min-width:0}
+.wx-wh{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:0;padding:0 2px 5px;border-bottom:2px solid var(--ink);font:700 19px/1.1 var(--cond);letter-spacing:.03em;text-transform:uppercase}
+.wx-wh small{font:600 10.5px var(--mono);letter-spacing:.1em;color:var(--mute)}
+.wx-th{display:none}
+.wxg{--wt:var(--rule);--wk:var(--mute);position:relative;min-width:0;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"m c" "p p" "s s" "t t";gap:7px 10px;align-items:center;
+  padding:11px 12px 11px 17px;border:2px solid var(--ink);border-radius:12px;background:color-mix(in srgb,var(--wt) 9%,var(--panel));box-shadow:0 3px 0 var(--ink);overflow:hidden}
+.wxg::before{content:"";position:absolute;left:0;top:0;bottom:0;width:7px;background:var(--wt)}
+.wxg.wet{--wt:var(--bad);--wk:var(--bad)} .wxg.wind{--wt:var(--hazard);--wk:var(--warn)} .wxg.watch{--wt:color-mix(in srgb,var(--hazard) 50%,var(--rule));--wk:var(--warn)}
+.wxg.ok{background:var(--panel)} .wxg.in{background:color-mix(in srgb,var(--ink) 4%,var(--panel));border-color:var(--rule);box-shadow:0 3px 0 var(--rule)} .wxg.in::before{background:repeating-linear-gradient(180deg,var(--rule) 0 4px,transparent 4px 8px)}
+.wx-tm{display:none;font:600 12px var(--mono);color:var(--mute);white-space:nowrap}
+.wx-m{grid-area:m;display:flex;align-items:center;gap:6px;min-width:0}
+.wx-m b{font:700 21px/1 var(--cond);letter-spacing:.03em} .wx-m>i{font:600 11px var(--mono);font-style:normal;color:var(--mute);margin:0 1px}
+.wx-c{grid-area:c;justify-self:end;max-width:100%;font:700 10px/1.25 var(--mono);letter-spacing:.08em;text-transform:uppercase;text-align:right;padding:4px 8px;border-radius:6px;border:1.5px solid var(--wt);color:var(--wk);background:color-mix(in srgb,var(--wt) 12%,transparent)}
+.wxg.ok .wx-c,.wxg.in .wx-c{border-color:var(--rule);color:var(--mute);background:none}
+.wx-p{grid-area:p;font:12px/1.35 var(--mono);color:var(--mute);min-width:0} .wx-pt{font-weight:700;color:var(--ink)}
+.wx-st{grid-area:s;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.wx-s{min-width:0;display:grid;gap:2px;padding:6px 7px 5px;border:1.5px solid var(--rule);border-radius:8px;background:color-mix(in srgb,var(--panel) 70%,transparent)}
+.wx-s small,.wx-t small{font:700 8.5px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.wx-s b{font:700 20px/1.05 var(--cond);font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden}
+.wx-s b i{display:block;margin-top:2px;font:600 9.5px var(--mono);font-style:normal;color:var(--mute);letter-spacing:0;white-space:nowrap}
+.wx-s.hot{border-color:var(--wt)} .wx-s.hot b{color:var(--wk)}
+.wxg.in .wx-s b{color:var(--mute)} .wxg.in .wx-s{border-style:dashed}
+.wx-none{grid-column:1/-1;font:12px/1.4 var(--mono);color:var(--mute)}
+.wx-t{grid-area:t;display:flex;align-items:baseline;gap:8px;min-width:0;padding-top:7px;border-top:1px solid var(--rule)}
+.wx-t b{display:inline-flex;align-items:baseline;gap:5px;font:700 17px/1 var(--cond);font-variant-numeric:tabular-nums} .wx-t s{color:var(--mute);font-weight:500;text-decoration-thickness:1.5px} .wx-t b span{font:500 12px var(--mono);color:var(--mute)}
+.wx-t em{margin-left:auto;font:600 11px var(--mono);font-style:normal;color:var(--mute)}
+.wx-o{grid-column:1/-1;font:11.5px/1.4 var(--mono);color:var(--mute)}
+.wx-h{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding-top:7px;border-top:1px dashed var(--rule)}
+.wx-h span{display:grid;grid-template-columns:auto 1fr;align-items:baseline;gap:0 6px;min-width:0}
+.wx-h small{grid-row:1/3;align-self:center;font:700 10.5px var(--mono);color:var(--mute)} .wx-h b{font:700 14px/1.1 var(--cond);white-space:nowrap} .wx-h b i{margin-left:2px;font:500 9px var(--mono);font-style:normal;color:var(--mute)} .wx-h em{font:500 10.5px var(--mono);font-style:normal;color:var(--mute);min-height:12px}
+.wxg.wet.in,.wxg.wind.in,.wxg.watch.in,.wxg.ok.in{animation:slip .4s var(--ease) backwards;animation-delay:calc(var(--i) * 30ms)}
+.wx-sk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0 10px}
+.wx-sk div{min-width:0;padding:8px 10px;border:1.5px solid var(--rule);border-radius:9px}
+.wx-sk small{display:block;font:700 9px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mute)} .wx-sk b{display:block;font:700 22px/1.15 var(--cond);font-variant-numeric:tabular-nums} .wx-sk em{display:block;font:11px/1.35 var(--mono);font-style:normal;color:var(--mute)}
+@container wx (min-width:820px){
+  .wx-w{gap:0;border:2px solid var(--ink);border-radius:12px;overflow:hidden;background:var(--panel);box-shadow:0 3px 0 var(--ink)}
+  .wx-wh{padding:10px 14px 8px;border-bottom:0;background:var(--ink);color:var(--panel)} .wx-wh small{color:color-mix(in srgb,var(--panel) 70%,var(--ink))}
+  .wx-th,.wxg{display:grid;grid-template-columns:62px 150px minmax(190px,1.5fr) minmax(150px,1fr) 3.2fr 130px;grid-template-areas:none;gap:0 12px;align-items:center}
+  .wx-th{padding:7px 14px 6px 19px;border-bottom:1px solid var(--rule);font:700 9px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+  .wxg{border:0;border-top:1px solid var(--rule);border-radius:0;box-shadow:none;padding:9px 14px 9px 19px}
+  .wx-w .wxg:first-of-type{border-top:0}
+  .wxg>*{grid-area:auto} .wx-tm{display:block}
+  .wx-c{justify-self:start;text-align:left;white-space:nowrap} .wx-pt{display:none} .wx-st{gap:8px} .wx-s{border:0;background:none;padding:0;grid-template-columns:auto;gap:1px} .wx-s small{font-size:8px}
+  .wx-t{display:grid;gap:1px;padding:0;border:0} .wx-t small{display:none} .wx-t em{margin:0}
+  .wx-o{grid-column:3/-1;padding-top:4px} .wx-h{display:none}
+}
+@media (max-width:379px){.wx-ns{grid-template-columns:repeat(2,minmax(0,1fr))}.wx-s b{font-size:18px}.wx-m b{font-size:19px}}
+@media (prefers-reduced-motion:reduce){.wxg.in{animation:none!important}}
 .gp-note{margin:0;padding:0 14px 10px;font:11.5px var(--mono);color:var(--mute)}
 /* v4.2 the game price lane (shadow): Hard Rock's game prices against the sharp-weighted market */
 .gl{margin-top:14px}
@@ -3240,6 +3302,89 @@ function movesHtml(lg, G) {      // what line moves, key numbers, roofs and wind
     <div class="mvl">${body.join('')}</div>
     <p class="tr-s">${nfl ? `Opening and closing numbers and nfelo's line come from nfelo's public game file. Its record at the opener is flattered by news that lands after the opener (a quarterback ruled out, for one), so the page logs its side each week and grades it at the line on the day. Wind is the speed recorded at the game; the note on a card uses the forecast.` : `Opening and closing numbers are DraftKings' as ESPN lists them on each finished game.`}</p></section>`;
 }
+/* ---------- v4.3.0 the NFL weather report. Display only: every number comes from out/weather.json by way of games.json.
+   Nothing here moves a projection or a pick. The labels and tints are set in weather.py (label()), not on the page. ---------- */
+const WXS = { st: 'idle', d: null };
+function wxSim() {      // the Sim tab's file, borrowed for one card. Fetched once, when the weather report first opens
+  if (typeof SMD !== 'undefined' && SMD.NFL && SMD.NFL.st === 'ready' && SMD.NFL.d) return SMD.NFL.d;
+  if (WXS.st === 'idle') { WXS.st = 'load';
+    fetch('research/sim_nfl.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(d => { WXS.d = d; WXS.st = 'ready'; }).catch(() => { WXS.st = 'error'; })
+      .then(() => { if (S.tab === 'games' && S.lg === 'NFL' && S.gm && S.gm.view === 'wx') { refreshMain(); document.querySelectorAll('.seg').forEach(sg => placeSeg(sg, false)); } }); }
+  return WXS.d;
+}
+function wxHtml(G) {
+  const lg = 'NFL', ROOF = { outdoors: 'Outdoors', dome: 'Dome', retractable: 'Retractable roof', covered: 'Covered, open sides', neutral: 'Neutral site', unknown: 'Roof not on file' };
+  const rows = G.games.map(g => { const v = g.venue || {}, w = v.wx || { roof: v.roof === 'neutral' ? 'unknown' : v.roof, wind: v.wind, temp: v.temp };
+    const roof = w.roof || 'outdoors', has = w.wind != null, od = roof === 'outdoors' && has;
+    let tone = w.tone, cond = w.cond;      // a file written before v4.3.0 has wind and temperature only
+    if (has && !tone) { tone = w.wind >= 15 ? 'wind' : w.wind >= 10 ? 'watch' : 'ok'; cond = w.wind >= 15 ? 'Windy' : w.wind >= 10 ? 'Breezy' : 'Light wind'; }
+    return { g, w, roof, has, od, tone: od ? tone : 'in', cond, sev: od ? (w.sev != null ? w.sev : Math.max(0, w.wind - 8) * 1.5) : -1 }; });
+  const outd = rows.filter(r => r.od), flag = outd.filter(r => r.tone === 'wet' || r.tone === 'wind').sort((a, b) => b.sev - a.sev);
+  const watch = outd.filter(r => r.tone === 'watch'), w10 = outd.filter(r => r.w.wind >= 10), wet = outd.filter(r => (r.w.rain || 0) >= 60), ins = rows.filter(r => !r.od);
+  const mt = r => `${esc(r.g.away)} at ${esc(r.g.home)}`;
+  const why = r => { const w = r.w, a = [r.cond]; if (w.wind >= 10) a.push(`${Math.round(w.wind)} mph${w.gust != null && w.gust >= 25 ? `, gusts ${w.gust}` : ''}`); if ((w.rain || 0) >= 30) a.push(`${w.rain}% rain`); if (w.temp != null && w.temp <= 32) a.push(`${w.temp}°`); return esc(a.join(', ')); };
+  const lead = !outd.length ? (rows.some(r => r.roof === 'outdoors') ? 'No forecast is on file for the outdoor games yet. It comes with the next daily run.' : 'Every game left this week is indoors.')
+    : flag.length ? `${flag.length} of ${outd.length} outdoor game${outd.length === 1 ? '' : 's'} ${flag.length === 1 ? 'has' : 'have'} weather worth a look: ${flag.slice(0, 3).map(r => `<b>${mt(r)}</b> (${why(r)})`).join('; ')}${flag.length > 3 ? `, and ${flag.length - 3} more` : ''}.`
+    : watch.length ? `No outdoor game has rain at 60% or wind at 15 mph. ${watch.length} to keep an eye on: ${watch.slice(0, 3).map(r => `<b>${mt(r)}</b> (${why(r)})`).join('; ')}.`
+    : `A calm week. None of the ${outd.length} outdoor games has wind at 10 mph or a 30% chance of rain.`;
+  const stamps = rows.map(r => r.w.asof).filter(Boolean).sort(), last = stamps[stamps.length - 1], first = stamps[0];
+  const fmt = s => { const d = new Date(s.length > 10 ? s : s + 'T12:00:00'); return isNaN(d) ? esc(s) : s.length > 10 ? d.toLocaleString([], { weekday: 'short', hour: 'numeric', minute: '2-digit' }) : d.toLocaleDateString([], { weekday: 'short', month: 'short', day: 'numeric' }); };
+  const old = last && (Date.now() - new Date(last.length > 10 ? last : last + 'T12:00:00')) > 36 * 36e5;
+  const tile = (n, l, c) => `<div class="wx-n${c ? ' ' + c : ''}"><b>${n}</b><small>${l}</small></div>`;
+  const top = `<section class="wx-top" aria-label="Weather summary">
+      <div class="wx-k"><span>Week ${G.week} · kickoff forecast</span><span>${last ? `${old ? 'Old forecast · ' : ''}as of ${fmt(last)}${first && first.slice(0, 13) !== last.slice(0, 13) ? ' (some older)' : ''}` : 'no forecast on file'}</span></div>
+      <p class="wx-lead">${lead}</p>
+      <div class="wx-ns">${tile(outd.length, 'Outdoor games')}${tile(w10.length, 'Wind 10+ mph', w10.length ? 'wd' : 'nil')}${tile(wet.length, 'Rain 60%+', wet.length ? 'wt' : 'nil')}${tile(ins.length, 'Roof or no forecast', 'nil')}</div>
+      <div class="wx-lg" aria-label="What the colours mean"><span class="wet"><i></i>Rain, snow or storms</span><span class="wind"><i></i>Wind 15+ or gusts 25+</span><span class="watch"><i></i>Worth a look</span><span class="in"><i></i>Indoors</span></div>
+    </section>`;
+  // kickoff windows: the early games, the afternoon games and each night game
+  const dayN = d => new Date(d + 'T12:00:00').toLocaleDateString([], { weekday: 'long' });
+  const slot = g => { const h = +String(g.time || '13').slice(0, 2); return h < 15 ? 0 : h < 19 ? 1 : 2; };
+  const wins = []; rows.slice().sort((a, b) => ((a.g.day || '') + (a.g.time || '')).localeCompare((b.g.day || '') + (b.g.time || ''))).forEach(r => { const k = r.g.day + '|' + slot(r.g); let w = wins.find(x => x.k === k); if (!w) wins.push(w = { k, day: r.g.day, s: slot(r.g), L: [] }); w.L.push(r); });
+  const wname = w => { const ts = [...new Set(w.L.map(r => r.g.time))]; return `${dayN(w.day)} ${w.s === 0 ? (ts.length === 1 ? t12(ts[0]) : 'early') : w.s === 1 ? 'afternoon' : 'night'}`; };
+  const hr = h => `${(h + 11) % 12 + 1}${h < 12 ? 'a' : 'p'}`;
+  const cell = (l, v, u, hot) => `<span class="wx-s${hot ? ' ' + hot : ''}"><small>${l}</small><b>${v}${u ? `<i>${u}</i>` : ''}</b></span>`;
+  const row = (r, i) => { const g = r.g, w = r.w, mv = g.mv || {}, to = mv.topen, tn = mv.tnow != null ? mv.tnow : g.total, td = to != null && tn != null ? +(tn - to).toFixed(1) : 0;
+    const place = [w.stadium, w.city].filter(Boolean).map(esc).join(' · ');
+    const chip = r.od ? `<span class="wx-c">${esc(r.cond || '')}</span>` : `<span class="wx-c">${ROOF[r.roof] || 'Indoors'}</span>`;
+    const stats = r.has ? cell('Temp', w.temp != null ? w.temp + '°' : '-', w.feel != null && Math.abs(w.feel - w.temp) >= 4 ? `feels ${w.feel}°` : '', w.temp != null && w.temp <= 32 ? 'hot' : '')
+        + cell('Wind', Math.round(w.wind), 'mph', r.od && w.wind >= 10 ? 'hot' : '') + cell('Gusts', w.gust != null ? w.gust : '-', w.gust != null ? 'mph' : '', r.od && w.gust >= 25 ? 'hot' : '')
+        + cell('Rain', w.rain != null ? w.rain + '%' : '-', w.precip ? `${w.precip.toFixed(2)} in` : '', r.od && w.rain >= 30 ? 'hot' : '')
+      : `<span class="wx-none">${r.roof === 'outdoors' ? 'No forecast on file yet' : r.roof === 'dome' ? 'Roof closed. Weather is not a factor.' : 'No forecast on file'}</span>`;
+    const note = r.has && !r.od ? `<span class="wx-o">The weather outside. ${r.roof === 'covered' ? 'The roof covers the field; the sides are open.' : 'It only matters if the roof is open.'}</span>` : '';
+    const hrs = r.od && r.tone !== 'ok' && (w.hours || []).length ? `<div class="wx-h" aria-label="Hour by hour">${w.hours.map(h => `<span><small>${hr(h[0])}</small><b>${h[2] != null ? h[2] : '-'}<i>mph</i></b><em>${h[4] != null ? h[4] + '%' : ''}</em></span>`).join('')}</div>` : '';
+    const tot = tn != null ? `<span class="wx-t"><small>Total</small><b>${to != null && td ? `<s>${to}</s><span aria-hidden="true">→</span>` : ''}${tn}</b>${to != null ? `<em class="${td < 0 ? 'dn' : td > 0 ? 'up' : ''}">${td ? `${td > 0 ? 'up' : 'down'} ${Math.abs(td)}` : 'no move'}</em>` : '<em>no opener</em>'}</span>` : '<span class="wx-t"><small>Total</small><b>-</b></span>';
+    return `<article class="wxg ${r.tone}${S.fresh && i < 14 ? ' in' : ''}" style="--i:${i}">
+      <span class="wx-tm">${esc(t12(g.time || '13:00'))}</span>
+      <span class="wx-m">${badge(lg, g.away, 's')}<b>${esc(g.away)}</b><i>at</i>${badge(lg, g.home, 's')}<b>${esc(g.home)}</b></span>
+      <span class="wx-p"><b class="wx-pt">${esc(t12(g.time || '13:00'))} · </b>${place || '<i>Stadium not on file</i>'}</span>
+      ${chip}<div class="wx-st">${stats}</div>${tot}${note}${hrs}</article>`; };
+  let n = 0;
+  const list = wins.map(w => `<section class="wx-w" aria-label="${esc(wname(w))}"><h2 class="wx-wh"><span>${esc(wname(w))}</span><small>${w.L.length} game${w.L.length === 1 ? '' : 's'}</small></h2>
+      <div class="wx-th" aria-hidden="true"><span>Kick</span><span>Game</span><span>Stadium</span><span>Conditions</span><span>Kickoff forecast</span><span>Total, open to now</span></div>
+      ${w.L.map(r => row(r, n++)).join('')}</section>`).join('');
+  // the sims card: the worst outdoor game of the week, played ten thousand times. The sim does not know the weather
+  const worst = outd.slice().sort((a, b) => b.sev - a.sev)[0], SD_ = worst && worst.tone !== 'ok' ? wxSim() : null, sg = SD_ ? (SD_.games || []).find(x => x.id === worst.g.id) : null;
+  const k = (a, b, c) => `<div><small>${a}</small><b>${b}</b><em>${c}</em></div>`;
+  const sims = !worst || worst.tone === 'ok' ? '' : `<section class="card tr wx-sim" aria-label="Sims for the worst weather game">
+      <div class="tr-h"><div><span class="tr-k">${SD_ ? (SD_.runs || 10000).toLocaleString() : '10,000'} sims · the roughest forecast of the week</span><b>${mt(worst)} · ${esc(worst.cond || '')}</b></div></div>
+      ${sg && sg.p && sg.p.over != null ? `<div class="wx-sk">${k('Under ' + (sg.tline != null ? sg.tline : sg.total), pct(1 - sg.p.over), 'share of sims under the total')}${k('Median total', sg.tq ? sg.tq[1] : '-', sg.tq ? `half of sims land ${sg.tq[0]} to ${sg.tq[2]}` : '')}${k('Projected score', sg.score ? `${Math.round(sg.score[0])}-${Math.round(sg.score[1])}` : '-', `${esc(sg.away)} ${esc(sg.home)}`)}</div>
+      <p class="tr-s">The sim is centred on the books' spread and total and does not know the weather, so the under sits near a coin flip by design. Any weather effect is already in the total the books post: ${worst.g.mv && worst.g.mv.topen != null && worst.g.mv.td ? `this one opened ${worst.g.mv.topen} and is ${worst.g.mv.tnow} now.` : 'this total has not moved from its opener.'} Sims as of ${esc(SD_.asof || '')}.</p>`
+        : `<p class="tr-s">${WXS.st === 'load' ? 'Loading the sims.' : 'This game is not in the sim file yet. It is added with the next daily run.'}</p>`}</section>`;
+  // what this weather has meant: the tested record from the games on file (games.py, moves_nfl)
+  const M = G.mvbt || {}, X = v => Math.max(0, Math.min(100, (v - .4) / .25 * 100));
+  const hrow = (t, a, note, sub) => { if (!a || !(a[0] + a[1])) return ''; const v = a[0] / (a[0] + a[1]), c = v >= .54 ? 'up' : v <= .48 ? 'dn' : '';
+    return `<div class="mvr"><div class="mvr-t"><b>${t}</b><small>${sub || ''}</small></div><div class="mvr-g"><span class="mvr-be" style="left:${X(.524)}%"></span><i class="mvr-d ${c}" style="left:${X(v)}%"></i></div><div class="mvr-v"><b>${pct(v)}</b><small>${a[0]}-${a[1]}${note ? ' · ' + note : ''}</small></div></div>`; };
+  const hb = [hrow('Unders outdoors, wind 10+ mph', M.wind_under, 'all years', 'wind as recorded at the game'), hrow('The same, since 2021', M.wind_under_recent, 'recent', 'the last few seasons only'),
+    hrow('Unders outdoors, wind under 10', M.calm_under, 'no edge', 'the comparison group'), hrow('Overs in domes', M.dome_over, 'no edge', M.out_over ? `outdoors overs went ${M.out_over[0]}-${M.out_over[1]}` : '')].join('');
+  const hist = hb ? `<section class="card tr mvs${S.fresh ? ' in' : ''}" aria-label="What this weather has meant">
+      <div class="tr-h"><div><span class="tr-k">Tested on the games on file${M.since ? ' · since ' + esc(String(M.since)) : ''}</span><b>What this weather has meant</b></div></div>
+      <p class="tr-s" style="margin:6px 0 10px">${w10.length ? `${w10.length} game${w10.length === 1 ? '' : 's'} this week ${w10.length === 1 ? 'sits' : 'sit'} in the wind 10+ group: ${w10.map(mt).join(', ')}.` : 'No game this week sits in the wind 10+ group.'} The dashed mark is 52.4%, break-even at -110.</p>
+      <div class="mvl">${hb}</div>
+      <p class="tr-s">Rain, snow and cold have no tested record here: the schedule file keeps wind and temperature for past games, not rain. Treat those tints as a heads-up, not as a signal.</p></section>` : '';
+  return `${top}<div class="wx">${list}</div>${sims}${hist}
+    <div class="card prose gp-honest"><b>How to read it.</b> The forecast is Open-Meteo's, taken at the stadium for the four hours from kickoff. Temperature and wind are the average of those hours; gusts and the chance of rain are the highest of them. The labels follow fixed rules: rain at a 60% chance, showers possible at 30%, breezy at 10 mph, windy at 15 mph or 25 mph gusts, very windy at 20 mph or 35 mph gusts, freezing at 32°. For a retractable or covered building the numbers are the weather outside, shown in grey, because whether a roof is open is decided on the day and is not known here. <b>Display only.</b> Weather does not change any projection, price or pick on this page, and NFL bets stay paused.</div>`;
+}
 function gamesHtml() {
   const lg = S.lg, G = (DATA.games || {})[lg];
   if (!G || !G.games) return `${mast('games', 'Game picks')}<p class="prose">The game model has not run for the ${lg} yet. It runs with the next daily build.</p>`;
@@ -3252,7 +3397,7 @@ function gamesHtml() {
   const dlab = d => { const t = new Date(d + 'T12:00:00'), n = new Date(); n.setHours(12, 0, 0, 0); const k = Math.round((t - n) / 864e5);
     return k === 0 ? 'Today' : k === 1 ? 'Tomorrow' : k === -1 ? 'Yesterday' : t.toLocaleDateString([], { weekday: 'short', month: 'short', day: 'numeric' }); };
   // views: NFL this week or last week's finals; NBA one day at a time, the last two played days as finals
-  const views = lg === 'NFL' ? [...(L.week ? [['last', `Week ${L.week} finals`]] : []), ['up', `Week ${G.week}`]]
+  const views = lg === 'NFL' ? [...(L.week ? [['last', `Week ${L.week} finals`]] : []), ['up', `Week ${G.week}`], ...(G.games.length ? [['wx', 'Weather']] : [])]
     : [...(L.days || []).map(d => ['L' + d, dlab(d) + ' finals']), ...(G.days || []).map(d => [d, dlab(d)])];
   if (!views.some(v => v[0] === H.view)) H.view = lg === 'NFL' ? 'up' : ((G.days || [])[0] || (views[0] || [])[0]);
   const fin = H.view === 'last' || String(H.view).startsWith('L');
@@ -3346,6 +3491,15 @@ function gamesHtml() {
   const tick = (n, lbl, sub, cls) => `<div class="tv-t${cls ? ' ' + cls : ''}"><small>${lbl}</small><b>${n}</b><em>${sub}</em></div>`;
   const hd = lg === 'NFL' ? `Week ${G.week} · ${G.games.length} games` : `${(G.days || []).map(dlab).join(', ')} · ${G.games.length} games`;
   const fsum = fin ? (() => { const su = games.filter(g => g.su != null), w = su.filter(g => g.su).length; return `<span><small>Winners</small><b>${w}-${su.length - w}</b></span>`; })() : '';
+  if (lg === 'NFL' && H.view === 'wx')      // v4.3.0: the weather report takes the place of the game cards; the record panel and the Day switch stay
+    return `${mast('games', 'Weather report', `Week ${G.week} · ${G.games.length} games · kickoff forecast`)}
+    <section class="wr fr2 gpw" aria-label="Game picks record">
+      ${vcrHtml('games|' + lg, lg + ' game picks record', tick(th.su_mkt != null ? pct(th.su_mkt) : pct(th.su || 0), 'Winners, this season', th.su_mkt != null ? `the line's favourite · our ratings ${pct(th.su || 0)}` : `${th.n || 0} games, our ratings`) + tick(pc(tats.All) || 'New', 'Spread, this season', tats.All && tats.All[0] + tats.All[1] ? `${rec(tats.All)} our ratings vs the line` : 'starts with the daily game lines') + (lg === 'NFL' ? tick(pc(ats.Strong) || 'New', 'Edge spots since 2015', ats.Strong ? `${rec(ats.Strong)} · needs 52.4%` : '', 'show') : tick(pc(ats.All) || 'New', 'Spread, tested', ats.All ? `${rec(ats.All)} since 2025-26 · needs 52.4%` : '', '')) + tick(pw + pl ? `${pw}-${pl}` : String(PL), pw + pl ? 'Logged picks, to win' : 'Logged picks', cw + cl ? `spread ${cw}-${cl}` : 'graded as games finish'), esc(lg))}
+      <div class="hrk" role="group" aria-label="Game filters">
+        <div class="hrk-r"><small>Day</small><div class="hrk-sc"><div class="seg so" data-seg="gm-view" role="group" aria-label="Day">${'<span class="seg-ink" aria-hidden="true"></span>'}${views.map(([v, n]) => `<button data-gm="view:${v}" aria-pressed="${H.view === v}">${esc(n)}</button>`).join('')}</div></div></div>
+      </div>
+    </section>
+    ${wxHtml(G)}`;
   return `${mast('games', 'Game picks', hd)}
     <section class="wr fr2 gpw" aria-label="Game picks record">
       ${vcrHtml('games|' + lg, lg + ' game picks record', tick(th.su_mkt != null ? pct(th.su_mkt) : pct(th.su || 0), 'Winners, this season', th.su_mkt != null ? `the line's favourite · our ratings ${pct(th.su || 0)}` : `${th.n || 0} games, our ratings`) + tick(pc(tats.All) || 'New', 'Spread, this season', tats.All && tats.All[0] + tats.All[1] ? `${rec(tats.All)} our ratings vs the line` : 'starts with the daily game lines') + (lg === 'NFL' ? tick(pc(ats.Strong) || 'New', 'Edge spots since 2015', ats.Strong ? `${rec(ats.Strong)} · needs 52.4%` : '', 'show') : tick(pc(ats.All) || 'New', 'Spread, tested', ats.All ? `${rec(ats.All)} since 2025-26 · needs 52.4%` : '', '')) + tick(pw + pl ? `${pw}-${pl}` : String(PL), pw + pl ? 'Logged picks, to win' : 'Logged picks', cw + cl ? `spread ${cw}-${cl}` : 'graded as games finish'), esc(lg))}

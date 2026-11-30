@@ -64,7 +64,9 @@ html:not(.fx-paper) .fx-curl{display:none}
 .fxs-slip i{position:absolute;left:11px;top:50%;width:8px;height:8px;margin-top:-4px;border-radius:50%;background:#1c2530;opacity:.85}
 .fxs-slip span{overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1 1 auto}.fxs-slip b{font-weight:700}
 .fxs-slip em{font-style:normal;font-weight:700;flex:0 0 auto}.fxs-slip.g em{color:#1a6a3d}.fxs-slip.b em{color:#b0281f}
-.fxs-slip:not(.top) span,.fxs-slip:not(.top) em{opacity:.0}
+/* v4.3.1: the top slip's marker was the class "top", the page header's own class, so the header's rules (top:0, z-index:20, a 2px bottom border)
+   landed on it: it sat pinned to the top of its stack, a gap above the pile, drawn over the pin. The marker is now "fxs-top". */
+.fxs-slip:not(.fxs-top) span,.fxs-slip:not(.fxs-top) em{opacity:.0}
 .fxs-pin{position:absolute;left:19px;bottom:6px;width:4px;height:calc(var(--n)*7px + 56px);border-radius:2px 2px 0 0;background:linear-gradient(90deg,#8a6a1f,#e9cf86 45%,#8a6a1f);box-shadow:0 0 0 1px rgba(0,0,0,.35);pointer-events:none}
 .fxs-pin::before{content:"";position:absolute;left:-3px;top:-7px;border:5px solid transparent;border-bottom:9px solid #c9a24a;border-top:0}
 .fxs-pin::after{content:"";position:absolute;left:-13px;bottom:-7px;width:30px;height:8px;border-radius:3px;background:linear-gradient(#b08a35,#6e531a);box-shadow:0 0 0 1px rgba(0,0,0,.4)}

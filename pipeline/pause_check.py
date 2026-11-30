@@ -14,8 +14,10 @@ for lg in M.CFG.get("model_pause", ()):
     for date in sorted({g["day"] for g in D[lg]["games"]})[:2]:
         h = json.load(open(T + "history.json")); h["bets"] = [b for b in h["bets"] if b["date"] < date]; json.dump(h, open(T + "history.json", "w"))
         for f in glob.glob(T + f"priced/*_{date}*.json"): os.remove(f)
-        M._CAL.clear(); priced, _, _ = M.price_all(date, lg, [files[-1]]); json.dump(priced, open(T + f"priced/{lg}_{date}.json", "w")); made = {}
-        for name, fn in (("pick", lambda: M.cmd_pick(date, lg)), ("confident", lambda: M.cmd_confident(date, lg, [files[-1]])), ("fill", lambda: M.cmd_fill(date))):
+        M._CAL.clear(); priced, _, _ = M.price_all(date, lg, [files[-1]]); made = {}
+        for sfx in ("", "_pm", "_late"): json.dump(priced, open(T + f"priced/{lg}_{date}{sfx}.json", "w"))      # the same sides stand in for the later pulls
+        for name, fn in (("pick", lambda: M.cmd_pick(date, lg)), ("confident", lambda: M.cmd_confident(date, lg, [files[-1]])), ("fill", lambda: M.cmd_fill(date)),
+                         ("evening", lambda: M.cmd_evening(date, lg, "_pm")), ("late", lambda: M.cmd_evening(date, lg, "_late"))):
             n0 = len(json.load(open(T + "history.json"))["bets"])
             with contextlib.redirect_stdout(io.StringIO()): fn()
             made[name] = len(json.load(open(T + "history.json"))["bets"]) - n0
