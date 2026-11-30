@@ -1,5 +1,25 @@
 # Changelog
 
+## 2026-11-30 v4.6.0 Signature motion: four small effects from Gemini's suite (asked for by Armanddo; DISPLAY ONLY: no model, pick policy or tracking change)
+Armanddo brought Gemini's "Signature Motion Suite v2" (a zip of drop-in CSS and JS, a demo page and a screen recording) and asked for it to be put in. The app half is four effects. Each was checked against the real page first. The look is Gemini's; the wiring was redone, because the drop-in files hooked onto class names and text that the app does not have or that change in Spanish.
+What you see:
+- Morning reveal: the Paid tray is now a brass desk spike. Each paid ticket lands on it and the stack grows. The count badge and the bin for lost tickets are as before.
+- Games, Line move: the small chart draws itself in ink the first time it comes on screen, with a dot on the latest number. When the favourite moved through 3 or 7, an amber ring marks the point on the chart where it crossed and a "Key 3" or "Key 7" tag sits by the move. A redraw of the same page shows the chart finished and does not replay it.
+- NFL weather: a card rated wet gets faint slanted rain lines behind its text. A card rated windy gets a small arrow in its chip that sways, faster in stronger wind (3.2 s in a breeze down to 1.25 s at 30 mph and over). Both stop when the card is off screen. The arrow shows strength only. It does not show which way the wind blows, because the forecast on file has no direction.
+- Keys: a pill key or a page-switch key goes down under the finger, and the lit key warms up for a quarter second after a tap. Number keys 1 to 5 on a desktop are untouched and stay instant.
+Switches: the three new ones sit under one new switch, "Desk marks", in Your book, Effects. The spike belongs to the Morning reveal switch. Reduce Motion turns all of it off, as with every effect.
+What was changed from Gemini's files, and why:
+- The key-number tag was found by reading the English sentence under the chart, so it vanished in Spanish, and the ring was drawn at a fixed spot 62% along the line. The page now marks the chart with the key number and the exact point of the crossing (worked out from the same line path the chart is drawn from), and the ring sits there.
+- The wind speed was read back out of the card's text and fell back to 15 mph when it could not be found. The card now carries the number.
+- The rain lines sat on top of the card's text. They are behind it now.
+- The key effect was written for ".seg" and ".tab". There is no ".tab", and the black deck in Gemini's demo is the page switch (".subnav"), which the file never touched. It now covers the pill keys and the page switch. Gemini's extra amber bar under every pill key was left out: each tab's key already has its own finish and lamp (design notes, "The console system"), and an amber bar on the violet, brass and steel keys would have broken that.
+- The spike was put in by watching the whole page for the reveal to appear. It is now attached when the reveal starts.
+- The "Paid" label under the tray is kept.
+Files: fx.css and fx.js (section 11 at the end of each, and one new line in the effects list), index.src.html (two attributes: the key number and crossing point on the Line move chart, the wind speed on a weather card), i18n.js (two Spanish labels), VERSION, CHANGELOG.md.
+Tested: Chromium at 360, 392, 449x652, 1148 and 1440 wide, light and dark, plus a Reduce Motion run, both leagues, all ten pages: no page errors, no sideways scroll. On-screen text compared page by page with 4.5.4 on the same data: identical except the "Key 3" tag and the new line in the effects list (rolling counters aside). Under Reduce Motion the pages are identical apart from that effects line. test_fairline.py: 10 tests pass. check.js was not rerun: the engine and the data are untouched (the page was rebuilt around the same data GitHub published).
+The weather cards were tested with made-up rain and wind in the test browser only, because tonight's one game is dry and calm. Nothing made up is in the build.
+Not testable here: real touch, 120Hz and Safari. Armanddo to judge the feel on the Fold and the Duo.
+
 ## 2026-11-30 v4.5.4 Polish pass from Gemini's design and performance audit (asked for by Armanddo; DISPLAY ONLY: no model, pick policy or tracking change)
 Gemini's list was checked item by item against the source. Armanddo approved two groups; a third was held. Nothing here changes what the page shows once it has settled; it changes how it moves and responds.
 Built:

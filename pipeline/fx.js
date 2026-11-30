@@ -1,5 +1,5 @@
 /* ===== Fair Line effects layer (v3.38). Display only: nothing here touches the model, the pick policy or history.json. =====
-   Ten effects, each with its own switch (Your book, Effects). Reduce Motion turns all of them off.
+   Eleven effects, each with its own switch (Your book, Effects). Reduce Motion turns all of them off.
    Rules for this layer: real-time drawing happens on small canvases only, only while they are on screen, and stops when
    the tab is hidden. Page-level moves stay on transform and opacity. No whole-page snapshots (the cause of the blank
    screen on the unfolded Duo in v3.7.1). */
@@ -16,7 +16,8 @@ const FX = {};
     ['lever', 'Press lever', 'Pull the lever on the parlay press yourself. Sparks and a jolt when the ram lands.'],
     ['hinge', 'Case unfold', 'Unfolding the phone opens the app like a case, with a soft crease at the hinge.'],
     ['cam', 'Broadcast camera', 'The Sim replay cuts between camera angles and slows down for the deciding score.'],
-    ['reveal', 'Morning reveal', 'Last night\'s tickets are stamped one by one while the units counter rolls.'],
+    ['reveal', 'Morning reveal', 'Last night\'s tickets are stamped one by one while the units counter rolls. Paid tickets land on a brass spike.'],
+    ['marks', 'Desk marks', 'Line-move charts draw in ink and ring a move through 3 or 7. Rain and wind show on the NFL weather sheet. Keys press down and warm up.'],
   ];
   let st = {}; try { st = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { st = {}; }
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} };
@@ -534,4 +535,61 @@ FX.reg(() => {
   FX.atBoot(() => { if (!FX.on('reveal') || S.tab !== 'desk') return; const N = night(); if (!N) return; let seen = ''; try { seen = localStorage.getItem(SEEN) || ''; } catch (e) { return; }
     if (seen >= N.date) return; try { localStorage.setItem(SEEN, N.date); } catch (e) { return; }
     setTimeout(() => { if (S.tab === 'desk' && !S.memo && !document.hidden) FX.revealPlay(false); }, 900); });
+})();
+
+/* ---- 11. Desk marks (v4.6.0). Four pieces from the Signature Motion Suite (Gemini's design, brought in by Armanddo), rebuilt
+   on this layer's own hooks: the brass spike in the Morning reveal, ink-drawn line-move charts with a ring where a spread
+   crossed 3 or 7, rain and wind cues on the NFL weather sheet, and keys that press down and warm up. Display only. ---- */
+(() => {
+  const NS = 'http://www.w3.org/2000/svg';
+  /* 11a. the brass spike. The reveal sets data-n on the Paid tray each time a ticket is paid; one slip lands for each. */
+  const spike = pile => { if (!pile || pile.dataset.spk) return; pile.dataset.spk = '1'; pile.classList.add('fx-rv-spike');
+    pile.insertAdjacentHTML('beforeend', '<u class="fx-rv-spike-base" aria-hidden="true"></u><u class="fx-rv-spike-rod" aria-hidden="true"></u><span class="fx-rv-spike-slips" aria-hidden="true"></span>');
+    const host = pile.querySelector('.fx-rv-spike-slips'); let n = 0;
+    const mo = new MutationObserver(() => { if (!pile.isConnected) { mo.disconnect(); return; } const to = parseInt(pile.dataset.n || '0', 10) || 0;
+      while (n < to) { const s = document.createElement('i'), i = n++; s.className = 'fx-rv-impaled'; s.style.setProperty('--si', Math.min(i, 7)); s.style.setProperty('--srot', ((((i * 37) % 13) - 6) * .8).toFixed(1) + 'deg');
+        if (i > 7 && host.firstChild) host.firstChild.remove(); host.appendChild(s); [...host.children].forEach((c, k) => c.style.setProperty('--si', k)); }
+      pile.classList.remove('jolt'); void pile.offsetWidth; pile.classList.add('jolt'); });
+    mo.observe(pile, { attributes: true, attributeFilter: ['data-n'] }); };
+  const play = FX.revealPlay;
+  if (play) FX.revealPlay = manual => { const ok = play(manual); if (ok) { try { spike(document.getElementById('fxRvP')); } catch (e) {} } return ok; };
+
+  /* 11b. line-move charts. Drawn once per visit to the page: a redraw of the same chart shows it finished. */
+  let skTab = '', skSeen = new Set();
+  const skIO = 'IntersectionObserver' in window ? new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) { e.target.classList.add('fx-sk-in'); skIO.unobserve(e.target); } }, { threshold: .25 }) : null;
+  const circle = (cls, p, r) => { const c = document.createElementNS(NS, 'circle'); c.setAttribute('class', cls); c.setAttribute('cx', p[0]); c.setAttribute('cy', p[1]); c.setAttribute('r', r); return c; };
+  const sparks = () => { if (S.tab !== skTab) { skTab = S.tab; skSeen = new Set(); }
+    document.querySelectorAll('#main svg.gp-sk:not([data-fx])').forEach(svg => { svg.dataset.fx = '1'; if (!FX.on('marks')) return;
+      const line = svg.querySelector('polyline'); if (!line) return;
+      const raw = (line.getAttribute('points') || '').trim(), P = raw.split(/\s+/).map(p => p.split(',').map(Number)).filter(a => a.length === 2 && isFinite(a[0]) && isFinite(a[1])); if (P.length < 2) return;
+      const ki = +svg.dataset.ki, K = svg.dataset.key, row = svg.closest('.gp-r'), id = (row ? [...row.parentNode.children].indexOf(row) : 0) + '|' + raw;
+      if (K && P[ki]) { svg.appendChild(circle('fx-sk-key-ring', P[ki], 4.2)); svg.appendChild(circle('fx-sk-key-dot', P[ki], 2));
+        const head = row && row.querySelector('.gp-mvb'); if (head && !head.querySelector('.gp-sk-key')) { const b = document.createElement('span'); b.className = 'gp-sk-key'; b.textContent = 'Key ' + K; head.appendChild(b); } }
+      svg.appendChild(circle('fx-sk-end', P[P.length - 1], 2.4));
+      if (skSeen.has(id)) return; skSeen.add(id);
+      let len = 100; try { len = Math.ceil(line.getTotalLength()) + 4; } catch (e) {}
+      svg.style.setProperty('--sk-len', len); svg.classList.add('fx-sk-ready'); if (skIO) skIO.observe(svg); else svg.classList.add('fx-sk-in'); }); };
+
+  /* 11c. weather cues. The rain sits behind the card's text; the arrow only sways, it does not show wind direction. */
+  const wxIO = 'IntersectionObserver' in window ? new IntersectionObserver(es => { for (const e of es) e.target.classList.toggle('wx-vis', e.isIntersecting); }, { rootMargin: '60px' }) : null;
+  const weather = () => { if (!FX.on('marks')) return;
+    document.querySelectorAll('#main .wxg.wet:not([data-fx]), #main .wxg.wind:not([data-fx])').forEach(card => { card.dataset.fx = '1'; card.classList.add('fx-wx');
+      if (card.classList.contains('wet')) card.insertAdjacentHTML('afterbegin', '<i class="fx-wx-rain" aria-hidden="true"></i>');
+      const mph = +card.dataset.wind, chip = card.querySelector('.wx-c');
+      if (card.classList.contains('wind') && chip && isFinite(mph) && mph > 0) {      // 3.2 s in a light breeze down to 1.25 s at 30 mph and over
+        chip.insertAdjacentHTML('beforeend', `<span class="fx-wx-vane" aria-hidden="true" style="--w-dur:${FX.clamp(3.4 - mph * .065, 1.25, 3.2).toFixed(2)}s"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h13M12 6l4 4-4 4"/><circle cx="4.5" cy="10" r="1.5" fill="currentColor" stroke="none"/></svg></span>`); }
+      if (wxIO) wxIO.observe(card); else card.classList.add('wx-vis'); }); };
+  FX.reg(() => { sparks(); weather(); });
+
+  /* 11d. console keys. Pointer presses only, so the desktop number keys 1 to 5 stay instant. */
+  let warm = null;
+  const key = t => t && t.closest ? t.closest('.seg button, .subnav button') : null;
+  document.addEventListener('pointerdown', e => { const b = key(e.target); if (!b || !FX.on('marks')) return; b.classList.add('fx-key-hit'); setTimeout(() => b.classList.remove('fx-key-hit'), 140); }, { passive: true });
+  document.addEventListener('click', e => { const b = key(e.target); if (!b || !FX.on('marks') || !e.isTrusted && !e.detail) return;
+    const seg = b.closest('.seg'); warm = { at: performance.now(), go: seg ? '' : b.dataset.go || '', i: seg ? [...document.querySelectorAll('.seg')].indexOf(seg) : -1 }; setTimeout(glow, 60); }, true);
+  // the page behind a page-switch key is drawn a moment after the tap (the room turns first), so wait for that key to be the lit one
+  const glow = () => { const w = warm; if (!w) return; if (performance.now() - w.at > 1100) { warm = null; return; }
+    const el = w.i < 0 ? document.querySelector(`.subnav button[data-go="${w.go}"][aria-pressed="true"]`) : ((document.querySelectorAll('.seg')[w.i] || document).querySelector('.seg-ink'));
+    if (!el) { if (w.i < 0) setTimeout(glow, 70); else warm = null; return; } warm = null;
+    el.classList.remove('fx-filament'); void el.offsetWidth; el.classList.add('fx-filament'); el.addEventListener('animationend', () => el.classList.remove('fx-filament'), { once: true }); };
 })();

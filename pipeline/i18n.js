@@ -116,7 +116,7 @@ const I18N = (() => {
     'Kelly fraction': 'Fracción de Kelly', 'Tenth': 'Décimo', 'Half': 'Mitad', 'Default odds': 'Cuotas por defecto', 'How grading works.': 'Cómo se califica.',
     'Effects': 'Efectos', 'All effects': 'Todos los efectos', 'The # drop': 'La caída de #', 'Rooms': 'Salas', 'Tote board glass': 'Vidrio del tablero', 'Foil cards': 'Tarjetas metalizadas',
     'Paper tickets': 'Boletos de papel', 'Fire and frost': 'Fuego y escarcha', 'Press lever': 'Palanca de la prensa', 'Case unfold': 'Abrir el maletín',
-    'Broadcast camera': 'Cámara de transmisión', 'Morning reveal': 'Revelación matutina', 'Use phone tilt': 'Usar la inclinación del teléfono', 'Replay last night': 'Repetir anoche',
+    'Broadcast camera': 'Cámara de transmisión', 'Morning reveal': 'Revelación matutina', 'Desk marks': 'Marcas de la mesa', 'Key #': 'Clave #', 'Use phone tilt': 'Usar la inclinación del teléfono', 'Replay last night': 'Repetir anoche',
     'Skip to the audit': 'Ir a la auditoría', 'Standing orders': 'Reglas fijas', 'Judge the desk by the closing line.': 'Juzga a la mesa por la línea de cierre.',
     'Pass most of the time.': 'Pasa la mayoría de las veces.', 'Sized stakes, no chasing.': 'Montos medidos, sin perseguir pérdidas.',
     'Paper until the record earns more.': 'En papel hasta que el récord se gane más.', 'A bankroll is money that can go to zero.': 'Una banca es dinero que puede llegar a cero.',

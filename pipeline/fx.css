@@ -152,3 +152,51 @@ html:not(.fx-hinge) .fx-crease{display:none}
 .fx-rv-f{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .fx-rv-f .lbl{color:var(--led-mute)}.fx-rv-f .btn{color:var(--chalk);border-color:var(--chalk);min-height:40px}
 html.fx-rv-on{overflow:hidden}
+
+/* ---- 11. Desk marks (v4.6.0). Four small pieces from the Signature Motion Suite, rebuilt on the app's own hooks.
+   Transform, opacity and stroke-dashoffset only. All of it is off under Reduce Motion and with the "Desk marks" switch off,
+   except the brass spike, which belongs to the Morning reveal. ---- */
+/* 11a. Morning reveal: the Paid tray becomes a brass desk spike and each paid ticket lands on it */
+.fx-rv-pile.fx-rv-spike{width:92px;height:84px;border:0;background:none;box-shadow:none;display:block}
+.fx-rv-pile.fx-rv-spike.has{border:0;background:none;box-shadow:none}
+.fx-rv-pile.fx-rv-spike>i:not([class]){position:absolute;left:0;right:0;bottom:-13px;text-align:center}
+.fx-rv-spike-base{position:absolute;left:50%;bottom:2px;width:46px;height:10px;margin-left:-23px;border-radius:4px;background:linear-gradient(180deg,#d9b65c 0%,#8a6a1f 60%,#5b4312 100%);box-shadow:0 0 0 1.5px #000,0 4px 8px rgba(0,0,0,.55);z-index:1}
+.fx-rv-spike-rod{position:absolute;left:50%;bottom:11px;width:4px;height:66px;margin-left:-2px;border-radius:2px 2px 0 0;background:linear-gradient(90deg,#7e5f1a,#f3dc98 48%,#7e5f1a);box-shadow:0 0 0 1px rgba(0,0,0,.5);z-index:2;pointer-events:none}
+.fx-rv-spike-rod::before{content:"";position:absolute;left:-3px;top:-8px;border:5px solid transparent;border-bottom:9px solid #e6c670;border-top:0}
+.fx-rv-spike-slips{position:absolute;inset:0;pointer-events:none;z-index:4}
+.fx-rv-impaled{position:absolute;left:50%;bottom:calc(13px + var(--si,0) * 5px);width:68px;height:20px;margin-left:-34px;border-radius:4px;background:var(--note,#fbf6e4);border:1.5px solid #1c2530;border-left:5px solid #1a6a3d;box-shadow:0 2px 3px rgba(0,0,0,.35);transform:rotate(var(--srot,-3deg));animation:fx-spike-impale .34s cubic-bezier(.24,1.48,.42,1) both}
+.fx-rv-impaled::after{content:"";position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px 0 0 -4px;border-radius:50%;background:#1c2530;box-shadow:0 0 0 1.5px #c9a64e}
+.fx-rv-pile.fx-rv-spike.has::after{right:-6px;top:-4px;z-index:9}
+.fx-rv-pile.fx-rv-spike.jolt .fx-rv-spike-base,.fx-rv-pile.fx-rv-spike.jolt .fx-rv-spike-rod{animation:fx-spike-jolt .22s cubic-bezier(.23,1,.32,1)}
+@keyframes fx-spike-impale{0%{opacity:0;transform:translateY(-48px) scale(1.18) rotate(calc(var(--srot,-3deg) * 2.4))}65%{opacity:1;transform:translateY(3px) scale(.96) rotate(var(--srot,-3deg))}100%{opacity:1;transform:translateY(0) scale(1) rotate(var(--srot,-3deg))}}
+@keyframes fx-spike-jolt{0%{transform:translateY(0)}40%{transform:translateY(3px)}100%{transform:translateY(0)}}
+/* 11b. Games, Line move: the open-to-now line draws in ink once; a move through 3 or 7 gets a ring where it crossed */
+.gp-sk{overflow:visible}
+.gp-sk .fx-sk-end{fill:var(--ink)}
+.gp-sk .fx-sk-key-ring{fill:none;stroke:var(--led,#ffb833);stroke-width:1.75;opacity:0}
+.gp-sk .fx-sk-key-dot{fill:var(--led,#ffb833);stroke:var(--ink);stroke-width:1}
+.gp-sk .fx-sk-end,.gp-sk .fx-sk-key-ring,.gp-sk .fx-sk-key-dot{transform-box:fill-box;transform-origin:center}
+.gp-sk.fx-sk-ready polyline{stroke-dasharray:var(--sk-len,120);stroke-dashoffset:var(--sk-len,120);transition:stroke-dashoffset .62s cubic-bezier(.23,1,.32,1)}
+.gp-sk.fx-sk-ready.fx-sk-in polyline{stroke-dashoffset:0}
+.gp-sk.fx-sk-ready .fx-sk-end,.gp-sk.fx-sk-ready .fx-sk-key-dot{transform:scale(.4);opacity:0;transition:transform .28s cubic-bezier(.34,1.56,.64,1) .46s,opacity .2s ease-out .46s}
+.gp-sk.fx-sk-ready.fx-sk-in .fx-sk-end,.gp-sk.fx-sk-ready.fx-sk-in .fx-sk-key-dot{transform:scale(1);opacity:1}
+.gp-sk.fx-sk-ready.fx-sk-in .fx-sk-key-ring{animation:fx-key-ring-pop 1.5s cubic-bezier(.23,1,.32,1) .48s 2 both}
+.gp-sk-key{display:inline-block;margin-left:6px;padding:1px 6px;border-radius:5px;border:1.5px solid var(--ink);background:var(--tote);color:var(--led,#ffb833);font:700 9.5px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;vertical-align:middle;white-space:nowrap}
+@keyframes fx-key-ring-pop{0%{transform:scale(.5);opacity:.95}75%,100%{transform:scale(2.15);opacity:0}}
+/* 11c. NFL weather: faint rain hairlines behind a wet card, a wind arrow that sways faster in stronger wind. Both stop off screen. */
+.wxg.fx-wx{isolation:isolate}
+.wxg.wet.fx-wx{overflow:hidden}
+.fx-wx-rain{position:absolute;inset:-40% -20%;pointer-events:none;z-index:-1;opacity:.16;color:var(--wk,var(--bad));background-image:repeating-linear-gradient(108deg,transparent 0 18px,currentColor 18px 19px,transparent 19px 44px);-webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 22%,#000 78%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0%,#000 22%,#000 78%,transparent 100%);animation:fx-rain-drift 2.4s linear infinite paused}
+.wxg.wx-vis .fx-wx-rain{animation-play-state:running}
+@keyframes fx-rain-drift{0%{transform:translate3d(0,-18px,0)}100%{transform:translate3d(-14px,26px,0)}}
+.fx-wx-vane{display:inline-block;margin-left:6px;vertical-align:-3px}
+.fx-wx-vane svg{width:14px;height:14px;display:block;transform-origin:center;animation:fx-vane-gust var(--w-dur,2.6s) ease-in-out infinite paused}
+.wxg.wx-vis .fx-wx-vane svg{animation-play-state:running}
+@keyframes fx-vane-gust{0%{transform:rotate(-16deg)}38%{transform:rotate(22deg)}68%{transform:rotate(-7deg)}100%{transform:rotate(-16deg)}}
+/* 11d. Console keys: a key goes down on the press, and the lit key warms up like a filament after a tap */
+html.fx-marks .seg button.fx-key-hit{transform:translateY(1.5px) scale(.97)}
+html.fx-marks .subnav button.fx-key-hit{transform:translateY(2px) scale(.985)}
+.seg-ink.fx-filament{animation:fx-filament-warm .26s cubic-bezier(.23,1,.32,1)}
+.subnav button.fx-filament{animation:fx-filament-warm .3s cubic-bezier(.23,1,.32,1)}
+@keyframes fx-filament-warm{0%{filter:brightness(.72)}45%{filter:brightness(1.22)}100%{filter:brightness(1)}}
+@media (prefers-reduced-motion:reduce){.fx-rv-impaled,.fx-rv-pile.fx-rv-spike.jolt *,.fx-wx-vane svg,.seg-ink.fx-filament,.subnav button.fx-filament{animation:none!important}.fx-wx-rain{display:none!important}}
