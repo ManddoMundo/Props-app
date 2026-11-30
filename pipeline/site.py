@@ -8,7 +8,12 @@ are added; and a service worker keeps the app usable offline: network first, the
 so it never shows yesterday's lines while today's can be fetched.
 v4.2.4: the saved app's status area is "black-translucent" (it was "default"). After iOS 27.2.1 the iPhone Duo kept its side
 strip for itself under "default", so the side rail had nowhere to draw; the same page inside another app still got the strip.
-With this setting the page runs under the status areas and keeps clear of them with the safe-area insets it already uses."""
+With this setting the page runs under the status areas and keeps clear of them with the safe-area insets it already uses.
+v4.4.1: 4.2.4 was not enough. On the folded iPhone Duo, iOS 27.2 lays a saved app out narrower than the cover screen (the
+status column is left out) and reports no side inset, so the rail has zero width. COLFIX below runs only in the saved app:
+when the page is a column narrower than the screen and no inset is reported, it asks for a viewport as wide as the screen
+and hands the column's width to the page as --cover-col, which the page treats like the inset it used to get. It undoes
+itself if the phone refuses, on unfold or rotation, and can be turned off in Model, Screen check (localStorage fl-covercol)."""
 import json, os, re, shutil
 O="/home/claude/props/out/"; S="/home/claude/props/src/"; D="/home/claude/props/site/docs/"
 URL="https://manddomundo.github.io/Props-app/"
@@ -21,6 +26,24 @@ lead=m.group(0).strip() if m else ""
 body=page[m.end():] if m else page
 if "<title>" not in lead: lead="<title>Fair Line</title>\n"+lead
 VER=open(S+"VERSION").read().strip()
+# v4.4.1 the cover column fix for the saved app (see the note at the top). Kept out of the f-string below so its braces stay plain.
+COLFIX=r"""<script>/* Fair Line v4.4.1: saved app on the folded iPhone Duo. iOS 27.2 leaves the status column out of the page and reports no inset. */
+(function(){var W=window,d=document,R=d.documentElement,F=W.FL_COL={state:'browser',col:0};try{
+if(navigator.standalone!==true)return;
+var off=false;try{off=localStorage.getItem('fl-covercol')==='off'}catch(e){}
+if(off){F.state='off';return}
+F.state='idle';var vp=d.querySelector('meta[name=viewport]'),BASE=vp.content,on=null,dead=false;
+function inset(){var p=d.createElement('div');p.style.cssText='position:fixed;visibility:hidden;pointer-events:none;padding-right:env(safe-area-inset-right,0px)';R.appendChild(p);var v=parseFloat(getComputedStyle(p).paddingRight)||0;R.removeChild(p);return v}
+function clear(){if(!on)return;vp.content=BASE;R.style.removeProperty('--cover-col');R.classList.remove('covercol');on=null;F.state='idle';F.col=0}
+function check(){if(dead)return;var sw=screen.width,sh=screen.height,iw=W.innerWidth,ih=W.innerHeight;
+if(on){if(on.sw===sw&&on.sh===sh&&ih>=iw)return;clear();setTimeout(check,150);return}
+var gap=Math.round(sw-iw);
+if(sh>sw&&sw<=600&&ih>iw&&gap>=40&&gap<=160&&inset()<1){on={sw:sw,sh:sh};vp.content='width='+sw+', height='+sh+', initial-scale=1, viewport-fit=cover';
+R.style.setProperty('--cover-col',gap+'px');R.classList.add('covercol');F.state='on';F.col=gap;setTimeout(verify,600)}}
+function verify(){if(on&&Math.abs(W.innerWidth-on.sw)>2){clear();dead=true;F.state='refused'}}
+check();d.addEventListener('DOMContentLoaded',check);['load','pageshow','resize','orientationchange'].forEach(function(n){W.addEventListener(n,function(){setTimeout(check,60)})});
+W.addEventListener('scroll',function(){if(on&&W.scrollX&&!(W.visualViewport&&W.visualViewport.scale>1.01))W.scrollTo(0,W.scrollY)},{passive:true});
+}catch(e){}})();</script>"""
 head=f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 {lead}
 <meta name="description" content="{DESC}">
@@ -33,6 +56,7 @@ head=f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#f5f7ea" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#22302a" media="(prefers-color-scheme: dark)">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" type="image/png" href="icon-192.png">
 <style>:root{{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}}body{{margin:0;font:14px system-ui,sans-serif}}img{{max-width:100%}}[hidden]{{display:none!important}}</style>
+{COLFIX}
 <script>if('serviceWorker' in navigator&&location.protocol==='https:'&&/github\\.io$/.test(location.hostname))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{{}}));</script>
 </head><body>
 """
