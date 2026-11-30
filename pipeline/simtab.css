@@ -59,7 +59,7 @@
 .sm-tick p.big.new{color:var(--led)}
 .sm-ctl{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
 .sm-ctl .btn.ghost{color:var(--chalk);border-color:var(--tote-rule)}
-.sm-ctl .btn.ghost:hover{background:rgba(255,255,255,.06)}
+@media (hover:hover) and (pointer:fine){.sm-ctl .btn.ghost:hover{background:rgba(255,255,255,.06)}}
 .sm-play{width:48px;height:48px;border-radius:50%;border:2px solid #000;background:var(--led);color:#111;display:grid;place-items:center;box-shadow:0 0 0 3px rgba(255,184,51,.18),0 6px 14px -6px rgba(255,184,51,.6);transition:transform .16s var(--sm-out)}
 .sm-play:active{transform:scale(.92)}
 .sm-play svg{width:22px;height:22px;grid-area:1/1;overflow:visible}
@@ -163,7 +163,7 @@
 .sm-pxl i{width:9px;height:9px;border-right:2px solid var(--mute);border-bottom:2px solid var(--mute);transform:translateY(-2px) rotate(45deg);transition:transform .24s var(--sm-out);flex:0 0 auto;margin-right:4px}
 .sm-pr.open .sm-pxl i{transform:translateY(2px) rotate(-135deg)}
 .sm-pl-list .sm-pr .sm-mr i{animation:smDot .5s var(--sm-out) backwards;animation-delay:calc(min(var(--i),8) * 40ms + 120ms)}
-@keyframes smDot{from{transform:translate(-50%,-50%) scale(0);opacity:0}}
+@keyframes smDot{from{transform:translate(-50%,-50%) scale(.92);opacity:0}}
 .sm-pd{display:grid;grid-template-rows:0fr;transition:grid-template-rows .24s var(--sm-out)}
 .sm-pd>*{min-height:0;overflow:hidden}
 .sm-pr.open .sm-pd{grid-template-rows:1fr}

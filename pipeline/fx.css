@@ -40,6 +40,8 @@ html:not(.fx-tote) .fx-glare{display:none}
 .fxd-n{text-align:center}.fxd-n b{font-size:15px;color:var(--chalk)}
 .fxd-cap{margin:8px 0 0;font-size:12.5px;line-height:1.4;color:var(--mute)}
 /* 4. Foil cards */
+/* v4.5.4: the lean numbers stay on the element they are written on; fx.js writes them on the card and its two sheen layers */
+@property --fx{syntax:'*';inherits:false} @property --fy{syntax:'*';inherits:false}
 .fx-foil .sp-c{transform-style:preserve-3d}
 .fx-foil .sp-c[aria-current="true"]{transform:translateY(-3px) rotateY(calc(var(--fx,var(--gx,0))*17deg)) rotateX(calc(var(--fy,var(--gy,0))*-13deg)) scale(1.03);
   box-shadow:0 0 0 3px rgba(255,255,255,.35),calc(var(--fx,var(--gx,0))*-3px) calc(var(--fy,var(--gy,0))*-3px + 3px) 0 0 color-mix(in srgb,var(--t1) 55%,#000),calc(var(--fx,var(--gx,0))*-6px) calc(var(--fy,var(--gy,0))*-6px + 6px) 0 0 color-mix(in srgb,var(--t1) 38%,#000),calc(var(--fx,var(--gx,0))*-22px) calc(var(--fy,var(--gy,0))*-18px + 30px) 34px -12px rgba(0,0,0,.75)}

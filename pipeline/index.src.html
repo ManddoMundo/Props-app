@@ -82,6 +82,8 @@ h1.pg{font:400 31px/1.1 var(--display);letter-spacing:.005em;margin:2px 0 10px;p
 .filters input{flex:1 1 150px;min-width:0}
 .filters input::placeholder,.fld input::placeholder{color:var(--mute);font-style:italic}
 .filters select{flex:0 1 auto;max-width:100%}
+/* v4.5.4: Safari on a phone zooms the page when a field under 16px is tapped */
+@media (pointer:coarse){.filters select,.fld select{font-size:16px}}
 
 /* ---------- the tote board ---------- */
 .tote{background:var(--tote);color:var(--led);border-radius:12px;border:2px solid #000;box-shadow:inset 0 0 0 1px var(--tote-rule),var(--lift-2);padding:14px 16px 0;position:relative;overflow:hidden}
@@ -218,7 +220,7 @@ svg .rn{fill:var(--ink)} svg .vv{fill:var(--ink);font-weight:700}
 .srow .file{background:var(--paper)}
 
 /* ---------- memo sheet ---------- */
-.memo{position:fixed;z-index:30;top:0;right:0;bottom:0;width:min(100%,500px);background:var(--panel);border-left:2px solid var(--ink);overflow-y:auto;box-shadow:-18px 0 36px -10px rgba(0,0,0,.4);
+.memo{position:fixed;z-index:30;top:0;right:0;bottom:0;width:min(100%,500px);background:var(--panel);border-left:2px solid var(--ink);overflow-y:auto;overscroll-behavior:contain;box-shadow:-18px 0 36px -10px rgba(0,0,0,.4);
   padding-top:env(safe-area-inset-top,0px);transform:translateX(104%);visibility:hidden;transition:transform .24s cubic-bezier(.32,.72,0,1),visibility 0s .24s}
 body.memo-open .memo{transform:none;visibility:visible;transition:transform .34s var(--ease),visibility 0s}
 .memo-h{position:sticky;top:0;background:var(--panel);z-index:2;padding:14px 16px 10px;border-bottom:3px double var(--ink)}
@@ -411,7 +413,7 @@ main{max-width:1500px;margin:0 auto;padding-block:0 90px;min-height:100vh;min-he
 .m-research.in .dr{stroke-dasharray:1;stroke-dashoffset:1;animation:draw .7s var(--ease) calc(var(--j,0)*130ms + 220ms) forwards}
 .m-research.in .pp{transform-box:fill-box;transform-origin:center;animation:pop .3s var(--thunk) calc(var(--j,0)*45ms + 80ms) backwards}
 @keyframes draw{to{stroke-dashoffset:0}}
-@keyframes pop{from{transform:scale(0)}}
+@keyframes pop{from{transform:scale(.92);opacity:0}}
 /* stress test: a test bench between two runs of hazard tape */
 .m-stress{background:var(--bench);color:var(--chalk);padding-block:30px 28px}
 .m-stress::before,.m-stress::after{content:"";position:absolute;left:0;right:0;height:11px;background:repeating-linear-gradient(-45deg,var(--hazard) 0 14px,var(--tote) 14px 28px)}
@@ -468,7 +470,7 @@ select.px-native{position:absolute!important;width:1px!important;height:1px!impo
 .px-layer.pop .px-back{background:transparent}
 .px-layer.on .px-back{opacity:1}
 .px-pan{position:absolute;display:flex;flex-direction:column;background:var(--panel);color:var(--ink);border:2px solid var(--ink);box-shadow:var(--lift-2);overflow:hidden}
-.px-layer.sheet .px-pan{left:0;right:0;bottom:0;max-height:min(76vh,640px);border-radius:18px 18px 0 0;border-bottom:0;padding-bottom:env(safe-area-inset-bottom,0px);transform:translateY(104%);transition:transform .2s cubic-bezier(.4,0,1,1)}
+.px-layer.sheet .px-pan{left:0;right:0;bottom:0;max-height:min(76vh,640px);max-height:min(76dvh,640px);border-radius:18px 18px 0 0;border-bottom:0;padding-bottom:env(safe-area-inset-bottom,0px);transform:translateY(104%);transition:transform .2s cubic-bezier(.4,0,1,1)}
 .px-layer.sheet.on .px-pan{transform:none;transition:transform .4s var(--ease)}
 .px-layer.sheet .px-pan::before{content:"";align-self:center;flex:0 0 auto;width:44px;height:5px;border-radius:3px;background:var(--rule);margin-top:8px}
 .px-layer.pop .px-pan{border-radius:8px;opacity:0;transform:translateY(-6px) scale(.96);transition:opacity .12s var(--ease),transform .12s var(--ease)}
@@ -1147,7 +1149,7 @@ body.morph .memo{transition:none!important}
 @keyframes sp-txt{from{opacity:0;transform:translateY(14px)}}
 .sp-no.swap{animation:sp-no .6s cubic-bezier(.2,.8,.2,1)}
 @keyframes sp-no{from{opacity:0;transform:translateY(40%) scale(.9)}}
-.sp-fan{position:relative;z-index:2;height:226px;perspective:900px}
+.sp-fan{position:relative;z-index:2;height:226px;perspective:900px;touch-action:pan-y}
 .sp-c{position:absolute;left:50%;top:50%;width:104px;height:144px;margin:-72px 0 0 -52px;border-radius:12px;border:2px solid rgba(255,255,255,.75);background:linear-gradient(170deg,color-mix(in srgb,var(--t1) 82%,#fff) 0,var(--t1) 55%,color-mix(in srgb,var(--t1) 70%,#000));box-shadow:0 18px 26px -14px rgba(0,0,0,.65);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:8px 6px;color:var(--tn);cursor:pointer;
   transform:translateX(calc(var(--d)*min(66px,9vw))) translateY(calc(var(--ad)*9px)) rotate(calc(var(--d)*7deg)) scale(calc(1 - var(--ad)*.13));z-index:calc(10 - var(--ad));opacity:calc(1 - var(--ad)*.16);transition:transform .62s cubic-bezier(.3,1.25,.4,1),opacity .4s,box-shadow .3s}
 .sp-c .jy{width:54px;height:56px} .sp-c .jy b{font-size:21px;margin-top:9px}
@@ -1888,7 +1890,7 @@ table.hx td b{display:block;font:700 14px/1.2 var(--text)} table.hx td small{dis
 .fx2.in .fx-at{animation:fx-at .5s cubic-bezier(.3,1.5,.5,1) .25s backwards}
 .fx2.in .fx-tug i{animation:fx-tug .9s cubic-bezier(.2,.8,.2,1) .2s backwards}
 @keyframes fx-l{from{transform:translateX(-40%);opacity:0}} @keyframes fx-r{from{transform:translateX(40%);opacity:0}}
-@keyframes fx-at{from{transform:scale(0) rotate(-90deg)}} @keyframes fx-tug{from{width:50%}}
+@keyframes fx-at{from{transform:scale(.92) rotate(-90deg);opacity:0}} @keyframes fx-tug{from{width:50%}}
 @media(max-width:620px){.fx-t{padding:12px 12px 10px}.fx-t.a{padding-right:26px}.fx-t.h{padding-left:26px}.fx-at{width:36px;height:36px;font-size:16px}.fx-ko{font-size:12px}.fx-mid{padding:0 2px}}
 /* role cards */
 .rcs{padding:0;overflow:hidden}
@@ -1996,7 +1998,7 @@ button.row.pl:hover .tg{animation:numpop .44s var(--thunk) .06s}
 .bkp-b b{display:inline-block;font:700 13px var(--mono);letter-spacing:.03em;white-space:nowrap}
 .bkp-b svg{width:16px;height:16px;fill:none;stroke:var(--ink);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s cubic-bezier(.23,1,.32,1)}
 .bkp.open .bkp-b svg{transform:rotate(180deg)}
-.bkp-pop{position:absolute;z-index:40;top:calc(100% + 6px);left:0;width:min(300px,calc(100vw - 32px));max-height:min(62vh,460px);overflow:auto;overscroll-behavior:contain;background:var(--panel);border:2px solid var(--ink);border-radius:14px;box-shadow:0 18px 40px -18px rgba(0,0,0,.55);padding:6px;transform-origin:20% 0}
+.bkp-pop{position:absolute;z-index:40;top:calc(100% + 6px);left:0;width:min(300px,calc(100vw - 32px));max-height:min(62vh,460px);max-height:min(62dvh,460px);overflow:auto;overscroll-behavior:contain;background:var(--panel);border:2px solid var(--ink);border-radius:14px;box-shadow:0 18px 40px -18px rgba(0,0,0,.55);padding:6px;transform-origin:20% 0}
 .bkp-h{font:600 9.5px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mute);padding:9px 10px 4px}
 .bkp-o{display:grid;grid-template-columns:1fr 18px;align-items:center;gap:10px;width:100%;min-height:42px;border:0;border-radius:9px;background:none;padding:6px 10px;text-align:left;cursor:pointer;animation:bkrise .26s cubic-bezier(.23,1,.32,1) calc(var(--i) * 22ms) backwards;transition:background-color .15s}
 .bkp-o span{display:flex;flex-direction:column;min-width:0}
@@ -4223,7 +4225,11 @@ function arcade(lg) {
 }
 /* the letterhead tucks away on a phone while you read down, and returns on the first scroll up */
 let lastY = 0, srF = 0;
-addEventListener('scroll', () => { if (!srF) srF = requestAnimationFrame(() => { srF = 0; document.documentElement.style.setProperty('--sy', Math.round(scrollY)); const h = document.documentElement.scrollHeight - innerHeight; document.documentElement.style.setProperty('--sp', h > 0 ? Math.min(1, scrollY / h).toFixed(4) : 0); }); }, { passive: true });
+// v4.5.4: --sy (the drifting shapes) and --sp (the side rail's ball) used to be written on <html> every scroll frame, which made the
+// browser restyle every element on the page each frame. They are now written only on the handful of elements that read them.
+const scrollVars = () => { srF = 0; const y = Math.round(scrollY); document.querySelectorAll('.drift').forEach(d => d.style.setProperty('--sy', y));
+  const b = document.querySelector('.sr-ball'); if (b) { const h = document.documentElement.scrollHeight - innerHeight; b.style.setProperty('--sp', h > 0 ? Math.min(1, scrollY / h).toFixed(4) : 0); } };
+addEventListener('scroll', () => { if (!srF) srF = requestAnimationFrame(scrollVars); }, { passive: true });
 addEventListener('scroll', () => { const top = $('.top'), y = scrollY, dy = y - lastY; if (Math.abs(dy) < 8) return; lastY = y;
   let small = false; try { small = matchMedia('(max-width: 820px)').matches; } catch (e) {}
   if (S.memo) return;                  // the page under an open memo keeps its header as it was
@@ -4232,20 +4238,24 @@ addEventListener('scroll', () => { const top = $('.top'), y = scrollY, dy = y - 
 document.addEventListener('focusin', e => { if (e.target.closest && e.target.closest('.top')) $('.top').classList.remove('tuck'); });
 /* a picker sheet can be dragged down by its head to dismiss it */
 let sd = null;
-document.addEventListener('pointerdown', e => { if (!e.target.closest) return;
+document.addEventListener('pointerdown', e => { if (!e.target.closest || sd) return;      // v4.5.4: a second finger does not restart a drag in progress
   if (PX && PX.el.classList.contains('sheet') && e.target.closest('.px-h') && !e.target.closest('.px-x')) sd = { y: e.clientY, t: performance.now(), d: 0, pan: PX.el.querySelector('.px-pan') };
   else if (!PX && S.memo && innerWidth <= 700 && e.target.closest('.memo-h') && !e.target.closest('button')) sd = { y: e.clientY, t: performance.now(), d: 0, pan: $('#memo'), memo: true };
-  else return; sd.pan.style.transition = 'none'; sd.ly = e.clientY; sd.lt = sd.t; sd.v = 0; });
+  else return; sd.pan.style.transition = 'none'; sd.ly = e.clientY; sd.lt = sd.t; sd.v = 0; sd.id = e.pointerId;
+  try { e.target.setPointerCapture(e.pointerId); } catch (x) {}      // v4.5.4: the drag keeps following the finger if it slides off the handle
+  if (sd.memo) { sd.back = $('.memo-back'); sd.h = sd.pan.getBoundingClientRect().height || innerHeight; if (sd.back) sd.back.style.transition = 'none'; } });
 /* v3.18: the sheet follows the finger 1:1 going down and resists going up (rubber band); letting go reads the speed of the last
    few moments, not the whole drag, so a short flick closes it; a sheet that stays springs back with a little life */
-document.addEventListener('pointermove', e => { if (!sd) return; const raw = e.clientY - sd.y, now = performance.now();
+document.addEventListener('pointermove', e => { if (!sd || e.pointerId !== sd.id) return; const raw = e.clientY - sd.y, now = performance.now();
   sd.d = raw >= 0 ? raw : -Math.pow(-raw, .62); sd.pan.style.transform = `translateY(${sd.d}px)`;
+  if (sd.back) sd.back.style.opacity = Math.max(0, Math.min(1, 1 - sd.d / sd.h)).toFixed(3);      // v4.5.4: the dimmed page behind lightens as the sheet comes down
   const dt = now - sd.lt; if (dt > 0) { sd.v = .7 * ((e.clientY - sd.ly) / dt) + .3 * sd.v; sd.ly = e.clientY; sd.lt = now; } });
 const SPRING = (() => { const z = .78, w = 2 * Math.PI / .42, wd = w * Math.sqrt(1 - z * z), T = 0.62, pts = [];      // a spring with a small overshoot, as CSS linear()
   for (let i = 0; i <= 36; i++) { const t = i / 36 * T, x = 1 - Math.exp(-z * w * t) * (Math.cos(wd * t) + z * w / wd * Math.sin(wd * t)); pts.push(+x.toFixed(4)); }
   pts[pts.length - 1] = 1; let ok = false; try { ok = CSS.supports('transition-timing-function', 'linear(0, 1)'); } catch (e) {}
   return ok ? { easing: `linear(${pts.join(',')})`, ms: T * 1000 } : { easing: 'cubic-bezier(.23,1,.32,1)', ms: 320 }; })();
-const sdEnd = () => { if (!sd) return; const { pan, d, memo } = sd, v = performance.now() - sd.lt > 80 ? 0 : sd.v, far = d > 110 || (d > 24 && v > .45); sd = null;
+const sdEnd = e => { if (!sd || (e && e.pointerId != null && e.pointerId !== sd.id)) return; if (sd.back) { sd.back.style.transition = ''; sd.back.style.opacity = ''; }
+  const { pan, d, memo } = sd, v = performance.now() - sd.lt > 80 ? 0 : sd.v, far = d > 110 || (d > 24 && v > .45); sd = null;
   if (!far) { pan.style.transition = ''; pan.style.transform = '';
     if (d && !RM() && pan.animate) pan.animate([{ transform: `translateY(${d}px)` }, { transform: 'none' }], { duration: SPRING.ms, easing: SPRING.easing }); return; }
   const rest = Math.max(0, (pan.getBoundingClientRect().height || innerHeight) - d), ms = Math.round(Math.max(160, Math.min(320, v > 0 ? rest / v : 300)));      // carry the flick's speed out
@@ -4411,8 +4421,15 @@ function spotSet(i, from) {
 }
 function spotMount() { const sp = $('#spot'); if (sp && SPOT[SPI]) sp.style.setProperty('--sp-c', spotColor(SPOT[SPI])); }
 let spX = null;
-document.addEventListener('pointerdown', e => { if (e.target.closest && e.target.closest('#spFan')) spX = e.clientX; });
-document.addEventListener('pointerup', e => { if (spX == null) return; const dx = e.clientX - spX; spX = null; if (Math.abs(dx) > 36) { spotSet(SPI + (dx < 0 ? 1 : -1)); spSwiped = true; setTimeout(() => spSwiped = false, 50); } });
+// v4.5.4: the fan follows the finger sideways while it is held (it used to wait for the release), with a soft limit, then settles
+let spY = 0, spId = null, spOn = false;
+const spRest = () => { const fan = $('#spFan'); spOn = false; spId = null; if (!fan || !fan.style.transform) return; fan.style.transition = 'transform .32s cubic-bezier(.23,1,.32,1)'; fan.style.transform = ''; setTimeout(() => { fan.style.transition = ''; }, 340); };
+document.addEventListener('pointerdown', e => { if (e.target.closest && e.target.closest('#spFan')) { spX = e.clientX; spY = e.clientY; spId = e.pointerId; spOn = false; } });
+document.addEventListener('pointermove', e => { if (spX == null || e.pointerId !== spId || RM()) return; const dx = e.clientX - spX, dy = e.clientY - spY;
+  if (!spOn) { if (Math.abs(dx) < 8 || Math.abs(dx) < Math.abs(dy)) return; spOn = true; }
+  const fan = $('#spFan'); if (!fan) return; fan.style.transition = 'none'; fan.style.transform = `translateX(${(96 * Math.tanh(dx / 96)).toFixed(1)}px)`; }, { passive: true });
+document.addEventListener('pointercancel', e => { if (spX != null && e.pointerId === spId) { spX = null; spRest(); } });
+document.addEventListener('pointerup', e => { if (spX == null) return; const dx = e.clientX - spX; spX = null; spRest(); if (Math.abs(dx) > 36) { spotSet(SPI + (dx < 0 ? 1 : -1)); spSwiped = true; setTimeout(() => spSwiped = false, 50); } });
 let spSwiped = false;
 document.addEventListener('keydown', e => { if (document.activeElement && document.activeElement.id === 'spot' && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) { e.preventDefault(); spotSet(SPI + (e.key === 'ArrowRight' ? 1 : -1)); } });
 
@@ -4481,7 +4498,7 @@ function flap(el, delay) {          // split-flap: each digit rolls through a fe
 }
 function go(fn, dir) {              // a change of sheet. No View Transitions: on a big unfolded screen Safari's whole-page snapshot could stall and leave the screen blank
   S.fresh = true; S.enter = true;
-  if (RM()) { fn(); return; }
+  if (RM() || window.FL_KEYNAV) { fn(); return; }
   if (dir === 'iris') return irisGo(fn);
   if (FX.rooms(fn, dir)) return;      // v3.38: with the Rooms effect on, the camera turns from one room to the next
   fn(); sheetIn(dir);
@@ -4741,7 +4758,7 @@ function render() {
   $('#stamp').setAttribute('aria-label', `${S.lg} slate ${slate}, stats through ${thru}, updated ${tm}${ageH > 40 ? ', stale' : ''}`);
   { const sc = secOf(S.tab); SLAST[sc] = S.tab; document.querySelectorAll('#tabs button').forEach(b => b.setAttribute('aria-selected', b.dataset.sec === sc));
     const sn = $('#subnav'), P = SECS[sc]; sn.hidden = P.length < 2; sn.innerHTML = P.length < 2 ? '' : P.map(([t, n]) => `<button data-go="${t}" aria-pressed="${t === S.tab}">${n}</button>`).join('');
-    document.documentElement.style.setProperty('--top-h', topH() + 'px'); }      // v4.5.3: the page switch comes and goes with the section, so the height kept clear at the top is measured again
+    document.documentElement.style.setProperty('--top-h', topH() + 'px'); if (!srF) srF = requestAnimationFrame(scrollVars); }      // v4.5.4: freshly drawn shapes pick up the scroll position. v4.5.3: the page switch comes and goes with the section, so the height kept clear at the top is measured again
   placeInk(); requestAnimationFrame(edgeFade);
   buildProps();
   if (S.memo && !PMAP[S.memo]) S.memo = null;
@@ -4865,7 +4882,7 @@ if (document.fonts && document.fonts.ready) document.fonts.ready.then(placeInk);
     var n = '12345'.indexOf(e.key);
     if (n < 0) return;
     var tabs = document.querySelectorAll('#tabs [role="tab"]');
-    if (tabs[n]) { e.preventDefault(); tabs[n].click(); }
+    if (tabs[n]) { e.preventDefault(); window.FL_KEYNAV = true; try { tabs[n].click(); } finally { window.FL_KEYNAV = false; } }      // v4.5.4: no room turn or slide on a key press
   });
 })();
 </script>

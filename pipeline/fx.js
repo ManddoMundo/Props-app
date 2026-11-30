@@ -261,14 +261,18 @@ FX.reg(() => {
       c.insertAdjacentHTML('beforeend', `${foil ? '<i class="fx-foil-l" aria-hidden="true"></i>' : ''}<i class="fx-spec" aria-hidden="true"></i>`); if (foil) c.classList.add('fx-foiled'); FX.tiltUse(c); });
   });
   let held = null;
+  // v4.5.4: --fx and --fy no longer pass down to a card's children (see @property in fx.css), so a lean restyles three elements,
+  // not the whole card. They are written on the card and on its two sheen layers, which are the only things that read them.
+  const fset = (c, x, y) => { [c, c.querySelector('.fx-foil-l'), c.querySelector('.fx-spec')].forEach(n => { if (!n) return;
+    if (x == null) { n.style.removeProperty('--fx'); n.style.removeProperty('--fy'); } else { n.style.setProperty('--fx', x); n.style.setProperty('--fy', y); } }); };
   const lean = e => { if (!held) return; const r = held.r, x = FX.clamp((e.clientX - r.left) / r.width * 2 - 1, -1.4, 1.4), y = FX.clamp((e.clientY - r.top) / r.height * 2 - 1, -1.4, 1.4);
-    held.el.style.setProperty('--fx', x.toFixed(3)); held.el.style.setProperty('--fy', y.toFixed(3)); };
-  const drop = () => { if (!held) return; const el = held.el; held = null; el.classList.remove('fx-held'); el.style.removeProperty('--fx'); el.style.removeProperty('--fy'); };
+    fset(held.el, x.toFixed(3), y.toFixed(3)); };
+  const drop = () => { if (!held) return; const el = held.el; held = null; el.classList.remove('fx-held'); fset(el, null); };
   document.addEventListener('pointerdown', e => { if (!FX.on('foil')) return; const c = e.target.closest && e.target.closest('.sp-c[aria-current="true"]'); if (!c) return;
     held = { el: c, r: c.getBoundingClientRect() }; c.classList.add('fx-held'); lean(e); });
   document.addEventListener('pointermove', e => { if (held) lean(e); else if (e.pointerType === 'mouse' && FX.on('foil')) { const c = e.target.closest && e.target.closest('.sp-c[aria-current="true"]');
-    if (c) { const r = c.getBoundingClientRect(); c.style.setProperty('--fx', ((e.clientX - r.left) / r.width * 2 - 1).toFixed(3)); c.style.setProperty('--fy', ((e.clientY - r.top) / r.height * 2 - 1).toFixed(3)); c.dataset.fxh = 1; }
-    else { const h = document.querySelector('.sp-c[data-fxh]'); if (h) { delete h.dataset.fxh; h.style.removeProperty('--fx'); h.style.removeProperty('--fy'); } } } }, { passive: true });
+    if (c) { const r = c.getBoundingClientRect(); fset(c, ((e.clientX - r.left) / r.width * 2 - 1).toFixed(3), ((e.clientY - r.top) / r.height * 2 - 1).toFixed(3)); c.dataset.fxh = 1; }
+    else { const h = document.querySelector('.sp-c[data-fxh]'); if (h) { delete h.dataset.fxh; fset(h, null); } } } }, { passive: true });
   document.addEventListener('pointerup', drop); document.addEventListener('pointercancel', drop);
 })();
 
@@ -276,7 +280,9 @@ FX.reg(() => {
    spring (a hard flick sends it round once). Settled tickets stack on a spike above the ledger. Nothing is moved or changed. ---- */
 (() => {
   let g = null;
-  const curl = (el, v) => el.style.setProperty('--curl', v.toFixed(3));
+  // v4.5.4: the curl's size is written on the corner piece itself, not on the ticket, so a drag does not restyle the ticket's contents
+  const curlEl = el => { let c = el._fxc; if (!c || !c.isConnected) c = el._fxc = el.querySelector(':scope > .fx-curl'); return c; };
+  const curl = (el, v) => { const c = curlEl(el); if (c) c.style.setProperty('--curl', v.toFixed(3)); };
   const set = (el, x, y, r) => { el.style.transform = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0) rotate(${r.toFixed(2)}deg)`; };
   document.addEventListener('pointerdown', e => { if (!FX.on('paper') || e.button) return; const tk = e.target.closest && e.target.closest('.cards > .tk, .pk-tk'); if (!tk || e.target.closest('.tk-file')) return;
     if (tk._fxs) { tk._fxs.stop(); tk._fxs = null; }
@@ -294,7 +300,7 @@ FX.reg(() => {
     const spin = Math.abs(h.vx) > 1500 ? Math.sign(h.vx) * 360 * (h.gy <= 0 ? 1 : -1) : 0;      // a hard flick: once round
     if (spin) FX.buzz(8);
     el._fxs = FX.spring([h.x, h.y, h.r - spin], [0, 0, 0], (v, done) => { if (!el.isConnected) return; set(el, v[0], v[1], v[2]); curl(el, Math.min(1, Math.abs(v[0]) / (h.w * .3)));
-      if (done) { el.style.transform = ''; el.classList.remove('fx-up'); el.style.removeProperty('--curl'); el._fxs = null; } }, { k: 210, c: spin ? 17 : 13, v: [h.vx * .55, 0, h.vx / 60], eps: .08 }); };
+      if (done) { el.style.transform = ''; el.classList.remove('fx-up'); { const c = curlEl(el); if (c) c.style.removeProperty('--curl'); } el._fxs = null; } }, { k: 210, c: spin ? 17 : 13, v: [h.vx * .55, 0, h.vx / 60], eps: .08 }); };
   document.addEventListener('pointerup', end); document.addEventListener('pointercancel', end);
 
   // the spike
