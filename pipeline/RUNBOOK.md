@@ -108,6 +108,7 @@ See the scheduled task prompt. Rules that always hold:
 
 ## Page notes (v1.7)
 - Dropdowns: keep writing plain `<select>` markup with an `aria-label`. The page upgrades every select it finds into its own picker (`enhance()`, run by a MutationObserver) and the select still fires `change`. Option text is split at " · " into a bold part and a small part.
+- Sections since v4.4.0: the top row has five buttons (Desk, Props, Games, Research, Record). `SECS` in index.src.html maps each section to its pages and `TABS` lists every page in order. To add a page, add it to both, give `refreshMain()` its html function, and it appears on that section's page switch (`#subnav`) by itself. Any element with `data-go="<page>"` opens that page. The desktop rail is one CSS block at the end of the first style block ("v4.4 layout"), under `@media (min-width:1180px)`, and every rule in it is scoped to `header.top` so nothing else named `.top` is touched.
 - Each page starts with `mast(tab, title, sub)`. The art and entrance animation for a room live in the `.m-<tab>` CSS rules. A masthead animates only on arrival (`S.enter`), not on every repaint.
 - League change uses `go(fn, 'iris')`. `main` must stay opaque and at least a screen tall, or the old league shows through while the new sheet opens.
 
