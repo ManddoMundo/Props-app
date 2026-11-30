@@ -39,5 +39,7 @@ d=json.dumps(D,separators=(",",":")).replace("</","<\\/")
 h=h.replace("/*__SIM_CSS__*/",open(S+"simtab.css").read()).replace("/*__SIM_JS__*/",open(S+"simtab.js").read())
 # v3.38 the effects layer (ten switchable effects, display only) lives in fx.css and fx.js
 h=h.replace("/*__FX_CSS__*/",open(S+"fx.css").read()).replace("/*__FX_JS__*/",open(S+"fx.js").read())
+# v4.5.0 languages (display only): the English page is unchanged; i18n.js swaps on-screen text for Spanish when the reader asks
+h=h.replace("/*__I18N_JS__*/",open(S+"i18n.js").read())
 h=h.replace("/*__ENGINE__*/",ENG).replace("/*__DATA__*/",d)
 open(O+"index.html","w").write(h); print(len(h))
