@@ -1,5 +1,17 @@
 # Changelog
 
+## 2026-11-30 v4.6.2 Saved app, phone unfolded: the side rail came and went (reported by Armanddo with two screenshots; DISPLAY ONLY: no model, pick policy or tracking change)
+What he saw, a minute apart in the saved app with the Duo unfolded: once with a wood rail squeezed inside the page beside the status column, the header's run stamp cut off and every card narrower; once with no rail and the page at full width. He asked for it to be nailed down.
+What the screenshots show: both are 2853 px wide with a status column of 253 px, so the page is laid out about 101 short of the screen both times. In the first the page also kept about 101 clear on its right, which is the phone reporting that column as a side inset. In the second it reported none. So unfolded, iOS leaves the status column out of the page and only sometimes reports it as an inset. When it did, the page kept clear of a column it was never under.
+Fix: the saved app no longer goes by what the phone reports. It measures whether the page is laid out 40 to 160 short of the screen. If it is, the status column is outside the page, any side inset is ignored, and the page uses its full width.
+- Unfolded: no rail, full width, every time. This is the look Armanddo said he prefers unfolded.
+- Folded: as since 4.4.1, the page is then widened under the column and the rail is drawn there. That step used to wait for the phone to report no inset. It no longer does, so the same flicker cannot happen folded.
+- An ordinary phone held sideways with a real notch inset, and any browser tab, are untouched.
+Model, Screen check has a new line, "Status column outside the page", that says what was measured.
+Tested in Chromium made to report itself as a saved app, with the inset forced to each value: unfolded with the inset reported and without give the same page (no rail, 16 px gutter); folded with and without the inset both switch the fix on with a 78 rail; a plain phone sideways keeps its 47 rail; browser tabs are left alone. Full ten-page sweep at six sizes: no page errors.
+Not known for certain: the phone's real figures. They are worked out from the screenshots. If either state still shows after this build is on the phone, a screenshot of Model, Screen check taken unfolded will settle it.
+Files: site.py, index.src.html (one style rule, one Screen check line), VERSION, CHANGELOG.md.
+
 ## 2026-11-30 v4.6.1 Unfolded phones: bigger index tabs across the full row (asked for by Armanddo; DISPLAY ONLY: no model, pick policy or tracking change)
 What he asked: with the phone unfolded the five tabs sat phone-sized at the left and half the row was empty. Make them bigger, with some flair of their own, so the space is used.
 What you see between 760 and 1179 wide (unfolded Fold and Duo, small tablets):
