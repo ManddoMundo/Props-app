@@ -3504,7 +3504,7 @@ function wxHtml(G) {
     const note = r.has && !r.od ? `<span class="wx-o">The weather outside. ${r.roof === 'covered' ? 'The roof covers the field; the sides are open.' : 'It only matters if the roof is open.'}</span>` : '';
     const hrs = r.od && r.tone !== 'ok' && (w.hours || []).length ? `<div class="wx-h" aria-label="Hour by hour">${w.hours.map(h => `<span><small>${hr(h[0])}</small><b>${h[2] != null ? h[2] : '-'}<i>mph</i></b><em>${h[4] != null ? h[4] + '%' : ''}</em></span>`).join('')}</div>` : '';
     const tot = tn != null ? `<span class="wx-t"><small>Total</small><b>${to != null && td ? `<s>${to}</s><span aria-hidden="true">→</span>` : ''}${tn}</b>${to != null ? `<em class="${td < 0 ? 'dn' : td > 0 ? 'up' : ''}">${td ? `${td > 0 ? 'up' : 'down'} ${Math.abs(td)}` : 'no move'}</em>` : '<em>no opener</em>'}</span>` : '<span class="wx-t"><small>Total</small><b>-</b></span>';
-    return `<article class="wxg ${r.tone}${S.fresh && i < 14 ? ' in' : ''}" style="--i:${i}">
+    return `<article class="wxg ${r.tone}${S.fresh && i < 14 ? ' in' : ''}"${r.has && r.od && w.wind != null ? ` data-wind="${Math.round(w.wind)}"` : ''} style="--i:${i}">
       <span class="wx-tm">${esc(t12(g.time || '13:00'))}</span>
       <span class="wx-m">${badge(lg, g.away, 's')}<b>${esc(g.away)}</b><i>at</i>${badge(lg, g.home, 's')}<b>${esc(g.home)}</b></span>
       <span class="wx-p"><b class="wx-pt">${esc(t12(g.time || '13:00'))} · </b>${place || '<i>Stadium not on file</i>'}</span>
@@ -3599,7 +3599,8 @@ function gamesHtml() {
     if (mv && mv.open != null && mv.now != null) {
       const d = mv.d || 0, to = d > 0 ? g.home : g.away, ours = d && g.ats ? (to === g.ats) : null;
       const pts = (mv.path || []).map(x => x[1]).filter(v => v != null), sk = pts.length >= 3 ? (() => { const lo = Math.min(...pts), hi = Math.max(...pts), R = (hi - lo) || 1;
-        return `<svg class="gp-sk" viewBox="0 0 64 24" aria-hidden="true"><polyline points="${pts.map((v, k) => `${(k / (pts.length - 1) * 60 + 2).toFixed(1)},${(21 - (v - lo) / R * 18).toFixed(1)}`).join(' ')}"/></svg>`; })() : '';
+        const K = mv.key ? mv.key[0] : 0, ki = K ? pts.findIndex((v, k) => k > 0 && ((Math.abs(pts[k - 1]) <= K && K < Math.abs(v)) || (Math.abs(v) <= K && K < Math.abs(pts[k - 1])))) : -1;      // v4.6.0: where the favourite crossed 3 or 7
+        return `<svg class="gp-sk"${ki > 0 ? ` data-key="${K}" data-ki="${ki}"` : ''} viewBox="0 0 64 24" aria-hidden="true"><polyline points="${pts.map((v, k) => `${(k / (pts.length - 1) * 60 + 2).toFixed(1)},${(21 - (v - lo) / R * 18).toFixed(1)}`).join(' ')}"/></svg>`; })() : '';
       const tt = mv.topen != null && mv.tnow != null ? `Total ${mv.topen}${mv.td ? ` → ${mv.tnow} (${mv.td > 0 ? 'up' : 'down'} ${Math.abs(mv.td)})` : ', no move'}` : '';
       const kn = mv.key ? ` · favourite ${mv.key[1] === 'up' ? 'pushed through' : 'pulled back to'} ${mv.key[0]}` : '';
       rows += `<div class="gp-r"><small>Line move</small><span class="gp-pk"><b class="gp-mvb">${d ? `<span class="gp-o">${sp(mv.open)}</span><span class="gp-ar" aria-hidden="true">→</span>${sp(mv.now)}<span class="gp-tg ${ours == null ? '' : ours ? 't-strong' : 't-pick'}">${Math.abs(d)} toward ${esc(to)}${ours == null ? '' : ours ? ' · our side' : ' · away from our side'}</span>` : `${sp(mv.now)}<span class="gp-tg">no move since the open</span>`}</b>
