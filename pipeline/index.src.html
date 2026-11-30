@@ -504,6 +504,8 @@ main.iris{animation:iris .7s cubic-bezier(.35,0,.3,1) both}
 #stamp::-webkit-scrollbar{display:none}
 #stamp .sc{display:flex;flex-direction:column;justify-content:center;gap:1px;padding:4px 11px 5px;border-left:1.5px dashed var(--rule);flex:0 0 auto}
 #stamp .sc:first-child{border-left:0}
+/* v4.5.3: a slate that names two months (Nov 30 to Dec 2) is longer; on the narrowest phones the strip tightens so the time still fits */
+@media(max-width:380px){#stamp:has(.sc.two) .sc{padding:3px 6px 4px} #stamp:has(.sc.two) b{font-size:11px}}
 #stamp small{font:600 8.5px/1.2 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
 #stamp b{font:700 12.5px/1.25 var(--mono);color:var(--ink)}
 #stamp .sc.bad{background:var(--bad-soft)} #stamp .sc.bad small,#stamp .sc.bad b{color:var(--bad)}
@@ -2027,7 +2029,7 @@ button.row.pl:hover .tg{animation:numpop .44s var(--thunk) .06s}
 .bkd-tb th[scope=row] em{display:block;font:600 9.5px var(--mono);font-style:normal;letter-spacing:.1em;text-transform:uppercase;color:var(--good)}
 .bkd-tb td b{display:block;font-weight:700}
 .bkd-tb td small{display:block;font-size:10.5px}
-.bkd-tb td.top b{color:var(--good)}
+.bkd-tb td.bkd-top b{color:var(--good)}
 .bkd-tb tr.on th[scope=row]{box-shadow:inset 3px 0 0 var(--ink);padding-left:10px}
 .bkd-tb tr.on{background:color-mix(in srgb,var(--ink) 5%,transparent)}
 .bkd-tb tr.ex{opacity:.62}
@@ -2206,7 +2208,7 @@ body:has(#tabs [data-sec="record"][aria-selected="true"]) .subnav{--sn:var(--c-m
   header.top .hud #stamp .sc.bad{background:var(--bad-soft);border-color:var(--bad)!important}
   header.top .hud #stamp .sc b{white-space:normal;font-size:12px}
   /* the sheet */
-  .subnav{position:sticky;top:0;z-index:15;margin:0;border-width:0 0 2px;border-radius:0;padding:8px 28px;justify-content:flex-start}
+  .subnav{position:sticky;top:0;z-index:15;margin:0;border-width:0 0 2px;border-radius:0;padding:8px 28px!important;justify-content:flex-start}
   .subnav button{flex:0 0 auto;min-width:168px;min-height:42px}
   main{max-width:1600px;margin:0 auto;padding-left:28px!important;padding-right:28px!important}
   .siderail{display:none}
@@ -2667,7 +2669,9 @@ const ARTX = {
   research: lg => lg === 'NBA' ? NBA_PLAY : ART.research };
 /* v3.14.1: the sticky header's real height (taller on a phone), for scrolls and for scroll-padding; and a fade plus arrow
    on the tab strip while more tabs sit off-screen */
-const topH = () => { const t = document.querySelector('.top'); return t ? t.offsetHeight : 0; };
+const topH = () => { const t = document.querySelector('header.top'); if (!t) return 0;      // v4.5.3: on desktop the header is the side rail, as tall as the screen; what covers the top of the page there is the page switch
+  if (getComputedStyle(t).position === 'fixed') { const sn = document.querySelector('#subnav'); return sn && !sn.hidden ? sn.offsetHeight : 0; }
+  return t.offsetHeight; };
 function tabHints() {
   const t = $('#tabs'); if (!t) return;
   const more = t.scrollWidth - t.clientWidth > 4, l = more && t.scrollLeft > 4, r = more && t.scrollLeft + t.clientWidth < t.scrollWidth - 4;
@@ -3217,7 +3221,7 @@ function screenCheckHtml() {
     ['Phone software', os ? os.replace(/_/g, '.') : 'not reported'], ['Pixel ratio', String(window.devicePixelRatio || 1)]];
   return `<details class="prose scr"><summary>Screen check</summary><p class="mut">What this phone tells the page about its screen. Send a screenshot of this if the side rail is missing.</p>
     <table class="scr-t">${rows.map(r => `<tr><td>${r[0]}</td><td>${esc(r[1])}</td></tr>`).join('')}</table>
-    ${fcBtn ? `<p class="mut">The side strip fix widens the saved app on the folded iPhone Duo so the rail can draw. If the app looks wrong with it on, turn it off here.</p><button type="button" class="btn" data-colfix>${fc.state === 'off' ? 'Turn the side strip fix on' : 'Turn the side strip fix off'}</button>` : ''}</details>`;
+    ${fcBtn ? `<p class="mut">The side strip fix widens the saved app on the folded iPhone Duo so the rail can draw. ${fc.state === 'refused' ? 'This phone refused it, so it is not running now. Turning it off stops the app from trying again.' : 'If the app looks wrong with it on, turn it off here.'}</p><button type="button" class="btn" data-colfix>${fc.state === 'off' ? 'Turn the side strip fix on' : fc.state === 'refused' ? 'Stop trying the side strip fix' : 'Turn the side strip fix off'}</button>` : ''}</details>`;
 }
 /* v4.4.1 the switch for the side strip fix (site.py reads fl-covercol when the saved app starts) */
 document.addEventListener('click', e => {
@@ -3513,7 +3517,7 @@ function wxHtml(G) {
   const sims = !worst || worst.tone === 'ok' ? '' : `<section class="card tr wx-sim" aria-label="Sims for the worst weather game">
       <div class="tr-h"><div><span class="tr-k">${SD_ ? (SD_.runs || 10000).toLocaleString() : '10,000'} sims · the roughest forecast of the week</span><b>${mt(worst)} · ${esc(worst.cond || '')}</b></div></div>
       ${sg && sg.p && sg.p.over != null ? `<div class="wx-sk">${k('Under ' + (sg.tline != null ? sg.tline : sg.total), pct(1 - sg.p.over), 'share of sims under the total')}${k('Median total', sg.tq ? sg.tq[1] : '-', sg.tq ? `half of sims land ${sg.tq[0]} to ${sg.tq[2]}` : '')}${k('Projected score', sg.score ? `${Math.round(sg.score[0])}-${Math.round(sg.score[1])}` : '-', `${esc(sg.away)} ${esc(sg.home)}`)}</div>
-      <p class="tr-s">The sim is centred on the books' spread and total and does not know the weather, so the under sits near a coin flip by design. Any weather effect is already in the total the books post: ${worst.g.mv && worst.g.mv.topen != null && worst.g.mv.td ? `this one opened ${worst.g.mv.topen} and is ${worst.g.mv.tnow} now.` : 'this total has not moved from its opener.'} Sims as of ${esc(SD_.asof || '')}.</p>`
+      <p class="tr-s">The sim is centred on the books' spread and total and does not know the weather, so the under sits near a coin flip by design. Any weather effect is already in the total the books post: ${worst.g.mv && worst.g.mv.topen != null && worst.g.mv.td ? `this one opened ${worst.g.mv.topen} and is ${worst.g.mv.tnow} now.` : worst.g.mv && worst.g.mv.topen != null ? 'this total has not moved from its opener.' : 'there is no opening total on file for this one.'} Sims as of ${esc(SD_.asof || '')}.</p>`
         : `<p class="tr-s">${WXS.st === 'load' ? 'Loading the sims.' : 'This game is not in the sim file yet. It is added with the next daily run.'}</p>`}</section>`;
   // what this weather has meant: the tested record from the games on file (games.py, moves_nfl)
   const M = G.mvbt || {}, X = v => Math.max(0, Math.min(100, (v - .4) / .25 * 100));
@@ -3635,7 +3639,7 @@ function gamesHtml() {
   const tick = (n, lbl, sub, cls) => `<div class="tv-t${cls ? ' ' + cls : ''}"><small>${lbl}</small><b>${n}</b><em>${sub}</em></div>`;
   const hd = lg === 'NFL' ? `Week ${G.week} · ${G.games.length} games` : `${(G.days || []).map(dlab).join(', ')} · ${G.games.length} games`;
   const fsum = fin ? (() => { const su = games.filter(g => g.su != null), w = su.filter(g => g.su).length; return `<span><small>Winners</small><b>${w}-${su.length - w}</b></span>`; })() : '';
-  if (lg === 'NFL' && H.view === 'wx')      // v4.3.0: the weather report takes the place of the game cards; the record panel and the Day switch stay
+  if (lg === 'NFL' && H.view === 'wx' && S.tab !== 'grec')      // v4.5.3: Game record is its own page and never shows the weather report. v4.3.0: the weather report takes the place of the game cards; the record panel and the Day switch stay
     return `${mast('games', 'Weather report', `Week ${G.week} · ${G.games.length} games · kickoff forecast`)}
     <section class="wr fr2 gpw" aria-label="Game picks record">
       ${vcrHtml('games|' + lg, lg + ' game picks record', tick(th.su_mkt != null ? pct(th.su_mkt) : pct(th.su || 0), 'Winners, this season', th.su_mkt != null ? `the line's favourite · our ratings ${pct(th.su || 0)}` : `${th.n || 0} games, our ratings`) + tick(pc(tats.All) || 'New', 'Spread, this season', tats.All && tats.All[0] + tats.All[1] ? `${rec(tats.All)} our ratings vs the line` : 'starts with the daily game lines') + (lg === 'NFL' ? tick(pc(ats.Strong) || 'New', 'Edge spots since 2015', ats.Strong ? `${rec(ats.Strong)} · needs 52.4%` : '', 'show') : tick(pc(ats.All) || 'New', 'Spread, tested', ats.All ? `${rec(ats.All)} since 2025-26 · needs 52.4%` : '', '')) + tick(pw + pl ? `${pw}-${pl}` : String(PL), pw + pl ? 'Logged picks, to win' : 'Logged picks', cw + cl ? `spread ${cw}-${cl}` : 'graded as games finish'), esc(lg))}
@@ -3890,7 +3894,7 @@ function booksDrawerHtml(pr) {
   if (!rows.length) return '';
   rows.sort((x, y) => (x.ex - y.ex) || (y.top - x.top));
   const bet = rows.filter(r => !r.ex), best = bet.length ? bet[0] : null, bo = Math.max(...bet.map(r => r.o == null ? -1e9 : E.dec(r.o) + (r.line != null ? -r.line * 1e-3 : 0))), bu = Math.max(...bet.map(r => r.u == null ? -1e9 : E.dec(r.u) + (r.line != null ? r.line * 1e-3 : 0)));
-  const cell = (v, e, isTop) => v == null ? '<td>·</td>' : `<td class="${isTop ? 'top' : ''}"><b class="num">${odds(v)}</b>${e != null ? `<small class="${e >= 0 ? 'pos' : 'neg'}">${e >= 0 ? '+' : ''}${(e * 100).toFixed(1)}</small>` : ''}</td>`;
+  const cell = (v, e, isTop) => v == null ? '<td>·</td>' : `<td class="${isTop ? 'bkd-top' : ''}"><b class="num">${odds(v)}</b>${e != null ? `<small class="${e >= 0 ? 'pos' : 'neg'}">${e >= 0 ? '+' : ''}${(e * 100).toFixed(1)}</small>` : ''}</td>`;
   const on = !!S.bkOpen;
   return `<div class="sec bkd${on ? ' open' : ''}"><button class="bkd-t" data-act="bkDrawer" aria-expanded="${on}" aria-controls="bkdW"><span><b>Every book's price</b><small>${bet.length} sportsbook${bet.length === 1 ? '' : 's'}${rows.length > bet.length ? ` and ${rows.length - bet.length} exchange${rows.length - bet.length === 1 ? '' : 's'}` : ''}${best ? ` · best value at ${esc(bkn(best.k, 1))}` : ''}</small></span><i aria-hidden="true"></i></button>
     <div class="bkd-w" id="bkdW"><div><table class="bkd-tb"><thead><tr><th>Book</th>${pr.binary ? '' : '<th>Line</th>'}<th>${pr.binary ? 'Yes' : 'Over'}</th><th>${pr.binary ? 'No' : 'Under'}</th></tr></thead><tbody>
@@ -4689,20 +4693,21 @@ function todayHtml() {
   const w = N.filter(b => b.status === 'won').length, l = N.filter(b => b.status === 'lost').length, u = N.reduce((a, b) => a + uOf(b), 0);
   const open = B.filter(b => b.status === 'open' && b.lg === lg);
   const dl = d => { const t = new Date(d + 'T12:00:00'); return isNaN(t) ? d : t.toLocaleDateString([], { weekday: 'long', month: 'short', day: 'numeric' }); };
-  const GL = DATA.gline || {}, G = ((GL.lg || {})[lg] || {}).games || [], sides = G.flatMap(g => g.sides.map(s => ({ g, s }))).sort((a, b) => b.s.ev - a.s.ev);
+  const GL = DATA.gline || {}, G = ((GL.lg || {})[lg] || {}).games || [], sides = G.flatMap(g => (g.sides || []).map(s => ({ g, s }))).sort((a, b) => b.s.ev - a.s.ev);
   const lbl = s => s.mkt === 'h2h' ? `${esc(s.side)} to win` : s.mkt === 'spreads' ? `${esc(s.side)} ${s.line > 0 ? '+' : ''}${s.line}` : `${esc(s.side)} ${s.line}`;
-  const logged = sides.filter(x => x.s.ok).slice(0, 3), lk = sides.filter(x => x.s.lk).sort((a, b) => b.s.p - a.s.p)[0];
+  // v4.5.3: same rules as the Games page (ranked board and Most likely): logged means in the shadow book, most likely is the best value among the likely sides, and its chance is the chance to win
+  const pw = s => s.p_win != null ? s.p_win : s.p, logged = sides.filter(x => x.s.logged != null ? !!x.s.logged : !!x.s.ok).slice(0, 3), lk = sides.filter(x => x.s.lk).sort((a, b) => b.s.ev - a.s.ev || pw(b.s) - pw(a.s))[0];
   const row = (t, sub, r, cls, attr) => `<li${attr || ''}><div><b>${t}</b><span>${sub}</span></div><em class="${cls || ''}">${r}</em></li>`;
   const paused = lg === 'NFL' && !open.length;
   const card = (kick, title, body, go, golbl) => `<section class="card pv-c"><div class="pv-k">${kick}</div><h2>${title}</h2>${body}${go ? `<button class="pv-link" data-go="${go}"><b>${golbl}</b><span>Open</span></button>` : ''}</section>`;
   return `<header class="pv-top"><div><div class="pv-k">${esc(lg)}</div><h1>Today</h1></div><span>${dl(new Date().toLocaleDateString('en-CA'))}</span></header>
     <div class="pv-grid">
     ${card('Prop tickets', open.length ? `${open.length} open in the ${lg}` : `No ${lg} prop tickets open`,
-      open.length ? `<ul class="pv-l">${open.slice(0, 5).map(b => row(`${esc(b.name)} ${esc(b.side)} ${b.line}`, `${esc(b.gl || '')} · ${am(b.odds)} · ${b.units}u`, p1(b.p), '', ` data-desk="${esc(b.lg + '|' + b.pid + '|' + b.mkt)}"`)).join('')}</ul>`
+      open.length ? `<ul class="pv-l">${open.slice(0, 5).map(b => row(`${esc(b.name)} ${esc(b.side)} ${b.line}`, `${esc(b.gl || '')} · ${am(b.odds)} · ${b.units}u`, p1(b.p), '', ` data-desk="${esc(b.lg + '|' + b.game + '|' + b.pid + '|' + b.mkt)}"`)).join('')}</ul>`
         : `<p class="pv-p">${paused ? 'NFL props are on hold while the model is rechecked.' : 'The pick rules found nothing to log yet. Lines come with the late morning run.'}</p>`, 'board', 'See every prop on the Board')}
     ${card('Game prices at Hard Rock', logged.length ? `${logged.length} side${logged.length > 1 ? 's' : ''} beat the market` : 'No game price beat the market',
       (logged.length ? `<ul class="pv-l">${logged.map(x => row(`${lbl(x.s)} <i>(${am(x.s.px)})</i>`, `${esc(x.g.away)} at ${esc(x.g.home)} · fair ${p1(x.s.p)} / needs ${p1(x.s.be)}`, sg(x.s.ev), 'g')).join('')}</ul>` : `<p class="pv-p">${sides.length ? `${sides.length} Hard Rock sides checked on this pull.` : 'Game prices come with the late morning run.'}</p>`)
-      + (lk ? `<div class="pv-k pv-k2">Most likely</div><ul class="pv-l">${row(`${lbl(lk.s)} <i>(${am(lk.s.px)})</i>`, `${esc(lk.g.away)} at ${esc(lk.g.home)} · needs ${p1(lk.s.be)}`, p1(lk.s.p), '')}</ul>` : '') + '<p class="pv-p pv-sh">Shadow, not staked.</p>', 'games', 'See the ranked board')}
+      + (lk ? `<div class="pv-k pv-k2">Most likely</div><ul class="pv-l">${row(`${lbl(lk.s)} <i>(${am(lk.s.px)})</i>`, `${esc(lk.g.away)} at ${esc(lk.g.home)} · needs ${p1(lk.s.be)}`, p1(pw(lk.s)), '')}</ul>` : '') + '<p class="pv-p pv-sh">Shadow, not staked.</p>', 'games', 'See the ranked board')}
     ${card('Last graded', last ? dl(last) : 'Nothing graded yet', last ? `<div class="pv-led"><span><small>Record</small><b>${w}-${l}</b></span><span><small>Units</small><b class="${u >= 0 ? 'g' : 'r'}">${u >= 0 ? '+' : ''}${u.toFixed(2)}</b></span></div>
       <ul class="pv-l">${N.slice(0, 4).map(b => row(`${esc(b.name)} ${esc(b.side)} ${b.line}`, `${esc(b.lg)} · ${am(b.odds)}${b.result != null ? ' · finished with ' + b.result : ''}`, esc(b.status), b.status === 'won' ? 'g' : b.status === 'lost' ? 'r' : '')).join('')}</ul>` : '', 'desk', 'See the full record')}
     ${card('Dig in', 'Research', `<div class="pv-q"><button data-go="research">Matchups</button><button data-go="sim">Sim</button><button data-go="stress">Stress test</button><button data-go="parlay">Parlay</button></div>`, '', '')}
@@ -4728,14 +4733,15 @@ function render() {
   const ageH = isNaN(bt) ? 0 : (Date.now() - bt) / 36e5;      // a page that has missed its daily refresh says so, in red
   const L = DATA[S.lg], dd = x => { const m = /(\d{4})-(\d\d)-(\d\d)/.exec(x); return m ? new Date(+m[1], m[2] - 1, +m[3]) : null; }, md = d => d.toLocaleDateString([], { month: 'short', day: 'numeric' });
   const days = String(L.label).split(' / ').map(x => /^\d\d-\d\d$/.test(x) ? new Date(bt.getFullYear ? (isNaN(bt) ? 2026 : bt.getFullYear()) : 2026, +x.slice(0, 2) - 1, +x.slice(3)) : null).filter(Boolean);
-  const slate = days.length > 1 ? `${md(days[0])} to ${days[days.length - 1].getDate()}` : days.length ? md(days[0]) : L.label;
+  const dz = days[days.length - 1], slate = days.length > 1 ? `${md(days[0])} to ${dz.getMonth() !== days[0].getMonth() ? md(dz) : dz.getDate()}` : days.length ? md(days[0]) : L.label;
   const thru = dd(L.data_through) ? dd(L.data_through).toLocaleDateString([], { weekday: 'short', month: 'short', day: 'numeric' }) : String(L.data_through).replace(/^\d{4} /, '');
   const today = !isNaN(bt) && bt.toDateString() === new Date().toDateString(), tm = isNaN(bt) ? DATA.built : (today ? 'Today ' : md(bt) + ', ') + bt.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
   const seg = (k, v, c) => `<span class="sc${c ? ' ' + c : ''}"><small>${k}</small><b>${esc(v)}</b></span>`;
-  $('#stamp').innerHTML = (ageH > 40 ? seg('Stale', Math.floor(ageH / 24) + ' day' + (ageH >= 48 ? 's' : ''), 'bad') : '') + seg('Slate', slate) + seg('Stats through', thru) + seg('Updated', tm);
+  $('#stamp').innerHTML = (ageH > 40 ? seg('Stale', Math.floor(ageH / 24) + ' day' + (ageH >= 48 ? 's' : ''), 'bad') : '') + seg('Slate', slate, days.length > 1 && dz.getMonth() !== days[0].getMonth() ? 'two' : '') + seg('Stats through', thru) + seg('Updated', tm);
   $('#stamp').setAttribute('aria-label', `${S.lg} slate ${slate}, stats through ${thru}, updated ${tm}${ageH > 40 ? ', stale' : ''}`);
   { const sc = secOf(S.tab); SLAST[sc] = S.tab; document.querySelectorAll('#tabs button').forEach(b => b.setAttribute('aria-selected', b.dataset.sec === sc));
-    const sn = $('#subnav'), P = SECS[sc]; sn.hidden = P.length < 2; sn.innerHTML = P.length < 2 ? '' : P.map(([t, n]) => `<button data-go="${t}" aria-pressed="${t === S.tab}">${n}</button>`).join(''); }
+    const sn = $('#subnav'), P = SECS[sc]; sn.hidden = P.length < 2; sn.innerHTML = P.length < 2 ? '' : P.map(([t, n]) => `<button data-go="${t}" aria-pressed="${t === S.tab}">${n}</button>`).join('');
+    document.documentElement.style.setProperty('--top-h', topH() + 'px'); }      // v4.5.3: the page switch comes and goes with the section, so the height kept clear at the top is measured again
   placeInk(); requestAnimationFrame(edgeFade);
   buildProps();
   if (S.memo && !PMAP[S.memo]) S.memo = null;

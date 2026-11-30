@@ -482,6 +482,8 @@ const I18N = (() => {
       (m[7] ? 'Finales del ' : '') + (m[1] ? DAY[m[1]] + ', ' : '') + MON[m[2]] + ' ' + m[3] + (m[4] ? ' a ' + m[4] : '') + (m[5] ? ' · ' + m[5] : '') + (m[6] ? ' · ' + ROOF[m[6]] : '')],
     [new RegExp('^(' + MK + ') (\\d+), ([\\d:]+ [AP]M)$'), m => `${MON[m[1]]} ${m[2]}, ${m[3]}`], [/^Today ([\d:]+\s?[AaPp]\.?\s?[Mm]\.?)$/, m => `Hoy ${m[1]}`],
     [/^(\d{1,2} [a-zñ.]+) to (\d{1,2})$/i, m => `${m[1]} a ${m[2]}`],
+    [/^(\d{1,2} [a-zñ.]+) to (\d{1,2} [a-zñ.]+)$/i, m => `${m[1]} a ${m[2]}`],
+    [new RegExp('^(' + MK + ') (\\d+) to (' + MK + ') (\\d+)$'), m => `${MON[m[1]]} ${m[2]} a ${MON[m[3]]} ${m[4]}`],
     [new RegExp('^Pick (\\d+): (.+), (\\w+), (' + SK + ')\\. (?:Rated (\\w+)|(On hold)): (Over|Under) ([\\d.]+) at ([+\\-−]?\\d+)\\. Desk projection ([\\d.]+)\\. Open the memo\\.$', 'i'), m =>
       `Pick ${m[1]}: ${m[2]}, ${m[3]}, ${Stat(m[4])}. ${m[6] ? 'En espera' : 'Nota ' + m[5]}: ${m[7]} ${m[8]} a ${m[9]}. Proyección de la mesa ${m[10]}. Abrir el memo.`]
   ];
