@@ -6,6 +6,7 @@ Writes out/games.json: {lg: {games: [...], bt: {...}, season: {...}, cfg: {...}}
 by daily.py; they are not staked. Market numbers: NFL from the nflverse schedule (consensus spread and moneylines), and for
 both leagues Hard Rock and the other books from the relay's game odds pull when it is on file (out/games/{LG}_{date}.txt)."""
 import json, math, os, glob, datetime
+import weather      # v4.3.0: venue() shapes the forecast for the game cards and the weather report
 from zoneinfo import ZoneInfo      # v3.19: real Eastern time (a fixed UTC-5 was an hour off in daylight time)
 import numpy as np, pandas as pd
 from scipy.stats import norm
@@ -464,7 +465,7 @@ def nfl():
                            ev=None if pd.isna(he) else round(float(max(he, ae)), 4), at=None if pd.isna(n.home_line_close) else -float(n.home_line_close))
         w = WX.get(r["gid"])
         g["inj"] = inj_card(IJ, r["away"], r["home"], "NFL")
-        g["venue"] = dict(roof="neutral" if r.get("neutral") else (r.get("roof") or "retractable"), wind=w["wind"] if w else None, temp=w.get("temp") if w else None)
+        g["venue"] = weather.venue(w, r.get("roof"), r.get("neutral"))      # v4.3.0: the same roof, wind and temp keys as before, plus wx (the whole forecast) for the weather report
         games.append(g)
     return dict(games=games, week=wk, season=cur, bt=bt, this=score(done), seasons=seasons(rows, 2015), mvbt=moves_nfl(rows, NF) if NF else None, last=dict(week=lastwk, games=[final(r) for r in done if r["week"] == lastwk]),
                 cfg=dict(c, pts=PTS["NFL"], test="2015 to %d seasons, every game priced before it was played, against the closing consensus spread and total" % (cur - 1)))
