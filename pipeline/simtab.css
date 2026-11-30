@@ -317,7 +317,7 @@ body.sm-has-tray main{padding-bottom:230px}
 }
 @media(max-width:380px){
   .sm-tiles{grid-template-columns:1fr}
-  .sm-tray{left:6px;right:6px;padding:8px 9px}
+  .sm-tray{left:6px;right:max(6px,var(--sar));padding:8px 9px}
   .sm-tn{gap:10px}
 }
 html,body{overflow-x:clip}
@@ -671,3 +671,5 @@ html,body{overflow-x:clip}
 .tk-fly{will-change:transform,opacity}
 @media (hover:hover) and (pointer:fine){.sm-leg:not(.on):hover{transform:translateY(-1px)}}
 @media (prefers-reduced-motion:reduce){.sm-leg,.sm-leg .slp,.sm-leg b,.sm-leg i,.sm-leg i::before,.sm-leg i::after{transition:none}.sm-leg.on{transform:none}}
+/* v4.5.3: on desktop the header is a rail down the left, so the parlay tray centres on the page beside it */
+@media (min-width:1180px){.sm-tray{left:calc(var(--rail,0px) + 16px)}}

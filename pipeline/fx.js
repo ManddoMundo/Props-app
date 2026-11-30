@@ -104,7 +104,7 @@ const FX = {};
   const away = (k, flat) => flat ? `translate3d(${-k * 30}vw,0,0)` : P + `translate3d(${-k * 34}vw,0,-360px) rotateY(${k * 44}deg)`;
   function sign(tab, k) {
     // v4.4: a page inside a section has no button in the top row; its name is on the section's page switch. On desktop the header is a side rail, so the sign starts at the top.
-    const b = document.querySelector(`#tabs button[data-tab="${tab}"]`) || document.querySelector(`#subnav button[data-go="${tab}"]`), hd = document.querySelector('header.top'); if (!b) return;
+    const b = document.querySelector(`#subnav:not([hidden]) button[data-go="${tab}"]`) || document.querySelector(`#tabs button[data-tab="${tab}"]`) || document.querySelector(`#subnav button[data-go="${tab}"]`), hd = document.querySelector('header.top'); if (!b) return;
     const top = hd && getComputedStyle(hd).position !== 'fixed' ? Math.max(0, hd.getBoundingClientRect().bottom) : 0;
     const el = document.createElement('div'); el.className = 'fx-sign'; el.setAttribute('aria-hidden', 'true'); el.style.top = top + 'px'; el.style.setProperty('--tc', `var(--c-${tab})`);
     el.innerHTML = `<i class="fx-sign-fl"></i><b>${esc(b.textContent.trim())}</b>`; document.body.appendChild(el);

@@ -29,6 +29,14 @@ def dec(a):
     return 1 + a / 100 if a > 0 else 1 + 100 / -a
 
 
+def _okpx(a):
+    """True when a is usable American odds (v4.5.3)."""
+    try:
+        dec(a); return True
+    except ValueError:
+        return False
+
+
 def novig(a, b):
     try:
         da, db = dec(a), dec(b)
@@ -271,7 +279,9 @@ def consensus(q, away, home):
     for bk, m in q.items():
         h2h = m.get("h2h", {})
         if home in h2h and away in h2h:
-            pw.append(novig(h2h[home][1], h2h[away][1])); mh.append(h2h[home][1]); ma.append(h2h[away][1])
+            v = novig(h2h[home][1], h2h[away][1])      # v4.5.3: a book with a broken moneyline (None, or inside +/-100) is left out; it used to stop the whole league's file
+            if v is not None:
+                pw.append(v); mh.append(h2h[home][1]); ma.append(h2h[away][1])
         s = m.get("spreads", {})
         if home in s and s[home][0] is not None:
             sp.append(-s[home][0])      # books write the home side as -6.5 when home is favoured; we keep "home by 6.5" = +6.5
@@ -298,13 +308,13 @@ def book_q(r):
 
 def best(q, mk, name, hi=True):
     """The best number for the bettor on one side: more points on a spread or an under, fewer on an over, then the best price."""
-    c = [(bk, m[mk][name]) for bk, m in q.items() if name in m.get(mk, {}) and m[mk][name][1] is not None]
+    c = [(bk, m[mk][name]) for bk, m in q.items() if name in m.get(mk, {}) and _okpx(m[mk][name][1])]      # v4.5.3: a price that is not valid American odds is skipped, not fatal
     if not c:
         return None
     key = lambda x: (((x[1][0] or 0) if hi else -(x[1][0] or 0)), dec(x[1][1]))
     bk, (pt, px) = max(c, key=key)
     hr = q.get("hardrockbet", {}).get(mk, {}).get(name)
-    return dict(bk=bk, pt=pt, px=px, hr=None if not hr or hr[1] is None else [hr[0], hr[1]])
+    return dict(bk=bk, pt=pt, px=px, hr=None if not hr or not _okpx(hr[1]) else [hr[0], hr[1]])
 
 
 def score(rows):

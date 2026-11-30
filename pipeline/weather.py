@@ -110,7 +110,7 @@ def label(temp, wind, gust, rain, precip, codes):
 
 def forecast(lat, lon, day, hhmm):
     """The four clock hours from kickoff (Eastern time, as the schedule file gives it) at one place."""
-    k0 = datetime.datetime.fromisoformat(f"{day}T{hhmm[:2]}:00")
+    k0 = datetime.datetime.fromisoformat(f"{day}T{str(hhmm).strip().split(':')[0].zfill(2)}:00")      # v4.5.3: an hour written without its leading zero ("9:30") is read too
     end = (k0 + datetime.timedelta(hours=3)).date().isoformat()
     q = urllib.parse.urlencode(dict(latitude=lat, longitude=lon, wind_speed_unit="mph", temperature_unit="fahrenheit", precipitation_unit="inch",
                                     hourly="temperature_2m,apparent_temperature,wind_speed_10m,wind_gusts_10m,precipitation_probability,precipitation,weather_code",
@@ -182,8 +182,11 @@ def main():
                 prev = old.get(r.game_id) or {}
                 if prev.get("wind") is not None:      # keep the last forecast for this game, with its own time on it
                     keep = {k: v for k, v in prev.items() if k not in ("stadium", "city", "roof")}
-                    keep.setdefault("cond", label(prev.get("temp"), prev["wind"], prev.get("gust"), prev.get("rain"), prev.get("precip"), [])[0])
+                    # v4.5.3: an entry saved before v4.3.0 has no label, tint or rank; fill all three from its own numbers, and mark a roofed building as before
+                    lb = label(prev.get("temp"), prev["wind"], prev.get("gust") or 0, prev.get("rain") or 0, prev.get("precip") or 0, [])
+                    for k, v in zip(("cond", "tone", "sev"), lb): keep.setdefault(k, v)
                     e.update(keep)
+                    if e["roof"] != "outdoors": e["out"] = 1
         out[r.game_id] = e
     if asked and not n:
         print(f"weather: all {asked} forecasts failed ({err}), the last file stays"); return
