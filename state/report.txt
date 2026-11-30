@@ -121,12 +121,12 @@ market lane (books only, no model; 267 sides priced the v3.45 way, 31 rebuilt fr
     NFL rush_yds (older, rebuilt) 1-0  hit 100.0%  books said 55.0%  break-even 53.5%  flat units +0.87  per bet +87.0%
 GAME PRICE LANE (v4.2 shadow, not staked). Hard Rock's price against the sharp-weighted market.
   no sides logged yet
-  fair number check, 72 graded Hard Rock markets (144 sides): log-loss 0.66043 vs HR 0.661 | Brier 0.23484 vs HR 0.23512
-    value -100% to -4%: 92 sides, hit 44.6% (avg EV -6.3%), return -8.8%
-    value -4% to +0%: 51 sides, hit 58.8% (avg EV -2.6%), return +1.6%
+  fair number check, 78 graded Hard Rock markets (156 sides): log-loss 0.65884 vs HR 0.65891 | Brier 0.23412 vs HR 0.23418
+    value -100% to -4%: 98 sides, hit 44.9% (avg EV -6.3%), return -8.5%
+    value -4% to +0%: 57 sides, hit 57.9% (avg EV -2.6%), return -0.1%
     value +0% to +2%: 1 sides, hit 100.0% (avg EV +0.1%), return +90.9%
-  FL EXCHANGES (shadow): novig 4-4 (-0.77u, 2 open, CLV -2.0%/9); kalshi 3-3 (-0.71u, 1 open, CLV -5.2%/7)
-  does the fair chance come true (1 canonical side/market): said 51% hit 48% [35-61%] (50); said 58% hit 0% [0-66%] (2); said 65% hit 71% [36-92%] (7); said 79% hit 77% [50-92%] (13)
+  FL EXCHANGES (shadow): novig 4-4 (-0.77u, 2 open, CLV -2.4%/9); kalshi 3-4 (-1.71u, 0 open, CLV -5.2%/7)
+  does the fair chance come true (1 canonical side/market): said 51% hit 45% [33-58%] (55); said 58% hit 0% [0-66%] (2); said 65% hit 71% [36-92%] (7); said 78% hit 79% [52-92%] (14)
   PROMOTION TEST: not met
     -- graded sides: 0 (needs >= 200)
     -- closed sides: 0 (needs >= 200)
@@ -134,8 +134,8 @@ GAME PRICE LANE (v4.2 shadow, not staked). Hard Rock's price against the sharp-w
     -- clustered CLV t-stat: None (needs >= 2.0)
     -- share that beat the close: None (needs >= 0.5)
     -- ROI z-score guard: None (needs >= -2.0)
-POLYMARKET WALLET BOARD (v4.2 tracking only). 434 wallets seen, 0 with 60+ directional NFL/NBA games.
-  last pull: 2026-11-29 19:21 ET, tracked list: 150 wallets from Polymarket sports leaderboard; errors: none
+POLYMARKET WALLET BOARD (v4.2 tracking only). 502 wallets seen, 0 with 60+ directional NFL/NBA games.
+  last pull: 2026-11-29 22:01 ET, tracked list: 150 wallets from Polymarket sports leaderboard; errors: none
   no wallet has enough directional scored games yet. The board fills as games are played.
 
 COMBINED FAIR PRICE, SHADOW BOOK (tracking only; settings fixed from 2025-26; judge at 200 graded sides under the full price)
