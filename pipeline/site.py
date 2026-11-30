@@ -15,7 +15,14 @@ when the page is a column narrower than the screen and no inset is reported, it 
 and hands the column's width to the page as --cover-col, which the page treats like the inset it used to get. It undoes
 itself if the phone refuses, on unfold or rotation, and can be turned off in Model, Screen check (localStorage fl-covercol).
 v4.4.2: the 'did the phone refuse' check read window.innerWidth, which stays at the narrow width on the Duo even when the
-page has been laid out at full width, so 4.4.1 drew the rail and took it away 0.6 s later. It now measures the layout itself."""
+page has been laid out at full width, so 4.4.1 drew the rail and took it away 0.6 s later. It now measures the layout itself.
+v4.6.2: the rail came and went in the saved app with the phone unfolded (two screenshots a minute apart, Nov 30: one with a
+rail squeezed inside the page and the header cut off, one with none). Unfolded, iOS lays the page out short of the status
+column and, some of the time, also reports that column as a side inset. The page believed the inset and kept clear of a column
+it was never under. The rule now is what the page can measure, not what the phone says: if the page is laid out 40 to 160
+short of the screen, the status column is outside the page, any side inset is ignored (html.noinset), and the page uses its
+full width. Folded, the page is then widened under the column and the rail drawn there, as since 4.4.1; that step no longer
+waits for the phone to report no inset. Unfolded, the page is left as it is, with no rail (Armanddo's choice)."""
 import json, os, re, shutil
 O="/home/claude/props/out/"; S="/home/claude/props/src/"; D="/home/claude/props/site/docs/"
 URL="https://manddomundo.github.io/Props-app/"
@@ -37,14 +44,18 @@ if(off){F.state='off';return}
 F.state='idle';var vp=d.querySelector('meta[name=viewport]'),BASE=vp.content,on=null,dead=false;
 function inset(){var p=d.createElement('div');p.style.cssText='position:fixed;visibility:hidden;pointer-events:none;padding-right:env(safe-area-inset-right,0px)';R.appendChild(p);var v=parseFloat(getComputedStyle(p).paddingRight)||0;R.removeChild(p);return v}
 function clear(){if(!on)return;vp.content=BASE;R.style.removeProperty('--cover-col');R.classList.remove('covercol');on=null;F.state='idle';F.col=0}
-function check(){if(dead)return;var sw=screen.width,sh=screen.height,iw=W.innerWidth,ih=W.innerHeight;
-if(on){if(on.sw===sw&&on.sh===sh&&ih>=iw)return;clear();setTimeout(check,150);return}
-var gap=Math.round(sw-iw);
-if(sh>sw&&sw<=600&&ih>iw&&gap>=40&&gap<=160&&inset()<1){on={sw:sw,sh:sh};vp.content='width='+sw+', height='+sh+', initial-scale=1, viewport-fit=cover';
-R.style.setProperty('--cover-col',gap+'px');R.classList.add('covercol');F.state='on';F.col=gap;setTimeout(verify,600)}}
+/* v4.6.2: is the page laid out short of the screen (the status column is outside it)? Measured, whatever inset the phone reports. */
+function short(){var iw=W.innerWidth,ih=W.innerHeight,sw=screen.width,sh=screen.height,full=ih>iw?Math.min(sw,sh):Math.max(sw,sh),g=Math.round(full-Math.max(iw,R.clientWidth));return g>=40&&g<=160?g:0}
+function mark(){var g=on?0:short();R.classList.toggle('noinset',g>0);F.short=g;F.inset=Math.round(inset())}
+function check(){if(dead){mark();return}var sw=screen.width,sh=screen.height,iw=W.innerWidth,ih=W.innerHeight;
+if(on){if(on.sw===sw&&on.sh===sh&&ih>=iw)return;clear();mark();setTimeout(check,150);return}
+var gap=Math.round(sw-iw);mark();
+if(sh>sw&&sw<=600&&ih>iw&&gap>=40&&gap<=160){R.classList.remove('noinset');on={sw:sw,sh:sh};vp.content='width='+sw+', height='+sh+', initial-scale=1, viewport-fit=cover';
+R.style.setProperty('--cover-col',gap+'px');R.classList.add('covercol');F.state='on';F.col=gap;F.short=0;setTimeout(verify,600)}}
 function wide(){var q=d.createElement('div');q.style.cssText='position:fixed;top:0;right:0;width:1px;height:1px;visibility:hidden;pointer-events:none';R.appendChild(q);var r=q.getBoundingClientRect().right;R.removeChild(q);return Math.max(r,R.clientWidth,W.innerWidth)}
-function verify(){if(on&&wide()<on.sw-2){clear();dead=true;F.state='refused'}}
-check();d.addEventListener('DOMContentLoaded',check);['load','pageshow','resize','orientationchange'].forEach(function(n){W.addEventListener(n,function(){setTimeout(check,60)})});
+function verify(){if(on&&wide()<on.sw-2){clear();dead=true;F.state='refused';mark()}}
+check();d.addEventListener('DOMContentLoaded',check);['load','pageshow','resize','orientationchange'].forEach(function(n){W.addEventListener(n,function(){setTimeout(check,60);setTimeout(check,700)})});
+d.addEventListener('visibilitychange',function(){setTimeout(check,120)});setTimeout(check,1500);
 W.addEventListener('scroll',function(){if(on&&W.scrollX&&!(W.visualViewport&&W.visualViewport.scale>1.01))W.scrollTo(0,W.scrollY)},{passive:true});
 }catch(e){}})();</script>"""
 head=f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">

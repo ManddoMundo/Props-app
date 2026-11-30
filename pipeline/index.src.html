@@ -51,6 +51,8 @@ button{cursor:pointer}
 .lbl{font:600 10px/1.3 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
 /* v4.4.1 --sar: the space to keep clear on the right. The phone's own figure, or the cover column the saved app found (site.py sets --cover-col) */
 :root{--sar:max(env(safe-area-inset-right,0px),var(--cover-col,0px))}
+/* v4.6.2 saved app: the page is laid out short of the status column, so a side inset the phone reports is not ours to keep clear of (site.py sets this) */
+html.noinset{--sar:var(--cover-col,0px)}
 html.covercol,html.covercol body{touch-action:pan-y pinch-zoom}
 /* v4.4.3 saved app on the folded Duo: anything pinned to the screen stays out of the status column. A pinned layer that reaches into the column makes the phone blank the whole column while it is up. */
 html.covercol body::before,html.covercol .px-layer,html.covercol .memo-back,html.covercol .fold,html.covercol .iris-w,html.covercol .fx-sign,html.covercol .fx-case,html.covercol .fx-rv,html.covercol .memo{right:var(--cover-col)}
@@ -3242,6 +3244,7 @@ function screenCheckHtml() {
     ['Layout width', String(document.documentElement.clientWidth)], ['Visible area', vv ? `${Math.round(vv.width)} x ${Math.round(vv.height)}` : 'not reported'],
     ['Side space, right', `${ins[1]} px`], ['Side space, left', `${ins[3]} px`], ['Top / bottom space', `${ins[0]} / ${ins[2]} px`],
     ['Rail width', rw < 0 ? 'no rail on the page' : `${rw} px`],
+    ['Status column outside the page', fc.short ? `yes, ${fc.short} px short of the screen. Side space ignored` : 'no'],
     ['Opened as', mm('(display-mode: standalone)') || navigator.standalone ? 'saved app' : 'browser tab'],
     ['Side strip fix', ({ on: `on, ${fc.col} px strip`, idle: 'not needed on this screen', off: 'turned off', refused: 'tried, the phone refused it', browser: 'saved app only' })[fc.state] || 'not in this build'],
     ['Phone software', os ? os.replace(/_/g, '.') : 'not reported'], ['Pixel ratio', String(window.devicePixelRatio || 1)]];
