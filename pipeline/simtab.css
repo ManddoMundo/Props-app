@@ -203,7 +203,7 @@
 .sm-rec p{margin:4px 0 0;font-size:14px}
 
 /* v3.21 the bet slip: totals on a tote board at the bottom edge, the legs as a stack of tickets above it */
-.sm-tray{position:fixed;z-index:30;left:max(10px,env(safe-area-inset-left,0px));right:max(10px,env(safe-area-inset-right,0px));bottom:max(10px,env(safe-area-inset-bottom,0px));max-width:760px;margin:0 auto;pointer-events:none}
+.sm-tray{position:fixed;z-index:30;left:max(10px,env(safe-area-inset-left,0px));right:max(10px,var(--sar));bottom:max(10px,env(safe-area-inset-bottom,0px));max-width:760px;margin:0 auto;pointer-events:none}
 .sm-slip{position:relative;--ch:50px}
 .sm-sum{pointer-events:auto;background:var(--tote);color:var(--chalk);border:2px solid #000;border-radius:16px;box-shadow:0 18px 40px -16px rgba(0,0,0,.8),0 0 0 3px var(--c-sim);padding:8px 12px 10px;position:relative;z-index:70}
 .sm-sh{display:flex;align-items:center;justify-content:space-between;width:100%;background:none;border:0;padding:2px 0 6px;color:var(--chalk);cursor:pointer;min-height:30px}
