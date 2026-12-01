@@ -78,3 +78,26 @@
 .cb-pp .pv-link{padding-left:0;padding-right:0}
 .cb-side{display:grid;gap:10px;align-content:center;min-width:0}.cb-side .cb-sl,.cb-side .cb-dh{margin:0}.cb-side .wr-src{margin:0}
 @media(min-width:760px){.m-cbb .mast-t{max-width:50%}}      /* v4.13.1: the heading and its line stay clear of the scoreboard on tablets */
+/* ---------- v4.14.0 college player props ---------- */
+.cbp-l{display:grid;gap:12px;margin-top:14px}
+@media(min-width:900px){.cbp-l{grid-template-columns:repeat(2,minmax(0,1fr))}} @media(min-width:1500px){.cbp-l{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.cbp{min-width:0;border:2px solid var(--ink);border-radius:14px;background:var(--panel);box-shadow:0 3px 0 var(--ink);overflow:hidden}
+.cbp.nl{box-shadow:none;border-color:var(--rule)}
+.cbp-h{display:flex;align-items:center;gap:12px;padding:12px 14px 10px;border-bottom:1px solid var(--rule);background:linear-gradient(90deg,color-mix(in srgb,var(--t1) 16%,transparent),transparent 62%)}
+.cbp-n{display:grid;gap:2px;min-width:0}
+.cbp-n b{font:700 20px/1.1 var(--cond);letter-spacing:.02em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cbp-n em{font:11.5px/1.35 var(--mono);font-style:normal;color:var(--mute)}
+.cbp-r{display:grid;grid-template-columns:38px minmax(0,1fr) auto;align-items:start;gap:10px;padding:10px 14px;border-top:1px solid var(--rule)}
+.cbp-h+.cbp-r{border-top:0}
+.cbp-r>small{padding-top:4px;font:700 9.5px var(--mono);letter-spacing:.12em;color:var(--mute)}
+.cbp-m{display:grid;gap:3px;min-width:0}
+.cbp-m>b{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font:700 18px/1.15 var(--cond);letter-spacing:.02em}
+.cbp-r.nl .cbp-m>b{font-size:16px;color:var(--mute)}
+.cbp-m em{font:11.5px/1.4 var(--mono);font-style:normal;color:var(--mute)}
+.cbp-bs{display:flex;flex-wrap:wrap;gap:4px 6px;margin-top:3px}
+.cbp-b{padding:2px 7px;border:1px solid var(--rule);border-radius:6px;font:11px/1.5 var(--mono);color:var(--mute);white-space:nowrap}
+.cbp-b i{font-style:normal;font-weight:700;margin-right:5px;color:var(--ink)} .cbp-b b{font-weight:600;color:var(--ink)}
+.cbp-b.hr{border-color:var(--ink)}
+.cbp-x{display:grid;justify-items:end;gap:2px;text-align:right}
+.cbp-x b{padding:2px 9px;border-radius:8px;background:color-mix(in srgb,var(--ink) 9%,transparent);font:700 15px var(--mono);font-variant-numeric:tabular-nums}
+.cbp-x small{font:10.5px var(--mono);color:var(--mute);white-space:nowrap}

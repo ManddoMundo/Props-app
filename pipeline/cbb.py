@@ -645,6 +645,10 @@ def main():
         s = paper_summary(paper_load()); a, c = s["am"], s["close"]
         print(f"College paper test (tracking only) since {s['since']}: first line {a['w']}-{a['l']}-{a['p']}, {a['units']:+.2f} units"
               + (f", line moved toward the pick {a['toward']} of {a['moved']}" if a["moved"] else "") + f" | closing line {c['w']}-{c['l']}-{c['p']}, {c['units']:+.2f} units | open {s['open']}")
+        try:
+            import cbb_pl; t = cbb_pl.report(CB)
+            if t: print(t)
+        except Exception: pass
         return
     os.makedirs(CB, exist_ok=True)
     g = build_games()
@@ -659,6 +663,10 @@ def main():
     print(f"college: {int(X.done.sum())} games through {out['through']}, {len(up)} to come in the window, {len(out['teams'])} teams, "
           f"lines on file for {int(X[X.done].line.notna().sum())} finished games, book numbers on {sum(1 for e in out['games'] if e.get('bs') is not None)} of {len(out['games'])} listed")
     print("top 8:", ", ".join(f"{t['n']} {t['net']:+.1f}" for t in out["teams"][:8]))
+    try:      # v4.14.0: college player props, tracking only. A failure here never touches the team pages above
+        import cbb_pl; cbb_pl.run(M, out, O, CB, pd.Timestamp(now_et().date()))
+    except Exception as e:
+        print("COLLEGE PROPS STEP FAILED:", type(e).__name__, str(e)[:160])
 
 
 if __name__ == "__main__":

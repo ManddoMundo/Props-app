@@ -1,5 +1,19 @@
 # Changelog
 
+## 2026-12-01 v4.14.0 College player props: a player model, a props page and a shadow book (asked for by Armanddo: every game any book posts, paper only. NEW MODEL for college players, TRACKING ONLY. daily.py, the desk and history.json are untouched)
+What you see: Props under CBB is now a real page.
+- A card for every player the books post a line on: jersey with his number and the team logo, projected minutes, and for points, rebounds, assists and threes the model's side at the line, its chance, the fair price, the books' own chance, and every book's line and prices (Hard Rock first and outlined).
+- A line where the model and the books are 5% or more apart is tagged. Filters: by game, by stat, order by biggest gap, game or minutes, and a switch to show players with no line.
+- Four tiles at the top: the shadow book's record, its average miss against the book line, the record on the big gaps, and the tested miss on points.
+- Before the day's props are posted it shows the model's own numbers for the day's ranked games.
+What it is: a new player model (lab name pl, project docs 32 and 33). Minutes and per-minute rates for each stat, weighted to recent games, pulled toward last season early on, scaled by the points the team model expects his team to score and by pace. Over and under chances from a count curve fitted on six seasons.
+How it tested, on two seasons held back (2024-25 and 2025-26, about 46,000 player games each): points missed by 4.62 and 4.72 a game against 4.69 and 4.78 for a plain season average and 4.85 and 4.95 for a last-five average. Better on every stat in both seasons, by 1 to 2%. The first version ran low (about half a point on points), so its over chances were off by up to 9 points in a hundred. One correction fitted on the tuning seasons brought rebounds and assists inside 4, but points are still off by 6 to 7 at the extremes. The held-back seasons have now been looked at twice, so they are no longer a clean test. Whether it beats the books is not known: no past college prop lines exist.
+So: paper only. Every line is logged once to a shadow book the first time it is seen (Hard Rock's line if it has one, else the most common line), with the model's side and the price, and graded the next morning. A player who does not play voids the line. Read once at 500 graded lines.
+Daily job: the midday and evening pulls now ask for college props on games tipping within 14 hours. A game with no props costs nothing; a game with props costs 4 credits. About 40 to 60 credits a pull, stopped at 120. `cbb.py` runs the player step after the team pages; if it fails the log says COLLEGE PROPS STEP FAILED and the team pages are unaffected.
+Not seen here: a real college props file (a stand-in in the same format went through the reader, the pricing, the shadow book and the page), and real logos on the jerseys. Tonight's evening pull is the first real one.
+Tested: test_cbb.py passes. Chromium at 360, 392 and 1148, light and dark: no page errors, no sideways scroll.
+Files: cbb_pl.py (new), cbb_pl_state.json.gz (new), cbb.py, cbb.js, cbb.css, relay_pull.py, site.py, VERSION, CHANGELOG.md, RUNBOOK.md.
+
 ## 2026-12-01 v4.13.1 The rest of the audit list, and the college props cost check tool (DISPLAY and small fixes; one small SIMULATOR change for NBA bench threes. daily.py and history.json untouched)
 Checked each remaining audit item against the code or a screenshot first.
 What you see:
