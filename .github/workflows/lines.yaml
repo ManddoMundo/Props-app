@@ -20,7 +20,7 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "build (rebuild the app, no credits, no picks), early, midday, evening, close, lineups, test or auto"
+        description: "build (rebuild the app, no credits, no picks), college (college odds and props only, no picks), early, midday, evening, close, lineups, test or auto"
         required: false
         default: "build"
 permissions:

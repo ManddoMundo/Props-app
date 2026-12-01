@@ -367,10 +367,10 @@ def pull_games_cbb():
     if not body:
         notes.append("CBB: no game odds to save")
         return
-    sfx = f"_close{NOW:%H}" if KIND == "close" else "_pm" if KIND == "evening" else "_late" if KIND == "lineups" else ""
+    sfx = f"_close{NOW:%H}" if KIND == "close" else "_pm" if KIND in ("evening", "college") else "_late" if KIND == "lineups" else ""
     name = "CBB_test" if KIND == "test" else f"CBB_{TODAY}{sfx}"
     save("games", "CBB", name, f"# relay pulled {NOW:%Y-%m-%d %H:%M} ET, {KIND}, college game odds\nbookmaker_key|market_key|team|point|price", body, rows=len(body), games=n)
-    if KIND in ("midday", "evening"):
+    if KIND in ("midday", "evening", "college"):
         try:
             pull_props_cbb(evs)
         except Exception as x:      # never let the college props pull stop the day
@@ -411,7 +411,7 @@ def pull_props_cbb(evs):
             body += [f"# game: {cell(e.get('away_team'))} @ {cell(e.get('home_team'))}", f"# tip: {t:%Y-%m-%d %H:%M} ET"] + rows
     if not body:
         notes.append("CBB props: none posted"); return
-    name = f"CBB_{TODAY}" + ("_pm" if KIND == "evening" else "")
+    name = f"CBB_{TODAY}" + ("_pm" if KIND in ("evening", "college") else "")
     save("cprops", "CBB", name, f"# relay pulled {NOW:%Y-%m-%d %H:%M} ET, {KIND}, college player props, {used} credits\nbookmaker_key|market_key|player|point|over|under", body, rows=len(body), games=games)
 
 
@@ -488,7 +488,7 @@ def due():
 def main():
     global KIND, TIER, CAP
     _load_st()
-    KIND = MODE if MODE in ("early", "midday", "evening", "close", "test", "lineups") else None if MODE == "none" else due()
+    KIND = MODE if MODE in ("early", "midday", "evening", "close", "test", "lineups", "college") else None if MODE == "none" else due()
     with open("/tmp/relay_kind", "w", encoding="utf-8") as f:
         f.write(KIND or "none")
     TIER, CAP = "unknown", 0
@@ -512,8 +512,12 @@ def main():
     if KIND == "test":
         CAP = min(CAP, 20)
     # v4.11.0: college game odds first (3 credits), so a day that reaches the cap on props still has them
-    if TIER != "none" and KIND in ("midday", "evening", "close", "lineups", "test"):
+    if TIER != "none" and KIND in ("midday", "evening", "close", "lineups", "test", "college"):
         pull_games_cbb()
+    if KIND == "college":      # v4.14.1: a hand-run pull of college game odds and props only. No NBA or NFL lines, no picks: the app is then rebuilt as a plain build
+        with open("/tmp/relay_kind", "w", encoding="utf-8") as f:
+            f.write("build")
+        finish(0)
     if TIER == "none":
         notes.append("Credits are nearly gone, so no lines were pulled")
     elif KIND == "early":
