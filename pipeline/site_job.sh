@@ -86,7 +86,8 @@ python3 daily.py report > "$R/state/report.txt" 2>/dev/null || true
 for LG in NBA NFL; do python3 daily.py repick "$D" $LG >> "$R/state/report.txt" 2>/dev/null || true; done
 python3 daily.py summary "$D" "$KIND" "$NOTE" > "$R/state/summary.json"
 # v4.2: append game price lane & wallet board reports (stderr printed to job log, never fatal) and update summary counts
-{ timeout 60 python3 gline.py report; timeout 60 python3 sharps.py report; } >> "$R/state/report.txt" || echo "GAME PRICE REPORT FAILED"
+timeout 60 python3 gline.py report >> "$R/state/report.txt" || echo "GAME PRICE REPORT FAILED"      # v4.13.0: each on its own line, so one failing is no longer hidden by the other passing
+timeout 60 python3 sharps.py report >> "$R/state/report.txt" || echo "WALLET BOARD REPORT FAILED"
 # v4.2.9: grade the combined fair price shadow book and add it to the report (tracking only, never fatal)
 timeout 120 python3 fairshadow.py grade || echo "FAIR SHADOW GRADE FAILED"
 timeout 60 python3 fairshadow.py report >> "$R/state/report.txt" || echo "FAIR SHADOW REPORT FAILED"

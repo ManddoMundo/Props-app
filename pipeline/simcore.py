@@ -183,6 +183,14 @@ def _emp_sum(rng, cnt, lib, scale):
     return out * scale[None, :]
 
 
+def _pois_ppf(u, lam, K=16):
+    """Poisson count for each uniform draw u at rate lam (arrays of one length), by walking the cumulative chances up to K."""
+    p = np.exp(-lam); cdf = p.copy(); out = np.zeros(len(u))
+    for k in range(1, K + 1):
+        out += u > cdf; p = p * lam / k; cdf += p
+    return out
+
+
 def nfl_game(rng, N, home, away, spread, total, P=NFL):
     """home/away: dict(PA, CAR, ip, mu={tgt, rec, rec_yds, rush_att, rush_yds, pass_att, pass_cmp, pass_yds, td: array[n]}, qb=array[n] bool).
     spread = expected home minus away points; total = expected combined points."""
@@ -245,7 +253,16 @@ def nfl_game(rng, N, home, away, spread, total, P=NFL):
             rush = np.maximum(rush, -2 * cars)
         # touchdowns
         tdm = mu["td"].sum() + 0.3
-        tds = rng.poisson((tdm * np.exp(P["td_el"] * lp)) / np.mean(np.exp(P["td_el"] * lp)))
+        lam = (tdm * np.exp(P["td_el"] * lp)) / np.mean(np.exp(P["td_el"] * lp))
+        # v4.13.0: a team cannot score more touchdowns than its points allow (six each). Before, the count was drawn without
+        # looking at the score, so a run could show 8 touchdowns on 28 points. The count is now capped at points / 6, and the
+        # rate is raised by one factor so the team still averages the same touchdowns as before (the players' projections).
+        u = rng.random(N); cap = np.floor(pts / 6.0); c = 1.0
+        for _ in range(8):
+            tds = np.minimum(_pois_ppf(u, lam * c), cap); m = tds.mean()
+            if m <= 0 or abs(m - tdm) < 1e-3 * max(tdm, 1e-9): break
+            c = min(c * tdm / m, 6.0)
+        tds = tds.astype(np.int64)
         td = dm_alloc(rng, tds, np.append(mu["td"], 0.3), P["alpha"]["td"])
         # quarterback: attempts, completions and yards are the passing game he ran
         qshare = np.where(qb, mu["pass_att"] / max(mu["pass_att"][qb].sum(), 1e-6), 0.0) if qb.any() else np.zeros(n)
@@ -268,7 +285,10 @@ def nfl_game(rng, N, home, away, spread, total, P=NFL):
         frac = np.append(np.clip(np.asarray(side.get("rfrac", np.ones(n)), float), 0, 1), 0.7)
         rec_td = rng.binomial(td, frac)
         box["rec_td"] = rec_td[:, :n]
-        box["pass_td"] = np.round(rec_td.sum(1)[:, None] * qshare[None, :])
+        # v4.13.0: a quarterback who leaves early loses touchdown passes along with his attempts and yards (same draw), never
+        # more than the team threw
+        fq = f if (qc > 0 and qb.any()) else 1.0
+        box["pass_td"] = np.minimum(np.round(rec_td.sum(1)[:, None] * qshare[None, :] * fq), rec_td.sum(1)[:, None] * (qshare[None, :] > 0))
         box["score"] = pts
         out["teams"].append(box)
     return out

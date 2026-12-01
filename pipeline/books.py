@@ -29,6 +29,19 @@ def latest(lg):
     return max(full or fs, key=os.path.getmtime)
 
 
+def file_games(path):
+    """{(player key, market, book): (AWAY, HOME)} from the `# game: AWAY @ HOME` markers in a lines file. Empty when the file has none."""
+    out, game = {}, None
+    for ln in open(path):
+        if ln.startswith("# game:"):
+            ah = [x.strip() for x in ln.split(":", 1)[1].split("@")]
+            game = tuple(ah) if len(ah) == 2 else None; continue
+        c = [x.strip() for x in (ln.strip().strip("|") if ln.strip().startswith("|") else ln.strip()).split("|")]
+        if game and len(c) >= 6 and c[0] not in ("bookmaker_key", ""):
+            out[(norm(c[2]), c[1], c[0])] = game
+    return out
+
+
 def grade(e):
     return next((g for t, g in GRADES if e >= t), "F")
 
@@ -54,15 +67,30 @@ def build(D):
         for p in L["players"]:
             if p["team"] in sides:
                 byname.setdefault(norm(p["name"]), []).append(p)
-        quotes = {}
+        # v4.13.0: a quote belongs to the game the file filed it under. Before, any file under 36 hours old was attached to the
+        # team's next game, so Monday night's Week 12 props showed under that team's Week 13 game until the next pull.
+        fg = file_games(f); slate = {}
+        for g in L["games"]:
+            slate.setdefault((g["away"], g["home"]), []).append(g)
+        def game_of(nm, market, book):
+            """The slate game this quote was filed under: None if the file has no markers (old files), False if its game is not on the slate."""
+            if not fg: return None
+            m = fg.get((nm, market, book)); c = slate.get(m) if m else None
+            if not c: return False
+            return next((g for g in c if fd and g.get("day") == fd.group(1)), c[0])
+        quotes, stale = {}, 0
         for r in parse(f):
-            quotes.setdefault((norm(r["player"]), r["market"]), {})[r["book"]] = r
+            g = game_of(norm(r["player"]), r["market"], r["book"])
+            if g is False:
+                stale += 1; continue
+            quotes.setdefault((norm(r["player"]), r["market"]), {})[r["book"]] = dict(r, _g=g["id"] if g else None)
         props, miss = {}, 0
         for (nm, market), books in quotes.items():
             mkt = MK[lg].get(market); c = byname.get(nm, [])
             if not mkt or len(c) != 1:
                 miss += 1; continue
             p = c[0]; s = sides[p["team"]]
+            gid = next((x["_g"] for x in books.values() if x.get("_g")), None) or s["game"]
             bin_ = mkt == "any_td"
 
             def imp(x):          # what one book's quote implies: a mean (counts) or a yes chance (anytime TD)
@@ -115,9 +143,9 @@ def build(D):
                     hm = ims[CFG["book"]]
                     if hm is not None and not bin_:
                         row["off"] = bool(abs(hm - cons) / max(cons, 0.5) > 0.08 or (row["ml"] is not None and abs((hr["line"] or 0) - row["ml"]) >= 1.5))
-            props[f'{lg}|{s["game"]}|{p["id"]}|{mkt}'] = row
+            props[f'{lg}|{gid}|{p["id"]}|{mkt}'] = row
         res[lg] = dict(asof=head.replace("# relay pulled ", "").split(",")[0], file=os.path.basename(f), props=props)
-        print(f"books: {lg} {len(props)} props from {os.path.basename(f)}, {sum('g' in v for v in props.values())} graded at Hard Rock, {miss} unmatched")
+        print(f"books: {lg} {len(props)} props from {os.path.basename(f)}, {sum('g' in v for v in props.values())} graded at Hard Rock, {miss} unmatched" + (f", {stale} quotes left out (their game is not on this slate)" if stale else ""))
     return res
 
 
