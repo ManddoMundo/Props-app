@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-12-01 v4.9.1 The team logo on the player's jersey (asked for by Armanddo; DISPLAY ONLY: no model, pick policy or tracking change)
+What he asked: on the Props pages, put the team logo with the player jerseys so the rows look cleaner, or whatever looks best.
+What you see on the Board (both the ranked cards and the rows) and at the top of a credit memo: the club's logo sits as a patch on the lower left corner of the jersey (the right corner ran into the rank number beside it in testing). The team tag beside the name is now just the abbreviation in the club's colours, since the logo is already on the jersey. One logo per player instead of a jersey, then a tiny logo, then the letters.
+Left alone: the spotlight cards (the jersey there is laid out differently and a patch crowded the number), the draft board at the top (no jerseys, so its tags keep the logo), and the small jerseys in Research, the Sim and the Stress test, where a patch would be under 14 px.
+If a logo cannot load: the patch is removed and the jersey is as before. Where logos are off altogether (TEAM_LOGOS false, or the page gave up after six failures) the tag keeps its small crest as in 4.8.0.
+One thing caught in testing: the first build named the marker class "lg", which is the league switch's class, and every patched jersey stretched into a pill. Renamed to "jy-l" before anything was published.
+Not seen here: real logos, as in 4.9.0. Tested with a plain test image in ESPN's place.
+Tested: Chromium at 360, 392, 1148 and 1440 wide, light and dark, a Reduce Motion run, both leagues, all ten pages, with images loading and blocked: no page errors, no sideways scroll, no broken images. check.js not rerun (engine and data untouched; page rebuilt around GitHub's 11:47 AM data).
+Files: index.src.html, VERSION, CHANGELOG.md, RUNBOOK.md.
+
 ## 2026-12-01 v4.9.0 Team logos on the badges (asked for by Armanddo; DISPLAY ONLY: no model, pick policy or tracking change)
 What he asked: he sent Gemini's team logo patch (a zip with the CSS and JS change and three team lists) and said to finish it and push it. The project rule until today was no league or team logos, colours and abbreviations only. That was raised with him before anything was built, with the licence, ESPN and privacy points below, and he chose logos.
 What you see: every team badge in the app is now the club's logo: the Games cards and scoreboard, the team tags on the Board and Parlay, Research matchups, the Sim, the weather cards and the Game record. NFL and NBA. If a logo cannot load (no signal, or a page that blocks outside images), that badge shows the colour crest it had before.
