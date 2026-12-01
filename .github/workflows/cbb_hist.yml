@@ -1,0 +1,63 @@
+# Fair Line lab: past college lines from The Odds API's archive. Run by hand only. Spends credits up to the cap you give.
+# Saves to the side branch cbb-lab (data/cbb/hist), so main and the daily job are untouched. No model or pick changes.
+name: CBB history (lab)
+on:
+  workflow_dispatch:
+    inputs:
+      what:
+        description: "probe (about 60 credits), spreads or props"
+        required: true
+        default: "probe"
+      start:
+        description: "First day, YYYY-MM-DD (spreads and props)"
+        required: false
+        default: "2025-12-01"
+      end:
+        description: "Last day, YYYY-MM-DD"
+        required: false
+        default: "2026-03-15"
+      step:
+        description: "Props only: take every Nth day"
+        required: false
+        default: "3"
+      cap:
+        description: "Stop at this many credits"
+        required: false
+        default: "300"
+permissions:
+  contents: write
+concurrency:
+  group: cbb-lab
+  cancel-in-progress: false
+jobs:
+  pull:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Bring back earlier pulls, if any
+        run: |
+          if git fetch -q origin cbb-lab 2>/dev/null; then
+            git checkout -q origin/cbb-lab -- data/cbb 2>/dev/null || true
+          fi
+      - name: Pull from the archive
+        env:
+          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+          CAP: ${{ github.event.inputs.cap || '300' }}
+        run: python3 pipeline/cbb_hist.py ${{ github.event.inputs.what }} ${{ github.event.inputs.start }} ${{ github.event.inputs.end }} ${{ github.event.inputs.step }}
+      - name: Save to the cbb-lab branch
+        if: always()
+        run: |
+          git config user.name "fair-line"
+          git config user.email "fair-line@users.noreply.github.com"
+          git checkout -q -B cbb-lab
+          git add -f data/cbb
+          if git diff --cached --quiet; then echo "nothing to save"; exit 0; fi
+          git commit -q -m "cbb history $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push -q -f origin cbb-lab
+          echo "saved to branch cbb-lab"
