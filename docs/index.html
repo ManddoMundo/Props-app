@@ -1551,10 +1551,23 @@ body.memo-open .verdict .seal.shine::after{animation:shine .9s cubic-bezier(.23,
 .bdg.z-wm .bi{fill:color-mix(in srgb,var(--t1) 70%,#fff)}
 .bdg.z-wm.nba{width:130px;height:130px;margin-top:-65px}
 .bdg.z-wm text{display:none}
+/* v4.9.0 team logos (asked for by Armanddo, Dec 1 2026): the club's own mark from ESPN's image server sits in the badge; the crest above is what shows when the image cannot load.
+   Sizes below apply only while a logo is showing (.has-img), so a badge that falls back is exactly the pre-4.9 crest. */
+.bdg.has-img svg{display:none}
+/* every logo carries a thin light rim: the scoreboards, the sim chips and the draft board are dark in both themes, and team tags are the club's own colour, so a dark mark would sink into them without it. On the light paper the rim does not show. */
+.bdg img{width:100%;height:100%;object-fit:contain;display:block;filter:drop-shadow(0 0 .6px rgba(255,255,255,.95)) drop-shadow(0 0 .6px rgba(255,255,255,.8)) drop-shadow(0 1px 1px rgba(0,0,0,.18))}
+.bdg.has-img.nfl,.bdg.has-img.nba{width:28px;height:28px}
+.bdg.has-img.z-m.nfl,.bdg.has-img.z-m.nba{width:30px;height:30px}
+.bdg.has-img.z-s.nfl,.bdg.has-img.z-s.nba{width:19px;height:19px}
+.bdg.has-img.z-xs.nfl,.bdg.has-img.z-xs.nba{width:15px;height:15px}
+.jb .jb-t .bdg.has-img.z-sb.nfl,.jb .jb-t .bdg.has-img.z-sb.nba{width:26px;height:26px}
+.bdg.has-img.z-wm,.bdg.has-img.z-wm.nba{width:124px;height:124px;margin-top:-62px;opacity:.34}
+.bdg.z-wm img{filter:none}
 .fx-t.a .bdg.z-wm{right:-14px;transform:rotate(-10deg)} .fx-t.h .bdg.z-wm{left:-14px;transform:rotate(10deg)}
 .fx-t>*:not(.bdg){position:relative;z-index:1}
 .nm-fx .fx-t{position:relative;overflow:hidden}
 @media(max-width:620px){.bdg.z-wm{width:92px;height:106px;margin-top:-53px}.bdg.z-wm.nba{width:98px;height:98px;margin-top:-49px}}
+@media(max-width:620px){.bdg.has-img.z-wm,.bdg.has-img.z-wm.nba{width:98px;height:98px;margin-top:-49px}}
 .gp-tm{gap:8px} .gp-tm.lo .bdg{opacity:.8}
 .gp-pk b .bdg{margin-right:1px}
 .jb .jb-t{grid-template-columns:26px minmax(0,1fr) auto;gap:8px}
@@ -3873,12 +3886,38 @@ const tcol = (lg, t) => { const c = (TC[lg] || {})[t] || ['#566559', '#e6eddb'];
 const JSHAPE = { NFL: 'M9 3h8c1 3 5 3 6 0h8l8 6-4 8-5-2v25H10V15l-5 2-4-8z', NBA: 'M12 2h5c0 6 6 6 6 0h5c0 6 2 9 6 11v27H6V13c4-2 6-5 6-11z' };
 const jersey = (lg, p, big) => { const has = p.num != null && p.num !== ''; return `<span class="jy${big ? ' big' : ''}" style="${tcol(lg, p.team)}" aria-hidden="true"><svg viewBox="0 0 40 42"><path d="${JSHAPE[lg]}"/></svg><b${has ? '' : ' class="s"'}>${esc(has ? p.num : p.pos)}</b></span>`; };
 const teamTag = (lg, t) => `<i class="tg" style="${tcol(lg, t)}">${badge(lg, t, 'xs')}${esc(t)}</i>`;
-/* team badges: an original crest in the club's two colours with its letters. NFL a shield, NBA a roundel. Not the clubs' marks. */
-const badge = (lg, t, k) => { if (!t || !(TC[lg] || {})[t]) return ''; const n = String(t), fs = n.length > 2 ? 12.5 : 15.5;
-  const art = lg === 'NFL'
+/* team badges. v4.9.0 (asked for by Armanddo): the club's own logo, loaded from ESPN's image server, with the original crest
+   (the club's two colours and its letters: NFL a shield, NBA and college a roundel) underneath as the fallback when an image cannot load.
+   TEAM_LOGOS = false puts the crests back everywhere. Nothing is downloaded into the repo; the reader's browser asks ESPN for each image.
+   College teams are keyed by ESPN's numeric team id; the app has no college pages yet, so that branch is not used today. */
+const TEAM_LOGOS = true;
+const NFL_LOGO_SLUG = { LA: 'lar', WAS: 'wsh' };
+const LOGO_ST = { ok: 0, bad: 0, off: false };
+const teamLogoUrl = (lg, t) => {
+  if (!TEAM_LOGOS || LOGO_ST.off || !t) return '';
+  const L = String(lg || '').toUpperCase(), s = String(t).trim();
+  if (!/^[A-Za-z0-9]+$/.test(s)) return '';
+  if (L === 'NFL') return `https://a.espncdn.com/i/teamlogos/nfl/500/${(NFL_LOGO_SLUG[s.toUpperCase()] || s).toLowerCase()}.png`;
+  if (L === 'NBA') return `https://a.espncdn.com/i/teamlogos/nba/500/${s.toLowerCase()}.png`;
+  if ((L === 'CBB' || L === 'NCAAB' || L === 'NCAA') && /^\d+$/.test(s)) return `https://a.espncdn.com/i/teamlogos/ncaa/500/${s}.png`;
+  return '';
+};
+/* an image that fails gives its badge back to the crest. If the first six all fail and none has loaded (offline, or a page that
+   blocks outside images, like the Claude artifact), stop asking for the rest of the visit. */
+window.flLogoErr = im => { const p = im.parentNode; im.remove(); if (p) { p.classList.remove('has-img'); p.classList.add('is-fb'); }
+  if (!LOGO_ST.ok && ++LOGO_ST.bad >= 6) LOGO_ST.off = true; };
+window.flLogoOk = () => { LOGO_ST.ok++; };
+const badge = (lg, t, k) => {
+  if (!t) return '';
+  const L = String(lg || '').toUpperCase(), isCbb = L === 'CBB' || L === 'NCAAB' || L === 'NCAA';
+  if (!isCbb && !(TC[L] || {})[t]) return '';
+  const n = String(t), fs = n.length > 2 ? 12.5 : 15.5, cls = L === 'NFL' ? 'nfl' : 'nba';
+  const url = teamLogoUrl(L, t);
+  const art = L === 'NFL'
     ? `<path class="bo" d="M20 1.5L38 6.6V22.5C38 34 30.5 40.8 20 44.5C9.5 40.8 2 34 2 22.5V6.6Z"/><path class="bi" d="M20 5L34.6 9.2V22.5C34.6 31.8 28.6 37.6 20 40.9C11.4 37.6 5.4 31.8 5.4 22.5V9.2Z"/><path class="bs" d="M9 32.5L20 37.6L31 32.5"/><path class="bs" d="M9.5 11.2H30.5"/><text x="20" y="27.4" font-size="${fs}">${esc(n)}</text>`
-    : `<circle class="bo" cx="20" cy="20" r="19"/><circle class="bi" cx="20" cy="20" r="15.6"/><path class="bs" d="M6.5 13.5Q20 19 33.5 13.5M6.5 26.5Q20 21 33.5 26.5" opacity=".55"/><text x="20" y="25.4" font-size="${fs}">${esc(n)}</text>`;
-  return `<span class="bdg ${lg === 'NFL' ? 'nfl' : 'nba'}${k ? ' z-' + k : ''}" style="${tcol(lg, t)}" aria-hidden="true"><svg viewBox="0 0 40 ${lg === 'NFL' ? 46 : 40}">${art}</svg></span>`; };
+    : `<circle class="bo" cx="20" cy="20" r="19"/><circle class="bi" cx="20" cy="20" r="15.6"/><path class="bs" d="M6.5 13.5Q20 19 33.5 13.5M6.5 26.5Q20 21 33.5 26.5" opacity=".55"/><text x="20" y="25.4" font-size="${fs}">${esc(n.slice(0, 4))}</text>`;
+  const img = url ? `<img src="${url}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onload="flLogoOk()" onerror="flLogoErr(this)">` : '';
+  return `<span class="bdg ${cls}${k ? ' z-' + k : ''}${url ? ' has-img' : ''}" style="${tcol(L, t)}" aria-hidden="true">${img}<svg viewBox="0 0 40 ${L === 'NFL' ? 46 : 40}">${art}</svg></span>`; };
 
 const whoHtml = (pr, tail, pick) => { const p = pr.e.p; return `${jersey(pr.lg, p)}<span class="who"><b>${esc(p.name)}</b><span>${pick ? `<span class="pk">Pick ${pick}</span>` : ''}${teamTag(pr.lg, p.team)}${esc(p.pos)}${p.num != null && p.num !== '' ? ' · #' + esc(p.num) : ''} · ${pr.e.side.home ? 'vs' : '@'} ${esc(pr.e.side.opp)} · ${tail}</span></span>`; };
 
