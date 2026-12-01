@@ -5,6 +5,7 @@ import json, os
 from collections import defaultdict, deque
 import numpy as np, pandas as pd
 from common import fit_dispersion, score, norm, pid_str, load_news, load_lineups
+import track      # v4.8.0: NBA.com tracking stats in the assists and rebounds rates
 
 D = "/home/claude/props/data/"
 OUT = "/home/claude/props/out/"
@@ -142,7 +143,8 @@ class State:
             L["meta"].append((r["gd"], o)); L["team"].append(t); L["start"].append(bool(r["starter"]))
 
 
-def walk(d):
+def walk(d, TK=None):
+    # v4.8.0: TK (track.load()) adds each player's tracking numbers from his earlier games; None leaves the walk as it was
     tr0 = d[d.season == 2025]
     pri = {p: {k: x[k].sum() / x["min"].sum() for k in BASE} for p, x in tr0.groupby("pos")}
     lg = {k: float(tr0.groupby(["game_id", "team"])[k].sum().mean()) for k in BASE}
@@ -162,10 +164,13 @@ def walk(d):
                 L = S.last[r["pid"]]
                 l5 = {"l5_" + k: (float(np.mean(list(L[k])[-5:])) if L[k] else np.nan) for k in BASE}
                 prow.append(dict(game_id=gid, team=t, opp=o, season=int(gdf.season.iloc[0]), gd=r["gd"], pid=r["pid"], name=r["name"],
-                                 pos=r["pos"], **pf, **l5, y_min=r["min"], **{k: r[k] for k in BASE}))
+                                 pos=r["pos"], **pf, **l5, **(TK.feat(r["pid"]) if TK else {}), y_min=r["min"], **{k: r[k] for k in BASE}))
         season = int(gdf.season.iloc[0])
         for t, o, rows in sides:
             S.update(season, t, o, rows)
+            if TK:      # after the game's projections were taken
+                for r in rows:
+                    TK.update(r["pid"], r["name"], r["gd"])
     pr, tr = pd.DataFrame(prow), pd.DataFrame(trow)
     for c, parts in COMBO.items():
         pr[c] = pr[parts].sum(axis=1); pr["l5_" + c] = pr[["l5_" + p for p in parts]].sum(axis=1, min_count=len(parts))
@@ -182,7 +187,7 @@ def project(pr, tr, M):
     up = d.m + (240.0 - tot) * w / w.groupby([d.game_id, d.team]).transform("sum")
     d["mn"] = np.minimum(d.m + M["bm"] * (np.where(tot < 240, up, d.m * 240.0 / tot) - d.m), 40.0)
     for k in BASE:
-        raw = d.mn * d["r_" + k]
+        raw = d.mn * d["r_" + k] * (d["f_" + k] if "f_" + k in d else 1.0)      # v4.8.0: f_ast and f_reb, the tracking factors (backtest rows; tonight's rates already carry them)
         d["mu_" + k] = raw * (d["T_" + k] / raw.groupby([d.game_id, d.team]).transform("sum")) ** M["bs"][k] * M["cal"].get(k, 1.0)
         if "lin" in M:   # slope correction: the raw build-up is a little too timid about stars and too kind to the bench
             d["mu_" + k] = np.maximum(M["lin"][k][0] + M["lin"][k][1] * d["mu_" + k], 0.05)
@@ -193,7 +198,8 @@ def project(pr, tr, M):
 
 def main():
     d = load()
-    pr, tr, S = walk(d)
+    TK = track.load()      # v4.8.0: None when no tracking files are on disk; everything below then runs as in 4.7.1
+    pr, tr, S = walk(d, TK)
     first = pr[pr.season == 2025].gd.min()
     warm = pr.gd > str(pd.Timestamp(first) + pd.Timedelta(days=21))[:10]
     is_tr, is_te = warm & (pr.season == 2025), pr.season >= 2026
@@ -232,8 +238,21 @@ def main():
         m["disp"] = {k: fit_dispersion(dd.loc[mm, "mu_" + k], dd.loc[mm, k]) for k in BASE + list(COMBO)}
         return m
 
+    # v4.8.0 tracking factors. Weights from the training games only (what the model missed against each tracking number),
+    # then every later step (cal, lin, disp, the test) runs with the factors in. pr0 keeps the table without them.
+    pr0, TRK = pr, None
+    if TK is not None:
+        m0 = finish(is_tr); te0 = project(pr0[is_te], tr, m0); k0 = te0.mn >= 15
+        w_tr = track.fit(project(pr0[is_tr], tr, m0))
+        pr = track.apply(pr0, w_tr)
     m_tr = finish(is_tr)
     te = project(pr[is_te], tr, m_tr); mm = te.mn >= 15
+    if TK is not None:
+        TRK = dict(days=len(TK.days), first=TK.first, last=TK.last, test_n=int(mm.sum()),
+                   test={k: [round(float(np.abs(te0.loc[k0, k] - te0.loc[k0, "mu_" + k]).mean()), 4), round(float(np.abs(te.loc[mm, k] - te.loc[mm, "mu_" + k]).mean()), 4)] for k in BASE + list(COMBO)})
+        print("tracking: %d days on file (%s to %s). Test miss without -> with: " % (TRK["days"], TRK["first"], TRK["last"]) + ", ".join(f"{k} {a} -> {b}" for k, (a, b) in TRK["test"].items()))
+    else:
+        print("tracking: no files on disk, assists and rebounds rates as before")
     rng = np.random.default_rng(11)
     bt = {}
     for k in BASE + list(COMBO):
@@ -247,7 +266,16 @@ def main():
     bt["minutes"] = dict(mae=float(np.abs(te.y_min - te.mn)[mm].mean()))
     print("minutes MAE", bt["minutes"])
 
+    if TK is not None:      # live weights from every warm game, as the rest of the live model is
+        pr = pr0; w_all = track.fit(project(pr0[warm], tr, finish(warm))); pr = track.apply(pr0, w_all)
     MF = finish(warm)
+    if TK is not None:
+        TRK["weights"] = w_all; MF["trk"] = w_all
+        # the tracking files come from a scheduled task on Armanddo's computer. If they fall more than 10 days behind the
+        # box scores, tonight's factors are switched off (rates as in 4.7.1) until the files catch up.
+        TRK["behind_days"] = int((pd.Timestamp(str(pr.gd.max())[:10]) - pd.Timestamp(TK.last)).days)
+        TRK["live"] = TRK["behind_days"] <= 10
+        print("tracking: files are %d days behind the box scores, tonight's assists factors are %s" % (TRK["behind_days"], "on" if TRK["live"] else "OFF until the files catch up"))
 
     # ---------- upcoming slate ----------
     sch = pd.read_parquet(D + "nba_sched_2027.parquet")
@@ -283,7 +311,9 @@ def main():
                 L = S.last[x.pid]
                 if list(L["team"])[-1] != t:
                     continue
-                pf = S.player_feat(x.pid, x.pos)
+                pf = S.player_feat(x.pid, x.pos); tkf = None
+                if TK is not None and TRK["live"]:      # v4.8.0: the tracking factors go into tonight's rates, so the page and the model read the same number
+                    pf, fa, fr = track.adjust(pf, TK.feat(x.pid), w_all); tkf = [round(fa, 3), round(fr, 3)]
                 # Lineup: default is whoever played the team's last game. Today's news overrides it:
                 # ruled out -> sits; the book is offering a line on him -> plays (covers a star back from a rest night).
                 nm = norm(x.name)
@@ -303,7 +333,7 @@ def main():
                     elif active:
                         lu = "B"
                         if list(L["start"])[-1]: pf = dict(pf, m=pf["m"] * LINEUP_F["demoted"]); LUF[x.pid] = LINEUP_F["demoted"]
-                pool.append([x, L, pf, nm, active, missed, lu])
+                pool.append([x, L, pf, nm, active, missed, lu, tkf])
             # Rotation fill: after a blowout or a rest night the last box score lists 12 to 14 players. Keeping them all
             # squeezes the starters' minutes. Fill by minutes until the team total reaches ROT_T; the deep bench sits.
             cum = 0.0
@@ -312,7 +342,7 @@ def main():
                     z[4] = False
                 else:
                     cum += z[2]["m"]
-            for x, L, pf, nm, active, missed, lu in pool:
+            for x, L, pf, nm, active, missed, lu, tkf in pool:
                 if active:
                     prow.append(dict(game_id=gid, team=t, opp=o, pid=x.pid, name=x.name, pos=x.pos, **pf))
                 if x.pid in seen:
@@ -324,7 +354,7 @@ def main():
                 players[x.pid] = dict(id=x.pid, name=x.name, pos=x.posr, grp=x.pos, team=t, active=bool(active), missed=bool(missed), q=bool(nm in news["q"]),
                                       n=int(pf["n"]), m=round(pf["m"], 3), start=bool(list(L["start"])[-1]),
                                       **({"lu": lu, "luc": bool(LU[t]["confirmed"])} if lu else {}),
-                                      r={b: round(pf["r_" + b], 5) for b in BASE}, logs=logs,
+                                      r={b: round(pf["r_" + b], 5) for b in BASE}, logs=logs, **({"tk": tkf} if tkf and tkf != [1.0, 1.0] else {}),
                                       **({"sh": S.shot_view(x.pid, x.pos, recent[x.pid])} if SHOT_ON and x.pid in recent else {}))
     upr, utr = pd.DataFrame(prow), pd.DataFrame(trow)
     proj = project(upr, utr, MF)
@@ -334,6 +364,7 @@ def main():
                backtest=bt, backtest_note="Fit on the 2024-25 season, scored on 2025-26 and 2026-27 games it never saw. These scores know who played each night; replayed with only the noon injury report, the points miss was 4.87 against 4.71 here and minutes 5.01 against 4.64.")
     os.makedirs(OUT, exist_ok=True)
     json.dump(out, open(OUT + "nba.json", "w")); json.dump(check, open(OUT + "nba_check.json", "w"))
+    json.dump(TRK or {}, open(OUT + "nba_tracking.json", "w"))      # v4.8.0: what the tracking factors did on the test, and the live weights
     print("lin", {k: [round(z, 3) for z in v] for k, v in MF["lin"].items()})
     hb = te[mm & (te.mu_pts >= 20)]; lb = te[mm & (te.mu_pts < 10)]
     print("test bias pts: proj 20+ %+.2f (n%d), proj under 10 %+.2f" % ((hb.pts - hb.mu_pts).mean(), len(hb), (lb.pts - lb.mu_pts).mean()))

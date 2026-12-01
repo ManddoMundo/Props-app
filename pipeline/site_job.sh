@@ -11,6 +11,8 @@ if [ "$1" = open ]; then
   [ -w /home/claude ] || { sudo mkdir -p /home/claude && sudo chown -R "$(id -u):$(id -g)" /home/claude; }
   mkdir -p $P/src $P/data $P/out/priced $P/out/lines $P/out/news $P/out/lineups $P/out/games $P/out/poly $P/out/sharps
   [ "$R/pipeline" -ef $P/src ] || cp -r "$R/pipeline/." $P/src/
+  # v4.8.0: NBA tracking days (saved by the scheduled task on Armanddo's computer) for nba.py. No folder: the model runs as it did in 4.7.1.
+  if [ -d "$R/data/tracking" ]; then mkdir -p $P/data/tracking && cp -r "$R/data/tracking/." $P/data/tracking/ && echo "tracking days: $(find $P/data/tracking -name '*.json.gz' | wc -l)"; fi
   [ -n "$SKIP_PIP" ] || python3 -m pip install -q numpy scipy pandas pyarrow
   if [ -f "$ENC" ]; then $OSSL -d -in "$ENC" | tar -C $P -xzf - && echo "books unlocked"; else echo "no saved books yet: starting empty"; fi
   exit 0
