@@ -1,13 +1,21 @@
 # Fair Line: college player props cost check. Run by hand only. Spends a small, capped number of Odds API credits
-# (at most 10 games x 4 markets). Saves nothing to the books and makes no picks; the report is printed in the run summary.
+# (it stops at the cap you give, 40 at most). Saves nothing to the books and makes no picks; the report is printed in the run summary.
 name: CBB props cost check
 on:
   workflow_dispatch:
     inputs:
       games:
-        description: "How many games to sample (1 to 10)"
+        description: "How many games to ask about, best first (1 to 60)"
         required: false
         default: "8"
+      cap:
+        description: "Stop at this many credits (4 to 40)"
+        required: false
+        default: "32"
+      hours:
+        description: "Only games tipping within this many hours (2 to 36)"
+        required: false
+        default: "30"
 permissions:
   contents: read
 jobs:
@@ -25,4 +33,6 @@ jobs:
         env:
           ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
           MAX_GAMES: ${{ github.event.inputs.games || '8' }}
+          SPEND_CAP: ${{ github.event.inputs.cap || '32' }}
+          HOURS: ${{ github.event.inputs.hours || '30' }}
         run: python3 pipeline/cbb_props_check.py
