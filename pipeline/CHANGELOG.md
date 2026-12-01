@@ -1,5 +1,19 @@
 # Changelog
 
+## 2026-12-01 v4.10.0 Lifelike jerseys, and logos on the big board and spotlight cards (asked for by Armanddo; DISPLAY ONLY: no model, pick policy or tracking change)
+What he asked: from a screenshot of the Props page on the Duo, get the logos into the big board and the spotlight cards too, and rework the jersey to look like the real thing, as detailed as possible. He saw the draft of all 62 clubs before it was pushed.
+What you see:
+- Every jersey in the app is redrawn as a garment. NBA: a tank with a ribbed neck band, armhole piping, side panels with a pinline, a stitched hem and a jock tag. NFL: a shouldered jersey with a yoke, a V collar with a dark inner collar, two sleeve stripes, stitched cuffs and hem, and a jock tag. Both have a light and a dark wash for the fall of the cloth, and seam lines.
+- Numbers are block numerals in the scoreboard face (Big Shoulders), outlined in the club's trim colour. Where the trim is too close to the number's own colour to read as an outline (Saints, Jets, Steelers and a few more) the outline is left off so the number stays sharp.
+- The big board, NBA: the team chip is a white tile with the club's logo in place of the letters. Same width, so no name is cut shorter. If the logo cannot load, the letters come back.
+- Spotlight cards: the club's logo in the top left corner of each card.
+- Credit memo: the logo sits on the chest of the large jersey (it was a patch on the hem in 4.9.1). The Board's smaller jerseys keep the hem patch.
+One limit, said to him before building: he asked for each club's real uniform copied in detail. That was not done. Each club's uniform is its own design. The cut is the same for every club in a league, in that club's two colours, with the club's logo image where a logo is shown.
+How: `JART` holds the layered drawing for each league (it replaces `JSHAPE`, one outline path). `tcol()` gives one more colour, `--to`, the numeral outline. `logoImg()` draws a logo that is simply removed if it fails (big board tile, spotlight corner, jersey patch).
+Not seen here: real logos (a test image stood in, as in 4.9.0). The jerseys themselves were checked with the real number face for all 62 clubs, light and dark, at three sizes.
+Tested: Chromium at 360, 392, 1148 and 1440 wide, light and dark, a Reduce Motion run, both leagues, all ten pages, with images loading and blocked: no page errors, no sideways scroll, no broken images. check.js not rerun (engine and data untouched; page rebuilt around GitHub's 11:47 AM data). Not tested: Safari and the phones.
+Files: index.src.html, VERSION, CHANGELOG.md, RUNBOOK.md.
+
 ## 2026-12-01 v4.9.1 The team logo on the player's jersey (asked for by Armanddo; DISPLAY ONLY: no model, pick policy or tracking change)
 What he asked: on the Props pages, put the team logo with the player jerseys so the rows look cleaner, or whatever looks best.
 What you see on the Board (both the ranked cards and the rows) and at the top of a credit memo: the club's logo sits as a patch on the lower left corner of the jersey (the right corner ran into the rank number beside it in testing). The team tag beside the name is now just the abbreviation in the club's colours, since the logo is already on the jersey. One logo per player instead of a jersey, then a tiny logo, then the letters.

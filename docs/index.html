@@ -770,8 +770,19 @@ button.row:active{transform:scale(.996)}
 /* ---------- v1.9 jerseys: every player wears his club's colours and his number ---------- */
 .jy{position:relative;flex:0 0 auto;width:44px;height:46px;display:grid;place-items:center;transition:transform var(--t2) var(--thunk)}
 .jy svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.jy path{fill:var(--t1);stroke:var(--t2);stroke-width:2.4;stroke-linejoin:round;paint-order:stroke}
-.jy b{position:relative;font:400 17px/1 var(--display);color:var(--tn);margin-top:8px;letter-spacing:-.02em}
+.jy path,.jy rect{fill:none;stroke-linejoin:round;stroke-linecap:round}
+.jy .jb{fill:var(--t1);stroke:var(--t2);stroke-width:2.6;paint-order:stroke}
+.jy .jp{fill:var(--t2)}
+.jy .jl{stroke:var(--t2);stroke-width:1;opacity:.6}
+.jy .jg{fill:rgba(255,255,255,.1)} .jy .jd{fill:rgba(0,0,0,.16)}
+.jy .jsm{stroke:rgba(0,0,0,.2);stroke-width:1.1}
+.jy .jc{fill:rgba(0,0,0,.5)}
+.jy .jt{stroke:var(--t2);stroke-width:4.6}
+.jy .jr{stroke:var(--t1);stroke-width:.9;opacity:.75}
+.jy .jst{stroke:rgba(255,255,255,.42);stroke-width:.9;stroke-dasharray:1.8 1.5;stroke-linecap:butt}
+.jy .jk{fill:var(--tn);opacity:.8}
+/* block numerals, as on a jersey, outlined in the trim colour */
+.jy b{position:relative;font:800 19px/1 var(--fx-num);color:var(--tn);margin-top:9px;letter-spacing:0;-webkit-text-stroke:.085em var(--to,var(--t2));paint-order:stroke fill;text-shadow:0 .05em 0 rgba(0,0,0,.28)}
 .jy b.s{font:700 11px/1 var(--mono);letter-spacing:0}
 .jy.big{width:66px;height:69px} .jy.big b{font-size:26px;margin-top:11px} .jy.big b.s{font-size:15px}
 .row.pl{box-shadow:inset 5px 0 0 var(--t1);padding-left:16px}
@@ -970,6 +981,11 @@ button.row.pl:active{transform:translateX(5px) scale(.992)}
 .nbb-c{display:flex;align-items:center;gap:6px;min-width:0;padding:3px;background:linear-gradient(180deg,#123072,#0c2257);border:1px solid #23458f;border-radius:2px}
 .nbb-c i{flex:0 0 auto;width:26px;text-align:center;font:700 16px/24px var(--cond);font-style:normal;color:#0a1530;background:#f4f4f4;border-radius:1px}
 .nbb-c u{flex:0 0 auto;min-width:36px;text-align:center;text-decoration:none;font:700 11px/22px var(--cond);letter-spacing:.06em;color:var(--tn);background:var(--t1);box-shadow:inset 0 -3px 0 var(--t2);border-radius:1px}
+.nbb-c u em{font-style:normal}
+.nbb-c u.has-lg{display:grid;place-items:center;align-self:stretch;background:#f4f4f4;box-shadow:inset 0 -3px 0 var(--t1)}
+.nbb-c u.has-lg em{display:none}
+.nbb-c u .bdg.z-bb{width:19px;height:19px;margin-top:-2px}
+.nbb-c u .bdg.z-bb img{filter:none}
 .nbb-c b{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:600 15px/1 var(--cond);letter-spacing:.03em;text-transform:uppercase;color:#fff}
 .nbb-c s{margin-left:auto;flex:0 0 auto;text-decoration:none;font:700 10px var(--mono);color:#8fb8ff;padding-right:3px}
 .m-board.in .nbb-c{animation:boardon .45s steps(3,end) backwards;animation-delay:calc(var(--k,0)*70ms + var(--r,0)*30ms + 200ms)}
@@ -1013,7 +1029,7 @@ button.row.pl:active{transform:translateX(5px) scale(.992)}
 .nbb-g{gap:3px 5px;padding:6px}
 .nbb-c{gap:5px;padding:2px}
 .nbb-c i{width:22px;font-size:14px;line-height:20px}
-.nbb-c u{min-width:32px;font-size:10px;line-height:18px}
+.nbb-c u{min-width:32px;font-size:10px;line-height:18px} .nbb-c u .bdg.z-bb{width:16px;height:16px}
 .nbb-c b{font-size:13.5px}
 .m-board{gap:12px;padding:18px 18px 16px;min-height:0}
 .nfb{grid-template-columns:minmax(130px,170px) 1fr;gap:8px}
@@ -1564,8 +1580,10 @@ body.memo-open .verdict .seal.shine::after{animation:shine .9s cubic-bezier(.23,
 .bdg.has-img.z-wm,.bdg.has-img.z-wm.nba{width:124px;height:124px;margin-top:-62px;opacity:.34}
 .bdg.z-wm img{filter:none}
 /* v4.9.1 the logo patch on a jersey's hem. About half the jersey's width, hung a little outside its lower left corner, into the card's margin, so the number and the rank beside the jersey stay clear. */
+.sp-c .bdg.z-sc{position:absolute;z-index:2;left:6px;top:6px;width:22px;height:22px}
 .jy .bdg.has-img.z-jy{position:absolute;z-index:2;left:-22%;bottom:-14%;width:54%;height:auto;aspect-ratio:1}
-.jy.big .bdg.has-img.z-jy{left:-14%;bottom:-9%;width:42%}
+.jy.big .bdg.has-img.z-jy{left:50%;bottom:auto;top:21%;width:25%;transform:translateX(-50%)}
+.jy.big.jy-l b{margin-top:33%;font-size:23px}
 .fx-t.a .bdg.z-wm{right:-14px;transform:rotate(-10deg)} .fx-t.h .bdg.z-wm{left:-14px;transform:rotate(10deg)}
 .fx-t>*:not(.bdg){position:relative;z-index:1}
 .nm-fx .fx-t{position:relative;overflow:hidden}
@@ -3846,7 +3864,7 @@ const ARTX = {
   board: lg => { const top = BOARD_TOP || [], sur = n => { const w = String(n).replace(/\b(Jr|Sr|II|III|IV)\.?$/i, '').trim().split(' '); return w[w.length - 1] || n; };
     const yr = new Date().getFullYear();
     if (lg === 'NBA') return `<div class="nbb"><div class="nbb-h"><b>Fair Line <i>Draft night</i></b><b>${yr}</b><em>${BOARD_RATED ? 'Round 1' : 'Mock board'}</em></div><div class="nbb-g">${top.slice(0, 15).map((pr, i) => { const p = pr.e.p, a = BOARD_RATED ? assess(pr) : null;
-      return `<span class="nbb-c" style="${tcol('NBA', p.team)};--k:${Math.floor(i / 5)};--r:${i % 5}"><i>${i + 1}</i><u>${esc(p.team)}</u><b>${esc(sur(p.name))}</b><s>${a ? esc(a.rating) : esc(MK.NBA[pr.mkt].s)}</s></span>`; }).join('')}</div></div>`;
+      return `<span class="nbb-c" style="${tcol('NBA', p.team)};--k:${Math.floor(i / 5)};--r:${i % 5}"><i>${i + 1}</i><u${teamLogoUrl('NBA', p.team) ? ' class="has-lg"' : ''}>${logoImg('NBA', p.team, 'bb')}<em>${esc(p.team)}</em></u><b>${esc(sur(p.name))}</b><s>${a ? esc(a.rating) : esc(MK.NBA[pr.mkt].s)}</s></span>`; }).join('')}</div></div>`;
     const first = top[0]; if (!first) return '';
     const fp = first.e.p, fa = BOARD_RATED ? assess(first) : null;
     return `<div class="nfb"><div class="nfc" style="${tcol('NFL', fp.team)}"><small>On the clock</small><b>${esc(fp.team)}</b><em>Pick 1 · ${esc(fp.name)}</em><span class="tm" id="nfTimer">10:00</span></div>
@@ -3885,11 +3903,30 @@ function placeInk() {             // the raised divider slides to the chosen tab
 const TC = { NFL: { ARI: ['#97233F', '#FFB612'], ATL: ['#A71930', '#000000'], BAL: ['#241773', '#9E7C0C'], BUF: ['#00338D', '#C60C30'], CAR: ['#0085CA', '#101820'], CHI: ['#0B162A', '#C83803'], CIN: ['#FB4F14', '#000000'], CLE: ['#311D00', '#FF3C00'], DAL: ['#003594', '#869397'], DEN: ['#FB4F14', '#002244'], DET: ['#0076B6', '#B0B7BC'], GB: ['#203731', '#FFB612'], HOU: ['#03202F', '#A71930'], IND: ['#002C5F', '#A2AAAD'], JAX: ['#006778', '#D7A22A'], KC: ['#E31837', '#FFB81C'], LA: ['#003594', '#FFA300'], LAC: ['#0080C6', '#FFC20E'], LV: ['#000000', '#A5ACAF'], MIA: ['#008E97', '#FC4C02'], MIN: ['#4F2683', '#FFC62F'], NE: ['#002244', '#C60C30'], NO: ['#D3BC8D', '#101820'], NYG: ['#0B2265', '#A71930'], NYJ: ['#125740', '#FFFFFF'], PHI: ['#004C54', '#A5ACAF'], PIT: ['#FFB612', '#101820'], SEA: ['#002244', '#69BE28'], SF: ['#AA0000', '#B3995D'], TB: ['#D50A0A', '#34302B'], TEN: ['#0C2340', '#4B92DB'], WAS: ['#5A1414', '#FFB612'] },
   NBA: { ATL: ['#E03A3E', '#C1D32F'], BOS: ['#007A33', '#BA9653'], BKN: ['#000000', '#FFFFFF'], CHA: ['#1D1160', '#00788C'], CHI: ['#CE1141', '#000000'], CLE: ['#860038', '#FDBB30'], DAL: ['#00538C', '#B8C4CA'], DEN: ['#0E2240', '#FEC524'], DET: ['#C8102E', '#1D42BA'], GS: ['#1D428A', '#FFC72C'], HOU: ['#CE1141', '#C4CED4'], IND: ['#002D62', '#FDBB30'], LAC: ['#C8102E', '#1D428A'], LAL: ['#552583', '#FDB927'], MEM: ['#5D76A9', '#12173F'], MIA: ['#98002E', '#F9A01B'], MIL: ['#00471B', '#EEE1C6'], MIN: ['#0C2340', '#78BE20'], NO: ['#0C2340', '#C8102E'], NY: ['#006BB6', '#F58426'], OKC: ['#007AC1', '#EF3B24'], ORL: ['#0077C0', '#C4CED4'], PHI: ['#006BB6', '#ED174C'], PHX: ['#1D1160', '#E56020'], POR: ['#E03A3E', '#000000'], SAC: ['#5A2D81', '#63727A'], SA: ['#000000', '#C4CED4'], TOR: ['#CE1141', '#000000'], UTAH: ['#002B5C', '#F9A01B'], WSH: ['#002B5C', '#E31837'] } };
 const lum = h => { const n = parseInt(h.slice(1), 16), f = v => { v /= 255; return v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; }; return .2126 * f(n >> 16) + .7152 * f(n >> 8 & 255) + .0722 * f(n & 255); };
-const tcol = (lg, t) => { const c = (TC[lg] || {})[t] || ['#566559', '#e6eddb']; return `--t1:${c[0]};--t2:${c[1]};--tn:${lum(c[0]) < .3 ? '#ffffff' : '#111111'}`; };
-const JSHAPE = { NFL: 'M9 3h8c1 3 5 3 6 0h8l8 6-4 8-5-2v25H10V15l-5 2-4-8z', NBA: 'M12 2h5c0 6 6 6 6 0h5c0 6 2 9 6 11v27H6V13c4-2 6-5 6-11z' };
+const tcol = (lg, t) => { const c = (TC[lg] || {})[t] || ['#566559', '#e6eddb']; const tn = lum(c[0]) < .3 ? '#ffffff' : '#111111';      /* v4.10.0 --to: the numeral's outline. The trim colour, unless it is too close to the numeral's own colour to read as an outline */
+  return `--t1:${c[0]};--t2:${c[1]};--tn:${tn};--to:${Math.abs(lum(c[1]) - lum(tn)) < .25 ? 'transparent' : c[1]}`; };
+/* v4.10.0 the jersey is drawn as a garment, not a flat outline. Layers, back to front: the body in the club's first colour; side panels or
+   sleeve stripes in its second; a light and a dark wash for the fall of the cloth; seams; the neck band or collar and the armhole piping,
+   each with a rib line; a stitched hem and a jock tag. One cut per league for every club, in that club's two colours: no club's own
+   striping, lettering or pattern is copied. The club's logo, where shown, is the image from ESPN (see badge below). */
+const JART = {
+  NBA: '<path class="jb" d="M22 4H31C31 16 49 16 49 4H58C58 15 61.600 21.200 68 25V80H12V25C18.400 21.200 22 15 22 4Z"/>'
+    + '<path class="jp" d="M12 31H16.800V80H12ZM63.200 31H68V80H63.200Z"/><path class="jl" d="M19.200 33.500V80M60.800 33.500V80"/>'
+    + '<path class="jg" d="M22 4C22 15 18.400 21.200 12 25V80H25C22.500 56 23 30 29 9Z"/><path class="jd" d="M51 13C54 20 60 24 68 25V80H49C53.500 60 54 34 51 13Z"/>'
+    + '<path class="jsm" d="M29 21Q40 28.500 51 21M26 80Q27.500 60 26.500 44M54 80Q52.500 60 53.500 44"/>'
+    + '<path class="jt" d="M31 4C31 16 49 16 49 4"/><path class="jr" d="M31 4C31 16 49 16 49 4"/>'
+    + '<path class="jt" d="M22 4C22 15 18.400 21.200 12 25M58 4C58 15 61.600 21.200 68 25"/><path class="jr" d="M22 4C22 15 18.400 21.200 12 25M58 4C58 15 61.600 21.200 68 25"/>'
+    + '<path class="jst" d="M12.800 76.400H67.200"/><rect class="jk" x="18.500" y="68.600" width="8.400" height="4.600" rx=".7"/>',
+  NFL: '<path class="jb" d="M26 6H34.500L40 13L45.500 6H54L71 16.500V35L62 32.500V80H18V32.500L9 35V16.500Z"/>'
+    + '<path class="jp" d="M9 24.600L18 22.100V26L9 28.500ZM71 24.600L62 22.100V26L71 28.500Z"/><path class="jp" d="M9 30.300L18 27.800V29.400L9 31.900ZM71 30.300L62 27.800V29.400L71 31.900Z"/>'
+    + '<path class="jg" d="M26 6H34.500L40 13L45.500 6H54L71 16.500V20.500Q55 13.500 40 20Q25 13.500 9 20.500V16.500Z"/><path class="jd" d="M57 8L71 16.500V35L62 32.500V80H49C53 60 55 30 57 8Z"/>'
+    + '<path class="jsm" d="M26 6Q20.500 18 18 32.500M54 6Q59.500 18 62 32.500M27 80Q28.500 62 27.500 46M53 80Q51.500 62 52.500 46"/>'
+    + '<path class="jc" d="M36.300 6L40 10.700L43.700 6Z"/><path class="jt" d="M34.500 6L40 13L45.500 6"/><path class="jr" d="M34.500 6L40 13L45.500 6"/>'
+    + '<path class="jst" d="M18.800 76.400H61.200"/><path class="jst" d="M9.600 33.200L17.400 31M70.400 33.200L62.600 31"/><rect class="jk" x="23" y="68.600" width="8.400" height="4.600" rx=".7"/>' };
 /* v4.9.1: patch = 1 pins the club's logo to the jersey's hem (the Board's rows and cards, and the memo). The logo that fails to load is simply removed; the jersey is already in the club's colours. */
+const logoImg = (lg, t, k) => { const url = teamLogoUrl(lg, t); return url ? `<span class="bdg has-img z-${k} z-rm" aria-hidden="true"><img src="${url}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onload="flLogoOk()" onerror="flLogoErr(this)"></span>` : ''; };
 const jersey = (lg, p, big, patch) => { const has = p.num != null && p.num !== '', url = patch ? teamLogoUrl(lg, p.team) : '';
-  return `<span class="jy${big ? ' big' : ''}${url ? ' jy-l' : ''}" style="${tcol(lg, p.team)}" aria-hidden="true"><svg viewBox="0 0 40 42"><path d="${JSHAPE[lg]}"/></svg><b${has ? '' : ' class="s"'}>${esc(has ? p.num : p.pos)}</b>${url ? `<span class="bdg has-img z-jy"><img src="${url}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onload="flLogoOk()" onerror="flLogoErr(this)"></span>` : ''}</span>`; };
+  return `<span class="jy${big ? ' big' : ''}${url ? ' jy-l' : ''}" style="${tcol(lg, p.team)}" aria-hidden="true"><svg viewBox="0 0 80 84">${JART[lg]}</svg><b${has ? '' : ' class="s"'}>${esc(has ? p.num : p.pos)}</b>${url ? `<span class="bdg has-img z-jy z-rm"><img src="${url}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onload="flLogoOk()" onerror="flLogoErr(this)"></span>` : ''}</span>`; };
 const teamTag = (lg, t, plain) => `<i class="tg" style="${tcol(lg, t)}">${plain && teamLogoUrl(lg, t) ? '' : badge(lg, t, 'xs')}${esc(t)}</i>`;
 /* team badges. v4.9.0 (asked for by Armanddo): the club's own logo, loaded from ESPN's image server, with the original crest
    (the club's two colours and its letters: NFL a shield, NBA and college a roundel) underneath as the fallback when an image cannot load.
@@ -3909,7 +3946,7 @@ const teamLogoUrl = (lg, t) => {
 };
 /* an image that fails gives its badge back to the crest. If the first six all fail and none has loaded (offline, or a page that
    blocks outside images, like the Claude artifact), stop asking for the rest of the visit. */
-window.flLogoErr = im => { const p = im.parentNode; im.remove(); if (p && p.classList.contains('z-jy')) { if (p.parentNode) p.parentNode.classList.remove('jy-l'); p.remove(); } else if (p) { p.classList.remove('has-img'); p.classList.add('is-fb'); }
+window.flLogoErr = im => { const p = im.parentNode; im.remove(); if (p && p.classList.contains('z-rm')) { if (p.parentNode) p.parentNode.classList.remove('jy-l', 'has-lg'); p.remove(); } else if (p) { p.classList.remove('has-img'); p.classList.add('is-fb'); }
   if (!LOGO_ST.ok && ++LOGO_ST.bad >= 6) LOGO_ST.off = true; };
 window.flLogoOk = () => { LOGO_ST.ok++; };
 const badge = (lg, t, k) => {
@@ -5615,7 +5652,7 @@ function spotHtml(list) {
   const pr = list[SPI];
   return `<div class="sp-flood" id="spFlood"></div><span class="sp-no" id="spNo" aria-hidden="true">${String(SPI + 1).padStart(2, '0')}</span>
     <div class="sp-info" id="spInfo" aria-live="polite">${spotInfo(pr, SPI)}</div>
-    <div class="sp-fan" id="spFan">${list.map((q, i) => { const d = i - SPI; return `<button class="sp-c" data-spot="${i}" aria-current="${i === SPI}" aria-label="Pick ${i + 1}: ${esc(q.e.p.name)}" style="--d:${d};--ad:${Math.abs(d)};${tcol(q.lg, q.e.p.team)}">${jersey(q.lg, q.e.p)}<b class="sn">${esc(q.e.p.name.split(' ').slice(-1)[0])}</b><i>${q.binary ? pct(dist(q)[1]) : f1(q.mu)}</i></button>`; }).join('')}</div>
+    <div class="sp-fan" id="spFan">${list.map((q, i) => { const d = i - SPI; return `<button class="sp-c" data-spot="${i}" aria-current="${i === SPI}" aria-label="Pick ${i + 1}: ${esc(q.e.p.name)}" style="--d:${d};--ad:${Math.abs(d)};${tcol(q.lg, q.e.p.team)}">${logoImg(q.lg, q.e.p.team, 'sc')}${jersey(q.lg, q.e.p)}<b class="sn">${esc(q.e.p.name.split(' ').slice(-1)[0])}</b><i>${q.binary ? pct(dist(q)[1]) : f1(q.mu)}</i></button>`; }).join('')}</div>
     <div class="sp-nav" aria-hidden="true">${list.map((_, i) => `<i class="${i === SPI ? 'on' : ''}"></i>`).join('')}</div>`;
 }
 function spotSet(i, from) {
