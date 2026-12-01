@@ -14,6 +14,18 @@
 const I18N = (() => {
   const KEY = 'fl-lang';
   const ES = {
+    /* v4.11.0 the College page (main labels; team names, notes and the long explanations stay in English) */
+    'Pro and college': 'Pro y universitario', 'Pro': 'Pro', 'College': 'Universitario', 'College hoops': 'Baloncesto universitario', 'Slate': 'Cartelera', 'Rankings': 'Clasificación',
+    'Matchup': 'Duelo', 'Paper test': 'Prueba en papel', 'Page': 'Página', 'Day': 'Día', 'Show': 'Mostrar', 'Order': 'Orden', 'Paper picks': 'Picks en papel', 'Paper pick': 'Pick en papel',
+    'Tip-off': 'Hora de inicio', 'Biggest gap': 'Mayor diferencia', 'Best teams': 'Mejores equipos', 'Game of the day': 'Juego del día', 'Winner': 'Ganador', 'To win': 'Para ganar',
+    'Sat last game': 'No jugó el último', 'Compare the two teams': 'Comparar los dos equipos', 'Power rankings': 'Clasificación de poder', 'Find a team': 'Buscar un equipo', 'Against': 'Contra',
+    'Where': 'Dónde', 'Neutral floor': 'Cancha neutral', 'Model line': 'Línea del modelo', 'Net rating': 'Rating neto', 'Offense per #': 'Ataque por #', 'Defense per #': 'Defensa por #',
+    'Pace': 'Ritmo', 'Schedule so far': 'Calendario hasta hoy', 'Own home edge': 'Ventaja propia en casa', 'Market memory': 'Memoria del mercado', 'The paper test': 'La prueba en papel',
+    'Winners': 'Ganadores', 'With a line': 'Con línea', 'Lines pulled': 'Líneas tomadas', 'Model against the book': 'El modelo contra la casa', 'no line yet': 'aún sin línea',
+    'Any two teams': 'Dos equipos cualquiera', 'Winners, this season': 'Ganadores, esta temporada', 'Avg miss, points': 'Error medio, puntos', 'Paper picks, first line': 'Picks en papel, primera línea',
+    'Tested at the close': 'Probado al cierre', 'The picker this season': 'El modelo esta temporada', 'First line of the day': 'Primera línea del día', 'Line moved our way': 'La línea se movió a favor',
+    'Same rule at the last line': 'Misma regla en la última línea', 'Clean record at the close': 'Récord limpio al cierre', 'Against the closing spread': 'Contra el spread de cierre',
+    'Projection only, no totals picks': 'Solo proyección, sin picks de totales', 'What this page is, and how far to trust it': 'Qué es esta página y cuánto confiar en ella',
     /* sections and pages */
     'Desk': 'Mesa', 'Games': 'Juegos', 'Research': 'Análisis', 'Record': 'Récord', 'The desk': 'La mesa', 'Board': 'Tablero',
     'Matchups': 'Duelos', 'Stress test': 'Prueba de estrés', 'Game record': 'Récord de juegos', 'Your book': 'Tu libro', 'Model': 'Modelo',

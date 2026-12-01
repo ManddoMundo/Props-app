@@ -231,7 +231,7 @@ head=f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="
 open(D+"index.html","w").write(head+body+"\n</body></html>\n")
 json.dump({"name":"Fair Line","short_name":"Fair Line","description":DESC,"start_url":".","scope":".","display":"standalone","background_color":"#cdd8c4","theme_color":"#f5f7ea",
            "icons":[{"src":"icon-192.png","sizes":"192x192","type":"image/png"},{"src":"icon-512.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}]},open(D+"manifest.webmanifest","w"),indent=1)
-R=["nfl.json","splits_nba.json","splits_nfl.json","nba_match.json","sim_nba.json","sim_nfl.json"]      # fetched when their sheet or tab opens (sim: v3.20)
+R=["nfl.json","splits_nba.json","splits_nfl.json","nba_match.json","sim_nba.json","sim_nfl.json","cbb.json"]      # fetched when their sheet or tab opens (sim: v3.20)
 for f in R:
     if os.path.exists(O+"research/"+f): shutil.copy(O+"research/"+f,D+"research/"+f)
 for n in ("icon-180.png","icon-192.png","icon-512.png"):

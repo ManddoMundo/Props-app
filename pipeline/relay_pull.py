@@ -1,4 +1,4 @@
-# Lines relay for Prop Underwriter (v4.2). Runs inside GitHub Actions on a schedule.
+# Lines relay for Prop Underwriter (v4.2; v4.11.0 adds college basketball game odds). Runs inside GitHub Actions on a schedule.
 # Pulls player prop lines and game odds from The Odds API and injury reports from ESPN, saves them as small text files,
 # encrypts every data file with RELAY_PASS, and leaves a plain status.json (counts and timestamps only).
 # Secrets ODDS_API_KEY and RELAY_PASS come from the repository's Actions secrets. Neither is printed or written.
@@ -317,6 +317,61 @@ def pull_games(lg):
     save("games", lg, name, f"# relay pulled {NOW:%Y-%m-%d %H:%M} ET, {KIND}, game odds\nbookmaker_key|market_key|team|point|price", body, rows=len(body), games=n)
 
 
+def pull_games_cbb():
+    """v4.11.0: men's college basketball moneylines, spreads and totals for the College page and its paper test.
+    One call for every game, 3 credits. Team names are kept whole (360 teams, no code table); cbb.py matches them to the schedule."""
+    global spent, BOOKS
+    if NOW.month not in (11, 12, 1, 2, 3, 4):
+        return
+    if CAP and spent + 3 > CAP:
+        notes.append(f"CBB: game odds skipped at credit cap {CAP}")
+        return
+    try:
+        evs, h = get(API + "basketball_ncaab/odds", {"apiKey": KEY, "bookmakers": ",".join(BOOKS), "markets": "h2h,spreads,totals", "oddsFormat": "american", "dateFormat": "iso"})
+    except RuntimeError as x:
+        errors.append(f"CBB game odds: {x}")
+        return
+    if not isinstance(evs, list):
+        errors.append("CBB game odds: unexpected response shape")
+        return
+    quota(h)
+    try:
+        spent += int(float(h.get("x-requests-last")))
+    except Exception:
+        spent += 3
+    cell = lambda v: " ".join(str(v if v is not None else "").replace("|", "/").split())
+    body, n = [], 0
+    for e in sorted(evs, key=lambda e: str(e.get("commence_time") or "") if isinstance(e, dict) else ""):
+        if not isinstance(e, dict) or not e.get("commence_time"):
+            continue
+        try:
+            t = datetime.datetime.fromisoformat(str(e["commence_time"]).replace("Z", "+00:00")).astimezone(ET)
+        except ValueError:
+            continue
+        mins = (t - NOW).total_seconds() / 60
+        if mins < 5 or mins > 36 * 60:
+            continue
+        rows = []
+        for bk in e.get("bookmakers") or []:
+            for m in bk.get("markets") or []:
+                if m.get("key") not in ("h2h", "spreads", "totals"):
+                    continue
+                for o in m.get("outcomes") or []:
+                    px_s = fmt(o.get("price"), True)
+                    if not px_s:
+                        continue
+                    rows.append("|".join([bk.get("key", ""), m.get("key", ""), cell(o.get("name")), fmt(o.get("point")), px_s]))
+        if rows:
+            n += 1
+            body += [f"# game: {cell(e.get('away_team'))} @ {cell(e.get('home_team'))}", f"# tip: {t:%Y-%m-%d %H:%M} ET"] + rows
+    if not body:
+        notes.append("CBB: no game odds to save")
+        return
+    sfx = f"_close{NOW:%H}" if KIND == "close" else "_pm" if KIND == "evening" else "_late" if KIND == "lineups" else ""
+    name = "CBB_test" if KIND == "test" else f"CBB_{TODAY}{sfx}"
+    save("games", "CBB", name, f"# relay pulled {NOW:%Y-%m-%d %H:%M} ET, {KIND}, college game odds\nbookmaker_key|market_key|team|point|price", body, rows=len(body), games=n)
+
+
 def pull_news(lg):
     try:
         j, _ = get(f"https://site.api.espn.com/apis/site/v2/sports/{ESPN[lg]}/injuries", {})
@@ -413,6 +468,9 @@ def main():
     CAP = {"full": 450, "lite": 24, "none": 0}[TIER]
     if KIND == "test":
         CAP = min(CAP, 20)
+    # v4.11.0: college game odds first (3 credits), so a day that reaches the cap on props still has them
+    if TIER != "none" and KIND in ("midday", "evening", "close", "lineups", "test"):
+        pull_games_cbb()
     if TIER == "none":
         notes.append("Credits are nearly gone, so no lines were pulled")
     elif KIND == "early":

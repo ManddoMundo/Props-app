@@ -2205,6 +2205,7 @@ button.row.pl:hover .tg{animation:numpop .44s var(--thunk) .06s}
 .cells.c4{grid-template-columns:repeat(3,84px) minmax(84px,max-content)} .cells.c4>:nth-child(4) small{white-space:nowrap}      /* ledger: "P/L · ¼u · $6.25" stays on one line */
 @media(max-width:760px){.cells.c4{grid-template-columns:repeat(3,1fr)}.cells.c4>:nth-child(4){grid-column:1/-1}}
 /*__SIM_CSS__*/
+/*__CBB_CSS__*/
 /*__FX_CSS__*/
 
 /* ===== v4.4 layout: Record color, console page switch, desktop rail ===== */
@@ -2308,7 +2309,7 @@ body:has(#tabs [data-sec="record"][aria-selected="true"]) .subnav{--sn:var(--c-m
   <nav class="tabs" role="tablist" id="tabs"><span class="tab-ink" id="tabInk" aria-hidden="true"></span>
     <button role="tab" data-tab="desk" data-sec="today" aria-selected="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v4a2 2 0 0 0 0 4v4H4v-4a2 2 0 0 0 0-4z"/><path d="M14.5 8.5v7" stroke-dasharray="1.5 2.5"/></svg><span class="tab-l">Desk</span><small class="tab-s" aria-hidden="true"><span>Tonight's card</span></small></button>
     <button role="tab" data-tab="board" data-sec="props" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="1.5"/><path d="M7 9h10M7 13h6M8 21l1.2-4M16 21l-1.2-4"/></svg><span class="tab-l">Props</span><small class="tab-s" aria-hidden="true"><span>Board</span><i>·</i><span>Parlay</span></small></button>
-    <button role="tab" data-tab="games" data-sec="games" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="13" rx="2"/><path d="M12 5v13M6 9.5h2.5M6 13h2.5M15.5 9.5H18M15.5 13H18"/></svg><span class="tab-l">Games</span><small class="tab-s" aria-hidden="true"><span>Game picks</span></small></button>
+    <button role="tab" data-tab="games" data-sec="games" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="13" rx="2"/><path d="M12 5v13M6 9.5h2.5M6 13h2.5M15.5 9.5H18M15.5 13H18"/></svg><span class="tab-l">Games</span><small class="tab-s" aria-hidden="true"><span>Pro and college</span></small></button>
     <button role="tab" data-tab="research" data-sec="research" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5.5 5.5"/></svg><span class="tab-l">Research</span><small class="tab-s" aria-hidden="true"><span>Matchups</span><i>·</i><span>Sim</span><i>·</i><span>Stress</span></small></button>
     <button role="tab" data-tab="grec" data-sec="record" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h11a2 2 0 0 1 2 2v14H8a2 2 0 0 1-2-2z"/><path d="M10 8.500h5M10 12h5M6 17.500h13"/></svg><span class="tab-l">Record</span><small class="tab-s" aria-hidden="true"><span>Games</span><i>·</i><span>Book</span><i>·</i><span>Model</span></small></button>
   </nav>
@@ -2341,9 +2342,9 @@ const MK = {
 };
 const MAX_EDGE = 0.12;   // keep in step with CFG max_edge in daily.py
 const TIERS = [[.08,'AAA','g','Approve'],[.06,'AA','g','Approve'],[.04,'A','g','Approve'],[.025,'BBB','g','Approve'],[.01,'BB','w','Watch'],[0,'B','w','Watch'],[-9,'C','b','Decline']];
-const TABS = ['desk','board','parlay','games','research','sim','stress','grec','book','model'];
+const TABS = ['desk','board','parlay','games','cbb','research','sim','stress','grec','book','model'];
 /* v4.4 five sections. Each section remembers the page you last had open in it. */
-const SECS = { today: [['desk', 'The desk']], props: [['board', 'Board'], ['parlay', 'Parlay']], games: [['games', 'Games']],
+const SECS = { today: [['desk', 'The desk']], props: [['board', 'Board'], ['parlay', 'Parlay']], games: [['games', 'Pro'], ['cbb', 'College']],
   research: [['research', 'Matchups'], ['sim', 'Sim'], ['stress', 'Stress test']], record: [['grec', 'Game record'], ['book', 'Your book'], ['model', 'Model']] };
 const secOf = t => Object.keys(SECS).find(k => SECS[k].some(x => x[0] === t)) || 'today', SLAST = {};
 
@@ -4809,6 +4810,7 @@ document.addEventListener('visibilitychange', () => { if (document.hidden && STO
 addEventListener('resize', () => { if (S.tab === 'model') requestAnimationFrame(storyMount); });
 
 /*__SIM_JS__*/
+/*__CBB_JS__*/
 /*__FX_JS__*/
 /*__I18N_JS__*/
 /* ---------- v4.4: the summary cards. The Desk shows two of them under its board. Reads the same data as every other page; changes nothing ---------- */
@@ -4882,6 +4884,7 @@ function render() {
   if (S.tab === 'sim') requestAnimationFrame(() => simAfter(wasEnter)); else simStop();
   if (S.tab === 'parlay') requestAnimationFrame(() => parlayAfter(wasEnter));
   if (S.tab === 'games' || S.tab === 'grec') requestAnimationFrame(() => { document.querySelectorAll('#main .seg').forEach(sg => placeSeg(sg, false)); jbRun(); });
+  if (S.tab === 'cbb') requestAnimationFrame(() => cbbAfter(wasEnter));
   beamWatch();
 }
 let beamIO = null;
@@ -4890,7 +4893,7 @@ function beamWatch() {      // the border beam only runs while the ticket is on 
   if (!beamIO) beamIO = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('bb-off', !e.isIntersecting)));
   beamIO.disconnect(); els.forEach(el => { el.classList.add('bb-off'); beamIO.observe(el); });
 }
-function refreshMain() { $('#main').innerHTML = S.tab === 'board' ? boardHtml() : S.tab === 'desk' ? deskOpenHtml() : S.tab === 'stress' ? stressHtml() : S.tab === 'book' ? bookHtml() : (S.tab === 'games' || S.tab === 'grec') ? gamesHtml() : S.tab === 'research' ? researchHtml() : S.tab === 'sim' ? simHtml() : S.tab === 'parlay' ? parlayHtml() : modelHtml(); }
+function refreshMain() { $('#main').innerHTML = S.tab === 'board' ? boardHtml() : S.tab === 'desk' ? deskOpenHtml() : S.tab === 'stress' ? stressHtml() : S.tab === 'book' ? bookHtml() : (S.tab === 'games' || S.tab === 'grec') ? gamesHtml() : S.tab === 'cbb' ? cbbHtml() : S.tab === 'research' ? researchHtml() : S.tab === 'sim' ? simHtml() : S.tab === 'parlay' ? parlayHtml() : modelHtml(); }
 function setLeague(lg) { if (S.lg === lg || S.irisBusy) return;
   const pk = document.querySelector('.lg-puck');      // v3.18: the puck stretches as it travels and settles like jelly (after libraries.dev Gooey, MIT; scale only, so it stays on the compositor)
   if (pk && pk.animate && !RM()) pk.animate([{ scale: '1 1' }, { scale: '1.24 .86', offset: .32 }, { scale: '.95 1.05', offset: .64 }, { scale: '1.02 .98', offset: .84 }, { scale: '1 1' }], { duration: 560, easing: 'cubic-bezier(.33,0,.2,1)' });
