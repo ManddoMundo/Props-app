@@ -1,5 +1,22 @@
 # Changelog
 
+## 2026-11-30 v4.8.0 NBA assists now use tracking stats (asked for by Armanddo; MODEL CHANGE, NBA assists only: no pick policy or display change)
+What he asked: build the tracking corrections from the lab test into the prop model if it makes sense. Assists made sense. Rebounds did not, so only assists went in.
+What changed: each NBA player's assists rate is now nudged by two tracking numbers from his own earlier games (decayed, half-life 6 games):
+- Assists per potential assist. A passer whose teammates have been making an unusual share of his passes is projected a little lower, and the reverse. Shooting luck on his passes does not last.
+- Touches per minute. A player with the ball more than his assists show is projected a little higher.
+The nudge is a factor on the assists rate held between 0.88 and 1.12 (most players sit within 0.92 to 1.07). It needs 5 tracked games; before that the factor is 1.
+What you see: nothing new on screen. NBA assists projections move by a few percent for most players, and with them the assists, P+A, R+A and P+R+A prices. Points, rebounds, threes and minutes are untouched (checked: 403 of 410 players have a new assists rate, none has a new points or rebounds rate). From this release the pick policy reads the new assists numbers; the policy itself did not change and no past bet was touched.
+Why assists only (test: 27,128 player-games from 2025-26 and 2026-27 that the weights never saw, fitted on 2024-25 only, same games and same lines with and without, resampled by game day 2,000 times):
+- Assists: average miss 1.4409 to 1.4364 (0.3% better), and the over/under odds better too (Brier down 0.0008). Better in every resample and in both seasons on their own.
+- R+A odds a little better, P+A and P+R+A flat.
+- Rebounds per rebound chance was tried the same way: miss 0.1% better, but the odds slightly worse (better in only 20% of resamples) and rebounds projections drifted low by 0.04. Left out. track.py still computes the number; one line turns it on if a later test supports it.
+Honest size: this is a small gain. It is a real one on unseen games, not a new edge on its own. Three versions were compared on the test games (assists and rebounds, assists only, assists with one number); assists with both numbers was the lab's planned version and rebounds was removed, not tuned.
+Where the data comes from: NBA.com does not answer GitHub's servers. The scheduled task on Armanddo's PC saves each new day to data/tracking in the repo at 9:30 AM (366 days on file, 2024-10-22 to 2026-11-29). site_job.sh copies that folder in before the models run.
+If the files stop: no files at all, the model is exactly 4.7.1 (checked: identical output). Files more than 10 days behind the box scores, tonight's factors switch off by themselves and the run log says so (checked with files cut off 30 days back).
+Tested here: engine check NBA worst rel diff 1.90e-4, NFL 9.79e-4 (limit 1e-2); test_fairline.py; sim.py, ww.py and nba_match.py run clean on the new numbers. Not tested: a full GitHub run, which needs the locked books.
+Files: track.py (new), nba.py, site_job.sh, VERSION, CHANGELOG.md, RUNBOOK.md. Also data/tracking/README.md.
+
 ## 2026-11-30 v4.7.1 Runs that fail to save, and one-hiccup download failures (asked for by Armanddo; the job only: no model, pick policy or display change)
 What happened on Nov 30: four manual runs failed. Two (11:44 AM and 7:04 PM) did all their work and were refused at "Save to the repository". Two (4:50 and 4:52 PM) stopped at the first data download.
 Why the save was refused: a run took its copy of the repo from the moment it was requested, not the moment it began. At 7:04 PM the scheduled evening run (started about an hour late by GitHub) was two seconds from saving when a manual run was requested. The manual run waited its turn, then worked from the copy before the evening save, and GitHub refused its save as out of date. The 11:44 AM failure was the same refusal; what else saved during that run was not traced.

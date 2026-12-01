@@ -324,3 +324,12 @@ Display only, and only in the standalone site: the block is written into the pag
 - "Save to the repository" with SAVE FAILED: main changed during the run three times over, or the changes could not be combined. Nothing was saved. Run it again once no other run is going.
 - A run started while another is going waits its turn (the fair-line group) and then starts from the newest books. A release pushed mid-run is brought in at the save step.
 - GitHub can start scheduled runs an hour or more late. A manual run in the meantime is safe; the late one then finds its work already done or redoes it from the saved books.
+
+## NBA tracking stats in the assists rate (track.py, v4.8.0)
+- What it is: nba.py reads `data/tracking/<season>/<date>.json.gz` (NBA.com passing and touches tables, one file a game day) and puts a factor of 0.88 to 1.12 on each player's assists rate. Model change, assists only. Details at the top of track.py.
+- Where the files come from: NBA.com does not answer GitHub's servers. A Windows scheduled task on Armanddo's PC (9:30 AM daily, runs when the PC next wakes if it was off) runs `fairline_tracking_daily.py`, which pulls the last 5 days and saves any new day to `data/tracking` in the repo. Its GitHub token lives on that PC only (user environment variable FAIRLINE_GH_TOKEN). Never write it anywhere else.
+- In the job: `site_job.sh open` copies `data/tracking` to `/home/claude/props/data/tracking` and prints the day count. The NBA log then prints two "tracking:" lines: days on file with the test miss without and with, and how far the files are behind.
+- No files: the model runs exactly as 4.7.1. Files more than 10 days behind the box scores: tonight's factors are off and the log says "OFF until the files catch up". Nothing else stops. A day or two late is fine, the numbers are averages over a player's recent games.
+- If the log says the files are behind: on the PC, double-click "Set up Fair Line tracking.bat" again or run `python fairline_tracking_daily.py --check`. A token that expired needs a new one from GitHub (contents: read and write on Props-app only), then setup again.
+- The weights are refitted every run: on 2024-25 for the test printed in the log, on every warm game for tonight. `out/nba_tracking.json` holds the test numbers and the live weights.
+- Rebounds per rebound chance is computed and not used (tested in 4.8.0, made the rebounds odds slightly worse). To retest: add `"reb": ["rpc"]` to FEATS in track.py and compare the same games and lines with and without (lab script trk_judge.py).
