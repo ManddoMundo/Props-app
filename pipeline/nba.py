@@ -289,6 +289,7 @@ def main():
     news = load_news("NBA", days[:1])     # only news dated the first slate day counts
     LU = load_lineups("NBA", days[0]) if days else {}      # v3.24: the league's starting fives, first slate day only
     LUF = {}
+    ACT = {}      # v4.14.2: who plays, as settled in a team's first game on the slate (see the rotation fill below)
     print("starting lineups:", f"{len(LU)} teams ({sum(v['confirmed'] for v in LU.values())} confirmed)" if LU else "none posted yet")
     print("lineup news:", "on, %d out, %d questionable, %d with a book line" % (len(news["out"]), len(news["q"]), len(news["inn"])) if news["on"] else "none for " + (days[0] if days else "?") + ", lineup is whoever played last game")
     games, sides, prow, trow, players, seen = [], [], [], [], {}, set()
@@ -336,12 +337,22 @@ def main():
                 pool.append([x, L, pf, nm, active, missed, lu, tkf])
             # Rotation fill: after a blowout or a rest night the last box score lists 12 to 14 players. Keeping them all
             # squeezes the starters' minutes. Fill by minutes until the team total reaches ROT_T; the deep bench sits.
-            cum = 0.0
-            for z in sorted([z for z in pool if z[4]], key=lambda z: (z[6] != "S", -z[2]["m"])):      # a listed starter always plays
-                if cum >= (ROT_T_NEWS if news["on"] else ROT_T) and z[3] not in news["inn"] and z[6] != "S":
-                    z[4] = False
-                else:
-                    cum += z[2]["m"]
+            # v4.14.2: the page keeps one playing-or-sitting flag a player, set in his team's first game on the slate. The
+            # starting lineups only exist for the first slate day, so a team playing again on day two or three used to be
+            # worked out here without them while the page still carried tonight's flags: the two sets of numbers split by
+            # up to 16% and the engine check stopped the evening run (Dec 1). A team's later games now reuse the flags from
+            # its first game. With no lineups posted the later games came out the same already, so nothing changes there.
+            if t in ACT:
+                for z in pool:
+                    z[4] = ACT[t].get(z[0].pid, z[4])
+            else:
+                cum = 0.0
+                for z in sorted([z for z in pool if z[4]], key=lambda z: (z[6] != "S", -z[2]["m"])):      # a listed starter always plays
+                    if cum >= (ROT_T_NEWS if news["on"] else ROT_T) and z[3] not in news["inn"] and z[6] != "S":
+                        z[4] = False
+                    else:
+                        cum += z[2]["m"]
+                ACT[t] = {z[0].pid: z[4] for z in pool}
             for x, L, pf, nm, active, missed, lu, tkf in pool:
                 if active:
                     prow.append(dict(game_id=gid, team=t, opp=o, pid=x.pid, name=x.name, pos=x.pos, **pf))

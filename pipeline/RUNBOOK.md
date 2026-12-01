@@ -73,7 +73,7 @@ It records on each bet where Hard Rock closed, the market's fair chance at the c
 See the scheduled task prompt. Rules that always hold:
 - Evidence first. A change to the projection model must hold or improve the walk-forward backtest printed by `nfl.py` / `nba.py` (average miss and calibration on held-out seasons). A change to pick policy needs the audit table (`python3 daily.py audit`) with at least 200 graded sides behind it. A week of 20 picks proves nothing by itself.
 - One or two changes a week at most. Log each in `pipeline/CHANGELOG.md`: date, what changed, the before and after numbers, why.
-- Python and `engine.js` must stay in step: any change to how a mean is computed goes in both, and `node check.js` must pass.
+- Python and `engine.js` must stay in step: any change to how a mean is computed goes in both, and `node check.js` must pass. The last lines of its output name the player, game and stat behind each league's worst number (v4.14.2). The app keeps one playing-or-sitting flag a player for the whole slate, so nba.py must give a team the same flags in every game on the slate (`ACT`); lineups and news are first-day facts carried forward.
 - Never change the bankroll, unit size, or past bets. Never place real bets. Never share or republish the page elsewhere.
 - If anything breaks, leave the live version alone and report.
 

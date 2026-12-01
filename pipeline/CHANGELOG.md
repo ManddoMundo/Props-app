@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-01 v4.14.2 The evening run stopped at the engine check (reported by Armanddo: "Why did the last run fail?". MODEL CHANGE, small: NBA numbers for a team's second or third game on the slate, on nights the starting lineups are posted. No pick policy or display change)
+What happened: the 6:30 PM run pulled its lines, then quit at the engine check with the NBA worst gap at 15.8% against the 1% limit, so no evening picks were made and nothing was published.
+Why: the starting lineups only exist for the first slate day. The model used them for tonight's games and then worked out a team's Wednesday or Thursday game without them, while the app keeps one playing-or-sitting flag a player, set tonight. On a three-day slate with lineups posted (14 of tonight's 16 teams play again), a benched, returning or inactive player was counted two ways and his teammates' minutes moved with him.
+Fix: a team's later games on the slate reuse the flags settled in its first game, the same way the minutes change for a new starter already carried over. Tonight's games are untouched.
+Tested (the real lineup file is encrypted, so with made-up lineups on tonight's slate): old code, unchanged lineups pass, changed lineups fail on exactly the later-day games of tonight's teams. New code passes on four sets of changed lineups, one with lineup news on (worst gap 0.02%). With no lineups posted the model's output is byte for byte the same as before, and with lineups the first-day numbers and the app's player file are identical to before.
+Also: when the check fails the job now names the player, game and stat behind the worst number (check.js, site_job.sh; the job only).
+Files: nba.py, check.js, site_job.sh, VERSION, CHANGELOG.md, RUNBOOK.md.
+
 ## 2026-12-01 v4.14.1 A hand-run "college" pull (asked for by Armanddo: "how do I get the app to pull in the props now". Daily job option; no model, pick or display change)
 What you do: Actions, "Fair Line daily", Run workflow, mode `college`. It pulls college game odds (3 credits) and college props (4 a game that has them, stopped at 120), then rebuilds the app. It pulls no NBA or NFL lines and makes no picks of any kind, so it can be run at any hour without touching the desk.
 What it does not do: log college paper picks on the spread. Those are only ever logged by the midday run, at the first line of the day.
