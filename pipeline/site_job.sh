@@ -32,6 +32,8 @@ case "$KIND" in
       else NOTE="$NOTE $LG: no Hard Rock lines for games today."; fi; done
       python3 daily.py fill $D || echo "FILL STEP FAILED"
       python3 games.py && python3 daily.py gpicks $D log || echo "GAME PICKS STEP FAILED"
+      # v4.11.0 college paper test: the first line seen for each college game today, with a paper pick where the rule fires. Tracking only.
+      timeout 300 python3 cbb.py picks $D || echo "COLLEGE PAPER PICKS FAILED"
       # v4.2 game price lane (shadow, bounded wall-clock timeout so a stalled external API can never kill the daily job)
       timeout 180 python3 sharps.py pull $D || echo "POLYMARKET STEP FAILED"
       timeout 60 python3 gline.py log $D || echo "GAME PRICE LANE FAILED"
@@ -51,6 +53,7 @@ case "$KIND" in
     python3 games.py || echo "GAME MODEL STEP FAILED"
     timeout 180 python3 sharps.py pull $D || echo "POLYMARKET STEP FAILED"
     timeout 60 python3 gline.py close $D || echo "GAME PRICE LANE FAILED"       # v4.2: bounded closing numbers
+    timeout 300 python3 cbb.py close $D || echo "COLLEGE CLOSE STEP FAILED"      # v4.11.0: later college lines for the paper test (and first lines for games that had none at midday)
     # v4.2.9: a later price for the shadow book's open sides
     F=$P/out/lines/NBA_${D}_pm_today.txt; if [ -f "$F" ]; then timeout 120 python3 fairshadow.py close $D "$(TZ=America/New_York date '+%-I:%M %p ET'), evening" "$F" || echo "FAIR SHADOW CLOSE FAILED"; fi ;;
   close|lineups)
@@ -71,6 +74,7 @@ case "$KIND" in
     # v4.2: capture real pre-kickoff Sunday NFL closes (12:30 PM) and late NBA pre-tip closes (6:40 / 9:15 PM) + final Polymarket trades
     timeout 180 python3 sharps.py pull $D || echo "POLYMARKET STEP FAILED"
     timeout 60 python3 gline.py close $D || echo "GAME PRICE LANE CLOSE FAILED"
+    timeout 300 python3 cbb.py close $D || echo "COLLEGE CLOSE STEP FAILED"      # v4.11.0
     # v4.2.9: the shadow book's open sides against the late prices, only when a late pull is fresh
     F=$P/out/lines/NBA_${D}_late_today.txt; if fresh "$P/out/lines/NBA_${D}_late.txt" && [ -f "$F" ]; then timeout 120 python3 fairshadow.py close $D "$(TZ=America/New_York date '+%-I:%M %p ET'), late" "$F" || echo "FAIR SHADOW CLOSE FAILED"; fi ;;
   *) echo "nothing to build ($KIND)"; exit 0 ;;
@@ -86,6 +90,7 @@ python3 daily.py summary "$D" "$KIND" "$NOTE" > "$R/state/summary.json"
 # v4.2.9: grade the combined fair price shadow book and add it to the report (tracking only, never fatal)
 timeout 120 python3 fairshadow.py grade || echo "FAIR SHADOW GRADE FAILED"
 timeout 60 python3 fairshadow.py report >> "$R/state/report.txt" || echo "FAIR SHADOW REPORT FAILED"
+timeout 60 python3 cbb.py report >> "$R/state/report.txt" || echo "COLLEGE REPORT FAILED"      # v4.11.0
 timeout 60 python3 gline.py summary "$R/state/summary.json" || echo "GAME PRICE SUMMARY FAILED"
 # v4.2: prune all daily state files including out/poly and out/sharps/<date>.json so encrypted state stays bounded
 find $P/out/priced -name '*.json' -mtime +21 -delete 2>/dev/null || true

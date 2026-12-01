@@ -28,6 +28,11 @@ soft nfl_depth_charts_2026.parquet $B/depth_charts/depth_charts_2026.parquet
 soft nfelo_games.csv https://raw.githubusercontent.com/greerreNFL/nfelo/main/output_data/nfelo_games.csv
 for y in 2025 2026 2027; do get nba_pb_$y.parquet $S/espn_nba_player_boxscores/player_box_$y.parquet; done
 get nba_sched_2027.parquet $S/espn_nba_schedules/nba_schedule_2027.parquet
+# v4.11.0 college basketball (tracked picker, no stake): this season's schedule, team and player box scores. Not fatal: a file that fails keeps its last copy.
+M=https://raw.githubusercontent.com/sportsdataverse/hoopR-mbb-data/main/mbb
+soft cbb_sched_2027.parquet $M/schedules/parquet/mbb_schedule_2027.parquet
+soft cbb_box_2027.parquet $M/team_box/parquet/team_box_2027.parquet
+soft cbb_pbox_2027.parquet $M/player_box/parquet/player_box_2027.parquet
 fi
 python3 -c "import pyarrow" 2>/dev/null || pip install --break-system-packages -q pyarrow
 cd /home/claude/props/src
@@ -56,6 +61,8 @@ timeout 60 python3 sharps.py score || echo "POLYMARKET SCORE FAILED"
 # v3.20 the game simulator: grade yesterday's logged props, then play every game on the slate 10,000 times. Not fatal: the Sim tab keeps its last file.
 python3 sim.py grade || echo "SIM GRADE STEP FAILED"
 python3 sim.py || echo "SIM STEP FAILED: the Sim tab keeps its last file"
+# v4.11.0 college basketball: rate every team, project today's and tomorrow's games, grade the paper picks. Tracking only, never fatal.
+timeout 420 python3 cbb.py || echo "COLLEGE STEP FAILED: the College page keeps its last file"
 python3 daily.py audit > /home/claude/props/out/audit.txt && head -14 /home/claude/props/out/audit.txt
 # v3.44 the shadow book: grade every side that cleared the test, picked or not. Tracking only, never fatal.
 python3 daily.py shadow || echo "SHADOW STEP FAILED: the shadow book keeps its last file"
