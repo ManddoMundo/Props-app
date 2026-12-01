@@ -76,3 +76,4 @@
 .cb-pb em{font:11.5px/1.35 var(--mono);font-style:normal;color:var(--mute)}
 .cb-dh{margin:16px 0 0}
 .cb-pp .pv-link{padding-left:0;padding-right:0}
+.cb-side{display:grid;gap:10px;align-content:center;min-width:0}.cb-side .cb-sl,.cb-side .cb-dh{margin:0}.cb-side .wr-src{margin:0}

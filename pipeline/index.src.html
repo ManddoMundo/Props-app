@@ -476,8 +476,8 @@ main{max-width:1500px;margin:0 auto;padding-block:0 90px;min-height:100vh;min-he
   .brand{font-size:16.5px;white-space:nowrap} .brand i{display:none}
   .lg{min-width:0;height:42px;margin-left:auto}
   .lg button{font-size:12.5px;letter-spacing:.1em;padding:0 9px 0 6px;gap:4px} .lg button svg{width:19px;height:19px}
-  .lg button[aria-pressed="false"] svg{display:none} .lg button[aria-pressed="false"]{padding:0 10px}
-  @media(max-width:380px){.lg button{font-size:12px;letter-spacing:.08em;padding:0 9px!important} .lg button svg{display:none}}
+  .lg button svg{display:none} .lg button{padding:0 11px}      /* v4.12.1: names only on every phone, so the switch never drops to a second row */
+  @media(max-width:380px){.lg button{font-size:12px;letter-spacing:.08em;padding:0 9px}}
   .tabs button{padding:10px 12px 9px}
 }
 /* pickers: every dropdown opens as a slip in the page's own paper */
@@ -2256,6 +2256,7 @@ body:has(#tabs [data-sec="record"][aria-selected="true"]) .subnav{--sn:var(--c-m
   header.top .top-in{flex:1 1 auto;flex-direction:column;flex-wrap:nowrap;align-items:stretch;gap:16px;max-width:none;margin:0;padding:20px 16px 16px!important}
   header.top .brand{font-size:27px;padding:2px 2px 0}
   header.top .lg{min-width:0;width:100%}
+  header.top .lg button{padding:0 6px;gap:5px;font-size:13px;letter-spacing:.1em} header.top .lg button[aria-pressed="false"] svg{display:none}      /* v4.12.1: three leagues in a 216px rail */
   /* sections, stacked */
   header.top .tabs{flex:0 0 auto;flex-direction:column;gap:5px;overflow:visible;margin:6px 0 0;padding:14px 0 0;border-top:1px solid var(--rule);counter-reset:sec}
   header.top .tab-ink{display:none}

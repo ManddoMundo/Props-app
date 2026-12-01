@@ -1,5 +1,28 @@
 # Changelog
 
+## 2026-12-01 v4.12.1 Fixes from Gemini's audit of 4.12.0, college and the league switch only (DISPLAY and tracking fixes; the college model, its projections and the paper rule are unchanged)
+What he sent: Gemini's audit of the live 4.12.0 site. Each college and switch finding was checked here first; these are the ones that held up.
+What you see:
+- Desktop (1180 wide and up): the three-way switch now fits the left rail. In 4.12.0 NFL was clipped and CBB fell outside the pill, on every league. Names only, with the icon on the league that is on.
+- Phones: the switch shows names only at every phone width, so it can never drop to a second row.
+- If the college file fails to load, the page says so and gives a Try again button. In 4.12.0 it refetched without end.
+- Desk and Record on wide screens: the space beside the TV now holds the day's counts and the scoring rule instead of sitting empty.
+- Matchup: the Where control reads DUKE home, Neutral, FLA home so all three fit a phone. A team can no longer be matched against itself. Win chances always add to 100.
+- Matchup now agrees with the slate to rounding (0.05). The team table was reading the market memory two days ahead; it now reads it as of today. No game projection changed (checked: 0 of 126).
+- Days and "Today" follow Eastern time wherever the phone is.
+Tracking fixes in cbb.py (no effect on any pick logged so far; none has been):
+- If Hard Rock takes a game down in the evening, its last Hard Rock number is kept. Before, the consensus number would have replaced it and dropped the game from the closing-line record.
+- The December rule reads the game's date, not the clock.
+- A pick'em spread (0) is no longer treated as "no line".
+- The favourite's win rate no longer breaks if every lined game is a pick'em.
+Not changed, and why:
+- The -0.13 constant that shows Duke by 0.1 against itself on a neutral floor is part of the frozen fit. Changing it is a model change and waits for the 1,000 pick read.
+- West Florida is on the Division I schedule this season, so it stays.
+- 768 wide heading overlap and the 390 second row were not reproduced here; the 390 case is covered anyway by the names-only switch.
+- Gemini's NBA and NFL findings (parlay book price, NFL week mix-up in books.py, touchdown counts in the sim, pushes, stored text in Your book) are outside this release and untouched. Several are model changes and need Armanddo's say-so.
+Tested: test_cbb.py passes. Chromium at 360, 390, 768, 1440 and 1920, light and dark, all three leagues, the failed-load page: no page errors, no sideways scroll. check.js not rerun (engine untouched).
+Files: cbb.py, cbb.js, cbb.css, index.src.html, VERSION, CHANGELOG.md.
+
 ## 2026-12-01 v4.12.0 College basketball is a league on the switch (asked for by Armanddo; DISPLAY ONLY: no model, pick policy or tracking change)
 What he asked: give college its own toggle like NBA and NFL instead of a Pro and College choice under Games. He chose to ship the switch now and build college player props next, as their own tested release.
 What you see: the league switch has three positions, NBA, NFL and CBB. On CBB the same five sections open the college pages.

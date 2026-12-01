@@ -280,7 +280,12 @@ def second_stage(g, R, st, lines, played, nxt):
     teams = np.unique(np.r_[X.h.values, X.a.values]); ix = {t: i for i, t in enumerate(teams)}; n = len(teams)
     A = np.zeros((n, n)); v = np.zeros(n); AT = np.zeros((n, n)); vt = np.zeros(n); last = None
     X["mmd"] = 0.0; X["mmt"] = 0.0
+    tdy = pd.Timestamp(now_et().date()); snap = None
+    def at_today():      # the memory as it stands today, for the team table and the matchup page (v4.12.1: was read two days out)
+        f = 0.5 ** (max(0, (tdy - last).days) / hl) if last is not None else 1.0
+        return np.linalg.solve(A * f + LM * np.eye(n), v * f), np.linalg.solve(AT * f + LM * np.eye(n), vt * f)
     for d, gd in X.groupby("date", sort=True):
+        if snap is None and d >= tdy: snap = at_today()
         if last is not None:
             f = 0.5 ** (((d - last).days) / hl); A *= f; v *= f; AT *= f; vt *= f
         last = d
@@ -295,8 +300,7 @@ def second_stage(g, R, st, lines, played, nxt):
             if r.tline == r.tline:
                 e = r.tline - r.t_b; AT[a, a] += 1; AT[b, b] += 1; AT[a, b] += 1; AT[b, a] += 1; vt[a] += e; vt[b] += e
     # today's market memory for every team, for the matchup simulator
-    f = 1.0
-    dl = np.linalg.solve(A + LM * np.eye(n), v); dtt = np.linalg.solve(AT + LM * np.eye(n), vt)
+    dl, dtt = snap if snap is not None else at_today()
     mc = st["mcoef"]; tc = st["tcoef"]
     X["p"] = mc[0] + mc[1] * X.raw_m + mc[2] * X.early + mc[3] * X.miss_min + mc[4] * X.miss_val + mc[5] * X.mmd
     X["pt"] = tc[0] + tc[1] * X.raw_t + tc[2] * X.mmt
@@ -479,12 +483,13 @@ def paper_log(date, M, kind="picks"):
         if e is None:
             if kind != "picks": continue      # a first line is only ever logged by the midday run, so an evening line is never called the first line
             gap = float(r.p + line); pick = None
-            rule = (not r.neutral) and now.month != 11 and book == BET_BOOK and abs(gap) >= RULE_GAP
+            rule = (not r.neutral) and date[5:7] != "11" and book == BET_BOOK and abs(gap) >= RULE_GAP
             if rule: pick = "h" if gap > 0 else "a"
             e = dict(date=date, h=int(r.h), a=int(r.a), hn=r.hname, an=r.aname, neutral=bool(r.neutral), p=round(float(r.p), 2), first=snap, last=snap,
                      pick=pick, price=_side_price(hr, pick) if pick else None, status="open")
             pap["games"][k] = e; n_new += 1; n_pick += bool(pick)
         elif e.get("status") == "open":
+            if e["last"].get("book") == BET_BOOK and book != BET_BOOK: continue      # Hard Rock took the game down: keep its last number, never swap in the consensus
             e["last"] = snap; n_upd += 1
     _wj(CB + "paper.json", pap)
     print(f"college paper test {date} ({lab} pull {pulled}): {len(Q)} games matched to lines, {n_new} first lines logged, {n_pick} picks, {n_upd} later lines recorded")
@@ -607,7 +612,7 @@ def build_output(M, pap):
         pe = pap["games"].get(str(int(r.game_id)))
         if pe:
             e["pp"] = dict(pick=pe.get("pick"), line=pe["first"]["line"], price=pe.get("price"), at=pe["first"]["at"], last=pe["last"]["line"], won=pe.get("won"), cpick=pe.get("cpick"), cwon=pe.get("cwon"))
-            if not e.get("bs") and not r.done: e["bs"] = pe["last"]["line"]; e["bk"] = "hr" if pe["last"]["book"] == BET_BOOK else "cs"
+            if e.get("bs") is None and not r.done: e["bs"] = pe["last"]["line"]; e["bk"] = "hr" if pe["last"]["book"] == BET_BOOK else "cs"
         G.append(e)
     # game of the day: best combined rank among today's games, closeness as the tiebreak
     td = [e for e in G if e["day"] == str(today.date())] or [e for e in G if not e["done"]]
@@ -619,7 +624,7 @@ def build_output(M, pap):
     L = D[D.line.notna()]
     if len(L):
         nz = L[L.line != 0]; rec.update(lined=int(len(L)), miss_l=round(float((L.m - L.p).abs().mean()), 2), miss_c=round(float((L.m + L.line).abs().mean()), 2),
-                                        fav=round(100 * float(((nz.line < 0) == (nz.m > 0)).mean()), 1))
+                                        fav=round(100 * float(((nz.line < 0) == (nz.m > 0)).mean()), 1) if len(nz) else None)
         Hc = L[~L.neutral]; gp_ = (Hc.p + Hc.line).values; rs = (Hc.m + Hc.line).values; k = (gp_ != 0) & (rs != 0)
         rec["ats"] = [int((np.sign(gp_[k]) == np.sign(rs[k])).sum()), int(k.sum() - (np.sign(gp_[k]) == np.sign(rs[k])).sum())]
     recent = sorted([dict(id=int(k), d=e["date"], hn=e["hn"], an=e["an"], h=e["h"], a=e["a"], pick=e.get("pick"), line=e["first"]["line"], price=e.get("price"), last=e["last"]["line"],

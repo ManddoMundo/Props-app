@@ -7,7 +7,7 @@
    ========================================================================== */
 const CBB = { st: 'idle', d: null, T: {} };
 function cbLoad() {
-  if (CBB.st === 'loading' || CBB.st === 'ready') return;
+  if (CBB.st !== 'idle') return;      // an error stays an error until Try again is pressed (v4.12.1: it used to refetch without end)
   CBB.st = 'loading';
   fetch('research/cbb.json', { cache: 'no-cache' }).then(r => { if (!r.ok) throw 0; return r.json(); }).then(d => {
     CBB.d = d; CBB.T = Object.fromEntries((d.teams || []).map(t => [t.id, t])); CBB.st = 'ready';
@@ -22,8 +22,11 @@ const cbBadge = (t, k) => { const n = String(t.ab || '').slice(0, 4), fs = n.len
   const img = url ? `<img src="${url}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onload="flLogoOk()" onerror="flLogoErr(this)">` : '';
   return `<span class="bdg nba${k ? ' z-' + k : ''}${url ? ' has-img' : ''}" style="${cbTc(t)}" aria-hidden="true">${img}<svg viewBox="0 0 40 40"><circle class="bo" cx="20" cy="20" r="19"/><circle class="bi" cx="20" cy="20" r="15.6"/><path class="bs" d="M6.5 13.5Q20 19 33.5 13.5M6.5 26.5Q20 21 33.5 26.5" opacity=".55"/><text x="20" y="${n.length > 3 ? 23.6 : 25.4}" font-size="${fs}"${n.length > 3 ? ' textLength="26" lengthAdjust="spacingAndGlyphs"' : ''}>${esc(n)}</text></svg></span>`; };
 const cbPc = x => Math.round(x * 100) + '%';
+const cbPcA = wp => (100 - Math.round(wp * 100)) + '%', cbPcF = wp => wp >= .5 ? cbPc(wp) : cbPcA(wp);      // the two sides always add to 100
 const cbPhi = x => { const t = 1 / (1 + .3275911 * Math.abs(x) / Math.SQRT2), y = 1 - (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t - .284496736) * t + .254829592) * t * Math.exp(-x * x / 2); return x >= 0 ? .5 + y / 2 : .5 - y / 2; };
-const cbDay = d => { const t = new Date(d + 'T12:00:00'), n = new Date(); n.setHours(12, 0, 0, 0); const k = Math.round((t - n) / 864e5);
+const cbToday = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());      // the slate runs on Eastern time, wherever the phone is
+const cbMD = (x, o) => x ? new Date(x + 'T12:00:00').toLocaleDateString([], o || { month: 'short', day: 'numeric' }) : '';
+const cbDay = d => { const t = new Date(d + 'T12:00:00'), n = new Date(cbToday() + 'T12:00:00'); const k = Math.round((t - n) / 864e5);
   return k === 0 ? 'Today' : k === 1 ? 'Tomorrow' : k === -1 ? 'Yesterday' : t.toLocaleDateString([], { weekday: 'short', month: 'short', day: 'numeric' }); };
 const cbTime = s => { if (!s) return ''; const [h, m] = s.slice(11).split(':').map(Number); return `${(h + 11) % 12 + 1}:${String(m).padStart(2, '0')} ${h < 12 ? 'AM' : 'PM'} ET`; };
 const cbSp = (g, side, line) => `${esc(cbT(side === 'h' ? g.h : g.a).n)} ${lineTxt(side === 'h' ? line : -line)}`;      // the spread as that side takes it
@@ -42,7 +45,7 @@ function cbMast(d, sub) {
   const g = (d.games || []).find(x => x.gotd) || (d.games || []).find(x => !x.done) || (d.games || [])[0];
   let art = '<i class="gm-beam b1"></i><i class="gm-beam b2"></i><div class="gm-scene cb-scene"><div class="jb"><div class="jb-hd"><span>COLLEGE</span></div></div></div>';
   if (g) { const a = cbT(g.a), h = cbT(g.h), sc = g.done ? g.fs : [g.sa, g.sh], fa = sc[0] > sc[1], n = v => S.enter && !RM() ? '00' : String(Math.round(v)).padStart(2, '0');
-    const tk = [g.bs != null ? `BOOK ${g.bs <= 0 ? h.ab : a.ab} ${lineTxt(-Math.abs(g.bs))}` : '', `MODEL ${g.p >= 0 ? h.ab : a.ab} -${Math.abs(g.p).toFixed(1)}`, `TOTAL ${g.pt.toFixed(1)}`, `${g.wp >= .5 ? h.ab : a.ab} ${cbPc(Math.max(g.wp, 1 - g.wp))} TO WIN`, 'TRACKED, NO STAKE'].filter(Boolean).join('  ·  ');
+    const tk = [g.bs != null ? `BOOK ${g.bs <= 0 ? h.ab : a.ab} ${lineTxt(-Math.abs(g.bs))}` : '', `MODEL ${g.p >= 0 ? h.ab : a.ab} -${Math.abs(g.p).toFixed(1)}`, `TOTAL ${g.pt.toFixed(1)}`, `${g.wp >= .5 ? h.ab : a.ab} ${cbPcF(g.wp)} TO WIN`, 'TRACKED, NO STAKE'].filter(Boolean).join('  ·  ');
     const row = (t, v, k) => `<div class="jb-t${(k === 0) === fa ? ' fav' : ''}" style="${cbTc(t)};--j:${k}">${cbBadge(t, 'sb')}<b>${esc(t.ab)}${t.rk <= 25 ? `<small>#${t.rk}</small>` : ''}</b><span class="jb-n" data-to="${Math.round(v)}">${n(v)}</span></div>`;
     art = `<i class="gm-beam b1"></i><i class="gm-beam b2"></i><div class="gm-scene cb-scene"><div class="jb"><div class="jb-hd"><span>${g.gotd ? 'GAME OF THE DAY' : new Date(g.day + 'T12:00:00').toLocaleDateString([], { weekday: 'short' }).toUpperCase()}</span><span class="jb-clk">${g.done ? 'FINAL' : 'PROJ. FINAL'}</span></div>
       ${row(a, sc[0], 0)}${row(h, sc[1], 1)}<div class="jb-tk"><span>${esc(tk)}  ·  ${esc(tk)}</span></div></div></div>`; }
@@ -59,10 +62,10 @@ const cbView = () => ({ desk: 'desk', board: 'props', games: 'slate', research: 
 function cbRender() {
   S.tab = cbTab(S.tab); S.memo = null; $('#main').dataset.tab = S.tab; cbLoad();
   const d = CBB.d, sg = (k, v) => `<span class="sc"><small>${k}</small><b>${esc(v)}</b></span>`, md = x => new Date(x + 'T12:00:00').toLocaleDateString([], { month: 'short', day: 'numeric' });
-  if (d) { const days = [...new Set(d.games.filter(g => !g.done).map(g => g.day))].sort(), bt = new Date(String(d.built).replace(' ', 'T')), today = bt.toDateString() === new Date().toDateString();
+  if (d) { const days = [...new Set(d.games.filter(g => !g.done).map(g => g.day))].sort(), today = String(d.built).slice(0, 10) === cbToday();
     const slate = !days.length ? 'No games' : days.length > 1 ? `${md(days[0])} to ${md(days[days.length - 1]).replace(/^\D+ /, m => days[0].slice(5, 7) === days[days.length - 1].slice(5, 7) ? '' : m)}` : md(days[0]);
     const tm = (today ? 'Today ' : md(String(d.built).slice(0, 10)) + ', ') + cbTime(String(d.built).replace(' ', 'T'));
-    $('#stamp').innerHTML = sg('Slate', slate) + sg('Stats through', new Date(d.through + 'T12:00:00').toLocaleDateString([], { weekday: 'short', month: 'short', day: 'numeric' })) + sg('Updated', tm);
+    $('#stamp').innerHTML = sg('Slate', slate) + sg('Stats through', cbMD(d.through, { weekday: 'short', month: 'short', day: 'numeric' }) || 'No games yet') + sg('Updated', tm);
     $('#stamp').setAttribute('aria-label', `College slate ${slate}, stats through ${d.through}, updated ${tm}`);
   } else { $('#stamp').innerHTML = sg('Slate', 'College') + sg('Updated', CBB.st === 'error' ? 'Not loaded' : 'Loading'); }
   const sc = secOf(S.tab); SLAST[sc] = S.tab; document.querySelectorAll('#tabs button').forEach(b => b.setAttribute('aria-selected', b.dataset.sec === sc));
@@ -77,18 +80,18 @@ function cbRender() {
 function cbbHtml() {
   if (CBB.st !== 'ready') { cbLoad();
     return `<header class="mast m-games lg-nba m-cbb${S.enter ? ' in' : ''}"><div class="mast-art" aria-hidden="true"><i class="gm-beam b1"></i><i class="gm-beam b2"></i></div><div class="mast-t"><span class="mast-k">College basketball</span><h1>College hoops</h1><p>${CBB.st === 'error' ? 'The college file did not load.' : 'Loading the college slate'}</p></div></header>
-      <p class="prose">${CBB.st === 'error' ? 'The college numbers come with the next daily build. Pull down to refresh, or try again in a little while.' : 'One moment.'}</p>`; }
+      <p class="prose">${CBB.st === 'error' ? 'The college numbers come with the next daily build.' : 'One moment.'}</p>${CBB.st === 'error' ? '<button class="pv-link" data-cb="retry:1"><b>Try again</b><span>Reload</span></button>' : ''}`; }
   const d = CBB.d, H = S.cb = S.cb || {}, R = d.rec || {}, P = d.paper || {}, am = P.am || {}, G = d.games || [], view = cbView();
   H.only = H.only || 'all'; H.sort = H.sort || 'time';
-  const days = [...new Set(G.map(g => g.day))].sort(), today = (() => { const n = new Date(); return `${n.getFullYear()}-${String(n.getMonth() + 1).padStart(2, '0')}-${String(n.getDate()).padStart(2, '0')}`; })();
+  const days = [...new Set(G.map(g => g.day))].sort(), today = cbToday();
   const live = days.includes(today) ? today : (days.find(x => G.some(g => g.day === x && !g.done)) || days[days.length - 1]);
   if (!days.includes(H.day)) H.day = live;
   const nUp = G.filter(g => !g.done).length;
-  const tv = () => `<section class="wr gpw${view === 'slate' ? ' fr2' : ''}" aria-label="College picker record">${vcrHtml('cbb', 'College picker record', cbTick(R.win != null ? R.win.toFixed(1) + '%' : 'New', 'Winners, this season', R.fav != null ? `the favourite ${R.fav}% · ${R.n} games` : `${R.n || 0} games`)
+  const tv = side => `<section class="wr gpw fr2" aria-label="College picker record">${vcrHtml('cbb', 'College picker record', cbTick(R.win != null ? R.win.toFixed(1) + '%' : 'New', 'Winners, this season', R.fav != null ? `the favourite ${R.fav}% · ${R.n} games` : `${R.n || 0} games`)
     + cbTick(R.miss_l != null ? R.miss_l.toFixed(2) : R.miss != null ? R.miss.toFixed(2) : 'New', 'Avg miss, points', R.miss_c != null ? `the closing line ${R.miss_c.toFixed(2)}` : 'on the final margin')
     + cbTick(am.w + am.l ? `${am.w}-${am.l}` : 'New', 'Paper picks, first line', am.w + am.l ? `${am.units >= 0 ? '+' : ''}${am.units.toFixed(2)} units · needs 52.4%` : `${P.open || 0} open · graded as games finish`, 'show')
     + cbTick(d.test.clean_pct + '%', 'Tested at the close', `${d.test.clean} in 2024-25 · needs 52.4%`), 'CBB')}${view === 'slate' ? `<div class="hrk" role="group" aria-label="Slate filters">${cbSeg('day', 'Day', days.map(x => [x, cbDay(x) + (G.some(g => g.day === x && !g.done) ? '' : ' finals')]), H.day)
-    + cbSeg('only', 'Show', [['all', 'All'], ['off', '2+ off'], ['top', 'Top 25'], ['pick', 'Paper picks']], H.only) + cbSeg('sort', 'Order', [['time', 'Tip-off'], ['gap', 'Biggest gap'], ['best', 'Best teams']], H.sort)}</div>` : ''}</section>`;
+    + cbSeg('only', 'Show', [['all', 'All'], ['off', '2+ off'], ['top', 'Top 25'], ['pick', 'Paper picks']], H.only) + cbSeg('sort', 'Order', [['time', 'Tip-off'], ['gap', 'Biggest gap'], ['best', 'Best teams']], H.sort)}</div>` : `<div class="cb-side">${side || ''}</div>`}</section>`;
   const how = `<details class="prose scr cb-how"><summary>What the college pages are, and how far to trust them</summary>
       <p class="mut">A <b>tracked picker</b> for men's college basketball. It rates every Division I team from this season's games (offense, defense and pace, adjusted for opponent and site), starts each team from last season and its roster, takes shooting luck out, and reads who sat out a team's last game. It projects every game and is graded on every game. <b>Nothing here is staked</b> and none of it reaches the pro desk.</p>
       <p class="mut"><b>How it tested.</b> On ten seasons of closing lines it lands within about a tenth of a point of the line on the final margin and picks winners about as often as the favourite. It did <b>not</b> beat the closing spread by enough to bet: ${esc(d.test.clean)} (${d.test.clean_pct}%) on the one season held back for a clean test, where a bet at -110 needs 52.4%. Totals showed nothing, so totals here are projections only.</p>
@@ -101,15 +104,15 @@ function cbbHtml() {
       <button class="pv-link" data-go="games"><b>Open the college slate</b><span>Games</span></button><button class="pv-link" data-go="research"><b>Power rankings for all ${d.teams.length} teams</b><span>Research</span></button></section>`;
   if (view === 'desk') { const T = G.filter(g => g.day === live), picks = T.filter(g => g.pp && g.pp.pick).sort((x, y) => String(x.tip || '').localeCompare(String(y.tip || ''))), gd = T.find(g => g.gotd), nl = T.filter(g => g.bs != null).length;
     const rest = picks.filter(g => !g.gotd), lead = gd && !gd.done ? cbCard(gd, 0) : '';
-    return `${cbMast(d, `${cbDay(live)} · ${T.length} games · ${picks.length} paper pick${picks.length === 1 ? '' : 's'} · tracked, no stake`)}${tv()}
-      <div class="gp-slate cb-sl"><span><small>Games</small><b>${T.length}</b></span><span><small>With a line</small><b>${nl}</b></span><span><small>Paper picks</small><b class="g">${picks.length}</b></span>${am.w + am.l ? `<span><small>Paper record</small><b>${am.w}-${am.l}</b></span>` : ''}</div>
+    const chips = `<div class="gp-slate cb-sl"><span><small>Games</small><b>${T.length}</b></span><span><small>With a line</small><b>${nl}</b></span><span><small>Paper picks</small><b class="g">${picks.length}</b></span>${am.w + am.l ? `<span><small>Paper record</small><b>${am.w}-${am.l}</b></span>` : ''}</div>
       <div class="wr-head cb-dh"><b>${picks.length ? "Today's paper picks" : 'No paper picks yet'}</b><span>first line of the day, one unit, no stake</span></div>
-      ${picks.length ? '' : `<p class="prose">${nl ? 'No home-court game is 2 or more points off Hard Rock’s spread right now.' : 'Hard Rock’s college lines come with the late morning pull. Picks are logged then, once, and never changed.'}</p>`}
+      <p class="wr-src">${picks.length ? `Home-court games where the model is ${d.k.gap} or more points off Hard Rock\u2019s spread, logged once at the first line of the day.` : nl ? `No home-court game is ${d.k.gap} or more points off Hard Rock\u2019s spread right now.` : 'Hard Rock\u2019s college lines come with the late morning pull. Picks are logged then, once, and never changed.'}</p>`;
+    return `${cbMast(d, `${cbDay(live)} · ${T.length} games · ${picks.length} paper pick${picks.length === 1 ? '' : 's'} · tracked, no stake`)}${tv(chips)}
       <div class="gpl">${lead}${rest.map((g, i) => g.done ? cbFinal(g, i + 1) : cbCard(g, i + 1)).join('')}</div>
       <button class="pv-link" data-go="games"><b>All ${T.length} games on the slate</b><span>Games</span></button><button class="pv-link" data-go="grec"><b>The paper test and how it is scored</b><span>Record</span></button>${how}`; }
-  if (view === 'rank') return `${cbMast(d, `${d.teams.length} teams · ratings through ${esc(new Date(d.through + 'T12:00:00').toLocaleDateString([], { month: 'short', day: 'numeric' }))}`)}${cbRank(d, H)}`;
+  if (view === 'rank') return `${cbMast(d, `${d.teams.length} teams · ratings through ${esc(cbMD(d.through))}`)}${cbRank(d, H)}`;
   if (view === 'mu') return `${cbMast(d, 'Any two teams, on either floor')}${cbMatch(d, H)}`;
-  if (view === 'paper') return `${cbMast(d, 'First line of the day, one unit a pick, no stake')}${tv()}${cbPaper(d)}${how}`;
+  if (view === 'paper') return `${cbMast(d, 'First line of the day, one unit a pick, no stake')}${tv(cbRuleTxt(d))}${cbPaper(d)}${how}`;
   return `${cbMast(d, `${nUp} games to come · tracked, no stake`)}${tv()}${cbSlate(d, H)}${how}`;
 }
 const cbPt = (lab, big, sub) => `<div class="cb-pt"><small>${lab}</small><b>${big}</b><em>${sub}</em></div>`;
@@ -120,7 +123,7 @@ function cbCard(g, i) {
   const top = `<div class="gp-top"><div class="gp-tms">${tm(a, hiH)}${tm(h, !hiH)}</div>
       <div class="gp-sc"><small>Projected</small><b class="${hiH ? 'lo' : ''}">${Math.round(g.sa)}</b><b class="${hiH ? '' : 'lo'}">${Math.round(g.sh)}</b></div>
       <div class="gp-meta"><span>${esc(cbDay(g.day))}${g.tip ? ' · ' + cbTime(g.tip) : ''}${g.nu ? ' · Neutral site' : ''}</span><span>Total <b>${g.pt.toFixed(1)}</b></span></div></div>`;
-  const wb = `<div class="gp-wb"><div class="gp-wl"><span>${esc(a.ab)} ${g.wp < .5 ? '<b>' + cbPc(1 - g.wp) + ' to win</b>' : cbPc(1 - g.wp)}</span><span>${esc(h.ab)} ${g.wp >= .5 ? '<b>' + cbPc(g.wp) + ' to win</b>' : cbPc(g.wp)}</span></div>
+  const wb = `<div class="gp-wb"><div class="gp-wl"><span>${esc(a.ab)} ${g.wp < .5 ? '<b>' + cbPcA(g.wp) + ' to win</b>' : cbPcA(g.wp)}</span><span>${esc(h.ab)} ${g.wp >= .5 ? '<b>' + cbPc(g.wp) + ' to win</b>' : cbPc(g.wp)}</span></div>
       <div class="gp-bar" aria-hidden="true"><span class="${g.wp < .5 ? '' : 'lo'}" style="flex:${(1 - g.wp).toFixed(3)} 1 0;${cbTc(a)}"></span><span class="${g.wp >= .5 ? '' : 'lo'}" style="flex:${g.wp.toFixed(3)} 1 0;${cbTc(h)}"></span></div></div>`;
   const mfav = `${esc((hiH ? h : a).n)} -${Math.abs(g.p).toFixed(1)}`;
   let rows = '';
@@ -132,7 +135,7 @@ function cbCard(g, i) {
   } else rows += `<div class="gp-r"><small>Spread</small><span class="gp-pk"><b>${mfav}</b><em>The model's number · the book's spread comes with the late morning pull</em></span><span class="gp-px"><small>no line yet</small></span></div>`;
   rows += `<div class="gp-r"><small>Total</small><span class="gp-pk"><b>${g.pt.toFixed(1)}</b><em>${g.bt != null ? `Book ${g.bt} · ${Math.abs(g.pt - g.bt).toFixed(1)} ${g.pt >= g.bt ? 'higher' : 'lower'} · ` : ''}projection only, no totals picks</em></span><span></span></div>`;
   const ml = g.wp >= .5 ? g.mlh : g.mla;
-  rows += `<div class="gp-r"><small>To win</small><span class="gp-pk"><b>${cbBadge(g.wp >= .5 ? h : a, 's')}${esc((g.wp >= .5 ? h : a).n)}</b><em>Model ${cbPc(Math.max(g.wp, 1 - g.wp))}</em></span>${ml ? `<span class="gp-px"><b>${odds(ml)}</b><small>Hard Rock</small></span>` : '<span></span>'}</div>`;
+  rows += `<div class="gp-r"><small>To win</small><span class="gp-pk"><b>${cbBadge(g.wp >= .5 ? h : a, 's')}${esc((g.wp >= .5 ? h : a).n)}</b><em>Model ${cbPcF(g.wp)}</em></span>${ml ? `<span class="gp-px"><b>${odds(ml)}</b><small>Hard Rock</small></span>` : '<span></span>'}</div>`;
   const outs = [[a, a.out || []], [h, h.out || []]].filter(x => x[1].length);
   if (outs.length) rows += `<div class="gp-r"><small>Sat last game</small><span class="gp-pk"><span class="gp-ijl">${outs.map(([t, L]) => `<span class="gp-ij"><b>${esc(t.ab)}</b><span>${L.map(esc).join(', ')}</span></span>`).join('')}</span><em>Regulars who did not play in the team's last game · the model counts them as doubtful</em></span><span></span></div>`;
   return `<article class="gp cb${pp.pick ? ' edge' : ''}${g.gotd ? ' cb-gotd' : ''}${S.fresh && i < 12 ? ' in' : ''}" style="--i:${i}">${g.gotd ? '<div class="cb-gd">Game of the day</div>' : ''}${top}${wb}
@@ -166,8 +169,8 @@ function cbSlate(d, H) {
 function cbRank(d, H) {
   const q = (H.q || '').trim().toLowerCase(), L = d.teams.filter(t => !q || t.n.toLowerCase().includes(q) || t.ab.toLowerCase().includes(q)), top = q || H.all ? L.slice(0, 400) : L.slice(0, 25);
   const mv = t => { if (!t.was) return '<i class="cb-mv"></i>'; const k = t.was - t.rk; return k === 0 ? '<i class="cb-mv">·</i>' : `<i class="cb-mv ${k > 0 ? 'up' : 'dn'}">${k > 0 ? '▲' : '▼'}${Math.abs(k)}</i>`; };
-  return `<section class="wr cb-rk" aria-label="Power rankings"><div class="wr-head"><b>Power rankings</b><span>${d.teams.length} teams · move is against a week ago</span></div>
-    <label class="cb-find"><span>Find a team</span><input type="search" data-cbq placeholder="Duke, Gonzaga, UConn" value="${esc(H.q || '')}" autocomplete="off" enterkeyhint="search"></label>
+  return `<section class="wr cb-rk" aria-label="Power rankings"><div class="wr-head"><b>Power rankings</b><span>${d.teams.length} teams${d.teams.some(t => t.was) ? ' · move is against a week ago' : ''}</span></div>
+    <label class="cb-find"><span>Find a team</span><input type="search" id="cbFind" name="team" data-cbq placeholder="Duke, Gonzaga, UConn" value="${esc(H.q || '')}" autocomplete="off" enterkeyhint="search"></label>
     <div class="cb-tw"><table class="cb-t"><thead><tr><th>#</th><th>Team</th><th title="Offense minus defense, points per 100 possessions">Net</th><th title="Points scored per 100 possessions against an average team">Off</th><th title="Points allowed per 100 possessions against an average team">Def</th><th title="Possessions per 40 minutes">Pace</th><th title="Average rating of the opponents played">Sched</th></tr></thead>
     <tbody>${top.map(t => `<tr data-cb="mu1:${t.id}"><td><b>${t.rk}</b>${mv(t)}</td><td><span class="cb-tn">${cbBadge(t, 's')}<b>${esc(t.n)}</b><small>${t.w}-${t.l}</small></span></td><td class="n">${t.net > 0 ? '+' : ''}${t.net.toFixed(1)}</td><td>${t.o.toFixed(1)}</td><td>${t.d.toFixed(1)}</td><td>${t.tp.toFixed(1)}</td><td>${t.sos == null ? '' : (t.sos > 0 ? '+' : '') + t.sos.toFixed(1)}</td></tr>`).join('') || '<tr><td colspan="7">No team by that name.</td></tr>'}</tbody></table></div>
     ${!q && !H.all ? `<button class="pv-link" data-cb="all:1"><b>Show all ${d.teams.length} teams</b><span>More</span></button>` : ''}
@@ -175,7 +178,7 @@ function cbRank(d, H) {
 }
 function cbMatch(d, H) {
   const byName = d.teams.slice().sort((x, y) => x.n.localeCompare(y.n)), top = d.teams[0], sec = d.teams[1];
-  if (!CBB.T[H.a]) H.a = (d.games.find(g => g.gotd) || {}).a || sec.id; if (!CBB.T[H.b]) H.b = (d.games.find(g => g.gotd) || {}).h || top.id; if (H.site == null) H.site = 1;
+  if (!CBB.T[H.a]) H.a = (d.games.find(g => g.gotd) || {}).a || (sec || top).id; if (!CBB.T[H.b]) H.b = (d.games.find(g => g.gotd) || {}).h || top.id; if (+H.a === +H.b && sec) H.a = +H.b === top.id ? sec.id : top.id; if (H.site == null) H.site = 1;
   const a = cbT(+H.a), b = cbT(+H.b), site = +H.site; let r = cbCalc(a, b, site);
   { const g = d.games.find(x => !x.done && ((x.a === a.id && x.h === b.id && site === (x.nu ? 0 : 1)) || (x.a === b.id && x.h === a.id && site === (x.nu ? 0 : -1))));      // a game on the slate shows the slate's own numbers
     if (g) r = g.h === b.id ? { sa: g.sa, sb: g.sh, mb: g.p, pt: g.pt, wb: g.wp } : { sa: g.sh, sb: g.sa, mb: -g.p, pt: g.pt, wb: 1 - g.wp }; }
@@ -186,8 +189,8 @@ function cbMatch(d, H) {
   const outs = t => (t.out || []).length ? t.out.map(esc).join(', ') : 'none';
   return `<section class="wr cb-mu-w" aria-label="Matchup"><div class="wr-head"><b>Any two teams</b><span>today's ratings</span></div>
     <div class="cb-pick"><div><select id="cbSelA" data-cbs="a" aria-label="Team">${opt(a.id)}</select></div><div><select id="cbSelB" data-cbs="b" aria-label="Against">${opt(b.id)}</select></div></div>
-    <div class="hrk cb-site" role="group" aria-label="Where it is played">${cbSeg('site', 'Where', [[-1, `${a.ab} at home`], [0, 'Neutral floor'], [1, `${b.ab} at home`]], site)}</div>
-    <div class="cb-sim"><div class="cb-sim-t" style="${cbTc(a)}">${cbBadge(a, 'm')}<b>${esc(a.n)}</b><small>#${a.rk} · ${a.w}-${a.l}</small><strong class="${fb ? 'lo' : ''}">${Math.round(r.sa)}</strong><em>${cbPc(1 - r.wb)} to win</em></div>
+    <div class="hrk cb-site" role="group" aria-label="Where it is played">${cbSeg('site', 'Where', [[-1, `${a.ab} home`], [0, 'Neutral'], [1, `${b.ab} home`]], site)}</div>
+    <div class="cb-sim"><div class="cb-sim-t" style="${cbTc(a)}">${cbBadge(a, 'm')}<b>${esc(a.n)}</b><small>#${a.rk} · ${a.w}-${a.l}</small><strong class="${fb ? 'lo' : ''}">${Math.round(r.sa)}</strong><em>${cbPcA(r.wb)} to win</em></div>
       <div class="cb-sim-m"><small>Model line</small><b>${esc(fav.ab)} -${Math.abs(r.mb).toFixed(1)}</b><small>Total</small><b>${r.pt.toFixed(1)}</b></div>
       <div class="cb-sim-t" style="${cbTc(b)}">${cbBadge(b, 'm')}<b>${esc(b.n)}</b><small>#${b.rk} · ${b.w}-${b.l}</small><strong class="${fb ? '' : 'lo'}">${Math.round(r.sb)}</strong><em>${cbPc(r.wb)} to win</em></div></div>
     <div class="gp-bar cb-simbar" aria-hidden="true"><span class="${fb ? 'lo' : ''}" style="flex:${(1 - r.wb).toFixed(3)} 1 0;${cbTc(a)}"></span><span class="${fb ? '' : 'lo'}" style="flex:${r.wb.toFixed(3)} 1 0;${cbTc(b)}"></span></div>
@@ -196,9 +199,10 @@ function cbMatch(d, H) {
     <div class="cb-out"><span><b>${esc(a.ab)}</b> sat last game: ${outs(a)}</span><span><b>${esc(b.ab)}</b> sat last game: ${outs(b)}</span></div>
     <p class="wr-src">Own home edge is how many points a team's own floor is worth beyond the league's usual home edge. Market memory is how far earlier closing lines this season have sat from the model for that team, in points. The projection is the same sum the slate uses.</p></section>`;
 }
+const cbRuleTxt = d => { const T = d.test; return `<div class="wr-head cb-dh"><b>How it is scored</b><span>fixed before it started</span></div><p class="wr-src">Home-court games, December on, the model ${d.k.gap} or more points off Hard Rock's spread, one unit on the model's side at the first line seen that day. Neutral floors and games with no Hard Rock line are never picked. A pick is logged once and never changed. The clean record starts from the 2024-25 season (${esc(T.clean)}) and adds live games read at the last line seen before tip.</p>`; };
 function cbPaper(d) {
   const P = d.paper || {}, am = P.am || {}, cl = P.close || {}, T = d.test, R = d.rec || {};
-  const cw = (cl.w || 0) + 295, cll = (cl.l || 0) + 273, cn = cw + cll, pctOf = (w, l) => w + l ? (100 * w / (w + l)).toFixed(1) + '%' : 'New';
+  const [w0, l0] = String(T.clean).split('-').map(Number), cw = (cl.w || 0) + w0, cll = (cl.l || 0) + l0, cn = cw + cll, pctOf = (w, l) => w + l ? (100 * w / (w + l)).toFixed(1) + '%' : 'New';
   const tile = (lab, big, sub, cls) => `<div class="cb-pt${cls ? ' ' + cls : ''}"><small>${lab}</small><b>${big}</b><em>${sub}</em></div>`;
   const res = e => e.st !== 'done' ? '<span class="gp-tg">Open</span>' : e.pick ? (e.won == null ? '<span class="gp-tg">Push</span>' : `<span class="gp-tg ${e.won ? 'hit' : 'miss'}">${e.won ? 'Hit' : 'Miss'}</span>`) : '';
   const lineOf = (e, side, line) => `${esc(side === 'h' ? e.hn : e.an)} ${lineTxt(side === 'h' ? line : -line)}`;
@@ -211,7 +215,6 @@ function cbPaper(d) {
       ${tile('Same rule at the last line', cl.w + cl.l ? `${cl.w}-${cl.l}${cl.p ? '-' + cl.p : ''}` : 'New', cl.w + cl.l ? `${pctOf(cl.w, cl.l)} · ${cl.units >= 0 ? '+' : ''}${cl.units.toFixed(2)} units` : 'the closing number, for comparison')}
       ${tile('Clean record at the close', `${cw}-${cll}`, `${pctOf(cw, cll)} · ${cn.toLocaleString()} of ${T.need.toLocaleString()} picks · needs 52.4%`)}</div>
     <div class="cb-bar" role="img" aria-label="${cn} of ${T.need} clean picks"><span style="width:${Math.min(100, 100 * cn / T.need).toFixed(1)}%"></span></div>
-    <p class="wr-src"><b>The rule, fixed before it started:</b> home-court games, December on, the model ${d.k.gap} or more points off Hard Rock's spread, one unit on the model's side at the first line seen that day. Neutral floors and games with no Hard Rock line are never picked. A pick is logged once and never changed. The clean record starts from the 2024-25 season (${esc(T.clean)}) and adds live games read at the last line seen before tip.</p>
     <div class="cb-pl">${rows || '<p class="prose">No paper picks yet. They are logged with the late morning lines.</p>'}</div></section>
     <section class="wr cb-pp" aria-label="Season replay"><div class="wr-head"><b>The picker this season</b><span>every game, priced from earlier games only</span></div>
     <div class="cb-pts">${tile('Winners', R.win != null ? R.win + '%' : 'New', `${R.n || 0} games · the favourite ${R.fav != null ? R.fav + '%' : ''}`)}${tile('Avg miss', R.miss_l != null ? R.miss_l.toFixed(2) : 'New', R.miss_c != null ? `the closing line ${R.miss_c.toFixed(2)} · lower is better` : '')}
@@ -228,7 +231,9 @@ function cbbAfter(enter) {
   if (CBB.st === 'ready') jbRun();
 }
 document.addEventListener('click', e => {
-  const t = e.target.closest('[data-cb]'); if (!t || S.lg !== 'CBB' || CBB.st !== 'ready') return;
+  const t = e.target.closest('[data-cb]'); if (!t || S.lg !== 'CBB') return;
+  if (t.dataset.cb === 'retry:1') { if (CBB.st === 'error') { CBB.st = 'idle'; render(); } return; }
+  if (CBB.st !== 'ready') return;
   const H = S.cb = S.cb || {}, v = t.dataset.cb, i = v.indexOf(':'), k = v.slice(0, i), val = v.slice(i + 1);
   if (k === 'mu') { const [a, b, s] = val.split('-'); H.a = +a; H.b = +b; H.site = +s; if (S.tab === 'sim') { cbPaint(false); window.scrollTo(0, 0); } else goTab('sim'); return; }
   if (k === 'mu1') { if (+val === +H.b) H.b = H.a; H.a = +val; goTab('sim'); return; }
@@ -236,6 +241,6 @@ document.addEventListener('click', e => {
   if (t.closest('.seg')) segPress(t);
   cbPaint(k === 'day');
 });
-document.addEventListener('change', e => { const t = e.target.closest('[data-cbs]'); if (!t || S.lg !== 'CBB') return; (S.cb = S.cb || {})[t.dataset.cbs] = +t.value; cbPaint(false); });
+document.addEventListener('change', e => { const t = e.target.closest('[data-cbs]'); if (!t || S.lg !== 'CBB') return; const H = S.cb = S.cb || {}, k = t.dataset.cbs, o = k === 'a' ? 'b' : 'a', was = H[k]; H[k] = +t.value; if (+H[o] === +H[k]) H[o] = was; cbPaint(false); });      // a team never plays itself: picking the other side's team swaps them
 document.addEventListener('input', e => { const t = e.target.closest('[data-cbq]'); if (!t || S.lg !== 'CBB') return; (S.cb = S.cb || {}).q = t.value;
-  const w = document.querySelector('.cb-rk'); if (!w) return; const tmp = document.createElement('div'); tmp.innerHTML = cbRank(CBB.d, S.cb); const nb = tmp.querySelector('tbody'), ob = w.querySelector('tbody'); if (nb && ob) ob.innerHTML = nb.innerHTML; });
+  const w = document.querySelector('.cb-rk'); if (!w) return; const tmp = document.createElement('div'); tmp.innerHTML = cbRank(CBB.d, S.cb); const nb = tmp.querySelector('tbody'), ob = w.querySelector('tbody'); if (nb && ob) ob.innerHTML = nb.innerHTML; const more = w.querySelector('[data-cb="all:1"]'); if (more) more.hidden = !!t.value.trim(); });
