@@ -1,5 +1,20 @@
 # Changelog
 
+## 2026-12-01 v4.12.0 College basketball is a league on the switch (asked for by Armanddo; DISPLAY ONLY: no model, pick policy or tracking change)
+What he asked: give college its own toggle like NBA and NFL instead of a Pro and College choice under Games. He chose to ship the switch now and build college player props next, as their own tested release.
+What you see: the league switch has three positions, NBA, NFL and CBB. On CBB the same five sections open the college pages.
+- Desk: today's college paper picks, led by the game of the day.
+- Props: a holding page. College player props are not built yet; it lists the four steps (cost check, player model, backtest, paper only).
+- Games: the college slate, with the Day, Show and Order console.
+- Research: Rankings and Matchup.
+- Record: the paper test.
+The stamp at the top shows the college slate dates and when the college file was built. The Pro and College choice under Games is gone; Games on NBA and NFL is as it was in 4.10.
+On phones 380 wide or less the switch shows the three names without icons so it stays on one row. Wider phones show the icon on the league that is on.
+How: `S.lg` can be `CBB`. `render()` hands over to `cbRender()` in cbb.js, which draws the stamp, the section tabs and the page; `refreshMain()` returns `cbbHtml()`. `cbTab()` maps pages college does not have (Parlay, Stress test, Your book, Model) to the nearest college page. The pro pages never run with the league set to CBB.
+Not seen here: real logos, and the switch on a real foldable. Player props under CBB do not exist yet.
+Tested: Chromium at 360, 392, 449 and 1148 wide, light and dark, a Reduce Motion run, Spanish, all three leagues, every section under CBB, and switching back to NBA and NFL from each: no page errors, no sideways scroll. check.js not rerun (engine untouched). test_cbb.py passes.
+Files: index.src.html, cbb.js, cbb.css, VERSION, CHANGELOG.md, RUNBOOK.md.
+
 ## 2026-12-01 v4.11.0 College basketball: a tracked picker and a live paper test (asked for by Armanddo; NEW MODEL for a new league, tracking only. The NBA and NFL models, the pick policy in daily.py, the desk and history.json are not touched)
 What he asked: add men's college basketball to the app, built out fully, after the lab work in project docs 27 to 31.
 What you see: Games now has two pages, Pro and College. College has four views.

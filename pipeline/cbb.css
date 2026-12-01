@@ -1,8 +1,4 @@
 /* ---------- v4.11.0 the College page (cbb.js). Reuses the game-pick card, the scoreboard, the TV and the console; this is only what is new. ---------- */
-[data-tab="cbb"]{--tc:var(--c-games)}
-#main[data-tab="cbb"]{--k1:#f6f8f7;--k2:#bcc5c0;--k3:#808a85;--kedge:#262c29;--kglow:rgba(127,214,208,.4);--ktext:#0d1614;--klamp:#7fd6d0;--kacc:var(--c-games);--kr:4px}
-#main[data-tab="cbb"] .seg-ink::before{inset:auto 22% 4px 22%;height:3px;border-radius:2px;background:var(--klamp);box-shadow:0 0 8px 1px rgba(127,214,208,.9)}
-#main[data-tab="cbb"] .seg button{padding-bottom:5px}
 .m-cbb .jb-t b small{margin-left:6px;font:700 10px var(--mono);letter-spacing:.06em;opacity:.7}
 /* cards: school names run long, so they are a size down and cut with an ellipsis instead of pushing the score off the card */
 .gp.cb .gp-tm b{flex:0 1 auto;min-width:0;font-size:19px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -78,3 +74,5 @@
 .cb-pb{display:grid;gap:2px;min-width:0}
 .cb-pb b{font:700 17px/1.15 var(--cond);letter-spacing:.02em;overflow-wrap:anywhere}.cb-pb b small{font:600 11px var(--mono);color:var(--mute)}
 .cb-pb em{font:11.5px/1.35 var(--mono);font-style:normal;color:var(--mute)}
+.cb-dh{margin:16px 0 0}
+.cb-pp .pv-link{padding-left:0;padding-right:0}
