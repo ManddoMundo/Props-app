@@ -333,3 +333,13 @@ Display only, and only in the standalone site: the block is written into the pag
 - If the log says the files are behind: on the PC, double-click "Set up Fair Line tracking.bat" again or run `python fairline_tracking_daily.py --check`. A token that expired needs a new one from GitHub (contents: read and write on Props-app only), then setup again.
 - The weights are refitted every run: on 2024-25 for the test printed in the log, on every warm game for tonight. `out/nba_tracking.json` holds the test numbers and the live weights.
 - Rebounds per rebound chance is computed and not used (tested in 4.8.0, made the rebounds odds slightly worse). To retest: add `"reb": ["rpc"]` to FEATS in track.py and compare the same games and lines with and without (lab script trk_judge.py).
+
+## Team logos (v4.9.0)
+Display only. Since 4.9.0 the team badges show the clubs' logos, at Armanddo's request (Dec 1, 2026). This replaces the earlier rule of colours and abbreviations only.
+- `badge(lg, t, k)` in index.src.html draws every badge. It puts an image from ESPN's server (`https://a.espncdn.com/i/teamlogos/{nfl|nba}/500/{abbr}.png`, lower case; NFL `LA` is `lar` and `WAS` is `wsh`) over the old crest. `teamLogoUrl()` builds the address.
+- Nothing is stored in the repo and the service worker does not save the images (it leaves other sites' requests alone). Offline, or anywhere outside images are blocked (the Claude artifact), each badge falls back to the crest: `flLogoErr()` removes the failed image and marks the badge `is-fb`. After six failures with no success the page stops asking for the visit.
+- To turn logos off everywhere: set `TEAM_LOGOS = false` in index.src.html and rebuild. The crests come back unchanged.
+- A new team or a changed abbreviation: check that ESPN's file name matches the abbreviation in `TC`; if not, add it to `NFL_LOGO_SLUG` (or make the same kind of table for the NBA).
+- College teams are looked up by ESPN's numeric team id (`/ncaa/500/{id}.png`). Not used until the app has college pages; college crest colours are not in `TC` yet.
+- Testing from a workspace that cannot reach ESPN: serve a test image in its place (Playwright `page.route('**/a.espncdn.com/**')`) and run once with the route aborted to check the fallback. Real logos can only be judged on a phone or a normal browser.
+- No licence covers these marks. Armanddo knows and chose to use them; it is on his list to raise with a lawyer before a paid tier.
