@@ -7,7 +7,8 @@ cd /home/claude/props/data
 if [ -z "$SKIP_DL" ]; then      # SKIP_DL=1 bash run.sh reruns the models on the files already here (used after lineup news lands)
 B=https://github.com/nflverse/nflverse-data/releases/download
 S=https://github.com/sportsdataverse/sportsdataverse-data/releases/download
-get(){ curl -sfL -m 180 -o "$1.tmp" "$2" && mv "$1.tmp" "$1" || { echo "DOWNLOAD FAILED: $2"; exit 1; }; }
+# v4.7.1: three more tries, a few seconds apart, before a download counts as failed (one hiccup at the data host failed two runs on Nov 30)
+get(){ curl -sfL -m 180 --retry 3 --retry-delay 6 --retry-all-errors -o "$1.tmp" "$2" && mv "$1.tmp" "$1" || { rm -f "$1.tmp"; echo "DOWNLOAD FAILED: $2"; exit 1; }; }
 for y in 2023 2024 2025 2026; do get nfl_pw_$y.csv $B/stats_player/stats_player_week_$y.csv; done
 get nfl_games.csv https://raw.githubusercontent.com/nflverse/nfldata/master/data/games.csv
 # snap counts (who actually played). Not fatal: without them grading falls back to the stats file alone.

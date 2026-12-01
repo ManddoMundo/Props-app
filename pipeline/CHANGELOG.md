@@ -1,5 +1,18 @@
 # Changelog
 
+## 2026-11-30 v4.7.1 Runs that fail to save, and one-hiccup download failures (asked for by Armanddo; the job only: no model, pick policy or display change)
+What happened on Nov 30: four manual runs failed. Two (11:44 AM and 7:04 PM) did all their work and were refused at "Save to the repository". Two (4:50 and 4:52 PM) stopped at the first data download.
+Why the save was refused: a run took its copy of the repo from the moment it was requested, not the moment it began. At 7:04 PM the scheduled evening run (started about an hour late by GitHub) was two seconds from saving when a manual run was requested. The manual run waited its turn, then worked from the copy before the evening save, and GitHub refused its save as out of date. The 11:44 AM failure was the same refusal; what else saved during that run was not traced.
+Why the downloads failed: one NFL stats file from the data host failed once and the run stopped, as designed. The file downloaded normally minutes later.
+What changed:
+- The workflow now takes the newest main when the job really begins (checkout ref: main). A run requested while another is going starts from that run's saved books.
+- If the save is still refused because something was pushed mid-run (a release), the run brings in the newer commits and tries again, up to three times. Where both changed the same file, the run's copy is kept, since the books and the built app are whole files. The next run rebuilds the app with the newer code.
+- Required downloads in run.sh retry three times, six seconds apart, before the run stops. A file that is really missing still stops the run and nothing is published.
+Nothing was lost on Nov 30: a failed run saves nothing, and the evening run saved on its own.
+Tested here: the save step run against a practice repo with a competing push landing mid-run (saved on the second try, both sides' files present, the run's copy of a shared file kept), and the download retry against a practice server that fails twice and then answers. Not tested: a live collision on GitHub.
+Not fixed, because it is GitHub's side: scheduled runs can start an hour or more late.
+Files: lines.yml (the workflow, also at .github/workflows/lines.yaml), run.sh, VERSION, CHANGELOG.md, RUNBOOK.md.
+
 ## 2026-11-30 v4.7.0 Help adding the app to a phone (asked for by Armanddo; DISPLAY ONLY: no model, pick policy or tracking change)
 What he asked: instructions with pictures for people who have never added a web app to their phone, added now.
 What you see on a phone that has not saved the app yet:
