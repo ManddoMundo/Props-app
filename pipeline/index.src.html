@@ -395,6 +395,10 @@ button.pn{border:0;background:none;padding:0;text-align:left;color:var(--accent)
 /* v4.6.1 unfolded phones and small tablets (760 to 1179 wide): the five tabs were phone-sized and left half the row empty.
    Here they are index tabs the full width of the row: bigger icon and name, the pages inside each one listed under it, and a
    file number in the tab's own colour. Phones and the desktop rail are untouched. */
+@media (min-width:760px) and (max-width:999px){      /* v4.13.1: three leagues and the stamp on one row: only the league that is on keeps its icon */
+  .lg{min-width:0} .lg button{padding:0 13px 0 11px} .lg button[aria-pressed="false"] svg{display:none}
+}
+@media (min-width:760px) and (max-width:879px){.lg button svg{display:none} .lg button{padding:0 14px}}
 @media (min-width:760px) and (max-width:1179px){
   .tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;overflow:visible;padding-top:8px;counter-reset:tabn;-webkit-mask-image:none!important;mask-image:none!important}
   .tab-ink{top:8px;border-radius:12px 12px 0 0}
@@ -1040,6 +1044,7 @@ body.morph .memo{transition:none!important}
   .trsl{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
   .wr:has(> .vcr){grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);column-gap:22px;align-items:stretch}
   .wr:has(> .vcr) > .wr-head{grid-column:1/-1}
+  @media(max-width:959px){.wr:has(> .vcr){grid-template-columns:minmax(0,1fr)}}      /* v4.13.1: under 960 the TV beside the console was too narrow and cut its own captions; it gets the full row */
   .wr:has(> .vcr) > .vcr{max-width:none;margin:0;display:flex;flex-direction:column}
   .wr:has(> .vcr) > .vcr .tv{flex:1 1 auto}
   .wr:has(> .vcr) > .vcr .tv-bz{display:flex}
@@ -1398,7 +1403,7 @@ body.memo-open .verdict .seal.shine::after{animation:shine .9s cubic-bezier(.23,
 .bdg.has-img.z-xs.nfl,.bdg.has-img.z-xs.nba{width:15px;height:15px}
 .jb .jb-t .bdg.has-img.z-sb.nfl,.jb .jb-t .bdg.has-img.z-sb.nba{width:26px;height:26px}
 .bdg.has-img.z-wm,.bdg.has-img.z-wm.nba{width:124px;height:124px;margin-top:-62px;opacity:.34}
-.bdg.z-wm img{filter:none}
+.bdg.z-wm img{filter:drop-shadow(0 0 1.2px rgba(255,255,255,.75))}      /* v4.13.1: a thin light rim, so a logo in the card's own colour (the Rams on royal blue) still shows */
 /* v4.9.1 the logo patch on a jersey's hem. About half the jersey's width, hung a little outside its lower left corner, into the card's margin, so the number and the rank beside the jersey stay clear. */
 .sp-c .bdg.z-sc{position:absolute;z-index:2;left:6px;top:6px;width:22px;height:22px}
 .jy .bdg.has-img.z-jy{position:absolute;z-index:2;left:-22%;bottom:-14%;width:54%;height:auto;aspect-ratio:1}

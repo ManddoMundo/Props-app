@@ -1,5 +1,24 @@
 # Changelog
 
+## 2026-12-01 v4.13.1 The rest of the audit list, and the college props cost check tool (DISPLAY and small fixes; one small SIMULATOR change for NBA bench threes. daily.py and history.json untouched)
+Checked each remaining audit item against the code or a screenshot first.
+What you see:
+- Tablets (760 to 959 wide): the TV on Games no longer cuts its own captions. Beside the console it was too narrow, so it now takes the full row with the console under it. This was there before college was added.
+- Tablets (760 to 999 wide): the league switch is tighter so the stamp beside it fits on the row again. The three-way switch had pushed it off the edge at 800.
+- College pages on tablets: the heading and its line stay clear of the scoreboard.
+- NFL Research: team watermarks get a thin light rim, so a logo in the card's own colour (the Rams on royal blue) shows.
+Small fixes:
+- Simulator, NBA (model): a bench player whose points are cut to fit the team total now loses threes in step, unless the books quote his threes. Before, his points were cut and his threes were not.
+- Fair price shadow book: the grade step uses the Eastern day, not the server's, and a line that is all push no longer divides by zero.
+- Night reveal: the Escape key listener is removed when the reveal is closed by a tap.
+- Offline copy: a late network failure after the saved copy has answered is no longer left unhandled.
+- College page: team colours from the data file are checked before use; the season tile no longer leaves "the favourite" dangling when there is no number.
+Checked and left alone: dark-mode tab text (dark ink on every active tab at 768 and 1440 here), the watch list bar on college pages (not shown at 1440), the spike observer in the reveal (it is released with its node), the shadow book's under price (already the settled-bet chance).
+Not done: the three gline.py report notes (Polymarket pull time, push bands, the likely-win comparison). They touch only the report text and need a closer read of that file than this pass gave them.
+New tool, not part of the daily job: `cbb_props_check.py` and the workflow "CBB props cost check". Run by hand. It asks The Odds API which books post college player props on up to 8 of today's games (points, rebounds, assists, threes), prints what each game cost and a rough daily cost, and saves nothing. At most 40 credits a run.
+Tested: test_fairline.py, test_gline.py and test_cbb.py pass. Chromium at 768, 800, 960 and 1148: no page errors, no sideways scroll. check.js not rerun (engine.js untouched).
+Files: index.src.html, cbb.js, cbb.css, fx.js, sim.py, fairshadow.py, site.py, cbb_props_check.py, VERSION, CHANGELOG.md, RUNBOOK.md, and .github/workflows/cbb_props_check.yml.
+
 ## 2026-12-01 v4.13.0 Fixes from Gemini's audit on the NBA and NFL side (asked for by Armanddo: "if the changes make sense, make them". One SIMULATOR MODEL change, the rest display and data fixes. The desk's pick policy in daily.py and history.json are not touched)
 Each finding was checked against the code and the live page before anything changed.
 MODEL (the game simulator only; the desk prices props on its own and does not read the simulator):

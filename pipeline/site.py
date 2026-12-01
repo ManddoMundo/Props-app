@@ -252,6 +252,7 @@ self.addEventListener('fetch', e => {
   const net = fetch(r).then(res => { if (res.ok) { const cp = res.clone(); caches.open(V).then(c => c.put(r, cp)); } return res; });
   const saved = () => caches.match(r, { ignoreSearch: true }).then(hit => hit || (r.mode === 'navigate' ? caches.match('./') : null));
   // slow network: use the saved copy if there is one, otherwise keep waiting for the network; no network at all: the saved copy
+  net.catch(() => {});      // v4.13.1: if the saved copy already answered, a later network failure is not left unhandled
   e.respondWith(late(net, 6000).catch(() => saved().then(hit => hit || net.catch(() => saved().then(h => h || Response.error())))));
 });
 """

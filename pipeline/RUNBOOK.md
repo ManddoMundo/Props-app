@@ -358,4 +358,4 @@ Display only. Since 4.9.0 the team badges show the clubs' logos, at Armanddo's r
 - New season: change `SEASON` in cbb.py and the three file names in run.sh, and rebuild `cbb_state.json.gz` from the lab.
 - v4.12.0: college is the third league on the switch (`S.lg === 'CBB'`). `render()` returns early into `cbRender()` (cbb.js). The college page for each section is set in `cbView()`, the subnav in `CB_SECS`, the wide-screen tab captions in `CB_SUB`. Any new pro page needs an entry in `cbTab()` if college has no page for it. Nothing in the pro pages may assume `DATA[S.lg]` exists outside `render()`'s pro path.
 - College player props: not built. Order agreed with Armanddo: a one-day cost check of college prop lines first, then the player model, a backtest, and paper tracking only.
-
+- College props cost check (v4.13.1): Actions, "CBB props cost check", Run workflow. By hand only, at most 40 credits. The report is in the run's summary. It saves nothing and is not part of the daily job.

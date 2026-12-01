@@ -228,6 +228,10 @@ def fit_team_points(xs, lines):
             if k < 0.35:                       # the quoted players alone nearly reach the total: trim them a little too
                 k = 0.35; kq = (tgt - 0.35 * rest) / max(qs_, 1e-6); mu[q] *= max(kq, 0.8)
             mu[~q] *= min(k, 1.25)
+            # v4.13.1: a bench player whose points are cut to fit the team total loses threes in step, unless the books quote his threes
+            if "fg3" in inp["mu"]:
+                q3 = np.array([bool(gl.get((norm(p["name"]), "player_threes"))) for p in ps])
+                inp["mu"]["fg3"][(~q) & (~q3)] *= min(k, 1.25)
             x.setdefault("fit", []).append(dict(t=j, k=round(float(k), 3), quoted=round(float(qs_), 1), total=round(tgt, 1), n=int(q.sum())))
 
 

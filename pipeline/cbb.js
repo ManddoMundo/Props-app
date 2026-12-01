@@ -14,7 +14,8 @@ function cbLoad() {
   }).catch(() => { CBB.st = 'error'; }).then(() => { if (S.lg === 'CBB') render(); });
 }
 const cbT = id => CBB.T[id] || { id, n: 'Team ' + id, ab: '?', c: '#566559', c2: '#e6eddb', rk: 999, O: 0, D: 0, T: 0, H: 0, mm: 0, mt: 0, xm: 0, xv: 0, gp: 0, w: 0, l: 0, out: [] };
-const cbTc = t => { const tn = lum(t.c) < .3 ? '#ffffff' : '#111111';
+const cbHex = (c, d) => /^#[0-9a-f]{6}$/i.test(c || '') ? c : d;      // colours come from a data file: only a plain hex colour is ever written into a style
+const cbTc = t0 => { const t = { c: cbHex(t0.c, '#566559'), c2: cbHex(t0.c2, '#e6eddb') }, tn = lum(t.c) < .3 ? '#ffffff' : '#111111';
   return `--t1:${t.c};--t2:${t.c2};--tn:${tn};--to:${Math.abs(lum(t.c2) - lum(tn)) < .25 ? 'transparent' : t.c2}`; };
 /* the team badge: the same piece the pro pages use (logo by ESPN team id when logos are on, the colour crest with the school's
    short name when a logo cannot load) */
@@ -217,7 +218,7 @@ function cbPaper(d) {
     <div class="cb-bar" role="img" aria-label="${cn} of ${T.need} clean picks"><span style="width:${Math.min(100, 100 * cn / T.need).toFixed(1)}%"></span></div>
     <div class="cb-pl">${rows || '<p class="prose">No paper picks yet. They are logged with the late morning lines.</p>'}</div></section>
     <section class="wr cb-pp" aria-label="Season replay"><div class="wr-head"><b>The picker this season</b><span>every game, priced from earlier games only</span></div>
-    <div class="cb-pts">${tile('Winners', R.win != null ? R.win + '%' : 'New', `${R.n || 0} games · the favourite ${R.fav != null ? R.fav + '%' : ''}`)}${tile('Avg miss', R.miss_l != null ? R.miss_l.toFixed(2) : 'New', R.miss_c != null ? `the closing line ${R.miss_c.toFixed(2)} · lower is better` : '')}
+    <div class="cb-pts">${tile('Winners', R.win != null ? R.win + '%' : 'New', `${R.n || 0} games${R.fav != null ? ' · the favourite ' + R.fav + '%' : ''}`)}${tile('Avg miss', R.miss_l != null ? R.miss_l.toFixed(2) : 'New', R.miss_c != null ? `the closing line ${R.miss_c.toFixed(2)} · lower is better` : '')}
       ${tile('Against the closing spread', R.ats ? `${R.ats[0]}-${R.ats[1]}` : 'New', R.ats ? `${pctOf(R.ats[0], R.ats[1])} · home-court games, every game` : '')}${tile('Tested, ten seasons', T.dev_pct + '%', `${esc(T.dev)} on the seasons the rule was built on`)}</div>
     <p class="wr-src">November is the model's weakest month: ratings still lean on last season and it knows nothing of injuries beyond who sat the last game. That is why the paper rule starts in December.</p></section>`;
 }
