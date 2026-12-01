@@ -343,3 +343,4 @@ Display only. Since 4.9.0 the team badges show the clubs' logos, at Armanddo's r
 - College teams are looked up by ESPN's numeric team id (`/ncaa/500/{id}.png`). Not used until the app has college pages; college crest colours are not in `TC` yet.
 - Testing from a workspace that cannot reach ESPN: serve a test image in its place (Playwright `page.route('**/a.espncdn.com/**')`) and run once with the route aborted to check the fallback. Real logos can only be judged on a phone or a normal browser.
 - No licence covers these marks. Armanddo knows and chose to use them; it is on his list to raise with a lawyer before a paid tier.
+- v4.9.1: `jersey(lg, p, big, patch)` takes a fourth argument. With `patch` the logo is pinned to the jersey's hem (class `jy-l` on the jersey, `.bdg.z-jy` for the patch) and `teamTag(lg, t, plain)` beside it drops its own small logo. Used on the Board and the credit memo only. Do not name a class `lg`: that is the league switch.

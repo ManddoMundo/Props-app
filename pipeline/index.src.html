@@ -1381,6 +1381,9 @@ body.memo-open .verdict .seal.shine::after{animation:shine .9s cubic-bezier(.23,
 .jb .jb-t .bdg.has-img.z-sb.nfl,.jb .jb-t .bdg.has-img.z-sb.nba{width:26px;height:26px}
 .bdg.has-img.z-wm,.bdg.has-img.z-wm.nba{width:124px;height:124px;margin-top:-62px;opacity:.34}
 .bdg.z-wm img{filter:none}
+/* v4.9.1 the logo patch on a jersey's hem. About half the jersey's width, hung a little outside its lower left corner, into the card's margin, so the number and the rank beside the jersey stay clear. */
+.jy .bdg.has-img.z-jy{position:absolute;z-index:2;left:-22%;bottom:-14%;width:54%;height:auto;aspect-ratio:1}
+.jy.big .bdg.has-img.z-jy{left:-14%;bottom:-9%;width:42%}
 .fx-t.a .bdg.z-wm{right:-14px;transform:rotate(-10deg)} .fx-t.h .bdg.z-wm{left:-14px;transform:rotate(10deg)}
 .fx-t>*:not(.bdg){position:relative;z-index:1}
 .nm-fx .fx-t{position:relative;overflow:hidden}
@@ -2742,8 +2745,10 @@ const TC = { NFL: { ARI: ['#97233F', '#FFB612'], ATL: ['#A71930', '#000000'], BA
 const lum = h => { const n = parseInt(h.slice(1), 16), f = v => { v /= 255; return v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; }; return .2126 * f(n >> 16) + .7152 * f(n >> 8 & 255) + .0722 * f(n & 255); };
 const tcol = (lg, t) => { const c = (TC[lg] || {})[t] || ['#566559', '#e6eddb']; return `--t1:${c[0]};--t2:${c[1]};--tn:${lum(c[0]) < .3 ? '#ffffff' : '#111111'}`; };
 const JSHAPE = { NFL: 'M9 3h8c1 3 5 3 6 0h8l8 6-4 8-5-2v25H10V15l-5 2-4-8z', NBA: 'M12 2h5c0 6 6 6 6 0h5c0 6 2 9 6 11v27H6V13c4-2 6-5 6-11z' };
-const jersey = (lg, p, big) => { const has = p.num != null && p.num !== ''; return `<span class="jy${big ? ' big' : ''}" style="${tcol(lg, p.team)}" aria-hidden="true"><svg viewBox="0 0 40 42"><path d="${JSHAPE[lg]}"/></svg><b${has ? '' : ' class="s"'}>${esc(has ? p.num : p.pos)}</b></span>`; };
-const teamTag = (lg, t) => `<i class="tg" style="${tcol(lg, t)}">${badge(lg, t, 'xs')}${esc(t)}</i>`;
+/* v4.9.1: patch = 1 pins the club's logo to the jersey's hem (the Board's rows and cards, and the memo). The logo that fails to load is simply removed; the jersey is already in the club's colours. */
+const jersey = (lg, p, big, patch) => { const has = p.num != null && p.num !== '', url = patch ? teamLogoUrl(lg, p.team) : '';
+  return `<span class="jy${big ? ' big' : ''}${url ? ' jy-l' : ''}" style="${tcol(lg, p.team)}" aria-hidden="true"><svg viewBox="0 0 40 42"><path d="${JSHAPE[lg]}"/></svg><b${has ? '' : ' class="s"'}>${esc(has ? p.num : p.pos)}</b>${url ? `<span class="bdg has-img z-jy"><img src="${url}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onload="flLogoOk()" onerror="flLogoErr(this)"></span>` : ''}</span>`; };
+const teamTag = (lg, t, plain) => `<i class="tg" style="${tcol(lg, t)}">${plain && teamLogoUrl(lg, t) ? '' : badge(lg, t, 'xs')}${esc(t)}</i>`;
 /* team badges. v4.9.0 (asked for by Armanddo): the club's own logo, loaded from ESPN's image server, with the original crest
    (the club's two colours and its letters: NFL a shield, NBA and college a roundel) underneath as the fallback when an image cannot load.
    TEAM_LOGOS = false puts the crests back everywhere. Nothing is downloaded into the repo; the reader's browser asks ESPN for each image.
@@ -2762,7 +2767,7 @@ const teamLogoUrl = (lg, t) => {
 };
 /* an image that fails gives its badge back to the crest. If the first six all fail and none has loaded (offline, or a page that
    blocks outside images, like the Claude artifact), stop asking for the rest of the visit. */
-window.flLogoErr = im => { const p = im.parentNode; im.remove(); if (p) { p.classList.remove('has-img'); p.classList.add('is-fb'); }
+window.flLogoErr = im => { const p = im.parentNode; im.remove(); if (p && p.classList.contains('z-jy')) { if (p.parentNode) p.parentNode.classList.remove('jy-l'); p.remove(); } else if (p) { p.classList.remove('has-img'); p.classList.add('is-fb'); }
   if (!LOGO_ST.ok && ++LOGO_ST.bad >= 6) LOGO_ST.off = true; };
 window.flLogoOk = () => { LOGO_ST.ok++; };
 const badge = (lg, t, k) => {
@@ -2777,7 +2782,7 @@ const badge = (lg, t, k) => {
   const img = url ? `<img src="${url}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onload="flLogoOk()" onerror="flLogoErr(this)">` : '';
   return `<span class="bdg ${cls}${k ? ' z-' + k : ''}${url ? ' has-img' : ''}" style="${tcol(L, t)}" aria-hidden="true">${img}<svg viewBox="0 0 40 ${L === 'NFL' ? 46 : 40}">${art}</svg></span>`; };
 
-const whoHtml = (pr, tail, pick) => { const p = pr.e.p; return `${jersey(pr.lg, p)}<span class="who"><b>${esc(p.name)}</b><span>${pick ? `<span class="pk">Pick ${pick}</span>` : ''}${teamTag(pr.lg, p.team)}${esc(p.pos)}${p.num != null && p.num !== '' ? ' · #' + esc(p.num) : ''} · ${pr.e.side.home ? 'vs' : '@'} ${esc(pr.e.side.opp)} · ${tail}</span></span>`; };
+const whoHtml = (pr, tail, pick) => { const p = pr.e.p; return `${jersey(pr.lg, p, 0, 1)}<span class="who"><b>${esc(p.name)}</b><span>${pick ? `<span class="pk">Pick ${pick}</span>` : ''}${teamTag(pr.lg, p.team, 1)}${esc(p.pos)}${p.num != null && p.num !== '' ? ' · #' + esc(p.num) : ''} · ${pr.e.side.home ? 'vs' : '@'} ${esc(pr.e.side.opp)} · ${tail}</span></span>`; };
 
 const gameLabel = (lg, g) => lg === 'NFL' ? `${g.away} @ ${g.home} · ${g.wd.slice(0, 3)} ${t12(g.time)}` : `${g.away} @ ${g.home} · ${g.day.slice(5)} ${t12(g.time)}`;
 function filtered() {
@@ -2816,7 +2821,7 @@ function rowHtml(pr, i) {
   const facts = `<span class="hrc-f brc-f"><span><small>${dk ? 'Desk proj.' : 'Model proj.'}</small><b>${pr.binary ? pct(d[1]) : f1(proj)}</b></span><span><small>${pr.binary ? 'Fair price' : 'Fair line'}</small><b>${fair}</b></span>`
     + `<span><small>Edge</small><b class="${a ? (b.edge >= 0 ? 'pos' : 'neg') : 'mut'}">${a ? sgn(b.edge * 100) + '%' : 'none'}</b></span><span><small>Per $100</small><b class="${a ? (b.ev >= 0 ? 'pos' : 'neg') : 'mut'}">${a ? (b.ev >= 0 ? '+$' : '−$') + Math.abs(b.ev * 100).toFixed(2) : 'none'}</b></span></span>`;
   return `<button class="row pl brc${S.memo === pr.key ? ' sel' : ''}${S.fresh && i < 16 ? ' in' : ''}${i < 3 ? ' top3' : ''}" style="--i:${i || 0};${tcol(pr.lg, p.team)}" data-open="${esc(pr.key)}" aria-label="${esc(say)}">
-    ${ctlHtml(pr.key)}<span class="hrc-h">${jersey(lg, p)}<span class="hrc-who"><b>${esc(p.name)}</b><small><span class="brc-rk">#${(i || 0) + 1}</span>${teamTag(lg, p.team)}${side.home ? 'vs' : '@'} ${esc(side.opp)}${when ? ' · ' + when : ''}</small></span></span>
+    ${ctlHtml(pr.key)}<span class="hrc-h">${jersey(lg, p, 0, 1)}<span class="hrc-who"><b>${esc(p.name)}</b><small><span class="brc-rk">#${(i || 0) + 1}</span>${teamTag(lg, p.team, 1)}${side.home ? 'vs' : '@'} ${esc(side.opp)}${when ? ' · ' + when : ''}</small></span></span>
     <span class="brc-top">${pick}<span class="brc-gr"><small>Grade</small>${grade}</span></span>
     ${head}${meter}${facts}</button>`;
 }
@@ -2909,8 +2914,8 @@ function verdictHtml(pr) {
 function memoHtml(pr) {
   const p = pr.e.p, lg = pr.lg, side = pr.e.side, g = IDX[lg].games[side.game], M = MK[lg][pr.mkt], ln = draftLine(pr), v = logVals(pr);
   const hits = v.filter(z => pr.binary ? z > 0 : z > ln.line).length, mk = marketsFor(lg, pr.e), ns = Object.keys(S.scen[lg]).length;
-  return `<div class="memo-h"><button class="x" data-act="close">Close</button><div class="mh">${jersey(lg, p, 1)}<div><div class="eyebrow">Credit memo · ${lg}</div><h2>${esc(p.name)}</h2>
-      <div class="stamp">${teamTag(lg, p.team)}${esc(p.pos)}${p.num != null && p.num !== '' ? ' · #' + esc(p.num) : ''} · ${esc(gameLabel(lg, g))}</div></div></div></div>
+  return `<div class="memo-h"><button class="x" data-act="close">Close</button><div class="mh">${jersey(lg, p, 1, 1)}<div><div class="eyebrow">Credit memo · ${lg}</div><h2>${esc(p.name)}</h2>
+      <div class="stamp">${teamTag(lg, p.team, 1)}${esc(p.pos)}${p.num != null && p.num !== '' ? ' · #' + esc(p.num) : ''} · ${esc(gameLabel(lg, g))}</div></div></div></div>
     <div class="memo-b">
       <div class="mrail" role="group" aria-label="Market">${mk.map(k => { const q = PMAP[lg + '|' + pr.ek + '|' + k], v = !q ? '' : q.binary ? Math.round((1 - Math.exp(-q.mu)) * 100) + '%' : f1(q.mu);
         return `<button class="mt" aria-pressed="${k === pr.mkt}" data-mk="${k}" aria-label="${MK[lg][k].n}, projection ${v}"><small>${MK[lg][k].s}</small><b>${v}</b></button>`; }).join('')}</div>
