@@ -1,5 +1,21 @@
 # Changelog
 
+## 2026-12-01 v4.13.0 Fixes from Gemini's audit on the NBA and NFL side (asked for by Armanddo: "if the changes make sense, make them". One SIMULATOR MODEL change, the rest display and data fixes. The desk's pick policy in daily.py and history.json are not touched)
+Each finding was checked against the code and the live page before anything changed.
+MODEL (the game simulator only; the desk prices props on its own and does not read the simulator):
+- NFL touchdowns now fit the score. A team's touchdown count was drawn without looking at its points, so about 23 runs in 100 showed more touchdowns than the score allows (8 touchdowns on 28 points). The count is now capped at points divided by six, and the rate is raised by one factor so the team still averages the same touchdowns. Checked on 100,000 runs of a test game: impossible runs 23% to 0, team touchdowns 2.66 before and 2.65 after. Side effect to know: touchdowns are less spread out, so a lead back's anytime touchdown chance in the sim rises about 1.5 points (47.6% to 49.3% in the test game).
+- A quarterback who leaves early now loses touchdown passes with his attempts and yards (same draw). Before, only attempts, completions and yards were cut. Passing yards and touchdown passes now move together more (correlation 0.11 to 0.23 in the test game); his average touchdown passes fall about 3%.
+- Not backtested: the NFL sim backtest needs the full season files, which are not reachable from this workspace, and it does not score touchdowns anyway. The Sim page's own running record will show the effect.
+DISPLAY AND DATA:
+- Parlay page: legs from the same game no longer get a "books" edge or a Good price stamp from multiplying their single prices. A book prices same-game legs together and pays less, so that number was an edge nobody can get. The page now says so and asks for the price offered; the stamp comes only from a price you type. Parlays across different games are unchanged.
+- Book prices under the wrong NFL game: fixed in books.py. Monday night's Week 12 props (CAR at TB, 67 of them) were showing under Week 13's LAC at TB and CAR at MIN, because any lines file under 36 hours old was attached to each team's next game. A quote is now filed under the game its file names, and left out if that game is not on the slate. Checked on the live data with a test file both ways.
+- Pushes in the simulator: on a whole-number line the under now has its own count and its own runs, and the spread and total "other side" are counted directly. Before, a push was scored as a win for the under. Half-point lines are unchanged.
+- Your book: every stored value is escaped before it is drawn (line, rating class, result, ticket id, bankroll).
+- site_job.sh: the game price report and the wallet board report each say so if they fail; before, one passing hid the other failing.
+Not done from the audit: the NBA three-point scaling note in fit_team_points, the gline.py notes (Polymarket timing, push bands, the likely-win comparison), the animation listener clean-ups, the service worker fallbacks, the tablet TV layout and dark-mode tab contrast. None was verified here; say the word and each gets checked the same way.
+Tested: test_fairline.py and test_gline.py pass, test_cbb.py passes. A same-game parlay built in Chromium shows no books edge and no page errors. check.js not rerun (engine.js untouched).
+Files: simcore.py, sim.py, simtab.js, books.py, index.src.html, site_job.sh, VERSION, CHANGELOG.md.
+
 ## 2026-12-01 v4.12.1 Fixes from Gemini's audit of 4.12.0, college and the league switch only (DISPLAY and tracking fixes; the college model, its projections and the paper rule are unchanged)
 What he sent: Gemini's audit of the live 4.12.0 site. Each college and switch finding was checked here first; these are the ones that held up.
 What you see:

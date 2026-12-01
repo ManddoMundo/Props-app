@@ -133,8 +133,8 @@ function smOddsHtml(lg, g) {
         <g class="sm-hb">${bars}</g><path class="sm-h0" d="M${x0(0)} 4V126"/><path class="sm-hs" d="M${x0(sl)} 13V126"/><text class="sm-ht" x="${x0(sl)}" y="9" text-anchor="middle">line ${esc(g.home)} ${sl > 0 ? '-' : '+'}${Math.abs(sl).toFixed(1)}</text>
         <path class="sm-hx" d="M0 125.5H600"/>${[-30, -20, -10, 0, 10, 20, 30].filter(v => v >= hl.lo && v <= -hl.lo).map(v => `<text class="sm-hl" x="${x0(v)}" y="146">${v > 0 ? '+' : ''}${v}</text>`).join('')}
         <text class="sm-hn a" x="6" y="26">${esc(g.away)} wins ${pct(1 - p.home)}</text><text class="sm-hn h" x="594" y="26" text-anchor="end">${esc(g.home)} wins ${pct(p.home)}</text></svg></figure>
-    <div class="sm-gl"><span class="lbl">Add the game to a parlay</span><div class="sm-glr">${[['home', `${g.home} wins`, p.home], ['away', `${g.away} wins`, 1 - p.home], ['hcover', `${g.home} ${sl > 0 ? '-' : '+'}${Math.abs(sl).toFixed(1)}`, p.hcover], ['acover', `${g.away} ${sl > 0 ? '+' : '-'}${Math.abs(sl).toFixed(1)}`, 1 - p.hcover]]
-      .concat(ovr == null ? [] : [['over', `Over ${g.tline}`, ovr], ['under', `Under ${g.tline}`, 1 - ovr]]).map(([k, t, v]) => smLegBtn(lg, g, `G|${k}`, t, v, g.legs[k], false, smGamePx(lg, g, k))).join('')}</div></div></section>`;
+    <div class="sm-gl"><span class="lbl">Add the game to a parlay</span><div class="sm-glr">${[['home', `${g.home} wins`, p.home], ['away', `${g.away} wins`, 1 - p.home], ['hcover', `${g.home} ${sl > 0 ? '-' : '+'}${Math.abs(sl).toFixed(1)}`, p.hcover], ['acover', `${g.away} ${sl > 0 ? '+' : '-'}${Math.abs(sl).toFixed(1)}`, (p.acover != null ? p.acover : 1 - p.hcover)]]
+      .concat(ovr == null ? [] : [['over', `Over ${g.tline}`, ovr], ['under', `Under ${g.tline}`, p.under != null ? p.under : 1 - ovr]]).map(([k, t, v]) => smLegBtn(lg, g, `G|${k}`, t, v, g.legs[k], false, smGamePx(lg, g, k))).join('')}</div></div></section>`;
 }
 function smLegBtn(lg, g, key, label, p, b64, neg, px, cls, show) {
   const on = smLegsOf(lg).some(l => l.g === g.id && l.key === key);
@@ -145,8 +145,8 @@ function smGamePx(lg, g, k) { const G = ((DATA.games || {})[lg] || {}).games || 
   if (k === 'home' || k === 'away') return ml && ml[k === 'home' ? 1 : 0] != null ? ml[k === 'home' ? 1 : 0] : null;
   return /book/i.test(g.src || '') ? -110 : null; }      // a spread or total from the model, not the books, has no price
 function smGameLegs(lg, g) { const p = g.p, sl = g.spread, ovr = p.over;
-  return [['away', `${g.away} wins`, 1 - p.home], ['home', `${g.home} wins`, p.home], ['acover', `${g.away} ${sl > 0 ? '+' : '-'}${Math.abs(sl).toFixed(1)}`, 1 - p.hcover], ['hcover', `${g.home} ${sl > 0 ? '-' : '+'}${Math.abs(sl).toFixed(1)}`, p.hcover]]
-    .concat(ovr == null ? [] : [['over', `Over ${g.tline}`, ovr], ['under', `Under ${g.tline}`, 1 - ovr]]); }
+  return [['away', `${g.away} wins`, 1 - p.home], ['home', `${g.home} wins`, p.home], ['acover', `${g.away} ${sl > 0 ? '+' : '-'}${Math.abs(sl).toFixed(1)}`, (p.acover != null ? p.acover : 1 - p.hcover)], ['hcover', `${g.home} ${sl > 0 ? '-' : '+'}${Math.abs(sl).toFixed(1)}`, p.hcover]]
+    .concat(ovr == null ? [] : [['over', `Over ${g.tline}`, ovr], ['under', `Under ${g.tline}`, p.under != null ? p.under : 1 - ovr]]); }
 function smHowHtml(lg) {      // the logic of one run, in plain words, league by league
   const N = lg === 'NBA' ? [
     ['Where it starts', 'The desk\'s own number for every player: the model, centred on the books for the slate and blended with each player\'s line at the weight the desk has learned. Players with a points line keep it; the rest of the rotation shares what is left of the books\' team total. Who plays comes from the injury report and, once the league posts them in the evening, tonight\'s starting fives: a player moved into the five gets about 21% more minutes, one moved out about 15% fewer, and the replay tips off with that five.'],
@@ -204,7 +204,7 @@ function smPropsHtml(lg, g) {
 }
 function smPropLegs(lg, g, r, p, cls) { const M = MK[lg][r.mkt] || { s: r.mkt }, k = `P|${r.pid}|${r.mkt}`, mini = cls === 'mini';
   return smLegBtn(lg, g, k + '|o', `${smLast(p.name)} ${r.mkt === 'any_td' ? 'scores' : 'over ' + r.line + ' ' + (M.s || '').toLowerCase()}`, r.p, r.b, false, r.book && r.o != null ? r.o : null, cls, mini ? (r.mkt === 'any_td' ? 'Scores' : 'Over ' + r.line) : null)
-    + (r.mkt === 'any_td' ? '' : smLegBtn(lg, g, k + '|u', `${smLast(p.name)} under ${r.line} ${(M.s || '').toLowerCase()}`, 1 - r.p, r.b, true, r.book && r.u != null ? r.u : null, cls, mini ? 'Under ' + r.line : null)); }
+    + (r.mkt === 'any_td' ? '' : smLegBtn(lg, g, k + '|u', `${smLast(p.name)} under ${r.line} ${(M.s || '').toLowerCase()}`, r.bu ? r.pu : 1 - r.p, r.bu || r.b, !r.bu, r.book && r.u != null ? r.u : null, cls, mini ? 'Under ' + r.line : null)); }
 const bookName = b => ({ hardrockbet: 'Hard Rock', draftkings: 'DK', fanduel: 'FD', betmgm: 'MGM', williamhill_us: 'Caesars', betrivers: 'BetRivers', fanatics: 'Fanatics', novig: 'Novig', polymarket: 'Polymarket', kalshi: 'Kalshi' })[b] || b;
 function smStat(g, r) {
   const base = r.mkt === 'any_td' ? 'td' : r.mkt; for (const T of g.teams) for (const p of T.players) if (p.id === r.pid) return p.st[base] ? { q: p.st[base] } : null; return null;
@@ -307,7 +307,8 @@ function smSlipNums(lg) {
   set('smSl', `Parlay · ${n} leg${n > 1 ? 's' : ''}${P.games > 1 ? ` · ${P.games} games` : ''}`);
   set('smPj', pct(P.pj)); set('smPjf', `fair ${smOdds(P.pj)}`);
   set('smPm', pct(P.pm)); set('smPmf', multi ? `runs ${(P.pj / P.pm).toFixed(2)}x that` : 'no two from one game');
-  if (P.dec) { const ev = P.pj * P.dec - 1; set('smBk', odds(smAm(P.dec))); set('smBkf', `implied ${pct(1 / P.dec)}`); set('smEv', `${ev >= 0 ? '+' : ''}${(ev * 100).toFixed(0)}`, ev >= 0 ? 'pos' : 'neg'); set('smEvf', 'per $100, on the runs'); }
+  if (P.dec && multi) { set('smBk', odds(smAm(P.dec))); set('smBkf', 'singles multiplied, not a same-game price'); set('smEv', '·', ''); set('smEvf', 'type the price you are offered'); }      // v4.13.0: a book prices same-game legs together, so the singles multiplied is not a price anyone offers
+  else if (P.dec) { const ev = P.pj * P.dec - 1; set('smBk', odds(smAm(P.dec))); set('smBkf', `implied ${pct(1 / P.dec)}`); set('smEv', `${ev >= 0 ? '+' : ''}${(ev * 100).toFixed(0)}`, ev >= 0 ? 'pos' : 'neg'); set('smEvf', 'per $100, on the runs'); }
   else { set('smBk', '·'); set('smBkf', `${P.priced} of ${n} legs priced`); set('smEv', '·', ''); set('smEvf', 'needs every leg priced'); }
   const yp = parseFloat(S.sm.px), ye = $('#smYe');
   if (ye) { if (isFinite(yp) && Math.abs(yp) >= 100) { const dec = E.dec(yp), ev = P.pj * dec - 1; ye.innerHTML = `At ${odds(yp)} the runs make it <b class="${ev >= 0 ? 'pos' : 'neg'}">${ev >= 0 ? '+' : ''}${(ev * 100).toFixed(1)}</b> per $100. Break-even is ${odds(smAm(1 / Math.max(P.pj, .0001)))}.`; }
@@ -1223,7 +1224,7 @@ function pkBlocks(lg, legs, mount) {
     b.animate([{ transform: 'translateY(-70px)', opacity: 0 }, { transform: 'translateY(0)', opacity: 1, offset: .62, easing: 'cubic-bezier(.3,0,.6,1)' }, { transform: 'translateY(-5px)', offset: .8 }, { transform: 'translateY(0)' }], { duration: 520, delay: mount ? 120 + k++ * 70 : 0, easing: 'cubic-bezier(.55,0,1,.45)', fill: 'backwards' }); });
 }
 function pkTicketHtml(lg, T, stale) {
-  const n = T.legs.length, P = T.P, ev = P.dec ? P.pj * P.dec - 1 : null;
+  const n = T.legs.length, P = T.P, ev = P.dec && !P.multi ? P.pj * P.dec - 1 : null;
   const rows = T.legs.map(l => { const g = pkGame(lg, l.g); return `<li style="${pkStyle(lg, l, g)}"><i aria-hidden="true"></i><span>${esc(l.label)}<small>${g ? `${esc(g.away)} @ ${esc(g.home)}` : ''}</small></span><b class="num">${pct(l.p)}</b></li>`; }).join('');
   return `<article class="pk-tk${stale ? ' stale' : ''}" id="pkTk" aria-label="Parlay ticket">
     <header class="pk-th"><b>Fair Line</b><span>Parlay ticket · No. ${T.no}</span></header>
@@ -1232,7 +1233,7 @@ function pkTicketHtml(lg, T, stale) {
     <div class="pk-tn"><div><small>Hit together</small><b class="num">${pct(P.pj)}</b><span>${P.games === 1 ? 'of the game\'s 10,000 runs' : 'each game from its runs, games multiplied'}</span></div>
       <div><small>Fair price</small><b class="num">${smOdds(P.pj)}</b><span>legs multiplied: ${pct(P.pm)}</span></div></div>
     ${P.multi ? `<p class="pk-tx">Legs from the same game hit together <b class="${P.pj >= P.pm ? 'pos' : 'neg'}">${(P.pj / P.pm).toFixed(2)}x</b> as often as multiplying them says.</p>` : ''}
-    <div class="pk-tf"><div><p class="pk-tb">${P.dec ? `Books ${odds(smAm(P.dec))} (implied ${pct(1 / P.dec)}): <b class="${ev >= 0 ? 'pos' : 'neg'}">${ev >= 0 ? '+' : '−'}$${Math.abs(ev * 100).toFixed(0)}</b> per $100 on the runs.` : `The books price ${P.priced} of the ${n} legs, so there is no books total to hold it against.`}</p>
+    <div class="pk-tf"><div><p class="pk-tb">${P.dec && P.multi ? `The single prices multiply to ${odds(smAm(P.dec))}, but a book prices legs from one game together and pays less. Type the price you are offered to see the edge.` : P.dec ? `Books ${odds(smAm(P.dec))} (implied ${pct(1 / P.dec)}): <b class="${ev >= 0 ? 'pos' : 'neg'}">${ev >= 0 ? '+' : '−'}$${Math.abs(ev * 100).toFixed(0)}</b> per $100 on the runs.` : `The books price ${P.priced} of the ${n} legs, so there is no books total to hold it against.`}</p>
     <p class="pk-ty" id="pkYp"></p></div><span class="pk-stamp" id="pkStamp"></span></div>
     <div class="pk-ta"><button class="btn ghost sm" data-sm="clear">Start over</button></div>
     ${stale ? `<div class="pk-stale"><span>The slip has changed since this was packed.</span><button class="btn sm" data-sm="pack">Pack it again</button></div>` : ''}
@@ -1241,7 +1242,7 @@ function pkTicketHtml(lg, T, stale) {
 function pkYours(lg) {
   const T = S.sm.pk[lg], el = $('#pkYp'), st = $('#pkStamp'); if (!T || !el) return; const yp = parseFloat(S.sm.px), P = T.P;
   const pin = $('#pkPx'); if (pin && document.activeElement !== pin && pin.value !== S.sm.px) pin.value = S.sm.px;
-  let ev = P.dec ? P.pj * P.dec - 1 : null;
+  let ev = P.dec && !P.multi ? P.pj * P.dec - 1 : null;
   if (isFinite(yp) && Math.abs(yp) >= 100) { const e2 = P.pj * E.dec(yp) - 1; ev = e2; el.innerHTML = `At your ${odds(yp)}: <b class="${e2 >= 0 ? 'pos' : 'neg'}">${e2 >= 0 ? '+' : '−'}$${Math.abs(e2 * 100).toFixed(1)}</b> per $100. It breaks even at ${odds(smAm(1 / Math.max(P.pj, .0001)))}.`; }
   else el.textContent = `Type the price you are offered under the slip to see the edge at it. It breaks even at ${odds(smAm(1 / Math.max(P.pj, .0001)))}.`;
   if (st) { st.className = 'pk-stamp ' + (ev == null ? 'k' : ev >= 0 ? 'g' : 'b'); st.textContent = ev == null ? 'Packed' : ev >= 0 ? 'Good price' : 'Short price'; }

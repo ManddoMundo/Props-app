@@ -389,6 +389,8 @@ def run_game(lg, x, rng, lines, disp, slate_day):
                 sq=[[int(v) for v in np.percentile(sc[:, j], [10, 50, 90])] for j in (0, 1)],
                 p=dict(home=round(float(legs["home"].mean()), 4), hcover=round(float(legs["hcover"].mean()), 4),
                        over=None if tl is None else round(float(legs["over"].mean()), 4),
+                       # v4.13.0: the other side counted on its own, so a push on a whole-number line is a win for neither side
+                       acover=round(float(legs["acover"].mean()), 4), under=None if tl is None else round(float(legs["under"].mean()), 4),
                        blow=round(float((np.abs(M) >= (20 if lg == "NBA" else 17)).mean()), 4), close=round(float((np.abs(M) <= (5 if lg == "NBA" else 7)).mean()), 4)),
                 hist=dict(lo=hist_lo, c=hb.tolist()), legs={k: b64bits(v) for k, v in legs.items()}, teams=[], props=[], samples=[])
     key = (g["away"], g["home"])
@@ -444,6 +446,8 @@ def run_game(lg, x, rng, lines, disp, slate_day):
                                           p=round(float(over.mean()), 4), pm=None if pnb is None else round(pnb, 4),
                                           pk=None if pl["p_mkt"] is None else round(pl["p_mkt"], 4), mu=round(mu, 2) if mu is not None else None,
                                           b=b64bits(over)))
+                if mk != "any_td" and float(line).is_integer():      # v4.13.0: a whole-number line can push. The under gets its own count and its own runs; before, a push was scored as an under win
+                    under = v < line; game["props"][-1].update(pu=round(float(under.mean()), 4), bu=b64bits(under))
         game["teams"].append(T)
     # replay runs (v3.25): six typical games for the default set, then the outliers as named scenarios with how often each happened
     keys = ("min", "pts", "fg3", "reb", "ast") if lg == "NBA" else ("pass_att", "pass_cmp", "pass_yds", "pass_td", "rush_att", "rush_yds", "tgt", "rec", "rec_yds", "td", "rec_td")
