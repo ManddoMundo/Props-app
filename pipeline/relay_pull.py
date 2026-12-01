@@ -370,6 +370,49 @@ def pull_games_cbb():
     sfx = f"_close{NOW:%H}" if KIND == "close" else "_pm" if KIND == "evening" else "_late" if KIND == "lineups" else ""
     name = "CBB_test" if KIND == "test" else f"CBB_{TODAY}{sfx}"
     save("games", "CBB", name, f"# relay pulled {NOW:%Y-%m-%d %H:%M} ET, {KIND}, college game odds\nbookmaker_key|market_key|team|point|price", body, rows=len(body), games=n)
+    if KIND in ("midday", "evening"):
+        try:
+            pull_props_cbb(evs)
+        except Exception as x:      # never let the college props pull stop the day
+            errors.append(f"CBB props: {type(x).__name__}")
+
+
+def pull_props_cbb(evs):
+    """v4.14.0: college player props (points, rebounds, assists, threes) for games tipping in the next 14 hours. Tracking only.
+    A game with no props posted costs nothing; a game with props costs one credit per market that comes back (4 at most).
+    Stops at CBB_PROPS_CAP credits a pull (120 unless the workflow sets it). Saved as cprops/CBB_<date>[_pm].txt."""
+    global spent
+    cap = int(os.environ.get("CBB_PROPS_CAP") or 120); used = 0; body = []; games = 0; asked = 0
+    cell = lambda v: " ".join(str(v if v is not None else "").replace("|", "/").split())
+    for e in sorted((e for e in evs if isinstance(e, dict) and e.get("commence_time") and e.get("id")), key=lambda e: str(e["commence_time"])):
+        try:
+            t = datetime.datetime.fromisoformat(str(e["commence_time"]).replace("Z", "+00:00")).astimezone(ET)
+        except ValueError:
+            continue
+        mins = (t - NOW).total_seconds() / 60
+        if mins < 5 or mins > 14 * 60:
+            continue
+        if used + 4 > cap or (CAP and spent + 4 > CAP) or asked >= 150:
+            notes.append(f"CBB props: stopped at {used} credits"); break
+        asked += 1
+        try:
+            j, h = get(API + "basketball_ncaab/events/" + str(e["id"]) + "/odds", {"apiKey": KEY, "bookmakers": ",".join(BOOKS), "markets": "player_points,player_rebounds,player_assists,player_threes", "oddsFormat": "american", "dateFormat": "iso"})
+        except RuntimeError:
+            continue
+        quota(h)
+        try:
+            c = int(float(h.get("x-requests-last")))
+        except Exception:
+            c = 0
+        used += c; spent += c
+        rows = rows_for(j)
+        if rows:
+            games += 1
+            body += [f"# game: {cell(e.get('away_team'))} @ {cell(e.get('home_team'))}", f"# tip: {t:%Y-%m-%d %H:%M} ET"] + rows
+    if not body:
+        notes.append("CBB props: none posted"); return
+    name = f"CBB_{TODAY}" + ("_pm" if KIND == "evening" else "")
+    save("cprops", "CBB", name, f"# relay pulled {NOW:%Y-%m-%d %H:%M} ET, {KIND}, college player props, {used} credits\nbookmaker_key|market_key|player|point|over|under", body, rows=len(body), games=games)
 
 
 def pull_news(lg):
