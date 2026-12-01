@@ -87,7 +87,7 @@ def quotes(files):
 
 def over_chance(L, mkt, mu, line):
     ov, un, _ = probs(L, LG, mkt, mu, line)
-    return ov / (ov + un)
+    return ov / (ov + un) if ov + un > 0 else 0.5      # v4.13.1: a line the curve puts all on a push no longer divides by zero
 
 
 def cmd_log(date):
@@ -161,7 +161,7 @@ def cmd_grade():
     S = book(); box = daily.nba_box(); n = v = 0
     if not box:
         print("fair shadow grade: box scores not readable, nothing graded"); return
-    today = datetime.date.today()
+    today = (datetime.datetime.utcnow() - datetime.timedelta(hours=5)).date()      # v4.13.1: the Eastern day, not the server's (UTC runs a day ahead in the evening)
     for x in S:
         if x["status"] != "open":
             continue

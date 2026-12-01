@@ -1,0 +1,28 @@
+# Fair Line: college player props cost check. Run by hand only. Spends a small, capped number of Odds API credits
+# (at most 10 games x 4 markets). Saves nothing to the books and makes no picks; the report is printed in the run summary.
+name: CBB props cost check
+on:
+  workflow_dispatch:
+    inputs:
+      games:
+        description: "How many games to sample (1 to 10)"
+        required: false
+        default: "8"
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Ask which books post college props
+        env:
+          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+          MAX_GAMES: ${{ github.event.inputs.games || '8' }}
+        run: python3 pipeline/cbb_props_check.py

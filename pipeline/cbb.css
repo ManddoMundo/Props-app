@@ -77,3 +77,4 @@
 .cb-dh{margin:16px 0 0}
 .cb-pp .pv-link{padding-left:0;padding-right:0}
 .cb-side{display:grid;gap:10px;align-content:center;min-width:0}.cb-side .cb-sl,.cb-side .cb-dh{margin:0}.cb-side .wr-src{margin:0}
+@media(min-width:760px){.m-cbb .mast-t{max-width:50%}}      /* v4.13.1: the heading and its line stay clear of the scoreboard on tablets */

@@ -498,7 +498,7 @@ FX.reg(() => {
       stage.querySelectorAll('.fx-rv-tk').forEach(t => t.remove()); const o = n - w - l;
       stage.insertAdjacentHTML('beforeend', `<div class="fx-rv-sum"><b class="${units >= 0 ? 'gd' : 'bd'}">${units >= 0 ? 'A winning night' : units === 0 ? 'Flat' : 'A losing night'}</b><span>${w} paid, ${l} lost${o ? ', ' + o + ' void or push' : ''}. ${sgnU(units)} units on paper.</span></div>`);
       cap.textContent = `${n} ticket${n === 1 ? '' : 's'} graded`; el.querySelector('[data-fxrv]').textContent = 'Close'; el.querySelector('[data-fxrv]').dataset.fxrv = 'close'; el.classList.add('done'); };
-    const close = () => { if (dead && !el.isConnected) return; dead = true; timers.forEach(clearTimeout); cancelAnimationFrame(raf); live = null; document.documentElement.classList.remove('fx-rv-on');
+    const close = () => { if (dead && !el.isConnected) return; dead = true; document.removeEventListener('keydown', onKey); timers.forEach(clearTimeout); cancelAnimationFrame(raf); live = null; document.documentElement.classList.remove('fx-rv-on');
       const a = el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 200, fill: 'forwards' }); a.onfinish = () => el.remove(); setTimeout(() => el.remove(), 260); };
     let skipped = false; const skip = () => { if (skipped) return; skipped = true; timers.forEach(clearTimeout); finish(); };
     el.addEventListener('click', e => { const b = e.target.closest('[data-fxrv]'); if (b) { b.dataset.fxrv === 'close' ? close() : skip(); return; } if (el.classList.contains('done') && !e.target.closest('.fx-rv-in')) close(); });
