@@ -47,7 +47,13 @@ def norm(s):
     s = unicodedata.normalize("NFKD", str(s)).encode("ascii", "ignore").decode().lower()
     s = s.replace("'", "").replace(".", "").replace("&", " and ")
     s = re.sub(r"\bstate\b", "st", s); s = re.sub(r"\bsaint\b", "st", s); s = re.sub(r"[^a-z0-9 ]", " ", s)
-    return re.sub(r"\s+", " ", s).strip()
+    s = re.sub(r"\s+", " ", s).strip()
+    for a, b in ALIAS: s = re.sub(a, b, s)      # v4.14.1: spellings the book and the schedule do not share (both sides go through this)
+    return s
+
+
+ALIAS = [(r"\barkansas little rock\b", "little rock"), (r"\bse louisiana\b", "southeastern louisiana"), (r"^gw\b", "george washington"), (r"\bblack knights\b", "knights"),
+         (r"\biupui\b", "iu indianapolis"), (r"\bflorida intl\b", "florida international"), (r"\bintl\b", "international")]
 
 
 def build_games(sched_path=None, box_path=None, today=None):

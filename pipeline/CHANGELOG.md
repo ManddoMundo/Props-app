@@ -3,7 +3,8 @@
 ## 2026-12-01 v4.14.1 A hand-run "college" pull (asked for by Armanddo: "how do I get the app to pull in the props now". Daily job option; no model, pick or display change)
 What you do: Actions, "Fair Line daily", Run workflow, mode `college`. It pulls college game odds (3 credits) and college props (4 a game that has them, stopped at 120), then rebuilds the app. It pulls no NBA or NFL lines and makes no picks of any kind, so it can be run at any hour without touching the desk.
 What it does not do: log college paper picks on the spread. Those are only ever logged by the midday run, at the first line of the day.
-Files: relay_pull.py, VERSION, CHANGELOG.md, RUNBOOK.md, and .github/workflows/lines.yaml.
+First real pull (4:48 PM): 90 college games with odds, 85 matched to the schedule; 19 games with props, all 19 matched, 278 lines priced, every player name matched; 79 credits. The five unmatched games were spelling differences (Arkansas-Little Rock, SE Louisiana at GW, Army, IUPUI, Florida Int'l); `norm()` in cbb.py now carries those spellings.
+Files: relay_pull.py, cbb.py, VERSION, CHANGELOG.md, RUNBOOK.md, and .github/workflows/lines.yaml.
 
 ## 2026-12-01 v4.14.0 College player props: a player model, a props page and a shadow book (asked for by Armanddo: every game any book posts, paper only. NEW MODEL for college players, TRACKING ONLY. daily.py, the desk and history.json are untouched)
 What you see: Props under CBB is now a real page.
