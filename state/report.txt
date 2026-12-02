@@ -1,4 +1,4 @@
-bets 75, open 2
+bets 78, open 5
   all            36-28  hit 56.2%  units +7.41  dollars +182.25  avg model prob 58.5%
   best bets      12-10  hit 54.5%  units +3.23  dollars +90.34  avg model prob 57.0%
   edge lane      33-28  hit 54.1%  units +6.23  dollars +152.62  avg model prob 57.3%
@@ -14,7 +14,7 @@ bets 75, open 2
   AAA            22-21  hit 51.2%  units +2.30  dollars +45.39  avg model prob 57.6%
   AA             8-5  hit 61.5%  units +4.16  dollars +128.44  avg model prob 55.3%
   A              3-2  hit 60.0%  units -0.24  dollars -21.21  avg model prob 60.2%
-  closing line value: 27 bets tracked, average -0.2%, beat the close on 16
+  closing line value: 29 bets tracked, average +0.3%, beat the close on 18
   retest, no longer cleared  5-2  units +4.85  later line +4.5% on 7
   retest, no line to retest  6-2  units +1.76  later line +3.8% on 2
 calibration (every graded side; said -> happened):
@@ -131,7 +131,7 @@ GAME PRICE LANE (v4.2 shadow, not staked). Hard Rock's price against the sharp-w
     value -100% to -4%: 197 sides, hit 49.8% (avg EV -6.0%), return +3.2%
     value -4% to +0%: 120 sides, hit 50.0% (avg EV -2.7%), return -12.0%
     value +0% to +2%: 1 sides, hit 100.0% (avg EV +0.1%), return +90.9%
-  FL EXCHANGES (shadow): novig 6-5 (+0.37u, 2 open, CLV -2.1%/10); kalshi 4-4 (-0.67u, 1 open, CLV -5.2%/7)
+  FL EXCHANGES (shadow): novig 6-5 (+0.37u, 2 open, CLV -1.8%/11); kalshi 4-4 (-0.67u, 1 open, CLV -3.9%/8)
   does the fair chance come true (1 canonical side/market): said 51% hit 48% [39-57%] (112); said 58% hit 44% [19-73%] (9); said 65% hit 53% [32-73%] (19); said 78% hit 74% [51-88%] (19)
   PROMOTION TEST: not met
     -- graded sides: 0 (needs >= 200)
@@ -141,22 +141,22 @@ GAME PRICE LANE (v4.2 shadow, not staked). Hard Rock's price against the sharp-w
     -- share that beat the close: None (needs >= 0.5)
     -- ROI z-score guard: None (needs >= -2.0)
 POLYMARKET WALLET BOARD (v4.2 tracking only). 784 wallets seen, 0 with 60+ directional NFL/NBA games.
-  last pull: 2026-12-02 12:08 ET, tracked list: 150 wallets from Polymarket sports leaderboard; errors: none
+  last pull: 2026-12-02 18:01 ET, tracked list: 150 wallets from Polymarket sports leaderboard; errors: none
   no wallet has enough directional scored games yet. The board fills as games are played.
 
 COMBINED FAIR PRICE, SHADOW BOOK (tracking only; settings fixed from 2025-26; judge at 200 graded sides under the full price)
 days logged: 4, first 2026-11-29, last 2026-12-02
 Best price at any of the seven books
-  US books only        logged   20 (8 unders)  graded   17  won 47.1%  return -6.3% a unit (-1.1 units)  | against the later price on 11: +2.75%, beat it 91%
-  + over shift         logged   56 (55 unders)  graded   44  won 45.5%  return -7.0% a unit (-3.1 units)  | against the later price on 28: -0.65%, beat it 46%
-  + Pinnacle + model   logged   24 (7 unders)  graded   19  won 47.4%  return -3.8% a unit (-0.7 units)  | against the later price on 12: +2.94%, beat it 75%
-  + all three          logged   85 (81 unders)  graded   67  won 41.8%  return -16.9% a unit (-11.3 units)  | against the later price on 44: -0.64%, beat it 52%
+  US books only        logged   20 (8 unders)  graded   17  won 47.1%  return -6.3% a unit (-1.1 units)  | against the later price on 13: +3.01%, beat it 92%
+  + over shift         logged   56 (55 unders)  graded   44  won 45.5%  return -7.0% a unit (-3.1 units)  | against the later price on 35: -0.55%, beat it 49%
+  + Pinnacle + model   logged   24 (7 unders)  graded   19  won 47.4%  return -3.8% a unit (-0.7 units)  | against the later price on 16: +3.35%, beat it 75%
+  + all three          logged   85 (81 unders)  graded   67  won 41.8%  return -16.9% a unit (-11.3 units)  | against the later price on 56: -0.71%, beat it 54%
 Hard Rock only
   US books only        no sides yet
-  + over shift         logged    1 (1 unders)  graded    0
+  + over shift         logged    1 (1 unders)  graded    0  | against the later price on 1: -7.87%, beat it 0%
   + Pinnacle + model   logged    1 (1 unders)  graded    1  won 0.0%  return -100.0% a unit (-1.0 units)  | against the later price on 1: -2.26%, beat it 0%
   + all three          logged    2 (2 unders)  graded    1  won 0.0%  return -100.0% a unit (-1.0 units)  | against the later price on 1: -2.26%, beat it 0%
   where the full-price sides were: betmgm 28, betrivers 27, draftkings 18, williamhill_us 7, fanduel 3, hardrockbet 2
   with Pinnacle on the line: 52 of 85
 College paper test (tracking only) since 2026-12-01: first line 0-0-0, +0.00 units | closing line 0-0-0, +0.00 units | open 15
-College props shadow book (tracking only) since 2026-12-01: 274 graded of 500 needed, model side 145-129 -14.06 units, average miss 2.99 against the line's 2.91, 123 open
+College props shadow book (tracking only) since 2026-12-01: 274 graded of 500 needed, model side 145-129 -14.06 units, average miss 2.99 against the line's 2.91, 185 open
