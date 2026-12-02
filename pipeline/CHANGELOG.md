@@ -1,5 +1,19 @@
 # Changelog
 
+## 2026-12-01 v4.15.0 College gets its own look: a gym scoreboard, a cheer squad and varsity felt (asked for by Armanddo: "more modern since it's a younger game", then "that level of detail across everything". DISPLAY ONLY: no model, pick policy or tracking change)
+What you see on the college pages:
+- Game cards: the top of each card is a lit scoreboard, black in light and dark. Team names in capitals with a colour bar, projected scores in amber LED digits, a red possession arrow beside the team the model has ahead, and the chance to win as a row of lamps in the team colours. The spread, total and to-win rows under it stay paper. Prices are lit digits.
+- Header: two cheerleaders stand on the hardwood at the bottom right, drawn flat like the desk anchors, in the home team's colours from the game of the day, with a megaphone on the floor. They swap poms on a beat and stand still under Reduce Motion. The "College basketball" label is a felt pennant. The floor has plank seams, a grain and a painted baseline.
+- Season board: a four-cell lit board with a screw in each corner replaces the TV, so college no longer borrows the pro side's piece. It is on Desk and Paper test, and no longer on Games, where it pushed the first game down the screen.
+- Keys: the selected key on every college control is a varsity letter patch: gold felt with a real grain, a cream chenille edge and a line of thread. Same slot and control as the pro side, a new finish.
+- Prop cards: a slanted felt varsity stripe in the team's two colours, the player's name in capitals, the "apart" tag and the price as lit digits.
+- Matchup: the projected score between two teams is the same board.
+What moved:
+- The shadow book block is gone from Props (asked for). It sits on the Paper test page as "Player props, also on paper". Props carries one line saying it is still in testing, with a button to that page.
+- The same "what the college pages are" block no longer repeats at the foot of every page (asked for). Desk, Games and Props each have a short note about that page only; Rankings and Matchup keep their own; the full method is on Paper test only.
+Tested: 63 page loads (nine pages, college and pro) at 360, 392, 800 and 1148 wide, light and dark, Reduce Motion on and off: no page errors, no sideways overflow. Screens looked at for every college page, phone and unfolded. The textures are drawn in code; no image files were added.
+Files: cbb.js, cbb.css, VERSION, CHANGELOG.md, RUNBOOK.md.
+
 ## 2026-12-01 v4.14.2 The evening run stopped at the engine check (reported by Armanddo: "Why did the last run fail?". MODEL CHANGE, small: NBA numbers for a team's second or third game on the slate, on nights the starting lineups are posted. No pick policy or display change)
 What happened: the 6:30 PM run pulled its lines, then quit at the engine check with the NBA worst gap at 15.8% against the 1% limit, so no evening picks were made and nothing was published.
 Why: the starting lineups only exist for the first slate day. The model used them for tonight's games and then worked out a team's Wednesday or Thursday game without them, while the app keeps one playing-or-sitting flag a player, set tonight. On a three-day slate with lineups posted (14 of tonight's 16 teams play again), a benched, returning or inactive player was counted two ways and his teammates' minutes moved with him.

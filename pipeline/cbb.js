@@ -42,17 +42,35 @@ function cbCalc(a, b, site) {
   return site < 0 ? { sa: r.ph, sb: r.pa, mb: -p, pt, wb: 1 - wpH } : { sa: r.pa, sb: r.ph, mb: p, pt, wb: wpH };      // from b's side: margin and chance to win
 }
 
+/* v4.15.0: the cheer squad on the baseline, drawn flat like the desk anchors, in the home team's colours. Two poses, swapped on a beat. */
+function cbCheer(t) {
+  const c = cbHex(t.c, '#566559'), c2 = cbHex(t.c2, '#e6eddb'), ol = 'stroke="rgba(255,255,255,.55)" stroke-width=".9" stroke-linejoin="round"';
+  const fig = (x, skin, hair, k) => { const pom = (px, py) => `<circle cx="${px}" cy="${py}" r="8.5" fill="${c2}" stroke="${c}" stroke-width="2.4" stroke-dasharray="2.6 2.2"/><circle cx="${px}" cy="${py}" r="3" fill="${c}"/>`;
+    return `<g class="ch-b ch${k}"><path d="M${x - 6} 74L${x - 7} 100M${x + 6} 74L${x + 7} 100" stroke="${skin}" stroke-width="5" stroke-linecap="round"/><path d="M${x - 12} 100h9v5h-10zM${x + 3} 100h9l1 5h-10z" fill="#f3f1ea"/>
+      <path d="M${x - 8} 96h4v5h-4zM${x + 4.5} 96h4v5h-4z" fill="#f3f1ea"/><path d="M${x - 8} 97.5h4M${x + 4.5} 97.5h4" stroke="${c}" stroke-width="1"/>
+      <path d="M${x - 12} 60h24l6 18h-36z" fill="${c}" ${ol}/><path d="M${x - 6} 61l-4 12M${x} 61v12M${x + 6} 61l4 12" stroke="rgba(0,0,0,.28)" stroke-width="1"/><path d="M${x - 16.8} 73h33.6l1.2 5h-36z" fill="${c2}"/>
+      <path d="M${x - 10} 38h20l2 23h-24z" fill="${c}" ${ol}/><path d="M${x - 8} 44l8 7 8-7" stroke="${c2}" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <g class="ch-al" style="transform-origin:${x - 9}px 41px"><path d="M${x - 9} 41L${x - 23} 23" stroke="${skin}" stroke-width="5" stroke-linecap="round"/>${pom(x - 27, 17)}</g>
+      <g class="ch-ar" style="transform-origin:${x + 9}px 41px"><path d="M${x + 9} 41L${x + 23} 23" stroke="${skin}" stroke-width="5" stroke-linecap="round"/>${pom(x + 27, 17)}</g>
+      <rect x="${x - 3}" y="31" width="6" height="8" fill="${skin}"/><circle cx="${x}" cy="23" r="11" fill="${skin}"/>
+      <path d="M${x - 11} 22Q${x - 10} 9 ${x} 9Q${x + 11} 9 ${x + 11} 22Q${x + 6} 15 ${x} 15Q${x - 6} 15 ${x - 11} 22Z" fill="${hair}"/><path d="M${x + 8} 12Q${x + 21} 9 ${x + 19} 28Q${x + 15} 21 ${x + 10} 19Z" fill="${hair}"/><path d="M${x + 9} 13l-4-4v7zM${x + 9} 13l5-4v7z" fill="${c2}" stroke="rgba(0,0,0,.3)" stroke-width=".5"/>
+      <circle cx="${x - 7}" cy="27.5" r="2" fill="#e0685a" opacity=".5"/><circle cx="${x + 7}" cy="27.5" r="2" fill="#e0685a" opacity=".5"/><circle cx="${x - 4}" cy="24" r="1.5" fill="#1a1410"/><circle cx="${x + 4}" cy="24" r="1.5" fill="#1a1410"/><path d="M${x - 4} 28.5Q${x} 33 ${x + 4} 28.5" stroke="#5a2a1d" stroke-width="1.6" fill="none" stroke-linecap="round"/></g>`; };
+  return `<div class="cb-cheer"><svg viewBox="0 0 150 108" aria-hidden="true">${fig(42, '#c98e62', '#2b1d14', 1)}${fig(108, '#8a5a3c', '#1a1410', 2)}<g transform="translate(75 96)"><path d="M-9 0l15-6v16l-15-5z" fill="${c}" ${ol}/><path d="M6-6l3-1v18l-3-1z" fill="${c2}"/><path d="M-9 0h-3v5h3z" fill="#f3f1ea"/><path d="M-3 1l6-2" stroke="${c2}" stroke-width="1.6" stroke-linecap="round"/></g></svg></div>`;
+}
 function cbMast(d, sub) {
   const g = (d.games || []).find(x => x.gotd) || (d.games || []).find(x => !x.done) || (d.games || [])[0];
-  let art = '<i class="gm-beam b1"></i><i class="gm-beam b2"></i><div class="gm-scene cb-scene"><div class="jb"><div class="jb-hd"><span>COLLEGE</span></div></div></div>';
+  let cheer = '', art = '<i class="gm-beam b1"></i><i class="gm-beam b2"></i><div class="gm-scene cb-scene"><div class="jb"><div class="jb-hd"><span>COLLEGE</span></div></div></div>';
   if (g) { const a = cbT(g.a), h = cbT(g.h), sc = g.done ? g.fs : [g.sa, g.sh], fa = sc[0] > sc[1], n = v => S.enter && !RM() ? '00' : String(Math.round(v)).padStart(2, '0');
     const tk = [g.bs != null ? `BOOK ${g.bs <= 0 ? h.ab : a.ab} ${lineTxt(-Math.abs(g.bs))}` : '', `MODEL ${g.p >= 0 ? h.ab : a.ab} -${Math.abs(g.p).toFixed(1)}`, `TOTAL ${g.pt.toFixed(1)}`, `${g.wp >= .5 ? h.ab : a.ab} ${cbPcF(g.wp)} TO WIN`, 'TRACKED, NO STAKE'].filter(Boolean).join('  ·  ');
     const row = (t, v, k) => `<div class="jb-t${(k === 0) === fa ? ' fav' : ''}" style="${cbTc(t)};--j:${k}">${cbBadge(t, 'sb')}<b>${esc(t.ab)}${t.rk <= 25 ? `<small>#${t.rk}</small>` : ''}</b><span class="jb-n" data-to="${Math.round(v)}">${n(v)}</span></div>`;
     art = `<i class="gm-beam b1"></i><i class="gm-beam b2"></i><div class="gm-scene cb-scene"><div class="jb"><div class="jb-hd"><span>${g.gotd ? 'GAME OF THE DAY' : new Date(g.day + 'T12:00:00').toLocaleDateString([], { weekday: 'short' }).toUpperCase()}</span><span class="jb-clk">${g.done ? 'FINAL' : 'PROJ. FINAL'}</span></div>
-      ${row(a, sc[0], 0)}${row(h, sc[1], 1)}<div class="jb-tk"><span>${esc(tk)}  ·  ${esc(tk)}</span></div></div></div>`; }
-  return `<header class="mast m-games lg-nba m-cbb${S.enter ? ' in' : ''}"><div class="mast-art" aria-hidden="true">${art}</div><div class="mast-t"><span class="mast-k">College basketball</span><h1>${({ desk: "The college desk", props: "College props", slate: "College hoops", rank: "Power rankings", mu: "Matchup", paper: "Paper test" })[cbView()]}</h1><p>${sub}</p></div></header>`;
+      ${row(a, sc[0], 0)}${row(h, sc[1], 1)}<div class="jb-tk"><span>${esc(tk)}  ·  ${esc(tk)}</span></div></div></div>`; cheer = cbCheer(h); }
+  return `<header class="mast m-games lg-nba m-cbb${S.enter ? ' in' : ''}"><div class="mast-art" aria-hidden="true">${art}</div>${cheer}<div class="mast-t"><span class="mast-k">College basketball</span><h1>${({ desk: "The college desk", props: "College props", slate: "College hoops", rank: "Power rankings", mu: "Matchup", paper: "Paper test" })[cbView()]}</h1><p>${sub}</p></div></header>`;
 }
-const cbTick = (n, lbl, sub, cls) => `<div class="tv-t${cls ? ' ' + cls : ''}"><small>${lbl}</small><b>${n}</b><em>${sub}</em></div>`;
+const cbTick = (n, lbl, sub, cls) => `<div class="cb-sc${cls ? ' ' + cls : ''}"><small>${lbl}</small><b>${n}</b><em>${sub}</em></div>`;
+/* v4.15.0: the college stat board. A lit gym board with four cells, in place of the pro side's TV. */
+const cbBoard = cells => `<div class="cb-sb" role="group" aria-label="College picker record"><div class="cb-sb-hd"><span>Season board</span><span>Tracked · no stake</span></div><div class="cb-sb-g">${cells}</div></div>`;
+const cbNote = (txt, go, lab) => `<aside class="cb-note"><small>On this page</small><p>${txt}</p>${go ? `<button class="cb-note-go" data-go="${go}">${lab}</button>` : ''}</aside>`;
 const cbSeg = (key, lab, opts, cur) => `<div class="hrk-r"><small>${lab}</small><div class="hrk-sc"><div class="seg so" data-seg="cb-${key}" role="group" aria-label="${lab}"><span class="seg-ink" aria-hidden="true"></span>${opts.map(([v, n]) => `<button data-cb="${key}:${v}" aria-pressed="${String(cur) === String(v)}">${esc(n)}</button>`).join('')}</div></div></div>`;
 
 /* v4.12.0: college is a league on the switch. The five sections stay; each one opens the college page that belongs there. */
@@ -88,12 +106,12 @@ function cbbHtml() {
   const live = days.includes(today) ? today : (days.find(x => G.some(g => g.day === x && !g.done)) || days[days.length - 1]);
   if (!days.includes(H.day)) H.day = live;
   const nUp = G.filter(g => !g.done).length;
-  const tv = side => `<section class="wr gpw fr2" aria-label="College picker record">${vcrHtml('cbb', 'College picker record', cbTick(R.win != null ? R.win.toFixed(1) + '%' : 'New', 'Winners, this season', R.fav != null ? `the favourite ${R.fav}% · ${R.n} games` : `${R.n || 0} games`)
+  const tv = side => `<section class="wr gpw fr2 cb-top" aria-label="College picker record">${view === 'slate' ? '' : cbBoard(cbTick(R.win != null ? R.win.toFixed(1) + '%' : 'New', 'Winners, this season', R.fav != null ? `the favourite ${R.fav}% · ${R.n} games` : `${R.n || 0} games`)
     + cbTick(R.miss_l != null ? R.miss_l.toFixed(2) : R.miss != null ? R.miss.toFixed(2) : 'New', 'Avg miss, points', R.miss_c != null ? `the closing line ${R.miss_c.toFixed(2)}` : 'on the final margin')
     + cbTick(am.w + am.l ? `${am.w}-${am.l}` : 'New', 'Paper picks, first line', am.w + am.l ? `${am.units >= 0 ? '+' : ''}${am.units.toFixed(2)} units · needs 52.4%` : `${P.open || 0} open · graded as games finish`, 'show')
-    + cbTick(d.test.clean_pct + '%', 'Tested at the close', `${d.test.clean} in 2024-25 · needs 52.4%`), 'CBB')}${view === 'slate' ? `<div class="hrk" role="group" aria-label="Slate filters">${cbSeg('day', 'Day', days.map(x => [x, cbDay(x) + (G.some(g => g.day === x && !g.done) ? '' : ' finals')]), H.day)
+    + cbTick(d.test.clean_pct + '%', 'Tested at the close', `${d.test.clean} in 2024-25 · needs 52.4%`))}${view === 'slate' ? `<div class="hrk" role="group" aria-label="Slate filters">${cbSeg('day', 'Day', days.map(x => [x, cbDay(x) + (G.some(g => g.day === x && !g.done) ? '' : ' finals')]), H.day)
     + cbSeg('only', 'Show', [['all', 'All'], ['off', '2+ off'], ['top', 'Top 25'], ['pick', 'Paper picks']], H.only) + cbSeg('sort', 'Order', [['time', 'Tip-off'], ['gap', 'Biggest gap'], ['best', 'Best teams']], H.sort)}</div>` : `<div class="cb-side">${side || ''}</div>`}</section>`;
-  const how = `<details class="prose scr cb-how"><summary>What the college pages are, and how far to trust them</summary>
+  const how = `<details class="prose scr cb-how"><summary>The full method, and how far to trust it</summary>
       <p class="mut">A <b>tracked picker</b> for men's college basketball. It rates every Division I team from this season's games (offense, defense and pace, adjusted for opponent and site), starts each team from last season and its roster, takes shooting luck out, and reads who sat out a team's last game. It projects every game and is graded on every game. <b>Nothing here is staked</b> and none of it reaches the pro desk.</p>
       <p class="mut"><b>How it tested.</b> On ten seasons of closing lines it lands within about a tenth of a point of the line on the final margin and picks winners about as often as the favourite. It did <b>not</b> beat the closing spread by enough to bet: ${esc(d.test.clean)} (${d.test.clean_pct}%) on the one season held back for a clean test, where a bet at -110 needs 52.4%. Totals showed nothing, so totals here are projections only.</p>
       <p class="mut"><b>The paper test.</b> The model did better against the first line of the day than against the close (${esc(d.test.open3)}, ${d.test.open3_pct}%, over three seasons of opening lines), and the line then moved its way about four times in five. Opening lines take small bets and that test could not use Hard Rock's own number, so it is being measured live: each morning, home-court games where the model is ${d.k.gap} or more points off Hard Rock's spread are logged on paper at that line and price, then graded. It is read once at ${d.test.need.toLocaleString()} picks.</p></details>`;
@@ -105,17 +123,19 @@ function cbbHtml() {
       <p class="wr-src">${picks.length ? `Home-court games where the model is ${d.k.gap} or more points off Hard Rock\u2019s spread, logged once at the first line of the day.` : nl ? `No home-court game is ${d.k.gap} or more points off Hard Rock\u2019s spread right now.` : 'Hard Rock\u2019s college lines come with the late morning pull. Picks are logged then, once, and never changed.'}</p>`;
     return `${cbMast(d, `${cbDay(live)} · ${T.length} games · ${picks.length} paper pick${picks.length === 1 ? '' : 's'} · tracked, no stake`)}${tv(chips)}
       <div class="gpl">${lead}${rest.map((g, i) => g.done ? cbFinal(g, i + 1) : cbCard(g, i + 1)).join('')}</div>
-      <button class="pv-link" data-go="games"><b>All ${T.length} games on the slate</b><span>Games</span></button><button class="pv-link" data-go="grec"><b>The paper test and how it is scored</b><span>Record</span></button>${how}`; }
+      <button class="pv-link" data-go="games"><b>All ${T.length} games on the slate</b><span>Games</span></button>
+      ${cbNote(`Paper picks are home-court games where the model is ${d.k.gap} or more points off Hard Rock\u2019s first spread of the day. Each is logged once at that line, one unit, and never changed. The college model is still in testing and nothing here is staked.`, 'grec', 'The record and the method')}`; }
   if (view === 'rank') return `${cbMast(d, `${d.teams.length} teams · ratings through ${esc(cbMD(d.through))}`)}${cbRank(d, H)}`;
   if (view === 'mu') return `${cbMast(d, 'Any two teams, on either floor')}${cbMatch(d, H)}`;
-  if (view === 'paper') return `${cbMast(d, 'First line of the day, one unit a pick, no stake')}${tv(cbRuleTxt(d))}${cbPaper(d)}${how}`;
-  return `${cbMast(d, `${nUp} games to come · tracked, no stake`)}${tv()}${cbSlate(d, H)}${how}`;
+  if (view === 'paper') return `${cbMast(d, 'First line of the day, one unit a pick, no stake')}${tv(cbRuleTxt(d))}${cbPaper(d)}${cbPropsRec()}${how}`;
+  return `${cbMast(d, `${nUp} games to come · tracked, no stake`)}${tv()}${cbSlate(d, H)}
+    ${cbNote(`Every Division I game on the slate with the model\u2019s projected score, spread, total and chance to win. A game tagged \u201coff\u201d sits ${d.k.gap} or more points from the book\u2019s spread. Totals are projections only and are never picked.`, 'sim', 'Compare any two teams')}`;
 }
 /* ---------- v4.14.0 college player props: every line the books post, priced by the player model. Tracked on paper only. ---------- */
 const CBP = { st: 'idle', d: null };
 function cbpLoad() { if (CBP.st !== 'idle') return; CBP.st = 'loading';
   fetch('research/cbb_props.json', { cache: 'no-cache' }).then(r => { if (!r.ok) throw 0; return r.json(); }).then(d => { CBP.d = d; CBP.st = 'ready'; }).catch(() => { CBP.st = 'error'; })
-    .then(() => { if (S.lg === 'CBB' && S.tab === 'board') cbPaint(true); }); }
+    .then(() => { if (S.lg === 'CBB' && (S.tab === 'board' || S.tab === 'grec')) cbPaint(S.tab === 'board'); }); }
 const CB_MK = { pts: ['Points', 'PTS'], reb: ['Rebounds', 'REB'], ast: ['Assists', 'AST'], fg3: ['Threes', '3PM'] };
 const cbBk = b => ({ hardrockbet: 'Hard Rock', draftkings: 'DK', fanduel: 'FanDuel', betmgm: 'MGM', williamhill_us: 'Caesars', betrivers: 'BetRivers', fanatics: 'Fanatics', pinnacle: 'Pinnacle', novig: 'Novig', kalshi: 'Kalshi' })[b] || b;
 const cbFair = p => { p = Math.min(.985, Math.max(.015, p)); return odds(p >= .5 ? Math.round(-100 * p / (1 - p)) : Math.round(100 * (1 - p) / p)); };
@@ -156,24 +176,29 @@ function cbProps(d, H) {
     items.push({ g, t, pl, has, gap }); }
   items.sort(H.psort === 'gap' ? (x, y) => (y.has - x.has) || y.gap - x.gap || y.pl.mn - x.pl.mn : H.psort === 'min' ? (x, y) => y.pl.mn - x.pl.mn : (x, y) => String(x.g.tip || '').localeCompare(String(y.g.tip || '')) || x.g.id - y.g.id || (x.t.id - y.t.id) || y.pl.mn - x.pl.mn);
   const lim = H.plim ? 1e9 : 30, shown = items.slice(0, lim), gname = g => `${cbT(g.a).ab} @ ${cbT(g.h).ab}`;
-  const tile = cbPt, rec = sh.n ? `${sh.w}-${sh.l}` : 'New';
   return `${cbMast(d, `${D.n_lines || 0} lines priced · ${G.filter(g => g.lined).length} games with props · tracked, no stake`)}
-    <section class="wr cb-pp" aria-label="College props record"><div class="wr-head"><b>Shadow book</b><span>every line logged once, graded the next morning</span></div>
-      <div class="cb-pts">${tile('Model side', rec, sh.n ? `${sh.units >= 0 ? '+' : ''}${sh.units.toFixed(2)} units at the price logged · ${sh.n} of ${sh.need} graded` : `${sh.open || 0} open · read at ${sh.need || 500} graded`)}
-        ${tile('Average miss', sh.n ? sh.miss.toFixed(2) : 'New', sh.n ? `the book's line missed by ${sh.miss_line.toFixed(2)} · lower is better` : 'model against the book line, once graded')}
-        ${tile('5% or more apart', sh.gap && sh.gap.w + sh.gap.l ? `${sh.gap.w}-${sh.gap.l}` : 'New', sh.gap && sh.gap.w + sh.gap.l ? `${sh.gap.units >= 0 ? '+' : ''}${sh.gap.units.toFixed(2)} units` : 'lines where the model and the books disagree most')}
-        ${tile('Tested, points', t26.model != null ? t26.model.toFixed(2) : '', t26.model != null ? `average miss in 2025-26 · his season average ${t26.avg.toFixed(2)} · last five ${t26.l5.toFixed(2)}` : '')}</div>
-      <div class="cb-bar" role="img" aria-label="${sh.n || 0} of ${sh.need || 500} graded"><span style="width:${Math.min(100, 100 * (sh.n || 0) / (sh.need || 500)).toFixed(1)}%"></span></div></section>
     <div class="hrk" role="group" aria-label="Props filters">${cbSeg('pg', 'Game', [['all', 'All games']].concat(G.filter(g => g.lined || !anyLine).map(g => [g.id, gname(g)])), H.pg)}${cbSeg('pmk', 'Stat', [['all', 'All']].concat(Object.entries(CB_MK).map(([k, v]) => [k, v[0]])), H.pmk)}
       ${cbSeg('psort', 'Order', [['gap', 'Biggest gap'], ['game', 'By game'], ['min', 'Minutes']], H.psort)}${anyLine ? cbSeg('pshow', 'Show', [['lines', 'With a line'], ['all', 'Everyone']], H.pshow) : ''}</div>
     ${anyLine ? '' : `<p class="prose">No college props are on file for today yet. Books post them on game day, for the bigger games. Until the next pull, these are the model's own numbers for today's ranked games.</p>`}
     <div class="cbp-l">${shown.map((x, i) => cbPropCard(x.g, x.t, x.pl, H, i)).join('') || '<p class="prose">No player matches.</p>'}</div>
     ${items.length > shown.length ? `<button class="pv-link" data-cb="plim:1"><b>Show all ${items.length} players</b><span>More</span></button>` : ''}
-    <details class="prose scr cb-how"><summary>What these numbers are, and how far to trust them</summary>
+    ${cbNote('Each card shows the side the player model leans at the books\u2019 line, its chance, a fair price and every book\u2019s number. A tag marks lines where the model and the books are 5% or more apart. College props are still in testing and nothing here is staked.', 'grec', 'Where the testing stands')}
+    <details class="prose scr cb-how"><summary>How the player model works</summary>
       <p class="mut"><b>The model.</b> Each player's minutes and his points, rebounds, assists and threes per minute, weighted to recent games and pulled toward last season early on, then scaled by how many points the team model expects his team to score tonight. The over and under chances come from a count curve fitted on six past seasons.</p>
       <p class="mut"><b>How it tested.</b> On two seasons held back, its points number missed by ${t25.model != null ? t25.model.toFixed(2) : ''} and ${t26.model != null ? t26.model.toFixed(2) : ''} a game, against ${t25.avg != null ? t25.avg.toFixed(2) : ''} and ${t26.avg != null ? t26.avg.toFixed(2) : ''} for a player's plain season average. That is better, by about one part in seventy. Its over chances for points were off by up to ${Math.round(100 * Math.max(t25.gap || 0, t26.gap || 0))} points in a hundred at the extremes, even after one correction, so treat a big gap on points with care. Rebounds and assists were closer.</p>
-      <p class="mut"><b>What is not known.</b> Whether it beats the books. No past college prop lines exist to test against, so every line is logged here on paper and graded. Nothing is staked, and none of this reaches the desk. The record is read once at ${sh.need || 500} graded lines.</p>
+      <p class="mut"><b>What is not known.</b> Whether it beats the books. That is still being tested, and nothing here is staked or reaches the desk.</p>
       ${D.unmatched && D.unmatched.length ? `<p class="mut">Book names not matched to a player today: ${D.unmatched.slice(0, 12).map(esc).join(', ')}.</p>` : ''}</details>`;
+}
+function cbPropsRec() {
+  if (CBP.st !== 'ready') { cbpLoad(); return ''; }
+  const D = CBP.d, sh = D.shadow || {}, T = D.test || {}, t26 = (T['2026'] || {}).pts || {}, tile = cbPt, rec = sh.n ? `${sh.w}-${sh.l}` : 'New';
+  return `<section class="wr cb-pp" aria-label="College props record"><div class="wr-head"><b>Player props, also on paper</b><span>every line logged once, graded the next morning</span></div>
+      <div class="cb-pts">${tile('Model side', rec, sh.n ? `${sh.units >= 0 ? '+' : ''}${sh.units.toFixed(2)} units at the price logged · ${sh.n} of ${sh.need} graded` : `${sh.open || 0} open · read at ${sh.need || 500} graded`)}
+        ${tile('Average miss', sh.n ? sh.miss.toFixed(2) : 'New', sh.n ? `the book's line missed by ${sh.miss_line.toFixed(2)} · lower is better` : 'model against the book line, once graded')}
+        ${tile('5% or more apart', sh.gap && sh.gap.w + sh.gap.l ? `${sh.gap.w}-${sh.gap.l}` : 'New', sh.gap && sh.gap.w + sh.gap.l ? `${sh.gap.units >= 0 ? '+' : ''}${sh.gap.units.toFixed(2)} units` : 'lines where the model and the books disagree most')}
+        ${tile('Tested, points', t26.model != null ? t26.model.toFixed(2) : '', t26.model != null ? `average miss in 2025-26 · his season average ${t26.avg.toFixed(2)} · last five ${t26.l5.toFixed(2)}` : '')}</div>
+      <div class="cb-bar" role="img" aria-label="${sh.n || 0} of ${sh.need || 500} graded"><span style="width:${Math.min(100, 100 * (sh.n || 0) / (sh.need || 500)).toFixed(1)}%"></span></div>
+      <p class="wr-src">No past college prop lines exist to test against, so every line the books post is logged on paper and graded. The record is read once at ${sh.need || 500} graded lines.</p></section>`;
 }
 const cbPt = (lab, big, sub) => `<div class="cb-pt"><small>${lab}</small><b>${big}</b><em>${sub}</em></div>`;
 

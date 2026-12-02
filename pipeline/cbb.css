@@ -101,3 +101,126 @@
 .cbp-x{display:grid;justify-items:end;gap:2px;text-align:right}
 .cbp-x b{padding:2px 9px;border-radius:8px;background:color-mix(in srgb,var(--ink) 9%,transparent);font:700 15px var(--mono);font-variant-numeric:tabular-nums}
 .cbp-x small{font:10.5px var(--mono);color:var(--mute);white-space:nowrap}
+/* ---------- v4.15.0 the college finish: a lit gym scoreboard. Same cards and controls as the pro side, a different finish. The board is black in both themes, like the one in the header. ---------- */
+.m-cbb,.gp.cb,.cb-sb{--sbk:#090d14;--sbr:#263044;--sbt:#eef2f6;--sbm:#8f9bb0;--sbl:var(--led);--sbh:#ffe08a;--sbx:#ff7a5c}
+/* the header kicker is a felt pennant */
+.m-cbb .mast-k{display:inline-block;opacity:1;padding:5px 26px 5px 10px;background:var(--hazard);color:#14110a;letter-spacing:.16em;clip-path:polygon(0 0,100% 0,calc(100% - 13px) 50%,100% 100%,0 100%)}
+/* the season board (in place of the TV) */
+.cb-sb{min-width:0;padding:8px 10px 10px;border:3px solid var(--sbr);border-radius:12px;background:radial-gradient(circle,rgba(255,255,255,.05) 1px,transparent 1.4px) 0 0/4px 4px,var(--sbk);box-shadow:0 0 0 2px #05070b,0 4px 0 #05070b}
+.cb-sb-hd{display:flex;justify-content:space-between;gap:10px;padding:0 2px 7px;font:700 9.5px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--sbx)}
+.cb-sb-hd span:last-child{color:var(--sbm)}
+.cb-sb-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--sbr);border:1px solid var(--sbr);border-radius:7px;overflow:hidden}
+.cb-sc{display:grid;gap:3px;align-content:start;min-width:0;padding:9px 10px 10px;background:var(--sbk)}
+.cb-sc small{font:700 9px/1.3 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--sbm)}
+.cb-sc b{font:800 27px/1 var(--dot);letter-spacing:.02em;color:var(--sbl);font-variant-numeric:tabular-nums}
+.cb-sc.show b{color:var(--led-good)}
+.cb-sc em{font:11px/1.35 var(--mono);font-style:normal;color:var(--sbm)}
+@media(min-width:760px){.cb-sb-g{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.cb-top{display:grid;gap:12px}
+@media(min-width:1000px){.cb-top{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:center}.cb-top .cb-sb-g{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* game cards: the top of the card is the board, the rows under it stay paper */
+.gp.cb .gp-top,.gp.cb .gp-wb{background:radial-gradient(circle,rgba(255,255,255,.05) 1px,transparent 1.4px) 0 0/4px 4px,var(--sbk);color:var(--sbt)}
+.gp.cb .gp-top{padding:13px 14px 10px;gap:4px 12px}
+.gp.cb .gp-wb{padding:0 14px 13px;border-bottom:3px solid var(--sbr)}
+.gp.cb.gp-fin .gp-top{border-bottom:3px solid var(--sbr)}
+.gp.cb .gp-tms{gap:7px}
+.gp.cb .gp-tm{position:relative;padding-left:12px;min-height:30px}
+.gp.cb .gp-tm::before{content:"";position:absolute;left:0;top:1px;bottom:1px;width:5px;border-radius:2px;background:color-mix(in srgb,var(--t1,#777) 72%,#fff)}
+.gp.cb .gp-tm.lo::before{opacity:.45}
+.gp.cb .gp-tm b{color:#fff;text-transform:uppercase;letter-spacing:.045em}
+.gp.cb .gp-tm.lo b{color:var(--sbm)}
+.gp.cb .gp-tm small{color:var(--sbl)}
+.gp.cb .gp-tm .cb-rec{color:var(--sbm)}
+.gp.cb .gp-sc{gap:5px}
+.gp.cb .gp-sc small{color:var(--sbx)}
+.gp.cb .gp-sc b{font:800 30px/1 var(--dot);color:var(--sbh)}
+.gp.cb .gp-sc b.lo{color:#a57d2c}
+.gp.cb .gp-meta{margin-top:9px;padding-top:8px;border-top:1px solid #1b2331;color:var(--sbm)}
+.gp.cb .gp-meta b{color:var(--sbt)}
+.gp.cb .gp-wl{color:var(--sbm)}.gp.cb .gp-wl b{color:#fff}
+/* the chance to win is a row of lamps */
+.gp.cb .gp-bar,.cb-simbar.gp-bar{height:10px;gap:0;border-radius:2px;background:none;-webkit-mask:repeating-linear-gradient(90deg,#000 0 7px,transparent 7px 9px);mask:repeating-linear-gradient(90deg,#000 0 7px,transparent 7px 9px)}
+.gp.cb .gp-bar span{background:color-mix(in srgb,var(--t1,#777) 72%,#fff)}
+.gp.cb .gp-bar span.lo{opacity:.38}
+.gp.cb .cb-gd{letter-spacing:.2em}
+/* prices read as lit digits */
+.gp.cb .gp-px b,.cbp-x b{background:var(--sbk,#090d14);color:#ffe08a;font:800 16px/1.2 var(--dot);letter-spacing:.03em;border-radius:6px;box-shadow:inset 0 0 0 1px #263044}
+/* prop cards: a varsity stripe in the team's colours, and the name in capitals */
+.cbp-h{background:linear-gradient(90deg,color-mix(in srgb,var(--t1) 14%,transparent),transparent 62%);padding-right:58px;overflow:hidden}
+.cbp-n b{text-transform:uppercase;letter-spacing:.04em}
+.cbp .gp-tg.t-lean{background:#090d14;border-color:#263044;color:var(--led)}
+/* the short note at the foot of each page */
+.cb-note{display:grid;gap:6px;justify-items:start;margin:16px 0 0;padding:12px 14px;border:2px solid var(--ink);border-left-width:8px;border-radius:10px;background:var(--panel)}
+.cb-note small{font:700 9.5px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+.cb-note p{margin:0;max-width:68ch;font:13px/1.5 var(--mono);color:var(--ink)}
+.cb-note-go{min-height:40px;margin-top:2px;padding:6px 12px;border:2px solid var(--ink);border-radius:8px;background:var(--panel);color:var(--ink);font:700 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;box-shadow:0 3px 0 var(--ink);cursor:pointer}
+.cb-note-go:active{transform:translateY(3px);box-shadow:none}
+.cb-note-go:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+/* matchup: the projected score is the same board */
+.cb-sim{--sbk:#090d14;--sbr:#263044;--sbm:#8f9bb0;border:3px solid var(--sbr);background:radial-gradient(circle,rgba(255,255,255,.05) 1px,transparent 1.4px) 0 0/4px 4px,var(--sbk);box-shadow:0 0 0 2px #05070b,0 4px 0 #05070b;color:#eef2f6}
+.cb-sim-t>b{color:#fff;text-transform:uppercase;letter-spacing:.04em}
+.cb-sim-t small,.cb-sim-t em,.cb-sim-m small{color:var(--sbm)}
+.cb-sim-t strong{font:800 50px/1 var(--dot);color:#ffe08a}.cb-sim-t strong.lo{color:#a57d2c}
+.cb-sim-m b{color:var(--led)}
+.cb-simbar.gp-bar span{background:color-mix(in srgb,var(--t1,#777) 80%,#fff)}
+/* the cheer squad on the baseline of the header, in the home team's colours */
+.cb-cheer{position:absolute;z-index:1;right:14px;bottom:13px;width:112px;height:81px;pointer-events:none}
+.cb-cheer svg{display:block;width:100%;height:100%;overflow:visible}
+.cb-cheer .ch-al,.cb-cheer .ch-ar{transform-box:view-box}
+.cb-cheer .ch-b{animation:chHop 1.5s steps(1,end) infinite}
+.cb-cheer .ch1 .ch-al,.cb-cheer .ch2 .ch-ar{animation:chL 1.5s steps(1,end) infinite}
+.cb-cheer .ch1 .ch-ar,.cb-cheer .ch2 .ch-al{animation:chR 1.5s steps(1,end) infinite}
+.cb-cheer .ch2,.cb-cheer .ch2 .ch-al,.cb-cheer .ch2 .ch-ar{animation-delay:-.75s}
+.cb-cheer .ch1 .ch-al,.cb-cheer .ch2 .ch-al{--d:-1}.cb-cheer .ch1 .ch-ar,.cb-cheer .ch2 .ch-ar{--d:1}
+@keyframes chL{0%,49.9%{transform:none}50%,100%{transform:rotate(calc(var(--d)*72deg))}}
+@keyframes chR{0%,49.9%{transform:rotate(calc(var(--d)*72deg))}50%,100%{transform:none}}
+@keyframes chHop{0%,24.9%{transform:none}25%,49.9%{transform:translateY(-3px)}50%,74.9%{transform:none}75%,100%{transform:translateY(-3px)}}
+.m-cbb.in .cb-cheer{animation:anc-in .6s var(--ease) .35s backwards}
+@media(prefers-reduced-motion:reduce){.cb-cheer *,.cb-cheer{animation:none!important}}
+@media(max-width:759px){.m-cbb .mast-t p{padding-right:112px}}
+@media(min-width:760px){.cb-cheer{right:calc(min(340px,34%) + 64px);bottom:13px;width:132px;height:95px}}
+/* ---------- the detail pass: real materials. Felt has a grain, thread sits on top of it, boards have screws. ---------- */
+.m-cbb,#main:has(.m-cbb){
+  --felt:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.25' numOctaves='2' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .12  0 0 0 0 .08  0 0 0 0 0  0 0 0 1.5 -.62'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
+  --nap:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9 1.6' numOctaves='2' seed='23' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1.4 -.72'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E")}
+/* the keys on the college pages are a varsity letter patch: gold felt, a cream chenille edge, a line of thread. Same slot and key, a new finish. */
+#main:has(.m-cbb)[data-tab]{--k1:#f8c93a;--k2:#efb30c;--k3:#d99b00;--kedge:#4a3600;--kglow:rgba(245,184,0,0);--ktext:#1a1304;--klamp:#f5b800;--kacc:var(--hazard);--kr:7px}
+#main:has(.m-cbb)[data-tab] .seg-ink{top:4px;bottom:5px;background:var(--nap),var(--felt),linear-gradient(180deg,var(--k1),var(--k2) 55%,var(--k3));
+  box-shadow:0 0 0 2px #f4ecd2,0 0 0 3px rgba(26,19,4,.55),0 3px 0 1px var(--kedge)}
+/* the chenille edge: a row of loops sitting on the cream border */
+#main:has(.m-cbb)[data-tab] .seg-ink::after{content:"";position:absolute;inset:-2.5px;border-radius:calc(var(--kr) + 2px);border:2.5px dotted #fffaf0;opacity:.9;pointer-events:none;filter:drop-shadow(0 .6px 0 rgba(26,19,4,.45))}
+/* the thread: dashes in a darker gold, each with a lit top edge so it sits proud of the felt */
+#main:has(.m-cbb)[data-tab] .seg-ink::before{inset:3.5px;height:auto;border:0;border-radius:3.5px;box-shadow:none;
+  background:repeating-linear-gradient(90deg,#7a5600 0 5px,transparent 5px 8.5px) 0 0/100% 1.5px no-repeat,repeating-linear-gradient(90deg,#7a5600 0 5px,transparent 5px 8.5px) 0 100%/100% 1.5px no-repeat,
+    repeating-linear-gradient(0deg,#7a5600 0 5px,transparent 5px 8.5px) 0 0/1.5px 100% no-repeat,repeating-linear-gradient(0deg,#7a5600 0 5px,transparent 5px 8.5px) 100% 0/1.5px 100% no-repeat;
+  filter:drop-shadow(0 1px 0 rgba(255,246,214,.75))}
+#main:has(.m-cbb)[data-tab] .seg button[aria-pressed="true"]{text-shadow:0 1px 0 rgba(255,244,205,.6),0 -1px 0 rgba(90,60,0,.25)}
+/* the pennant and the game-of-the-day banner are the same felt, sewn along the edge */
+.m-cbb .mast-k{background:var(--nap),var(--felt),linear-gradient(90deg,#3a2a00 0 4px,#ffd24a 4px 5px,var(--hazard) 5px);padding-left:15px;text-shadow:0 1px 0 rgba(255,244,205,.5)}
+.m-cbb .mast-k::after{content:"";position:absolute;left:10px;right:22px;top:3px;bottom:3px;pointer-events:none;
+  background:repeating-linear-gradient(90deg,rgba(74,54,0,.8) 0 4px,transparent 4px 7px) 0 0/100% 1px no-repeat,repeating-linear-gradient(90deg,rgba(74,54,0,.8) 0 4px,transparent 4px 7px) 0 100%/100% 1px no-repeat;filter:drop-shadow(0 1px 0 rgba(255,246,214,.6))}
+.m-cbb .mast-k{position:relative}
+.gp.cb .cb-gd{position:relative;background:var(--nap),var(--felt),var(--hazard);text-shadow:0 1px 0 rgba(255,244,205,.5)}
+.gp.cb .cb-gd::after{content:"";position:absolute;left:8px;right:8px;top:3px;bottom:3px;pointer-events:none;
+  background:repeating-linear-gradient(90deg,rgba(74,54,0,.75) 0 4px,transparent 4px 7px) 0 0/100% 1px no-repeat,repeating-linear-gradient(90deg,rgba(74,54,0,.75) 0 4px,transparent 4px 7px) 0 100%/100% 1px no-repeat;filter:drop-shadow(0 1px 0 rgba(255,246,214,.6))}
+/* the boards: a screw in each corner of the frame and a lit edge along the top of the glass */
+.cb-sb,.cb-sim{position:relative;background:
+  radial-gradient(circle at 7px 7px,#8d99ad 0 1.6px,#141b27 1.7px 3px,transparent 3.2px),radial-gradient(circle at calc(100% - 7px) 7px,#8d99ad 0 1.6px,#141b27 1.7px 3px,transparent 3.2px),
+  radial-gradient(circle at 7px calc(100% - 7px),#8d99ad 0 1.6px,#141b27 1.7px 3px,transparent 3.2px),radial-gradient(circle at calc(100% - 7px) calc(100% - 7px),#8d99ad 0 1.6px,#141b27 1.7px 3px,transparent 3.2px),
+  linear-gradient(180deg,rgba(255,255,255,.07),transparent 26px),radial-gradient(circle,rgba(255,255,255,.05) 1px,transparent 1.4px) 0 0/4px 4px,var(--sbk)}
+.cb-sb{padding:10px 14px 13px}.cb-sb-hd{padding:0 6px 7px}
+.cb-sim{padding:18px 14px}
+/* the model's side gets the possession arrow, the way a gym board points at the team with the ball */
+.gp.cb .gp-sc b{display:flex;align-items:center;justify-content:flex-end;gap:7px}
+.gp.cb .gp-sc b::before{content:"";width:0;height:0;border:5px solid transparent;border-right:8px solid #3a2f18;border-left:0}
+.gp.cb .gp-sc b:not(.lo)::before{border-right-color:#ff5a3c}
+.gp.cb .gp-top{background:linear-gradient(180deg,rgba(255,255,255,.06),transparent 22px),radial-gradient(circle,rgba(255,255,255,.05) 1px,transparent 1.4px) 0 0/4px 4px,var(--sbk)}
+/* each lamp in the win row has a lit top edge */
+.gp.cb .gp-bar span,.cb-simbar.gp-bar span{background:linear-gradient(180deg,rgba(255,255,255,.4) 0 2px,transparent 2px),color-mix(in srgb,var(--t1,#777) 72%,#fff)}
+/* prop cards: the stripe is felt, sewn down both edges */
+.cbp-h{position:relative}
+.cbp-h::after{content:"";position:absolute;top:-4px;bottom:-4px;right:-12px;width:52px;pointer-events:none;transform:skewX(-17deg);
+  background:var(--felt),linear-gradient(90deg,var(--t2,#fff) 0 5px,var(--t1) 5px 14px,var(--t2,#fff) 14px 19px,var(--t1) 19px);box-shadow:-1px 0 0 rgba(0,0,0,.28)}
+/* the hardwood under the header: plank seams, a grain, and the painted baseline */
+.m-cbb.m-games.lg-nba::after{height:18px;background:linear-gradient(180deg,rgba(255,255,255,.92) 0 2px,rgba(0,0,0,.18) 2px 3px,transparent 3px),repeating-linear-gradient(90deg,rgba(0,0,0,.16) 0 1.5px,transparent 1.5px 38px),repeating-linear-gradient(90deg,rgba(255,255,255,.07) 0 1px,transparent 1px 7px),linear-gradient(180deg,#d39a5c,#a66f3a)}
+@media(max-width:420px){.cb-cheer{width:86px;height:62px;right:12px}.m-cbb .mast-t p{padding-right:90px}}
