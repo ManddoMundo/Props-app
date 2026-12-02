@@ -23,6 +23,10 @@ it was never under. The rule now is what the page can measure, not what the phon
 short of the screen, the status column is outside the page, any side inset is ignored (html.noinset), and the page uses its
 full width. Folded, the page is then widened under the column and the rail drawn there, as since 4.4.1; that step no longer
 waits for the phone to report no inset. Unfolded, the page is left as it is, with no rail (Armanddo's choice).
+v4.15.1: unfolded, a strip the colour of the page still showed where the rail would be (Armanddo, Dec 1), outside the saved app
+or when the page was short of the screen by an amount outside 40 to 160. The measuring now runs in every context, and at 700 wide
+by 560 tall or more the side inset is ignored unless the page is laid out the full width of the screen. The rail itself is
+never drawn at that size (index.src.html). The folded fix is unchanged and still saved app only.
 v4.7.0: help adding the app to a phone (INSTALL below). On a phone that has not saved the app, a slip above the page offers
 pictured steps for that phone: iPhone (Safari, or another browser), Android (one-tap install where the browser offers it,
 Chrome's menu, Samsung Internet's menu), and a warning with a copy-link button inside X, Instagram and other in-app browsers,
@@ -44,15 +48,16 @@ VER=open(S+"VERSION").read().strip()
 # v4.4.1 the cover column fix for the saved app (see the note at the top). Kept out of the f-string below so its braces stay plain.
 COLFIX=r"""<script>/* Fair Line v4.4.1: saved app on the folded iPhone Duo. iOS 27.2 leaves the status column out of the page and reports no inset. */
 (function(){var W=window,d=document,R=d.documentElement,F=W.FL_COL={state:'browser',col:0};try{
-if(navigator.standalone!==true)return;
-var off=false;try{off=localStorage.getItem('fl-covercol')==='off'}catch(e){}
-if(off){F.state='off';return}
-F.state='idle';var vp=d.querySelector('meta[name=viewport]'),BASE=vp.content,on=null,dead=false;
+/* v4.15.1: the measuring below now runs everywhere (browser tab, the Claude artifact, the saved app). Only the folded fix that rewrites the viewport stays in the saved app. */
+var SA=navigator.standalone===true,off=false;try{off=localStorage.getItem('fl-covercol')==='off'}catch(e){}
+if(SA)F.state=off?'off':'idle';var vp=d.querySelector('meta[name=viewport]'),BASE=vp?vp.content:'',on=null,dead=!SA||off||!vp;
 function inset(){var p=d.createElement('div');p.style.cssText='position:fixed;visibility:hidden;pointer-events:none;padding-right:env(safe-area-inset-right,0px)';R.appendChild(p);var v=parseFloat(getComputedStyle(p).paddingRight)||0;R.removeChild(p);return v}
 function clear(){if(!on)return;vp.content=BASE;R.style.removeProperty('--cover-col');R.classList.remove('covercol');on=null;F.state='idle';F.col=0}
 /* v4.6.2: is the page laid out short of the screen (the status column is outside it)? Measured, whatever inset the phone reports. */
 function short(){var iw=W.innerWidth,ih=W.innerHeight,sw=screen.width,sh=screen.height,full=ih>iw?Math.min(sw,sh):Math.max(sw,sh),g=Math.round(full-Math.max(iw,R.clientWidth));return g>=40&&g<=160?g:0}
-function mark(){var g=on?0:short();R.classList.toggle('noinset',g>0);F.short=g;F.inset=Math.round(inset())}
+/* v4.15.1: unfolded (700 wide and 560 tall or more, which no phone held sideways is) the page never keeps a side strip clear, unless it is laid out the full width of the screen and so really runs under the status column. */
+function unf(){var iw=W.innerWidth,ih=W.innerHeight;if(on||iw<700||ih<560)return 0;var sw=screen.width,sh=screen.height,full=ih>iw?Math.min(sw,sh):Math.max(sw,sh);return full-Math.max(iw,R.clientWidth)>=8?1:0}
+function mark(){var g=on||!SA?0:short(),u=unf();R.classList.toggle('noinset',g>0||u>0);F.short=g;F.unf=u;F.inset=Math.round(inset())}
 function check(){if(dead){mark();return}var sw=screen.width,sh=screen.height,iw=W.innerWidth,ih=W.innerHeight;
 if(on){if(on.sw===sw&&on.sh===sh&&ih>=iw)return;clear();mark();setTimeout(check,150);return}
 var gap=Math.round(sw-iw);mark();
