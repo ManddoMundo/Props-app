@@ -679,6 +679,8 @@ button.row.pl:active{transform:translateX(5px) scale(.992)}
 /* ---------- v2.3 side rail: on a phone with a status strip down one side (iPhone Duo), that strip becomes the court or field ---------- */
 .siderail{position:absolute;top:0;bottom:0;right:0;width:var(--sar);z-index:4;pointer-events:none;overflow:clip;border-left:2px solid var(--ink);border-left-width:min(2px,var(--sar))}
 .siderail::before,.siderail::after{content:"";position:absolute;inset:0;transition:opacity .45s ease-out}
+/* v4.15.1: no rail with the phone unfolded (700 wide and 560 tall or more; a phone held sideways is never that tall). Armanddo's call. */
+@media(min-width:700px) and (min-height:560px){.siderail{display:none}}
 .siderail::before{opacity:.42;background:repeating-linear-gradient(90deg,transparent 0 21px,rgba(42,22,8,.45) 21px 22px),repeating-linear-gradient(180deg,transparent 0 118px,rgba(42,22,8,.35) 118px 120px),linear-gradient(90deg,var(--wood-2),var(--wood))}
 .siderail::after{opacity:0;background:repeating-linear-gradient(180deg,transparent 0 58px,rgba(246,247,233,.7) 58px 61px),repeating-linear-gradient(180deg,var(--turf) 0 61px,var(--turf-2) 61px 122px)}
 :root[data-lg="NFL"] .siderail::before{opacity:0} :root[data-lg="NFL"] .siderail::after{opacity:.5}
@@ -3335,7 +3337,7 @@ function screenCheckHtml() {
     ['Layout width', String(document.documentElement.clientWidth)], ['Visible area', vv ? `${Math.round(vv.width)} x ${Math.round(vv.height)}` : 'not reported'],
     ['Side space, right', `${ins[1]} px`], ['Side space, left', `${ins[3]} px`], ['Top / bottom space', `${ins[0]} / ${ins[2]} px`],
     ['Rail width', rw < 0 ? 'no rail on the page' : `${rw} px`],
-    ['Status column outside the page', fc.short ? `yes, ${fc.short} px short of the screen. Side space ignored` : 'no'],
+    ['Status column outside the page', fc.short ? `yes, ${fc.short} px short of the screen. Side space ignored` : fc.unf ? 'unfolded and short of the screen. Side space ignored' : 'no'],
     ['Opened as', mm('(display-mode: standalone)') || navigator.standalone ? 'saved app' : 'browser tab'],
     ['Side strip fix', ({ on: `on, ${fc.col} px strip`, idle: 'not needed on this screen', off: 'turned off', refused: 'tried, the phone refused it', browser: 'saved app only' })[fc.state] || 'not in this build'],
     ['Phone software', os ? os.replace(/_/g, '.') : 'not reported'], ['Pixel ratio', String(window.devicePixelRatio || 1)]];

@@ -1,5 +1,17 @@
 # Changelog
 
+## 2026-12-01 v4.15.1 No side rail, and no empty strip, with the phone unfolded (asked for by Armanddo: "get rid of the railing when the iPhone Duo is unfolded". DISPLAY ONLY: no model, pick policy or tracking change)
+What he saw: unfolded, the rail did not draw, but a strip the colour of the page still sat where it would be and squeezed the page.
+Why: the 4.6.2 rule that ignores the phone's side inset when unfolded only ran in the saved home screen app, and only when the page was 40 to 160 short of the screen. In a browser tab or the Claude artifact, or with any other gap, the page still believed the inset and kept the strip clear.
+What changes at 700 wide by 560 tall or more (an unfolded Fold or Duo, a tablet; no phone held sideways is that tall):
+- The rail is never drawn.
+- The side strip is not kept clear, in the saved app, a browser tab and the artifact alike. The page uses its full width.
+- One exception, kept on purpose: if the page is laid out the full width of the screen, it really is under the status column, so the space stays clear there. Without it the header would sit under the clock and battery.
+Unchanged: the folded Duo (rail in the saved app as since 4.4.1), a phone held sideways (keeps clear of its notch), the desktop side menu.
+Tested in Chromium with the screen size forced: unfolded and short of the screen by 101 and by 300, in a tab and as a saved app, all ignore the inset; unfolded at full width keeps it; sideways phone and folded phone in a tab are as before. 63 page loads at 360 to 1148, light and dark: no page errors, no sideways overflow.
+Not tested: the phone itself. Chromium cannot report a real side inset. Model, Screen check, "Status column outside the page" now also says when the unfolded rule is on; a screenshot of that page settles any leftover.
+Files: site.py, index.src.html, VERSION, CHANGELOG.md, RUNBOOK.md.
+
 ## 2026-12-01 v4.15.0 College gets its own look: a gym scoreboard, a cheer squad and varsity felt (asked for by Armanddo: "more modern since it's a younger game", then "that level of detail across everything". DISPLAY ONLY: no model, pick policy or tracking change)
 What you see on the college pages:
 - Game cards: the top of each card is a lit scoreboard, black in light and dark. Team names in capitals with a colour bar, projected scores in amber LED digits, a red possession arrow beside the team the model has ahead, and the chance to win as a row of lamps in the team colours. The spread, total and to-win rows under it stay paper. Prices are lit digits.
