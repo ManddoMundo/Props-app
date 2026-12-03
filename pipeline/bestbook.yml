@@ -1,0 +1,77 @@
+# BestBook price trail (v4.16.0). TRACKING ONLY: it saves prices as they move. It prices nothing, picks nothing and never
+# touches main, the books or the app. Source of this file: pipeline/bestbook.yml. The script is pipeline/bb_pull.py.
+# Secrets needed (Settings, Secrets and variables, Actions): BESTBOOK_KEY and RELAY_PASS.
+# No schedule here on purpose. Claude's scheduled tasks start it three times a day; GitHub's own timer runs late.
+name: BestBook trail
+on:
+  workflow_dispatch:
+    inputs:
+      minutes:
+        description: "How long to keep pulling, in minutes. 0 is one pull. 345 at most."
+        required: false
+        default: "0"
+      every:
+        description: "Minutes between pulls"
+        required: false
+        default: "15"
+      leagues:
+        description: "Leagues, comma separated"
+        required: false
+        default: "NBA,NFL,CBB"
+permissions:
+  contents: write
+# One trail at a time. A start that lands while another is still pulling waits for it to end.
+concurrency:
+  group: bb-trail
+  cancel-in-progress: false
+jobs:
+  trail:
+    runs-on: ubuntu-latest
+    timeout-minutes: 358
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Open the trail branch
+        run: |
+          git config user.name "fair-line"
+          git config user.email "fair-line@users.noreply.github.com"
+          if git fetch -q --depth 1 origin bb-trail; then
+            git worktree add -q -B bb-trail trail FETCH_HEAD
+          else
+            echo "first run: starting the bb-trail branch"
+            git worktree add -q --detach trail
+            git -C trail checkout -q --orphan bb-trail
+            git -C trail rm -rfq .
+          fi
+      - name: Pull prices and save what moved
+        env:
+          BESTBOOK_KEY: ${{ secrets.BESTBOOK_KEY }}
+          RELAY_PASS: ${{ secrets.RELAY_PASS }}
+          BB_MINUTES: ${{ github.event.inputs.minutes || '0' }}
+          BB_EVERY: ${{ github.event.inputs.every || '15' }}
+          BB_LEAGUES: ${{ github.event.inputs.leagues || 'NBA,NFL,CBB' }}
+          BB_OUT: trail
+        run: |
+          M="$BB_MINUTES"; case "$M" in ''|*[!0-9]*) M=0;; esac
+          if [ "$M" -gt 345 ]; then M=345; fi
+          BB_MINUTES="$M" python3 pipeline/bb_pull.py
+      - name: Summary
+        if: always()
+        run: |
+          if [ -f trail/bb_status.json ]; then
+            python3 - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import json
+          s = json.load(open("trail/bb_status.json"))
+          print("### BestBook trail")
+          print(f"Last pull {s.get('et')} ET. {s.get('requests')} requests this run.")
+          for lg, d in (s.get("leagues") or {}).items():
+              l = d.get("last") or {}
+              print(f"- {lg}: {d.get('pulls')} pulls, {d.get('files')} files, {d.get('changed')} price changes saved. Last pull: {l.get('games')} games, {l.get('on_board')} prices on the board.")
+          for x in (s.get("errors") or []) + (s.get("notes") or []):
+              print(f"- NOTE: {x}")
+          PY
+          fi
