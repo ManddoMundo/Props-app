@@ -195,12 +195,13 @@ def run_props(a, b, step):
 
 
 if __name__ == "__main__":
-    if not KEY: print("FAILED: the ODDS_API_KEY secret is not set"); sys.exit(1)
     mode = sys.argv[1]
     if mode in ("spreads", "props", "seal"):
         if not os.environ.get("RELAY_PASS", "").strip():
             print("NOT STARTED: RELAY_PASS is not set, and history files are only ever saved encrypted"); sys.exit(1)
         seal_old()
+    if mode == "seal": sys.exit(0)      # encrypt what is there and stop: no key needed, no credits spent
+    if not KEY: print("FAILED: the ODDS_API_KEY secret is not set"); sys.exit(1)
     if mode == "probe": probe()
     elif mode == "spreads": run_spreads(sys.argv[2], sys.argv[3])
     elif mode == "props": run_props(sys.argv[2], sys.argv[3], int(sys.argv[4]) if len(sys.argv) > 4 else 3)
