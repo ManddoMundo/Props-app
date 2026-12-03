@@ -155,7 +155,7 @@ def resolve(lg, raw, teams):
         out = pool[ALIAS[lg][k]][0]
     elif lg == "NFL" and k.endswith(" defense") and len(k.split()) == 2:
         nick = NFL_NICK.get(TEAMFIX["NFL"].get(k.split()[0].upper(), k.split()[0].upper()))
-        c = [x for x in pool if nick and x.endswith(" " + nick + " defense")]
+        c = [x for x in pool if nick and x.endswith(" " + nkey(nick) + " defense")]      # nkey: "49ers" is "ers" in a name key
         out = pool[c[0]][0] if len(c) == 1 else None
     else:
         t = k.split()

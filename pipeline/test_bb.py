@@ -121,7 +121,7 @@ def run():
     relay_file(f"NFL_{today}.txt", "\n".join(["# relay pulled", "bookmaker_key|market_key|player|line|over_price|under_price", "# game: ATL @ MIN",
         row("Justin Jefferson"), row("Kyle Pitts"), row("Kyle Pitts", "draftkings"), row("Kyle Pitts Sr", "betmgm"), row("Ben Yurosek"),
         row("Markieff Morris"), row("Atlanta Falcons Defense"), row("Atlanta Falcons D/ST", "betmgm"), row("Alb Brown"), row("Albe Brown"),
-        row("DJ Moore"), row("KC Concepcion"), row("Reggie Virgil"),
+        row("DJ Moore"), row("KC Concepcion"), row("Reggie Virgil"), row("San Francisco 49ers Defense"),
         "# game: LAC @ TB", row("Kenny Gainwell")]) + "\n")
     relay_file(f"NFL_{old}.txt", "# game: ATL @ MIN\n" + row("Zed Newman") + "\n")      # too old to count
     os.environ.update(BESTBOOK_KEY=KEY, RELAY_PASS="test-pass", BB_API=f"http://127.0.0.1:{srv.server_port}", BB_OUT=tmp, BB_PUSH="0", BB_RELAY=relay,
@@ -191,6 +191,8 @@ def run():
     ok("Zed Newman" in td, "a player the relay has not listed lately keeps BestBook's spelling")
     ok("# name: Benjamin Yurosek => Ben Yurosek" in nf and "# name: ATL Defense => Atlanta Falcons Defense" in nf, "each rewrite is recorded under the game")
     ok("# name: Justin Jefferson" not in nf, "no record when nothing changed")
+    ok(bb.resolve("NFL", "SF Defense", ("SF", "NYG")) == "San Francisco 49ers Defense", "a team name with digits in it still matches")
+    bb.NEW["NFL"].discard("SF Defense"); bb.RENAMED["NFL"].pop("SF Defense", None)
     nmst = st["NFL"]["last"]["names"]
     ok(nmst["rewritten"] == 6 and nmst["new_list"] == ["Albert Brown", "Kenneth Gainwell", "Marcus Morris", "Zed Newman"], "status counts the rewrites and lists the new names")
     try:
