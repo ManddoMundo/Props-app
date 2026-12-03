@@ -49,7 +49,10 @@ class World:
                      outcomes=[], prices=[px("fd", "yes", -114), px("fd", "no", -114)]),
                 dict(id="i", event="x", type="player_tds", period="full", team=None, player=dict(id="p2", name="Justin Jefferson", team="MIN"), line=0.5,
                      outcomes=[], prices=[px("mgm", "yes", 105)]),
-            ],
+            ] + [dict(id="n%d" % i, event="x", type="player_tds", period="full", team=None, player=dict(id="q%d" % i, name=nm, team="ATL"), line=0.5,
+                      outcomes=[], prices=[px("fd", "yes", 300 + i)])
+                 for i, nm in enumerate(["Kyle Pitts Sr.", "Benjamin Yurosek", "Kenneth Gainwell", "Marcus Morris", "ATL Defense", "Zed Newman",
+                                         "Albert Brown", "D.J. Moore", "Kevin Concepcion", "Reginald Virgil"])],
         }
 
 
@@ -100,7 +103,28 @@ def run():
     srv = HTTPServer(("127.0.0.1", 0), H)
     threading.Thread(target=srv.serve_forever, daemon=True).start()
     tmp = tempfile.mkdtemp()
-    os.environ.update(BESTBOOK_KEY=KEY, RELAY_PASS="test-pass", BB_API=f"http://127.0.0.1:{srv.server_port}", BB_OUT=tmp, BB_PUSH="0",
+    # The relay's own files, as the main checkout holds them: the spellings the trail must line up with.
+    relay = tempfile.mkdtemp()
+    os.makedirs(os.path.join(relay, "lines"))
+    today = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=-5))).strftime("%Y-%m-%d")
+    old = (datetime.datetime.now(UTC) - datetime.timedelta(days=40)).strftime("%Y-%m-%d")
+
+    def relay_file(name, text):
+        p = os.path.join(relay, "lines", name)
+        with open(p, "w") as f:
+            f.write(text)
+        subprocess.run(["openssl", "enc", "-aes-256-cbc", "-pbkdf2", "-iter", "200000", "-md", "sha256", "-salt", "-pass", "pass:test-pass",
+                        "-in", p, "-out", p + ".enc"], check=True)
+        os.remove(p)
+
+    row = lambda n, b="fanduel": f"{b}|player_anytime_td|{n}||300|"
+    relay_file(f"NFL_{today}.txt", "\n".join(["# relay pulled", "bookmaker_key|market_key|player|line|over_price|under_price", "# game: ATL @ MIN",
+        row("Justin Jefferson"), row("Kyle Pitts"), row("Kyle Pitts", "draftkings"), row("Kyle Pitts Sr", "betmgm"), row("Ben Yurosek"),
+        row("Markieff Morris"), row("Atlanta Falcons Defense"), row("Atlanta Falcons D/ST", "betmgm"), row("Alb Brown"), row("Albe Brown"),
+        row("DJ Moore"), row("KC Concepcion"), row("Reggie Virgil"),
+        "# game: LAC @ TB", row("Kenny Gainwell")]) + "\n")
+    relay_file(f"NFL_{old}.txt", "# game: ATL @ MIN\n" + row("Zed Newman") + "\n")      # too old to count
+    os.environ.update(BESTBOOK_KEY=KEY, RELAY_PASS="test-pass", BB_API=f"http://127.0.0.1:{srv.server_port}", BB_OUT=tmp, BB_PUSH="0", BB_RELAY=relay,
                       BB_MINUTES="0", BB_LEAGUES="NBA,NFL,CBB")
     bb = importlib.import_module("bb_pull")
     real_sleep = time.sleep
@@ -152,6 +176,29 @@ def run():
     ok("fanduel|player_reception_yds|Justin Jefferson|84.5|-114|-114|" in nf and "betmgm|player_anytime_td|Justin Jefferson|0.5|105||" in nf,
        "NFL market names mapped to the relay's")
     ok(files("CBB") == [], "no file for a league with no games")
+
+    # 1b. Names are written the way the relay spells them, and only when it is safe to say it is the same man.
+    td = {r.split("|")[2] for r in nf.split("\n") if "|player_anytime_td|" in r}
+    ok("Kyle Pitts" in td and "Kyle Pitts Sr." not in td, "a suffix is dropped to the relay's most common spelling")
+    ok("DJ Moore" in td and "D.J. Moore" not in td, "dots do not matter")
+    ok("Ben Yurosek" in td and "Benjamin Yurosek" not in td, "long first name matched to the relay's short one (same game)")
+    ok("Reggie Virgil" in td and "Reginald Virgil" not in td, "nickname pair matched")
+    ok("KC Concepcion" in td and "Kevin Concepcion" not in td, "one-off alias")
+    ok("Atlanta Falcons Defense" in td and "ATL Defense" not in td, "team defense written the relay's way")
+    ok("Kenneth Gainwell" in td and "Kenny Gainwell" not in td, "no match when the relay lists that name with other teams")
+    ok("Marcus Morris" in td and "Markieff Morris" not in td, "different first names are never merged")
+    ok("Albert Brown" in td, "two possible matches: left alone")
+    ok("Zed Newman" in td, "a player the relay has not listed lately keeps BestBook's spelling")
+    ok("# name: Benjamin Yurosek => Ben Yurosek" in nf and "# name: ATL Defense => Atlanta Falcons Defense" in nf, "each rewrite is recorded under the game")
+    ok("# name: Justin Jefferson" not in nf, "no record when nothing changed")
+    nmst = st["NFL"]["last"]["names"]
+    ok(nmst["rewritten"] == 6 and nmst["new_list"] == ["Albert Brown", "Kenneth Gainwell", "Marcus Morris", "Zed Newman"], "status counts the rewrites and lists the new names")
+    try:
+        import common
+        for x in ["Kyle Pitts Sr.", "D.J. Moore", "Tre' Harris", "Ja'Marr Chase", "Amon-Ra St. Brown", "Nikola Jokić", "Marvin Harrison Jr", "Efton Chism III"]:
+            ok(bb.nkey(x) == common.norm(x), "name key matches the desk's for " + x)
+    except ImportError:
+        pass
     ok(st["NBA"]["last"]["on_board"] == 6 and st["NBA"]["last"]["kind"] == "full", "status counts")
 
     # 2. Nothing moved: no new file.
@@ -220,7 +267,7 @@ def run():
     ok(KEY not in blob and "test-pass" not in blob, "key and passphrase never written")
     s = json.load(open(os.path.join(tmp, "bb_status.json")))
     ok(set(s) == {"updated_utc", "et", "run_started_et", "requests", "every_minutes", "run_minutes", "leagues", "errors", "notes"}, "status file fields")
-    ok("Tatum" not in json.dumps(s) and "-115" not in json.dumps(s), "status holds counts only, no lines")
+    ok("-115" not in json.dumps(s) and "27.5" not in json.dumps(s), "status holds counts and names only, no lines or prices")
 
     # 9. A wrong key is a clear error without the key in it.
     bb.KEY = "bb_wrong"

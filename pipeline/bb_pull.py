@@ -22,7 +22,12 @@
 #   yes is Over (props, totals), the listed team (spreads) or the away team (moneyline). no is the other side.
 #   since is when the book last changed that price, in seconds since 1970 UTC, as BestBook reports it.
 #   A row with both prices empty means the book took that line down.
-import os, sys, json, gzip, time, datetime, subprocess, urllib.request, urllib.parse, urllib.error
+# Names (v4.16.1): BestBook and The Odds API spell some players differently (Cameron Ward and Cam Ward, Kyle Pitts Sr. and
+#   Kyle Pitts). Every player is written the way the relay's own files spell him, so the two feeds line up row for row.
+#   resolve() below has the rules. A "# name: <BestBook's spelling> => <written as>" line under the game records each
+#   change, so nothing is lost. Players the relay's files have never listed keep BestBook's spelling and are counted in
+#   bb_status.json under names.
+import os, re, sys, json, gzip, time, datetime, subprocess, unicodedata, urllib.request, urllib.parse, urllib.error
 from zoneinfo import ZoneInfo
 
 KEY = os.environ.get("BESTBOOK_KEY", "").strip()
@@ -33,6 +38,8 @@ MINUTES = float(os.environ.get("BB_MINUTES") or 0)   # how long to keep pulling;
 EVERY = max(2.0, float(os.environ.get("BB_EVERY") or 15))
 LEAGUES = [x.strip().upper() for x in (os.environ.get("BB_LEAGUES") or "NBA,NFL,CBB").split(",") if x.strip()]
 PUSH = os.environ.get("BB_PUSH", "1") != "0"
+RELAY = os.environ.get("BB_RELAY") or "data"         # the relay's encrypted files, in the main checkout
+POOL_DAYS = 21                                       # how far back the relay's files are read for spellings
 ET = ZoneInfo("America/New_York")
 UTC = datetime.timezone.utc
 
@@ -54,8 +61,114 @@ PROP = {"NBA": {"player_points": "player_points", "player_rebounds": "player_reb
 AHEAD_H = {"NBA": 40, "NFL": 192, "CBB": 30}
 LG_WORDS = {"NBA": ["nba"], "NFL": ["nfl"], "CBB": ["cbb", "ncaab", "ncaamb", "college basketball", "ncaa basketball", "ncaa men"]}
 
+# Team codes: BestBook's on the left, the relay's on the right, only where they differ.
+TEAMFIX = {"NFL": {"LAR": "LA", "WSH": "WAS", "JAC": "JAX", "LVR": "LV"},
+           "NBA": {"WAS": "WSH", "GSW": "GS", "NOP": "NO", "NYK": "NY", "SAS": "SA", "UTA": "UTAH", "PHO": "PHX", "BRK": "BKN", "CHO": "CHA"},
+           "CBB": {}}
+# NFL team code to the last word of the team's name, for "ATL Defense" and "Atlanta Falcons Defense".
+NFL_NICK = {"ARI": "cardinals", "ATL": "falcons", "BAL": "ravens", "BUF": "bills", "CAR": "panthers", "CHI": "bears", "CIN": "bengals",
+            "CLE": "browns", "DAL": "cowboys", "DEN": "broncos", "DET": "lions", "GB": "packers", "HOU": "texans", "IND": "colts",
+            "JAX": "jaguars", "KC": "chiefs", "LA": "rams", "LAC": "chargers", "LV": "raiders", "MIA": "dolphins", "MIN": "vikings",
+            "NE": "patriots", "NO": "saints", "NYG": "giants", "NYJ": "jets", "PHI": "eagles", "PIT": "steelers", "SEA": "seahawks",
+            "SF": "49ers", "TB": "buccaneers", "TEN": "titans", "WAS": "commanders"}
+# First names that are the same man where neither is the start of the other. Pairs where one starts the other
+# (Cam and Cameron, Pat and Patrick) need no entry.
+NICK = {frozenset(x) for x in (("kenny", "kenneth"), ("reggie", "reginald"), ("mike", "michael"), ("nick", "nicholas"), ("bobby", "robert"),
+                               ("rob", "robert"), ("bill", "william"), ("billy", "william"), ("tony", "anthony"), ("dave", "david"),
+                               ("joe", "joseph"), ("joey", "joseph"), ("nate", "nathan"), ("nate", "nathaniel"), ("drew", "andrew"),
+                               ("andy", "andrew"), ("tom", "thomas"), ("tommy", "thomas"), ("jim", "james"), ("jimmy", "james"),
+                               ("johnny", "john"), ("jon", "jonathan"), ("matty", "matthew"), ("danny", "daniel"), ("ronnie", "ronald"),
+                               ("ricky", "richard"), ("rich", "richard"), ("eddie", "edward"), ("ed", "edward"), ("teddy", "theodore"),
+                               ("freddie", "frederick"), ("vinny", "vincent"), ("manny", "emmanuel"), ("zeke", "ezekiel"), ("gabe", "gabriel"),
+                               ("mo", "mohamed"), ("mo", "moritz"), ("herb", "herbert"), ("larry", "lawrence"), ("jake", "jacob"),
+                               ("ty", "tyrese"), ("trey", "tre"), ("demario", "mario"))}
+# One-off spellings no rule can reach. Keys are name keys (nkey): BestBook's on the left, the relay's on the right.
+ALIAS = {"NFL": {"kevin concepcion": "kc concepcion"}, "NBA": {}, "CBB": {}}
+
 errors, notes = [], []
 reqs = 0
+POOL, RES, NEW, RENAMED = {}, {}, {}, {}
+
+
+def nkey(s):
+    """The name key. Must stay the same as common.norm, which the desk uses to match a book's name to a player."""
+    s = unicodedata.normalize("NFKD", str(s)).encode("ascii", "ignore").decode().lower()
+    s = re.sub(r"[^a-z ]", "", s.replace("-", " "))
+    return " ".join(t for t in s.split() if t not in ("jr", "sr", "ii", "iii", "iv", "v"))
+
+
+def load_pool(lg, today):
+    """Every spelling the relay's files have used in the last three weeks: {name key: [most common spelling, teams he was listed with]}."""
+    pool = {}
+    cut = (today - datetime.timedelta(days=POOL_DAYS)).isoformat()
+    for sub in ["lines"] + (["cprops"] if lg == "CBB" else []):
+        d = os.path.join(RELAY, sub)
+        if not os.path.isdir(d):
+            continue
+        for f in sorted(os.listdir(d)):
+            if not (f.startswith(lg + "_") and f.endswith(".txt.enc")) or f[len(lg) + 1:][:10] < cut:
+                continue
+            try:
+                text = subprocess.run(["openssl", "enc", "-d", "-aes-256-cbc", "-pbkdf2", "-iter", "200000", "-md", "sha256", "-pass", "env:RELAY_PASS",
+                                       "-in", os.path.join(d, f)], capture_output=True, check=True).stdout.decode("utf8", "replace")
+            except Exception:
+                continue
+            teams = set()
+            for row in text.split("\n"):
+                if row.startswith("# game: "):
+                    teams = {t.strip() for t in row[8:].split(" @ ")}
+                    continue
+                c = row.split("|")
+                if len(c) < 6 or not c[1].startswith("player_") or not c[2].strip():
+                    continue
+                e = pool.setdefault(nkey(c[2]), [{}, set()])
+                e[0][c[2].strip()] = e[0].get(c[2].strip(), 0) + 1
+                e[1] |= teams
+    return {k: [max(v[0], key=lambda n: (v[0][n], n)), v[1]] for k, v in pool.items() if k}
+
+
+def same_first(a, b):
+    if a == b:
+        return False
+    lo, hi = sorted((a, b), key=len)
+    return (len(lo) >= 3 and hi.startswith(lo)) or frozenset((a, b)) in NICK
+
+
+def resolve(lg, raw, teams):
+    """How a player is written in the trail. teams is the two relay team codes of the game he is listed in.
+    1. The relay has used this name (same key, so Jr., Sr., III, dots and apostrophes do not matter): the relay's spelling.
+    2. A one-off in ALIAS.
+    3. Same last name, a first name that is a short or long form of the other (Cam, Cameron; Kenny, Kenneth), listed by the
+       relay with one of these two teams, and exactly one such player: the relay's spelling.
+    4. A team defense: the relay's "<City Team> Defense".
+    Anything else keeps BestBook's spelling and is counted as new. A wrong match is worse than a missed one, so 3 never guesses."""
+    ck = (raw, tuple(sorted(teams)))
+    hit = RES.setdefault(lg, {}).get(ck)
+    if hit:
+        return hit
+    pool = POOL.get(lg) or {}
+    k = nkey(raw)
+    out = None
+    if k in pool:
+        out = pool[k][0]
+    elif ALIAS[lg].get(k) in pool:
+        out = pool[ALIAS[lg][k]][0]
+    elif lg == "NFL" and k.endswith(" defense") and len(k.split()) == 2:
+        nick = NFL_NICK.get(TEAMFIX["NFL"].get(k.split()[0].upper(), k.split()[0].upper()))
+        c = [x for x in pool if nick and x.endswith(" " + nick + " defense")]
+        out = pool[c[0]][0] if len(c) == 1 else None
+    else:
+        t = k.split()
+        if len(t) >= 2:
+            c = [x for x in pool if x.split()[1:] == t[1:] and same_first(t[0], x.split()[0]) and (pool[x][1] & set(teams))]
+            out = pool[c[0]][0] if len(c) == 1 else None
+    if out is None:
+        NEW.setdefault(lg, set()).add(raw)
+        out = raw
+    elif out != raw:
+        RENAMED.setdefault(lg, {})[raw] = out
+    RES[lg][ck] = out
+    return out
 
 
 def now_et():
@@ -181,9 +294,10 @@ def clean(s):
     return str(s or "").replace("|", "/").replace("\n", " ").strip()
 
 
-def board(lg, j):
-    """One game's answer as {key: (yes, no, since)}. key is book|market|subject|line. Full game only, known books and markets only."""
-    out = {}
+def board(lg, j, teams=()):
+    """One game's answer as {key: (yes, no, since)}. key is book|market|subject|line. Full game only, known books and markets only.
+    Also returns the names it rewrote, {BestBook's spelling: written as}."""
+    out, names = {}, {}
     types = dict(GAME)
     types.update(PROP[lg])
     for ln in items(j, "lines"):
@@ -196,9 +310,12 @@ def board(lg, j):
         if ln["type"] in GAME:
             subject = clean(team(ln.get("team"))) if ln["type"] == "spread" and ln.get("team") else "-"
         else:
-            subject = clean(pl.get("name") if isinstance(pl, dict) else pl)
-            if not subject:
+            rawname = clean(pl.get("name") if isinstance(pl, dict) else pl)
+            if not rawname:
                 continue
+            subject = clean(resolve(lg, rawname, teams))
+            if subject != rawname:
+                names[rawname] = subject
         line = num(ln.get("line"))
         for p in ln.get("prices") or []:
             if not isinstance(p, dict) or p.get("book") not in BOOK or p.get("side") not in ("yes", "no"):
@@ -211,7 +328,11 @@ def board(lg, j):
             except (TypeError, ValueError):
                 pass
             out[k] = (a, n, s) if p["side"] == "yes" else (y, a, s)
-    return {k: v for k, v in out.items() if v[0] or v[1]}
+    return {k: v for k, v in out.items() if v[0] or v[1]}, names
+
+
+def game_teams(lg, ev):
+    return tuple(TEAMFIX[lg].get(team(ev.get(x)).upper(), team(ev.get(x)).upper()) for x in ("away", "home"))
 
 
 def pull_game(lg, ev):
@@ -219,11 +340,11 @@ def pull_game(lg, ev):
     types = ",".join(list(GAME) + list(PROP[lg]))
     path = "/v1/events/" + urllib.parse.quote(str(ev["id"]), safe=":") + "/lines"
     try:
-        return board(lg, get(path, {"types": types, "books": ",".join(BOOK)}))
+        return board(lg, get(path, {"types": types, "books": ",".join(BOOK)}), game_teams(lg, ev))
     except RuntimeError as x:
         if not str(x).startswith("HTTP 400"):
             raise
-    return board(lg, get(path))
+    return board(lg, get(path), game_teams(lg, ev))
 
 
 def trail_dir():
@@ -285,9 +406,9 @@ def save(lg, now, kind, games, rows):
     p = os.path.join(trail_dir(), name)
     head = f"# bestbook trail {lg} pulled {now:%Y-%m-%d %H:%M:%S} ET, {kind}\nbook|market|subject|line|yes|no|since"
     body = []
-    for gid, label, st, rs in games:
+    for gid, label, st, rs, names in games:
         if rs:
-            body += [f"# game: {label} | {gid} | {st}"] + rs
+            body += [f"# game: {label} | {gid} | {st}"] + [f"# name: {a} => {b}" for a, b in sorted(names.items())] + rs
     with gzip.open(p, "wt", encoding="utf8", compresslevel=9) as f:
         f.write(head + "\n" + "\n".join(body) + "\n")
     subprocess.run(["openssl", "enc", "-aes-256-cbc", "-pbkdf2", "-iter", "200000", "-md", "sha256", "-salt", "-pass", "env:RELAY_PASS",
@@ -307,6 +428,12 @@ def pull_league(lg, lid, state, st_day):
         errors.append(f"{lg} games: {x}")
         return []
     if state.get("day") != day:
+        try:
+            POOL[lg] = load_pool(lg, now.date())      # once a day: the relay's spellings, for resolve()
+        except Exception as x:
+            POOL[lg] = {}
+            notes.append(f"{lg}: the relay's names could not be read ({type(x).__name__}); BestBook's spellings are kept")
+        RES.pop(lg, None); NEW.pop(lg, None); RENAMED.pop(lg, None)
         state.clear()
         state.update(day=day, games=replay(lg, day), first=not os.path.isdir(trail_dir()) or not any(
             f.startswith(f"{lg}_{day}_") for f in os.listdir(trail_dir())))
@@ -318,7 +445,7 @@ def pull_league(lg, lid, state, st_day):
         label = f"{team(ev.get('away'))} @ {team(ev.get('home'))}"
         when = st.astimezone(ET).strftime("%Y-%m-%d %H:%M ET") if st.year < 9000 else str(ev.get("date") or "")
         try:
-            b = pull_game(lg, ev)
+            b, names = pull_game(lg, ev)
         except RuntimeError as x:
             failed += 1
             if failed <= 3:
@@ -338,10 +465,14 @@ def pull_league(lg, lid, state, st_day):
             if k not in b:
                 rs.append(f"{k}|||0")
         changed += len(rs)
-        out.append((gid, label, when, rs))
+        out.append((gid, label, when, rs, {a: w for a, w in names.items() if any(f"|{w}|" in r for r in rs)}))
     if failed > 3:
         errors.append(f"{lg}: {failed} games failed on this pull")
     info = dict(et=now.strftime("%Y-%m-%d %H:%M:%S"), kind=kind, games=len(evs), on_board=total, changed=changed, books=books, file=None)
+    # Names: how many spellings the relay's files know, how many of BestBook's were rewritten to match, and the players the
+    # relay's files have not listed in three weeks (kept as BestBook spells them).
+    unseen = sorted(NEW.get(lg, ()))
+    info["names"] = dict(relay_known=len(POOL.get(lg) or {}), rewritten=len(RENAMED.get(lg, {})), new=len(unseen), new_list=unseen[:60])
     if changed or (kind == "full" and total):
         info["file"], _ = save(lg, now, kind, out, changed)
         state["first"] = False
@@ -352,7 +483,8 @@ def pull_league(lg, lid, state, st_day):
     d["changed"] += changed
     d["last"] = info
     print(f"trail {lg} {kind}: {len(evs)} games, {total} prices on the board, {changed} saved"
-          + (f", {failed} games failed" if failed else ""))
+          + (f", {failed} games failed" if failed else "")
+          + f" | names: {len(RENAMED.get(lg, {}))} rewritten to the relay's spelling, {len(unseen)} not in the relay's files")
     return [st for st, _ in evs if st.year < 9000]
 
 
