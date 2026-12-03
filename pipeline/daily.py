@@ -1222,12 +1222,45 @@ def nba_box():
                 for c, parts in COMBO.items():
                     v[c] = sum(v[q] for q in parts)
                 rows[(g, pid_str(a))] = v
-            cnt = gid.value_counts()
-            _NBA_BOX.update(ok=True, rows=rows, games=set(cnt[cnt >= 16].index))
+            cnt = gid.value_counts(); games = set(cnt[cnt >= 16].index)
+            try:
+                n = espn_ahead(rows, games)      # v4.18.0: finished games ESPN has and the file does not yet
+                if n: print(f"NBA box scores: {n} finished games read from ESPN ahead of the season file")
+            except Exception as e:
+                print("ESPN box scores not readable, grading from the season file alone:", e)
+            _NBA_BOX.update(ok=True, rows=rows, games=games)
         except Exception as e:
             print("NBA box score file not readable, grading NBA from page logs:", e)
             _NBA_BOX.update(ok=False)
     return _NBA_BOX if _NBA_BOX["ok"] else None
+
+
+def espn_ahead(rows, games, path=None):
+    """v4.18.0 add the finished games espn_box.py saved (out/espn_box.json) for games the season file does not have whole.
+    The file is rebuilt once a morning; ESPN's own summary has the same numbers as soon as a game is over. espn_box.py
+    accepts a game only when ESPN marks it final, the player points add up to the final score and 16 players have
+    minutes, and it proves the feed against the file on every run. The season file always wins where it has the game.
+    Same keys and the same played rule as above: (game id, player id), minutes above zero. Returns the games added."""
+    path = path or O + "espn_box.json"
+    if not os.path.exists(path):
+        return 0
+    n = 0
+    with open(path) as f:
+        saved = json.load(f).get("games") or {}
+    for g, e in saved.items():
+        g = str(g)
+        if g in games:
+            continue
+        played = {pid_str(a): r for a, r in e["rows"].items() if float(r.get("min", 0)) > 0}
+        if len(played) < 16:
+            continue
+        for a, r in played.items():
+            v = dict(pts=int(r["pts"]), reb=int(r["reb"]), ast=int(r["ast"]), fg3=int(r["fg3"]))
+            for c, parts in COMBO.items():
+                v[c] = sum(v[q] for q in parts)
+            rows[(g, a)] = v
+        games.add(g); n += 1
+    return n
 
 
 def nba_actual(box, b):
