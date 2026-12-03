@@ -671,20 +671,41 @@ def status(date, src=None, nt=None):
     ))
 
 
-def _pin_close_home(lg, day, away, home, gline_mod):
-    """Look up Pinnacle's closing no-vig home win probability for this game if saved in out/games/."""
-    main, _ = gline_mod.files(lg, day)
-    if not main:
-        return None
-    Q = gline_mod.parse(main)
-    for k, v in Q.items():
-        if k == "_asof" or not isinstance(v, dict):
+def _pin_close_home(lg, day, away, home, gline_mod, tip=None):
+    """Pinnacle's last no-vig home win chance for this game before it started, from the relay's game files for that day.
+    v4.17.1: every file of the day is tried, newest first, and only files pulled before the start time (tip, seconds since
+    1970) count. It used to read the newest file only. A game leaves the files once it starts, so for most games the newest
+    file no longer had it and the score fell back to Polymarket's own last price. On Dec 2, 2026 that was 9 of 11 games that
+    Pinnacle had priced; the two prices were within 2 points of each other in every one."""
+    import glob as _glob
+    O_ = gline_mod.O
+    cands = [O_ + f"games/{lg}_{day}_late.txt", O_ + f"games/{lg}_{day}_pm.txt", O_ + f"games/{lg}_{day}.txt"] + _glob.glob(O_ + f"games/{lg}_{day}_close*.txt")
+    dated = []
+    for p in cands:
+        if os.path.exists(p):
+            t = gline_mod._pulled(p)
+            if t is not None:
+                dated.append((t, p))
+    dated.sort(reverse=True)
+    for t, p in dated:
+        if tip is not None:
+            try:
+                if t.timestamp() >= float(tip):
+                    continue      # pulled at or after the start: never a closing price
+            except (TypeError, ValueError):
+                pass
+        try:
+            Q = gline_mod.parse(p)
+        except Exception:
             continue
-        if v.get("away") == away and v.get("home") == home:
-            pm = (v.get("q") or {}).get("pinnacle", {}).get("h2h", {})
-            pr = gline_mod.pair(pm, home, away, bk="pinnacle", mk="h2h")
-            if pr:
-                return pr[2]
+        for k, v in Q.items():
+            if k == "_asof" or not isinstance(v, dict):
+                continue
+            if v.get("away") == away and v.get("home") == home:
+                pm = (v.get("q") or {}).get("pinnacle", {}).get("h2h", {})
+                pr = gline_mod.pair(pm, home, away, bk="pinnacle", mk="h2h")
+                if pr:
+                    return pr[2]
     return None
 
 
@@ -712,7 +733,7 @@ def cmd_score():
             won = 1.0 if m > 0 else 0.0
             ck = (P["lg"], P["day"], P.get("away"), P.get("home"))
             if ck not in pin_cache and P.get("away") and P.get("home"):
-                pin_cache[ck] = _pin_close_home(P["lg"], P["day"], P["away"], P["home"], gline)
+                pin_cache[ck] = _pin_close_home(P["lg"], P["day"], P["away"], P["home"], gline, P.get("tip"))
             p_close = pin_cache.get(ck) if pin_cache.get(ck) is not None else float(P["p_home"])
             for w, tup in M["w"].items():
                 if not isinstance(tup, (list, tuple)) or len(tup) < 4:
