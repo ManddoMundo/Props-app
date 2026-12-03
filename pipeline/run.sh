@@ -40,6 +40,9 @@ echo "== NFL =="; python3 nfl.py > /tmp/nfl.log && tail -n 14 /tmp/nfl.log
 echo "== NBA =="; python3 nba.py > /tmp/nba.log && tail -n 22 /tmp/nba.log
 python3 build_data.py
 node check.js > /tmp/check.log && head -2 /tmp/check.log      # JS engine must match Python: worst rel diff should be under 1e-2
+# v4.18.0: last night's NBA box scores straight from ESPN for games the season file does not have yet, so tickets close at
+# the first run of the morning. Never fatal: if ESPN cannot be read or fails its own check, grading waits for the file as before.
+timeout 150 python3 espn_box.py || echo "ESPN BOX STEP FAILED: grading waits for the season file, as before"
 python3 daily.py grade
 # research room sheets. Not fatal: if this fails the page keeps the last research/nfl.json.
 { [ -f research_nfl.py ] && python3 research_nfl.py; } || echo "RESEARCH STEP FAILED: the Research tab keeps its last file"
