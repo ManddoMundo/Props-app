@@ -1,5 +1,18 @@
 # Changelog
 
+## 2026-12-02 v4.16.3 The price trail is hardened on five points from Gemini's audit of v4.16.2 (brought by Armanddo. TRACKING ONLY: no model, pick policy, grading or display change. Only the trail job is touched)
+Each point was checked against the live code first. All five were real, none had caused a loss yet.
+- A refused save was retried without bringing in what was on the branch, and its error was cleared by the next pull, so a run could lose its files and still end green. Now a refused save brings the branch in and tries again, every failure is kept for the whole run and written to bb_status.json (`save_failures`), and the run ends red if its last save did not go through.
+- If the encrypt step failed part way, a broken file could be left in the trail folder and saved, and every later read of that day would stop at it. Now the file is encrypted in a temporary folder and moved in only when it is whole.
+- If GitHub could not be reached for a moment when a run opened the branch, the job took that to mean "no branch yet", started an unrelated one, and every save in that run would have been refused. Now it asks GitHub whether the branch exists, retries the fetch, and stops with a clear line if it cannot tell.
+- Spreads and the game headers carried BestBook's team codes (LAR, GSW, NYK). They are now written the relay's way (LA, GS, NY), like the player names since 4.16.1.
+- A price entry with no number could wipe a good one already read for the same book and side, an infinite number would have stopped the league's pull, and where a book or exchange lists one side several times the last was kept. Now empty and impossible prices are skipped and the best price for the bettor is kept.
+Also: the pull falls back to an unfiltered request on a 422 as well as a 400.
+Checked and left: BestBook's reference page describes no paging on its lists, so none was added; the college short-name rule cannot fire yet because the relay writes college teams by full name (documented, harmless); file names repeat for one hour a year when the clocks go back.
+From the same audit, outside the trail and NOT changed here (listed for Armanddo): readable-file risk in the daily and history jobs, no .gitignore, unencrypted college history on the public cbb-lab branch, the main-line choice in relay_pull.py, the college props sort with a missing price, the Polymarket closing-price lookup.
+Tested: 68 checks in test_bb.py (10 new, one for each change above, including a real refused save against a stand-in repository).
+Files: bb_pull.py, bestbook.yml (live copy .github/workflows/bestbook.yml), test_bb.py, VERSION, CHANGELOG.md, RUNBOOK.md.
+
 ## 2026-12-02 v4.16.2 The price trail never leaves a readable file where a push could pick it up (found while checking Gemini's audit of the same night, finding C1. TRACKING ONLY: no model, pick policy, grading or display change)
 What was wrong: the trail job, new in 4.16.0, wrote each readable file into the folder it saves from, encrypted it, then deleted the readable copy. If the encrypt step had ever failed, the readable file would have stayed there and gone to the public repo with the next save. It never happened; the job is a few hours old and every file on the branch is encrypted.
 What changes: the readable copy is written to a temporary folder outside the repository and removed whether or not the encrypt step works. Only the encrypted file is ever placed in the folder that gets saved.

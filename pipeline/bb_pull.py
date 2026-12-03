@@ -27,7 +27,7 @@
 #   resolve() below has the rules. A "# name: <BestBook's spelling> => <written as>" line under the game records each
 #   change, so nothing is lost. Players the relay's files have never listed keep BestBook's spelling and are counted in
 #   bb_status.json under names.
-import os, re, sys, json, gzip, time, shutil, tempfile, datetime, subprocess, unicodedata, urllib.request, urllib.parse, urllib.error
+import os, re, sys, json, gzip, math, time, shutil, tempfile, datetime, subprocess, unicodedata, urllib.request, urllib.parse, urllib.error
 from zoneinfo import ZoneInfo
 
 KEY = os.environ.get("BESTBOOK_KEY", "").strip()
@@ -280,14 +280,20 @@ def num(x):
         v = float(x)
     except (TypeError, ValueError):
         return ""
+    if not math.isfinite(v):
+        return ""
     return str(int(v)) if v == int(v) else str(v)
 
 
 def price(x):
+    """American odds as text. Empty for anything that is not a real price (missing, not a number, infinite, between -100 and 100)."""
     try:
-        return str(int(round(float(x))))
+        v = float(x)
     except (TypeError, ValueError):
         return ""
+    if isinstance(x, bool) or not math.isfinite(v) or -100 < v < 100:
+        return ""
+    return str(int(round(v)))
 
 
 def clean(s):
@@ -308,7 +314,7 @@ def board(lg, j, teams=()):
         mk = types[ln["type"]]
         pl = ln.get("player")
         if ln["type"] in GAME:
-            subject = clean(team(ln.get("team"))) if ln["type"] == "spread" and ln.get("team") else "-"
+            subject = clean(fix_team(lg, ln.get("team"))) if ln["type"] == "spread" and ln.get("team") else "-"
         else:
             rawname = clean(pl.get("name") if isinstance(pl, dict) else pl)
             if not rawname:
@@ -320,19 +326,32 @@ def board(lg, j, teams=()):
         for p in ln.get("prices") or []:
             if not isinstance(p, dict) or p.get("book") not in BOOK or p.get("side") not in ("yes", "no"):
                 continue
+            a = price(p.get("american"))
+            if not a:
+                continue        # v4.16.3: an entry with no usable price never wipes one already read
             k = f"{BOOK[p['book']]}|{mk}|{subject}|{line}"
             y, n, s = out.get(k, ("", "", 0))
-            a = price(p.get("american"))
+            # v4.16.3: if a book or exchange lists the same side more than once (several depths), keep the best price for the bettor.
+            cur = y if p["side"] == "yes" else n
+            if cur and int(cur) >= int(a):
+                continue
             try:
-                s = max(s, int(float(p.get("since") or 0) / 1000))
-            except (TypeError, ValueError):
+                v = float(p.get("since") or 0)
+                s = max(s, int(v / 1000 if v > 1e11 else v))      # milliseconds as documented; seconds are taken as they are
+            except (TypeError, ValueError, OverflowError):
                 pass
             out[k] = (a, n, s) if p["side"] == "yes" else (y, a, s)
     return {k: v for k, v in out.items() if v[0] or v[1]}, names
 
 
+def fix_team(lg, t):
+    """A team code the way the relay writes it (LA, not LAR). Anything that is not a known code passes through unchanged."""
+    c = team(t)
+    return TEAMFIX[lg].get(c.upper(), c)
+
+
 def game_teams(lg, ev):
-    return tuple(TEAMFIX[lg].get(team(ev.get(x)).upper(), team(ev.get(x)).upper()) for x in ("away", "home"))
+    return tuple(fix_team(lg, ev.get(x)).upper() for x in ("away", "home"))
 
 
 def pull_game(lg, ev):
@@ -342,7 +361,7 @@ def pull_game(lg, ev):
     try:
         return board(lg, get(path, {"types": types, "books": ",".join(BOOK)}), game_teams(lg, ev))
     except RuntimeError as x:
-        if not str(x).startswith("HTTP 400"):
+        if not str(x).startswith(("HTTP 400", "HTTP 422")):
             raise
     return board(lg, get(path), game_teams(lg, ev))
 
@@ -401,23 +420,28 @@ def replay(lg, day, upto=None):
 
 
 def save(lg, now, kind, games, rows):
+    """Write one trail file. The readable copy and the half-made encrypted copy both live in a temporary folder outside the
+    repository; the finished encrypted file is moved in only after the encrypt step succeeds (v4.16.2, v4.16.3). So a failure
+    can leave neither a readable file nor a broken one where the next save would pick it up."""
     os.makedirs(trail_dir(), exist_ok=True)
     name = f"{lg}_{now:%Y-%m-%d}_{now:%H%M%S}.txt.gz"
-    # v4.16.2: the readable copy is written outside the repository folder and only the encrypted file goes in.
-    # If the encrypt step ever failed, a readable file left in the folder would be saved to the public repo by the next push.
-    p = os.path.join(tempfile.mkdtemp(prefix="bbtrail_"), name)
     head = f"# bestbook trail {lg} pulled {now:%Y-%m-%d %H:%M:%S} ET, {kind}\nbook|market|subject|line|yes|no|since"
     body = []
     for gid, label, st, rs, names in games:
         if rs:
             body += [f"# game: {label} | {gid} | {st}"] + [f"# name: {a} => {b}" for a, b in sorted(names.items())] + rs
-    with gzip.open(p, "wt", encoding="utf8", compresslevel=9) as f:
-        f.write(head + "\n" + "\n".join(body) + "\n")
+    tmp = tempfile.mkdtemp(prefix="bbtrail_")
     try:
+        p = os.path.join(tmp, name)
+        with gzip.open(p, "wt", encoding="utf8", compresslevel=9) as f:
+            f.write(head + "\n" + "\n".join(body) + "\n")
         subprocess.run(["openssl", "enc", "-aes-256-cbc", "-pbkdf2", "-iter", "200000", "-md", "sha256", "-salt", "-pass", "env:RELAY_PASS",
-                        "-in", p, "-out", os.path.join(trail_dir(), name + ".enc")], check=True)
+                        "-in", p, "-out", p + ".enc"], check=True)
+        if os.path.getsize(p + ".enc") < 32:
+            raise RuntimeError("encrypted file is empty")
+        shutil.move(p + ".enc", os.path.join(trail_dir(), name + ".enc"))
     finally:
-        shutil.rmtree(os.path.dirname(p), ignore_errors=True)
+        shutil.rmtree(tmp, ignore_errors=True)
     return name + ".enc", rows
 
 
@@ -446,7 +470,7 @@ def pull_league(lg, lid, state, st_day):
     new, out, books, changed, total, failed = {}, [], {}, 0, 0, 0
     for st, ev in evs:
         gid = str(ev["id"])
-        label = f"{team(ev.get('away'))} @ {team(ev.get('home'))}"
+        label = f"{clean(fix_team(lg, ev.get('away')))} @ {clean(fix_team(lg, ev.get('home')))}"
         when = st.astimezone(ET).strftime("%Y-%m-%d %H:%M ET") if st.year < 9000 else str(ev.get("date") or "")
         try:
             b, names = pull_game(lg, ev)
@@ -496,26 +520,38 @@ def git(*a, check=True):
     return subprocess.run(["git", "-C", OUT] + list(a), check=check, capture_output=True, text=True)
 
 
+PUSH_FAILS = []      # kept for the whole run; errors[] is cleared every pull
+
+
 def push(msg):
+    """Save to the bb-trail branch. Returns True when the branch on GitHub has this run's files.
+    v4.16.3: if the push is refused, bring in whatever is on the branch and try again; a failure is remembered for the
+    whole run, written to bb_status.json, and turns the run red if the last save of the run did not go through."""
     if not PUSH:
-        return
+        return True
     git("add", "-A", ".")
-    if git("diff", "--cached", "--quiet", check=False).returncode == 0:
-        return
-    git("commit", "-q", "-m", msg)
-    for n in range(3):
+    if git("diff", "--cached", "--quiet", check=False).returncode != 0:
+        git("commit", "-q", "-m", msg)
+    r = None
+    for n in range(4):
         r = git("push", "-q", "origin", "HEAD:bb-trail", check=False)
         if r.returncode == 0:
-            return
-        time.sleep(4 + 4 * n)
-    errors.append("could not save to the bb-trail branch: " + (r.stderr or "").strip()[-160:])
+            return True
+        time.sleep(3 + 3 * n)
+        if git("fetch", "-q", "--depth", "50", "origin", "bb-trail", check=False).returncode == 0:
+            if git("rebase", "-q", "FETCH_HEAD", check=False).returncode != 0:
+                git("rebase", "--abort", check=False)
+    why = (r.stderr or "").strip()[-160:] if r is not None else ""
+    PUSH_FAILS.append(f"{now_et():%H:%M} ET: {why or 'push refused'}")
+    errors.append("could not save to the bb-trail branch: " + why)
+    return False
 
 
 def write_status(st_day, started):
     now = now_et()
     st = dict(updated_utc=datetime.datetime.now(UTC).strftime("%Y-%m-%d %H:%M"), et=now.strftime("%Y-%m-%d %H:%M"),
               run_started_et=started.strftime("%Y-%m-%d %H:%M"), requests=reqs, every_minutes=EVERY, run_minutes=MINUTES,
-              leagues=st_day, errors=errors[-20:], notes=notes[-20:])
+              leagues=st_day, errors=errors[-20:], notes=notes[-20:], save_failures=PUSH_FAILS[-10:])
     os.makedirs(OUT, exist_ok=True)
     with open(os.path.join(OUT, "bb_status.json"), "w", encoding="utf8") as f:
         json.dump(st, f, indent=1)
@@ -546,6 +582,7 @@ def main():
     end = time.time() + MINUTES * 60
     done_pre = set()
     good = 0
+    saved = True
     while True:
         t0 = time.time()
         del errors[:]
@@ -558,7 +595,9 @@ def main():
                     errors.append(f"{lg}: {type(x).__name__} {str(x)[:120]}")
         good += 0 if errors else 1
         write_status(st_day, started)
-        push(f"trail {now_et():%Y-%m-%d %H:%M} ET")
+        saved = push(f"trail {now_et():%Y-%m-%d %H:%M} ET")
+        if not saved:
+            print("SAVE FAILED: this pull is not on the bb-trail branch yet; the next pull tries again with everything")
         for x in errors:
             print(" -", x)
         nxt = t0 + EVERY * 60
@@ -574,7 +613,14 @@ def main():
         time.sleep(max(1.0, nxt - time.time()))
     print(f"trail done: {reqs} requests, {sum(d['pulls'] for d in st_day.values())} league pulls, "
           f"{sum(d['files'] for d in st_day.values())} files, {sum(d['changed'] for d in st_day.values())} price changes saved")
-    # Red only when no pull in the whole run came back clean. One bad pull among good ones is in bb_status.json, not a failed run.
+    if not saved:      # one more try, so a blip on the very last pull does not lose it
+        write_status(st_day, started)
+        saved = push(f"trail {now_et():%Y-%m-%d %H:%M} ET (final)")
+    if not saved:
+        print("TRAIL FAILED: the last save did not reach the bb-trail branch")
+        sys.exit(1)
+    # Red when no pull in the whole run came back clean, or when the last save failed (above). One bad pull among good ones
+    # is in bb_status.json, not a failed run.
     sys.exit(0 if good else 1)
 
 
