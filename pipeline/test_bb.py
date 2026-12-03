@@ -192,6 +192,11 @@ def run():
     ok("# name: Benjamin Yurosek => Ben Yurosek" in nf and "# name: ATL Defense => Atlanta Falcons Defense" in nf, "each rewrite is recorded under the game")
     ok("# name: Justin Jefferson" not in nf, "no record when nothing changed")
     ok(bb.resolve("NFL", "SF Defense", ("SF", "NYG")) == "San Francisco 49ers Defense", "a team name with digits in it still matches")
+    ok(bb.resolve("NFL", "Jefferson, Justin", ("ATL", "MIN")) == "Justin Jefferson", "a Last, First name is turned round and matched")
+    ok(bb.resolve("NFL", "Nobody, Zeke", ("ATL", "MIN")) == "Zeke Nobody", "and turned round even when the relay has never listed him")
+    ok(bb.resolve("NFL", "Kyle Pitts, Sr.", ("ATL", "MIN")) == "Kyle Pitts", "a comma before a suffix is not a Last, First name")
+    for z in ("Jefferson, Justin", "Nobody, Zeke", "Kyle Pitts, Sr."): bb.RENAMED["NFL"].pop(z, None)
+    bb.NEW["NFL"].discard("Zeke Nobody")
     bb.NEW["NFL"].discard("SF Defense"); bb.RENAMED["NFL"].pop("SF Defense", None)
     nmst = st["NFL"]["last"]["names"]
     ok(nmst["rewritten"] == 6 and nmst["new_list"] == ["Albert Brown", "Kenneth Gainwell", "Marcus Morris", "Zed Newman"], "status counts the rewrites and lists the new names")

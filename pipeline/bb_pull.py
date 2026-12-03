@@ -83,7 +83,7 @@ NICK = {frozenset(x) for x in (("kenny", "kenneth"), ("reggie", "reginald"), ("m
                                ("mo", "mohamed"), ("mo", "moritz"), ("herb", "herbert"), ("larry", "lawrence"), ("jake", "jacob"),
                                ("ty", "tyrese"), ("trey", "tre"), ("demario", "mario"))}
 # One-off spellings no rule can reach. Keys are name keys (nkey): BestBook's on the left, the relay's on the right.
-ALIAS = {"NFL": {"kevin concepcion": "kc concepcion"}, "NBA": {}, "CBB": {}}
+ALIAS = {"NFL": {"kevin concepcion": "kc concepcion", "chigoziem okonokwo": "chig okonkwo"}, "NBA": {}, "CBB": {}}
 
 errors, notes = [], []
 reqs = 0
@@ -147,7 +147,14 @@ def resolve(lg, raw, teams):
     if hit:
         return hit
     pool = POOL.get(lg) or {}
-    k = nkey(raw)
+    # v4.18.1: one feed lists college players as "Burton, Markus". Turn that into "Markus Burton" before anything else, so
+    # the name lines up with the relay's and is readable even when the relay has never listed him.
+    flipped = None
+    if raw.count(",") == 1:
+        last, first = [x.strip() for x in raw.split(",")]
+        if last and first and nkey(first) not in ("jr", "sr", "ii", "iii", "iv", "v", ""):
+            flipped = f"{first} {last}"
+    k = nkey(flipped or raw)
     out = None
     if k in pool:
         out = pool[k][0]
@@ -163,8 +170,10 @@ def resolve(lg, raw, teams):
             c = [x for x in pool if x.split()[1:] == t[1:] and same_first(t[0], x.split()[0]) and (pool[x][1] & set(teams))]
             out = pool[c[0]][0] if len(c) == 1 else None
     if out is None:
-        NEW.setdefault(lg, set()).add(raw)
-        out = raw
+        out = flipped or raw
+        NEW.setdefault(lg, set()).add(out)
+        if flipped:
+            RENAMED.setdefault(lg, {})[raw] = out
     elif out != raw:
         RENAMED.setdefault(lg, {})[raw] = out
     RES[lg][ck] = out
