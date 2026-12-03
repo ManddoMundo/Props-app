@@ -1,0 +1,13 @@
+{
+ "updated_utc": "2026-12-03 03:52",
+ "et": "2026-12-02 22:52",
+ "run_started_et": "2026-12-02 22:52",
+ "requests": 0,
+ "every_minutes": 15.0,
+ "run_minutes": 0.0,
+ "leagues": {},
+ "errors": [
+  "BESTBOOK_KEY is not set in the repository's Actions secrets"
+ ],
+ "notes": []
+}
