@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-03 v4.18.1 The price trail reads "Last, First" names and one misspelled NFL name (from the first full day of the trail. TRACKING ONLY: no model, pick policy, grading or display change)
+What the first full day showed (midnight to 12:13 PM, a pull every 15 minutes with no gap, no errors, no failed saves):
+- NBA: props for all 5 games, 67 players, 2,543 Hard Rock prop prices. Every NBA name lined up with the Odds API spelling with no new rule needed (5 rewritten, none unmatched).
+- NFL: 15 games, 417 players. One real mismatch left: BestBook spells Chig Okonkwo "Chigoziem Okonokwo". Added as a one-off.
+- College: BestBook does carry college player props, but thinly: 1 of 24 games had them this morning (4 players, 104 prices). One feed lists those players as "Burton, Markus". The trail now turns that round to "Markus Burton", whether or not the Odds API files have listed him.
+Not done yet: the same-minute price check against the Odds API. The midday pull had not run by 12:22 PM (GitHub's timer again), so there was nothing to compare with. It is rescheduled for after that pull. The main-line count from v4.17.0 waits on the same pull.
+Tested: 71 checks in test_bb.py (3 new).
+Files: bb_pull.py, test_bb.py, VERSION, CHANGELOG.md.
+
 ## 2026-12-03 v4.18.0 Last night's NBA bets are graded from ESPN's own box score, without waiting for the morning file (asked for by Armanddo: "Can we build the ESPN direct grading, please, because I'm tired of this wait every single morning". GRADING SOURCE ONLY. NO MODEL OR PICK POLICY CHANGE. Which bets the desk makes, at what price and stake, is exactly as before)
 What you will see: on a normal morning the 7:10 AM run closes last night's NBA tickets, so the record and the Bets page are settled when you wake up. Before this they stayed open until the box score file was rebuilt, and the first run after that.
 Why they waited: tickets and the audit are graded from sportsdataverse's season file, which is a copy of ESPN's box scores rebuilt once each morning. Over the last four mornings the 6:36 to 7:16 AM runs graded nothing every time; the tickets closed at 7:33 AM (Nov 30), 11:44 AM (Dec 1) and 8:56 AM (Dec 2). The copy is the delay, most days.
