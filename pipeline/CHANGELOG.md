@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-02 v4.16.2 The price trail never leaves a readable file where a push could pick it up (found while checking Gemini's audit of the same night, finding C1. TRACKING ONLY: no model, pick policy, grading or display change)
+What was wrong: the trail job, new in 4.16.0, wrote each readable file into the folder it saves from, encrypted it, then deleted the readable copy. If the encrypt step had ever failed, the readable file would have stayed there and gone to the public repo with the next save. It never happened; the job is a few hours old and every file on the branch is encrypted.
+What changes: the readable copy is written to a temporary folder outside the repository and removed whether or not the encrypt step works. Only the encrypted file is ever placed in the folder that gets saved.
+Not changed here: the daily job (relay_pull.py, lines.yaml) and the history job have the same pattern and no .gitignore. That is real and is listed for Armanddo with the rest of the audit review; it is not touched without his go-ahead.
+Tested: 58 checks in test_bb.py (2 new: nothing readable in the trail folder after normal pulls, and nothing readable left behind when the encrypt step is made to fail).
+Files: bb_pull.py, test_bb.py, VERSION, CHANGELOG.md.
+
 ## 2026-12-02 v4.16.1 The price trail spells players the way the Odds API files do, and a 3:50 AM start is added (asked for by Armanddo: "find the missing names and make sure that's corrected", "add a 3:50 AM start time to catch the very first lines". TRACKING ONLY: no model, pick policy, grading or display change)
 What was wrong: the first real BestBook pull (10:59 PM) was laid beside the 5:58 PM Odds API pull for the NFL. Of 434 names in the Odds API file, 350 were spelled identically, 17 differed only by a suffix, dots or an apostrophe (Kyle Pitts Sr., D.J. Moore, Tre' Harris), and 67 had no match by name. Of those 67: 8 were first-name forms (Cameron Ward for Cam Ward, Cameron Skattebo, Benjamin Yurosek, Patrick Bryant, Irvin Charles, Kenneth Gainwell, Reginald Virgil, Gregory Desrosiers), 27 were team defenses named differently (ATL Defense for Atlanta Falcons Defense), and the rest are not name problems (see below).
 What changes: every player in the trail is now written with the spelling the relay's own files use, so the two feeds line up row for row.
