@@ -26,13 +26,28 @@ jobs:
           python-version: "3.12"
       - name: Bring back earlier pulls, if any
         run: |
-          if git fetch -q origin cbb-lab 2>/dev/null; then
-            git checkout -q origin/cbb-lab -- data/cbb 2>/dev/null || true
+          # v4.17.0: the save step replaces the cbb-lab branch with what is in this folder. So if earlier pulls exist they
+          # must be here before anything else happens: a fetch that fails for a passing network reason stops the run and
+          # is never read as "no earlier pulls".
+          set +e; git ls-remote --exit-code --heads origin cbb-lab >/dev/null; HAS=$?; set -e
+          if [ "$HAS" = "0" ]; then
+            for TRY in 1 2 3; do
+              if git fetch -q origin cbb-lab; then break; fi
+              if [ "$TRY" = "3" ]; then echo "STOPPED: could not fetch the cbb-lab branch; nothing was pulled or saved"; exit 1; fi
+              sleep 5
+            done
+            if git cat-file -e origin/cbb-lab:data/cbb 2>/dev/null; then git checkout -q origin/cbb-lab -- data/cbb; fi
+          elif [ "$HAS" != "2" ]; then
+            echo "STOPPED: could not ask GitHub about the cbb-lab branch (exit $HAS); nothing was pulled or saved"; exit 1
           fi
       - name: Pull the lines
+        env:
+          IN_SEASONS: ${{ github.event.inputs.seasons || '2025 2024' }}
         run: |
+          # v4.17.0: the form value is checked and passed as plain values, never as part of the command itself.
+          if ! [[ "$IN_SEASONS" =~ ^[0-9]{4}(\ [0-9]{4}){0,5}$ ]]; then echo "STOPPED: seasons must be years separated by spaces, like 2025 2024"; exit 1; fi
           pip install -q requests pandas pyarrow
-          python3 pipeline/cbb_espn_odds.py ${{ github.event.inputs.seasons || '2025 2024' }}
+          python3 pipeline/cbb_espn_odds.py $IN_SEASONS
       - name: Save to the cbb-lab branch
         if: always()
         run: |

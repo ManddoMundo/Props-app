@@ -331,6 +331,10 @@ button.pn{border:0;background:none;padding:0;text-align:left;color:var(--accent)
 .tiles.t2{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));margin-bottom:0}
 .tile .tn{display:block;font:13.5px/1.6 var(--text);color:var(--mute);margin-top:2px;max-width:60ch}
 .note{max-width:86ch;font:italic 400 14px/1.5 var(--text);color:var(--mute);margin:2px 0 0}
+/* v4.17.0 the problem-gambling line: one quiet line under every page, both leagues and college, never fixed over content */
+.rgf{margin:26px 0 0;padding-top:12px;padding-bottom:calc(18px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--rule);font:400 12.5px/1.5 var(--text);color:var(--mute);text-align:center}
+.rgf a{color:inherit;font-weight:600;text-decoration:underline;text-underline-offset:2px;white-space:nowrap}
+.rgf a:focus-visible{outline:2px solid var(--ink);outline-offset:2px;border-radius:2px}
 .lh small{display:block;font:12.5px var(--mono);color:var(--mute);margin-top:2px}
 .lanes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:2px solid var(--ink);border-radius:6px;overflow:hidden;margin-top:12px;background:var(--paper)}
 .lane{padding:8px 6px 9px;display:flex;flex-direction:column;gap:2px;text-align:center;border-left:2px dashed var(--rule);min-width:0}
@@ -2327,6 +2331,7 @@ body:has(#tabs [data-sec="record"][aria-selected="true"]) .subnav{--sn:var(--c-m
 </div></header>
 <div id="subnav" class="gut subnav" role="group" aria-label="Section pages"></div>
 <main id="main" class="gut"></main>
+<footer class="gut rgf" id="rgf"><span>Gambling problem? Call</span> <a href="tel:+18006973738">1-800-MY-RESET</a></footer>
 <button class="memo-back" data-act="close" aria-label="Close the credit memo" tabindex="-1"></button>
 <aside class="memo" id="memo" aria-label="Credit memo"></aside>
 <script>/*__ENGINE__*/</script>
@@ -2583,13 +2588,13 @@ function dotPlot(rows, ref, fmt, aria) {
 }
 function chanceSvg(b) {
   const r = b.why.ruler, rows = [];
-  if (r.hr != null) rows.push({ n: 'Hard Rock, no cut', v: r.hr, c: 'hr' });
+  if (r.hr != null) rows.push({ n: `${bkn(b.book || 'hardrockbet', 1)}, no cut`, v: r.hr, c: 'hr' });      // v4.17.0: this number is the bet's own book's (daily.py hr_nv), so the label names that book; it said Hard Rock on every bet
   if (r.mkt != null) rows.push({ n: 'Other books', v: r.mkt, c: 'bk' });
   rows.push({ n: 'Model alone', v: r.model, c: 'm' }, { n: `Desk · edge ${sgn((r.desk - r.be) * 100)}`, v: r.desk, c: 'd', band: r.be });
   return dotPlot(rows, { v: r.be, label: 'needs ' + pct(r.be) }, (v, ax) => ax ? Math.round(v * 100) + '%' : pct(v), `Chance of ${b.side} ${b.line} by source, against the ${pct(r.be)} the price needs`);
 }
 function ladderSvg(b) {
-  const rows = b.why.books.filter(x => x.imp != null).map(x => ({ n: `${x.n} ${x.line}`, v: x.imp, c: x.k === 'hardrockbet' ? 'hr' : 'bk' }));
+  const rows = b.why.books.filter(x => x.imp != null).map(x => ({ n: `${x.n} ${x.line}`, v: x.imp, c: x.k === (b.book || 'hardrockbet') ? 'hr' : 'bk' }));      // v4.17.0: the highlighted row is the book the bet is at
   rows.push({ n: 'Model, centred', v: (b.cen || 1) * b.mu, c: 'm' }, { n: 'Desk number', v: b.muf != null ? b.muf : b.mu, c: 'd' });
   const d = rows.some(r => Math.abs(r.v) >= 30) ? 0 : 1;
   return dotPlot(rows, { v: b.line, label: 'line ' + b.line }, (v, ax) => ax ? String(+v.toFixed(2)) : v.toFixed(d), `Projection implied by each book, the model and the desk, against the line of ${b.line}`);
@@ -3029,6 +3034,7 @@ const STAT = {
 const vol = (lg, e) => !e ? 0 : lg === 'NBA' ? e.parts.mn : e.mu.tgt + e.mu.rush_att + e.mu.pass_att / 3;
 function stressCtx() {
   const lg = S.lg, L = DATA[lg];
+  if (!L.sides || !L.sides.length) return null;      // v4.17.0: a day with no games has no team to sit a player on; the callers show a plain line and stop
   if (!S.stressSide || !L.sides.some(s => s.game + '|' + s.team === S.stressSide)) S.stressSide = L.sides[0].game + '|' + L.sides[0].team;
   const side = L.sides.find(s => s.game + '|' + s.team === S.stressSide), base = compute(lg, false), sc = compute(lg, true), roster = IDX[lg].byTeam[side.team] || [];
   const changed = roster.filter(p => p.id in S.scen[lg] && S.scen[lg][p.id] !== p.active);
@@ -3091,7 +3097,8 @@ function checkLine(lg) {
   const t = C.car, g = C.tgt; return `<p class="ckl"><b>Checked against history.</b> Across ${C.pairs} teammate pairs from real absences, the desk hands out carries the right way ${Math.round(t.same_way * 100)}% of the time but only about half as many as backups actually got (${sgn(t.mean_engine)} a game against ${sgn(t.mean_obs)}). Its target shifts are no better than assuming nothing changes (off by ${g.mae_engine} a game either way). When a lead back sits, trust the history column over the desk's number.</p>`;
 }
 function stressBody() {
-  const c = stressCtx(), { lg, roster, base, sc, k } = c, ns = Object.keys(S.scen[lg]).length;
+  const c = stressCtx(); if (!c) return '';
+  const { lg, roster, base, sc, k } = c, ns = Object.keys(S.scen[lg]).length;
   const on = roster.filter(p => sc[k(p)]).sort((a, b) => vol(lg, sc[k(b)]) - vol(lg, sc[k(a)])), off = roster.filter(p => !sc[k(p)]).sort((a, b) => (b.m || b.ts + b.cs) - (a.m || a.ts + a.cs));
   const show = on.concat(off.filter(p => base[k(p)] || (lg === 'NBA' ? p.m >= 8 : p.ts + p.cs >= .06)));
   return `<div class="st-bar"><span class="lbl">${on.length} in · ${show.length - on.length} out${ns ? ` · ${ns} change${ns > 1 ? 's' : ''} by you` : ''}</span>${ns ? '<button class="btn ghost sm" data-act="resetScen">Clear scenario</button>' : '<span class="mut st-hint">Flip a switch to sit a player.</span>'}</div>
@@ -3099,7 +3106,8 @@ function stressBody() {
     <div class="scg">${show.map((p, i) => scCard(c, p, i)).join('')}</div>${checkLine(lg)}`;
 }
 function stressHtml() {
-  const c = stressCtx(), { lg, L, side, roster, changed } = c;
+  const c = stressCtx(); if (!c) return `${mast('stress', 'Stress test the lineup')}<p class="prose">No ${S.lg} games on the slate, so there is no lineup to test.</p>`;
+  const { lg, L, side, roster, changed } = c;
   const lastId = S.stressLast && S.stressLast[side.team], lp = lastId && IDX[lg].byId[lastId], top = roster.slice().sort((a, b) => (b.m || b.ts) - (a.m || a.ts))[0] || {};
   const num = (lp && lp.num) || top.num || '';
   return `${mast('stress', 'Stress test the lineup').replace('<div class="mast-t">', stressFig(lg, side.team, num, changed.some(p => !S.scen[lg][p.id])) + '<div class="mast-t">')}
@@ -3109,12 +3117,12 @@ function stressHtml() {
 }
 function stressPaint(id, on) {          // repaint the cards only: the figure keeps its pose so it can move to the new one
   const B = $('#stBody'); if (!B) return render();
-  const c0 = stressCtx(); if (id) { S.stressLast = S.stressLast || {}; S.stressLast[c0.side.team] = id; }
+  const c0 = stressCtx(); if (!c0) return; if (id) { S.stressLast = S.stressLast || {}; S.stressLast[c0.side.team] = id; }
   const r0 = {}; B.querySelectorAll('.stc[data-pid]').forEach(el => r0[el.dataset.pid] = el.getBoundingClientRect());
   buildProps(); B.innerHTML = stressBody(); rollTicks(B);
   if (!RM()) B.querySelectorAll('.stc[data-pid]').forEach(el => { const a = r0[el.dataset.pid]; if (!a || !el.animate) return; const b = el.getBoundingClientRect(), dx = a.left - b.left, dy = a.top - b.top;
     if (Math.abs(dx) + Math.abs(dy) > 2) el.animate([{ transform: `translate(${dx}px,${dy}px)` }, { transform: 'none' }], { duration: 520, easing: 'cubic-bezier(.2,.8,.2,1)' }); });
-  const c = stressCtx(), f = document.querySelector('.sfig'); if (!f) return;
+  const c = stressCtx(), f = document.querySelector('.sfig'); if (!f || !c) return;
   const hurt = c.changed.some(p => !S.scen[c.lg][p.id]), p = id && IDX[c.lg].byId[id];
   if (p && p.num != null) f.querySelectorAll('text').forEach(t => t.textContent = p.num);
   f.classList.toggle('hurt', hurt);

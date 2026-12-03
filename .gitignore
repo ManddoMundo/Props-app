@@ -1,0 +1,12 @@
+# Fair Line (v4.17.0). The daily, history and trail jobs save everything in the folder, so anything that must never be
+# public is refused here. Data files are only ever saved encrypted (.enc); NBA tracking files (.json.gz) are public stats.
+data/**/*.txt
+data/**/*.tmp
+*.tmp
+*.log
+.env
+.env.*
+__pycache__/
+*.pyc
+# the price trail's working copy of its own branch
+/trail/

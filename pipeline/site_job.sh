@@ -98,6 +98,10 @@ find $P/out/priced -name '*.json' -mtime +21 -delete 2>/dev/null || true
 find $P/out/lines $P/out/news $P/out/lineups -name '*.txt' -mtime +6 -delete 2>/dev/null || true
 find $P/out/games -name '*.txt' -mtime +30 -delete 2>/dev/null || true
 find $P/out/poly -name '*.txt' -mtime +14 -delete 2>/dev/null || true
+# v4.17.0: the confident-plays candidate lists are written once and never read again (the picks themselves live in history.json).
+# They had grown to 24 MB of the saved books. College prop pulls are kept two weeks like the other pulls.
+find $P/out/conf -name '*.json' -mtime +7 -delete 2>/dev/null || true
+find $P/out/cprops -name '*.txt' -mtime +14 -delete 2>/dev/null || true
 find $P/out/sharps -maxdepth 1 -name '20*.json' -mtime +14 -delete 2>/dev/null || true
 # v4.2: atomic encrypted state write (never truncates $ENC in-place)
 tar -C $P --exclude='out/index.html' -czf - out | $OSSL -salt -out "$ENC.tmp" && mv "$ENC.tmp" "$ENC"

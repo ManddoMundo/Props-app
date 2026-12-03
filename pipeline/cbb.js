@@ -13,7 +13,7 @@ function cbLoad() {
     CBB.d = d; CBB.T = Object.fromEntries((d.teams || []).map(t => [t.id, t])); CBB.st = 'ready';
   }).catch(() => { CBB.st = 'error'; }).then(() => { if (S.lg === 'CBB') render(); });
 }
-const cbT = id => CBB.T[id] || { id, n: 'Team ' + id, ab: '?', c: '#566559', c2: '#e6eddb', rk: 999, O: 0, D: 0, T: 0, H: 0, mm: 0, mt: 0, xm: 0, xv: 0, gp: 0, w: 0, l: 0, out: [] };
+const cbT = id => CBB.T[id] || { id, n: 'Team ' + id, ab: '?', c: '#566559', c2: '#e6eddb', rk: 999, O: 0, D: 0, T: 0, H: 0, net: 0, o: 0, d: 0, tp: 0, sos: null, mm: 0, mt: 0, xm: 0, xv: 0, gp: 0, w: 0, l: 0, out: [] };      // v4.17.0: net, o, d, tp added, so a team missing from the file draws as zeros and no page stops
 const cbHex = (c, d) => /^#[0-9a-f]{6}$/i.test(c || '') ? c : d;      // colours come from a data file: only a plain hex colour is ever written into a style
 const cbTc = t0 => { const t = { c: cbHex(t0.c, '#566559'), c2: cbHex(t0.c2, '#e6eddb') }, tn = lum(t.c) < .3 ? '#ffffff' : '#111111';
   return `--t1:${t.c};--t2:${t.c2};--tn:${tn};--to:${Math.abs(lum(t.c2) - lum(tn)) < .25 ? 'transparent' : t.c2}`; };
@@ -60,7 +60,7 @@ function cbCheer(t) {
 function cbMast(d, sub) {
   const g = (d.games || []).find(x => x.gotd) || (d.games || []).find(x => !x.done) || (d.games || [])[0];
   let cheer = '', art = '<i class="gm-beam b1"></i><i class="gm-beam b2"></i><div class="gm-scene cb-scene"><div class="jb"><div class="jb-hd"><span>COLLEGE</span></div></div></div>';
-  if (g) { const a = cbT(g.a), h = cbT(g.h), sc = g.done ? g.fs : [g.sa, g.sh], fa = sc[0] > sc[1], n = v => S.enter && !RM() ? '00' : String(Math.round(v)).padStart(2, '0');
+  if (g) { const a = cbT(g.a), h = cbT(g.h), sc = g.done && g.fs ? g.fs : [g.sa, g.sh], fa = sc[0] > sc[1], n = v => S.enter && !RM() ? '00' : String(Math.round(v)).padStart(2, '0');
     const tk = [g.bs != null ? `BOOK ${g.bs <= 0 ? h.ab : a.ab} ${lineTxt(-Math.abs(g.bs))}` : '', `MODEL ${g.p >= 0 ? h.ab : a.ab} -${Math.abs(g.p).toFixed(1)}`, `TOTAL ${g.pt.toFixed(1)}`, `${g.wp >= .5 ? h.ab : a.ab} ${cbPcF(g.wp)} TO WIN`, 'TRACKED, NO STAKE'].filter(Boolean).join('  ·  ');
     const row = (t, v, k) => `<div class="jb-t${(k === 0) === fa ? ' fav' : ''}" style="${cbTc(t)};--j:${k}">${cbBadge(t, 'sb')}<b>${esc(t.ab)}${t.rk <= 25 ? `<small>#${t.rk}</small>` : ''}</b><span class="jb-n" data-to="${Math.round(v)}">${n(v)}</span></div>`;
     art = `<i class="gm-beam b1"></i><i class="gm-beam b2"></i><div class="gm-scene cb-scene"><div class="jb"><div class="jb-hd"><span>${g.gotd ? 'GAME OF THE DAY' : new Date(g.day + 'T12:00:00').toLocaleDateString([], { weekday: 'short' }).toUpperCase()}</span><span class="jb-clk">${g.done ? 'FINAL' : 'PROJ. FINAL'}</span></div>
@@ -122,7 +122,7 @@ function cbbHtml() {
       <div class="wr-head cb-dh"><b>${picks.length ? "Today's paper picks" : 'No paper picks yet'}</b><span>first line of the day, one unit, no stake</span></div>
       <p class="wr-src">${picks.length ? `Home-court games where the model is ${d.k.gap} or more points off Hard Rock\u2019s spread, logged once at the first line of the day.` : nl ? `No home-court game is ${d.k.gap} or more points off Hard Rock\u2019s spread right now.` : 'Hard Rock\u2019s college lines come with the late morning pull. Picks are logged then, once, and never changed.'}</p>`;
     return `${cbMast(d, `${cbDay(live)} · ${T.length} games · ${picks.length} paper pick${picks.length === 1 ? '' : 's'} · tracked, no stake`)}${tv(chips)}
-      <div class="gpl">${lead}${rest.map((g, i) => g.done ? cbFinal(g, i + 1) : cbCard(g, i + 1)).join('')}</div>
+      <div class="gpl">${lead}${rest.map((g, i) => g.done && g.fs ? cbFinal(g, i + 1) : cbCard(g, i + 1)).join('')}</div>
       <button class="pv-link" data-go="games"><b>All ${T.length} games on the slate</b><span>Games</span></button>
       ${cbNote(`Paper picks are home-court games where the model is ${d.k.gap} or more points off Hard Rock\u2019s first spread of the day. Each is logged once at that line, one unit, and never changed. The college model is still in testing and nothing here is staked.`, 'grec', 'The record and the method')}`; }
   if (view === 'rank') return `${cbMast(d, `${d.teams.length} teams · ratings through ${esc(cbMD(d.through))}`)}${cbRank(d, H)}`;
@@ -145,7 +145,7 @@ const cbJersey = (t, pl) => { const url = teamLogoUrl('CBB', String(t.id)), has 
 function cbLineRead(rows) {
   const ok = rows.filter(r => !/^(pinnacle|novig|kalshi|polymarket)$/.test(r.b)); if (!ok.length) return null;
   const hr = ok.find(r => r.b === 'hardrockbet'), cnt = l => ok.filter(r => r.l === l).length, base = hr || ok.slice().sort((x, y) => cnt(y.l) - cnt(x.l))[0];
-  const side = base.po >= .5 ? 'o' : 'u', same = ok.filter(r => r.l === base.l), best = same.slice().sort((x, y) => (side === 'o' ? y.o - x.o : y.u - x.u))[0];
+  const side = base.po >= .5 ? 'o' : 'u', same = ok.filter(r => r.l === base.l), px = r => { const v = side === 'o' ? r.o : r.u; return v == null ? -1e9 : v; }, best = same.slice().sort((x, y) => px(y) - px(x))[0];      // v4.17.0: a book with no price on this side counted as 0 and sorted ahead of -110; it now sorts last
   const p = side === 'o' ? base.po : 1 - base.po, nv = side === 'o' ? base.nv : 1 - base.nv, e = side === 'o' ? best.eo : best.eu;
   return { base, side, best, p, nv, e, gap: p - nv, hr: !!hr };
 }
@@ -246,9 +246,9 @@ function cbSlate(d, H) {
   let games = d.games.filter(g => g.day === H.day); const all = games, gapOf = g => g.bs != null ? Math.abs(g.p + g.bs) : 0;
   if (H.only === 'off') games = games.filter(g => !g.done && gapOf(g) >= d.k.gap); else if (H.only === 'top') games = games.filter(g => cbT(g.a).rk <= 25 || cbT(g.h).rk <= 25); else if (H.only === 'pick') games = games.filter(g => g.pp && g.pp.pick);
   games = games.slice().sort(H.sort === 'gap' ? (x, y) => gapOf(y) - gapOf(x) : H.sort === 'best' ? (x, y) => (cbT(x.a).rk + cbT(x.h).rk) - (cbT(y.a).rk + cbT(y.h).rk) : (x, y) => (y.gotd ? 1 : 0) - (x.gotd ? 1 : 0) || String(x.tip || '').localeCompare(String(y.tip || '')) || x.id - y.id);
-  const lim = H.lim === H.day ? 1e9 : 24, shown = games.slice(0, lim), np = all.filter(g => g.pp && g.pp.pick).length, nl = all.filter(g => g.bs != null).length, fin = all.filter(g => g.done), w = fin.filter(g => (g.p >= 0) === (g.fs[1] > g.fs[0])).length;
+  const lim = H.lim === H.day ? 1e9 : 24, shown = games.slice(0, lim), np = all.filter(g => g.pp && g.pp.pick).length, nl = all.filter(g => g.bs != null).length, fin = all.filter(g => g.done && g.fs), w = fin.filter(g => (g.p >= 0) === (g.fs[1] > g.fs[0])).length;
   return `<div class="gp-slate cb-sl"><span><small>Games</small><b>${all.length}</b></span><span><small>With a line</small><b>${nl}</b></span><span><small>Paper picks</small><b class="g">${np}</b></span>${fin.length ? `<span><small>Winners</small><b>${w}-${fin.length - w}</b></span>` : ''}${d.lines_at && all.some(g => !g.done) ? `<span><small>Lines pulled</small><b>${esc(cbTime(d.lines_at.replace(' ', 'T')))}</b></span>` : ''}</div>
-    <div class="gpl">${shown.map((g, i) => g.done ? cbFinal(g, i) : cbCard(g, i)).join('') || '<p class="prose">No games match.</p>'}</div>
+    <div class="gpl">${shown.map((g, i) => g.done && g.fs ? cbFinal(g, i) : cbCard(g, i)).join('') || '<p class="prose">No games match.</p>'}</div>
     ${games.length > shown.length ? `<button class="pv-link" data-cb="lim:${H.day}"><b>Show all ${games.length} games</b><span>More</span></button>` : ''}`;
 }
 function cbRank(d, H) {
