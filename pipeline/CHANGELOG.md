@@ -1,5 +1,21 @@
 # Changelog
 
+## 2026-12-02 v4.16.0 A second price source starts recording: the BestBook trail (asked for by Armanddo: "let's build it", pull more often, schedule it from Claude. TRACKING ONLY: no model, pick policy, grading or display change. The app looks and picks exactly as before)
+What it is: BestBook (bestbook.app/api) is a flat-fee price feed with no credits. From this release a new job reads it every 15 minutes through the day and saves every price that moved, so each line has a record from the first price seen to the last one before the game starts.
+What it covers: NBA, NFL and college basketball. Player props (the same markets the desk already pulls) plus moneylines, spreads and totals, alternate lines included. Eleven books and exchanges: Hard Rock, DraftKings, FanDuel, BetMGM, BetRivers, Fanatics, Pinnacle, Novig, Kalshi, Polymarket and ProphetX.
+How it runs: a Claude scheduled task starts the job three times a day (8:52 AM, 2:52 PM and 7:52 PM Eastern). Each start keeps pulling for up to 5 hours 45 minutes, so the board is covered from about 9 AM to past 1 AM. There is one extra pull about two minutes before each start time, so the last price on file is close to the closing price. GitHub's own timer is not used.
+Where it saves: a separate branch of the repo, bb-trail, never main. So a pull does not rebuild the app's page, does not collide with the daily job, and does not grow the main copy. Files are encrypted with the relay passphrase like every other data file.
+What it does not do, on purpose: it does not feed the desk. The Odds API still supplies every price the model reads, every pick and every grade. Nothing reads the trail yet.
+Why not switch outright today:
+- Nothing here has seen a real BestBook answer yet. The key could not be stored from Claude (a repo's secrets can only be set by its owner), and this shell cannot reach the service. The job is built from BestBook's reference page and tested against a stand-in.
+- BestBook does not list Caesars. The desk bets seven books and Caesars is one of them, so a full switch would change which prices the desk can take. That is a pick-policy matter and needs its own decision.
+- The record is graded on these prices. Hard Rock's numbers from the two feeds are to be compared line by line first.
+Still to build, in this order, after the first real pulls: (1) the match check against the Odds API pull; (2) fresher prices in the app, read from a small prices file so the page does not have to be rebuilt each time; (3) line movement tracked in shadow, with keep or reject rules written first.
+Needed from Armanddo: add the key as a repo secret named BESTBOOK_KEY (Settings, Secrets and variables, Actions). Until then each start stops in a few seconds with "BESTBOOK_KEY is not set".
+Tested: 34 checks in test_bb.py against a stand-in server in BestBook's documented shape (full and delta files, a line taken down, alternate lines, first-quarter lines left out, the filter being refused, a failed game, too many requests, a wrong key, no key, and that neither the key nor the passphrase appears in any file or log). The whole job was also rehearsed against a stand-in repository: the first run started the branch, the second picked up the day's files and saved only the one price that moved.
+Not tested: the real service.
+Files: bb_pull.py (new), test_bb.py (new), bestbook.yml (new; the live copy is .github/workflows/bestbook.yml), VERSION, CHANGELOG.md, RUNBOOK.md.
+
 ## 2026-12-01 v4.15.1 No side rail, and no empty strip, with the phone unfolded (asked for by Armanddo: "get rid of the railing when the iPhone Duo is unfolded". DISPLAY ONLY: no model, pick policy or tracking change)
 What he saw: unfolded, the rail did not draw, but a strip the colour of the page still sat where it would be and squeezed the page.
 Why: the 4.6.2 rule that ignores the phone's side inset when unfolded only ran in the saved home screen app, and only when the page was 40 to 160 short of the screen. In a browser tab or the Claude artifact, or with any other gap, the page still believed the inset and kept the strip clear.
