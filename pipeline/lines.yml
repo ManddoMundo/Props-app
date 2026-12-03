@@ -20,7 +20,7 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "build (rebuild the app, no credits, no picks), early, midday, evening, close, lineups, test or auto"
+        description: "build (rebuild the app, no credits, no picks), college (college odds and props only, no picks), early, midday, evening, close, lineups, test or auto"
         required: false
         default: "build"
 permissions:
@@ -62,6 +62,9 @@ jobs:
         run: |
           git config user.name "fair-line"
           git config user.email "fair-line@users.noreply.github.com"
+          # v4.17.0: nothing readable is ever saved. The pull writes readable copies outside this folder, .gitignore refuses
+          # them, and this removes any that are here anyway before the save looks at the folder.
+          find data -type f \( -name '*.txt' -o -name '*.tmp' \) -delete 2>/dev/null || true
           git add -A .
           if git diff --cached --quiet; then exit 0; fi
           git commit -q -m "day $(date -u +%Y-%m-%dT%H:%MZ)"

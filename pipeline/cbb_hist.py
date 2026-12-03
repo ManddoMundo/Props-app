@@ -5,7 +5,10 @@
 #   spreads  one morning snapshot of every game's spread for each day from START to END (about 10 credits a day)
 #   props    points, rebounds, assists and threes for the games of every STEP-th day from START to END, read an hour before tip
 # Every mode stops at CAP credits and skips days already saved, so a run can be repeated to carry on.
-import os, sys, json, gzip, datetime, urllib.request, urllib.parse, urllib.error
+# v4.17.0: every file is saved encrypted with RELAY_PASS (<name>.json.gz.enc), like the relay's files. The cbb-lab branch is
+# public and these are The Odds API's lines. To read one: openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -md sha256
+# -pass env:RELAY_PASS -in FILE | gunzip. Any readable file left from before is encrypted at the start of a run.
+import os, sys, json, gzip, shutil, tempfile, datetime, subprocess, urllib.request, urllib.parse, urllib.error
 from zoneinfo import ZoneInfo
 
 KEY = os.environ.get("ODDS_API_KEY", "").strip()
@@ -24,7 +27,8 @@ def get(url, params):
         with urllib.request.urlopen(req, timeout=60) as r:
             j = json.load(r); h = r.headers
     except urllib.error.HTTPError as e:
-        raise RuntimeError(f"HTTP {e.code} {e.read().decode('utf8', 'replace')[:160]}") from None
+        body = e.read().decode('utf8', 'replace')[:160]
+        raise RuntimeError(f"HTTP {e.code} {body.replace(KEY, '***') if KEY else body}") from None
     except Exception as e:
         raise RuntimeError(type(e).__name__) from None
     try:
@@ -33,6 +37,47 @@ def get(url, params):
         c = 0
     spent += c
     return j, c
+
+
+def _seal(src, dest):
+    """Encrypt the file at src to dest. dest appears only when it is whole."""
+    tmp = dest + ".part"
+    try:
+        subprocess.run(["openssl", "enc", "-aes-256-cbc", "-pbkdf2", "-iter", "200000", "-md", "sha256", "-salt", "-pass", "env:RELAY_PASS",
+                        "-in", src, "-out", tmp], check=True)
+        if os.path.getsize(tmp) < 32:
+            raise RuntimeError("encrypted file is empty")
+        os.replace(tmp, dest)
+    finally:
+        if os.path.exists(tmp):
+            os.remove(tmp)
+
+
+def put(obj, p):
+    """Save obj as p + '.enc'. The readable copy is written outside the repository and removed either way."""
+    d = tempfile.mkdtemp(prefix="cbbhist_")
+    try:
+        t = os.path.join(d, os.path.basename(p))
+        with gzip.open(t, "wt") as f:
+            json.dump(obj, f, separators=(",", ":"))
+        _seal(t, p + ".enc")
+    finally:
+        shutil.rmtree(d, ignore_errors=True)
+
+
+def have(p):
+    return os.path.exists(p + ".enc") or os.path.exists(p)
+
+
+def seal_old():
+    """Encrypt any readable history file left from before v4.17.0, then remove the readable copy."""
+    n = 0
+    if os.path.isdir(OUT):
+        for f in sorted(os.listdir(OUT)):
+            if f.endswith(".json.gz"):
+                _seal(OUT + f, OUT + f + ".enc"); os.remove(OUT + f); n += 1
+    if n:
+        print(f"encrypted {n} files saved before v4.17.0")
 
 
 def iso(d): return d.astimezone(UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
@@ -110,13 +155,13 @@ def run_spreads(a, b):
     os.makedirs(OUT, exist_ok=True); n = 0
     for d in days(a, b):
         p = OUT + f"spreads_{d}.json.gz"
-        if os.path.exists(p): continue
+        if have(p): continue
         if spent + 10 > CAP: print(f"stopped at the cap, next day {d}"); break
         try:
             r, c = spreads_day(d)
         except RuntimeError as e:
             print(f"{d}: failed ({e})"); continue
-        json.dump(r, gzip.open(p, "wt"), separators=(",", ":")); n += 1
+        put(r, p); n += 1
         if n % 20 == 1: print(f"{d}: {len(r['games'])} games, {sum('hardrockbet' in g['b'] for g in r['games'])} with Hard Rock, {c} credits")
     print(f"spreads: {n} days saved")
 
@@ -125,7 +170,7 @@ def run_props(a, b, step):
     os.makedirs(OUT, exist_ok=True); nd = ng = nl = 0
     for d in days(a, b, step):
         p = OUT + f"props_{d}.json.gz"
-        if os.path.exists(p): continue
+        if have(p): continue
         if spent + 45 > CAP: print(f"stopped at the cap, next day {d}"); break
         t = datetime.datetime(d.year, d.month, d.day, 11, 30, tzinfo=ET)
         try:
@@ -144,7 +189,7 @@ def run_props(a, b, step):
             rows = rows_props(jj)
             if rows: games.append(dict(id=e["id"], t=e["commence_time"], h=e["home_team"], a=e["away_team"], snap=jj.get("timestamp"), rows=rows)); nl += len(rows)
         if full or games:
-            json.dump(dict(day=str(d), n_listed=len(evs), complete=full, games=games), gzip.open(p, "wt"), separators=(",", ":")); nd += 1; ng += len(games)
+            put(dict(day=str(d), n_listed=len(evs), complete=full, games=games), p); nd += 1; ng += len(games)
             print(f"{d}: {len(evs)} games listed, {len(games)} with props, running total {spent} credits")
     print(f"props: {nd} days saved, {ng} games, {nl} lines")
 
@@ -152,6 +197,10 @@ def run_props(a, b, step):
 if __name__ == "__main__":
     if not KEY: print("FAILED: the ODDS_API_KEY secret is not set"); sys.exit(1)
     mode = sys.argv[1]
+    if mode in ("spreads", "props", "seal"):
+        if not os.environ.get("RELAY_PASS", "").strip():
+            print("NOT STARTED: RELAY_PASS is not set, and history files are only ever saved encrypted"); sys.exit(1)
+        seal_old()
     if mode == "probe": probe()
     elif mode == "spreads": run_spreads(sys.argv[2], sys.argv[3])
     elif mode == "props": run_props(sys.argv[2], sys.argv[3], int(sys.argv[4]) if len(sys.argv) > 4 else 3)

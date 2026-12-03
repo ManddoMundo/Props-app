@@ -58,7 +58,7 @@ const I18N = (() => {
     'Edge': 'Ventaja', 'Grade': 'Nota', 'Desk proj.': 'Proy. mesa', 'Fair line': 'Línea justa', 'Books': 'Casas', 'Odds': 'Cuotas', 'Desk said': 'La mesa dijo',
     'Result': 'Resultado', 'Desk number': 'Número de la mesa', 'Desk no.': 'N.º mesa', 'Desk says': 'La mesa dice', 'Needs': 'Necesita', 'Form': 'Forma', 'Math': 'Cuentas',
     'What beats it': 'Qué lo tumba', 'The pick': 'El pick', 'points': 'puntos', 'receiving yards': 'yardas por recepción', 'Other books': 'Otras casas',
-    'Hard Rock, no cut': 'Hard Rock, sin comisión', 'Model alone': 'Solo el modelo', 'Model, centred': 'Modelo, centrado', 'Lineup': 'Alineación', 'Matchup': 'Duelo',
+    'Hard Rock, no cut': 'Hard Rock, sin comisión', 'Gambling problem? Call': '¿Problemas con el juego? Llama al', 'Model alone': 'Solo el modelo', 'Model, centred': 'Modelo, centrado', 'Lineup': 'Alineación', 'Matchup': 'Duelo',
     'Case file': 'Expediente', 'Lean over': 'Tiende al Over', 'Lean under': 'Tiende al Under', 'Lean yes': 'Tiende al sí', 'Lean no': 'Tiende al no', 'Lean': 'Tendencia',
     'Pace': 'Ritmo', 'Line move': 'Movimiento de línea', 'Consensus': 'Consenso', 'Watch list': 'Lista de seguimiento', 'Injuries': 'Lesiones', 'Catches': 'Recepciones',
     'Yards': 'Yardas', 'Market': 'Mercado', 'Order': 'Orden', 'Player': 'Jugador', 'Team': 'Equipo', 'no play': 'sin jugada', 'Open': 'Abrir', 'Out': 'Fuera',
@@ -471,6 +471,7 @@ const I18N = (() => {
     [new RegExp('^(.+) · (' + SK + ')$', 'i'), m => `${m[1]} · ${m[2].charAt(0) === m[2].charAt(0).toLowerCase() ? stat(m[2]) : Stat(m[2])}`],
     [new RegExp('^(NBA|NFL) (' + SK + ')$', 'i'), m => `${Stat(m[2])} ${m[1]}`],
     [new RegExp('^As a projection · (' + SK + ')$', 'i'), m => `Como proyección · ${stat(m[1])}`],
+    [/^(.+), no cut$/, m => `${m[1]}, sin comisión`],      // v4.17.0: the ruler names the bet's own book
     [/^desk's chance it goes (over|under)$/, m => `prob. de la mesa de que sea ${m[1]}`],
     [/^(guards|forwards|centers) · (.+)$/, m => `${POS[m[1]]} · ${m[2]}`],
     [/^Our ratings (\w+) ([+\-−]?[\d.]+) · ratings covered ([\d.]+%) in testing \((\d+) games\)$/, m => `Nuestros ratings ${m[1]} ${m[2]} · los ratings cubrieron ${m[3]} en pruebas (${m[4]} juegos)`],

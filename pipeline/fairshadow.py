@@ -161,7 +161,8 @@ def cmd_grade():
     S = book(); box = daily.nba_box(); n = v = 0
     if not box:
         print("fair shadow grade: box scores not readable, nothing graded"); return
-    today = (datetime.datetime.utcnow() - datetime.timedelta(hours=5)).date()      # v4.13.1: the Eastern day, not the server's (UTC runs a day ahead in the evening)
+    from zoneinfo import ZoneInfo
+    today = datetime.datetime.now(ZoneInfo("America/New_York")).date()      # v4.13.1: the Eastern day, not the server's. v4.17.0: by the real clock, so it stays right when daylight time starts
     for x in S:
         if x["status"] != "open":
             continue

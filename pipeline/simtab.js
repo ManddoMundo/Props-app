@@ -39,7 +39,7 @@ function smSlipPrice(lg, legs) {
   legs.forEach(l => { pm *= l.p; if (l.px != null) { dec *= E.dec(l.px); priced++; } });
   return { pj, pm, dec: priced === legs.length && legs.length ? dec : null, priced, games: Object.keys(by).length, by };
 }
-const smAm = dec => dec >= 2 ? Math.round((dec - 1) * 100) : Math.round(-100 / (dec - 1));
+const smAm = dec0 => { const dec = Math.max(dec0, 1.001); return dec >= 2 ? Math.round((dec - 1) * 100) : Math.round(-100 / (dec - 1)); };      // v4.17.0: a sure thing (decimal 1.0) printed "-Infinity"; it now stops at -100000
 
 /* ---------- the page ---------- */
 function simHtml() {

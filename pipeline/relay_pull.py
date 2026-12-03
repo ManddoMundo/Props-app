@@ -2,7 +2,7 @@
 # Pulls player prop lines and game odds from The Odds API and injury reports from ESPN, saves them as small text files,
 # encrypts every data file with RELAY_PASS, and leaves a plain status.json (counts and timestamps only).
 # Secrets ODDS_API_KEY and RELAY_PASS come from the repository's Actions secrets. Neither is printed or written.
-import os, sys, json, math, re, datetime, subprocess, urllib.request, urllib.parse, urllib.error
+import os, sys, json, math, re, shutil, tempfile, datetime, subprocess, urllib.request, urllib.parse, urllib.error
 from zoneinfo import ZoneInfo
 
 KEY = os.environ.get("ODDS_API_KEY", "").strip()
@@ -76,6 +76,11 @@ def _load_st():
 def finish(exit_code=0):
     ST.update(updated_utc=datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d %H:%M"), et=NOW.strftime("%Y-%m-%d %H:%M"),
               kind=KIND, tier=TIER, spent=spent, errors=errors, notes=notes)
+    if MAINCHK["players"]:
+        ST["main_line_check"] = dict(MAINCHK, et=NOW.strftime("%Y-%m-%d %H:%M"), kind=KIND)
+        ST["main_line_log"] = (ST.get("main_line_log") or [])[-29:] + [dict(et=NOW.strftime("%Y-%m-%d %H:%M"), kind=KIND, players=MAINCHK["players"],
+                                                                         multi=MAINCHK["multi"], differ=MAINCHK["differ"])]
+        print(f"main line check: {MAINCHK['players']} book-player rows, {MAINCHK['multi']} had more than one line, {MAINCHK['differ']} would change under the implied-chance rule {MAINCHK['by_book'] or ''}")
     ST["files"] = ST["files"][-90:]
     with open("status.json", "w", encoding="utf-8") as f:
         json.dump(ST, f, indent=1)
@@ -92,7 +97,8 @@ def get(url, params):
         with urllib.request.urlopen(req, timeout=45) as r:
             return json.load(r), r.headers
     except urllib.error.HTTPError as e:
-        raise RuntimeError(f"HTTP {e.code} {e.read().decode('utf8', 'replace')[:200]}") from None
+        body = e.read().decode('utf8', 'replace')[:200]
+        raise RuntimeError(f"HTTP {e.code} {body.replace(KEY, '***') if KEY else body}") from None      # v4.17.0: the key can never ride along in an error
     except Exception as e:
         raise RuntimeError(type(e).__name__) from None
 
@@ -126,8 +132,20 @@ def fmt(x, price=False):
     return str(int(round(v))) if price else str(x)
 
 
+MAINCHK = {"players": 0, "multi": 0, "differ": 0, "by_book": {}}
+
+
+def _imp(a):
+    a = float(a)
+    return 100.0 / (a + 100.0) if a > 0 else -a / (-a + 100.0)
+
+
 def rows_for(ev):
-    """One row per book, market and player: bookmaker|market|player|line|over|under (anytime TD: line empty, yes|no)."""
+    """One row per book, market and player: bookmaker|market|player|line|over|under (anytime TD: line empty, yes|no).
+    Where a book lists several lines for a player under the main market, the most balanced one is kept as the main line.
+    v4.17.0, COUNT ONLY: "balanced" is still judged on the raw American odds, as it always has been. The count of rows where
+    judging it on the chance each price implies would pick a different line is kept in status.json (main_line_check), so the
+    size of the difference is known before the rule is changed. Nothing about which line is saved changes in this release."""
     if not isinstance(ev, dict):
         return []
     out = []
@@ -142,15 +160,29 @@ def rows_for(ev):
                 for (nm, pt), d in sorted(by.items(), key=lambda kv: (kv[0][0], kv[0][1] if kv[0][1] is not None else 0)):
                     out.append("|".join([bk.get("key", ""), m.get("key", ""), nm, fmt(pt), fmt(d.get("over", d.get("yes")), True), fmt(d.get("under", d.get("no")), True)]))
                 continue
-            best = {}
+            best, fair, seen = {}, {}, {}
             for (nm, pt), d in by.items():
                 ov, un = d.get("over", d.get("yes")), d.get("under", d.get("no"))
                 try:
                     bal = abs(float(ov) - float(un)) if ov is not None and un is not None else 1e9
                 except (TypeError, ValueError):
                     bal = 1e9
+                try:
+                    bal2 = abs(_imp(ov) - _imp(un)) if ov is not None and un is not None else 1e9
+                except (TypeError, ValueError, ZeroDivisionError):
+                    bal2 = 1e9
+                seen[nm] = seen.get(nm, 0) + 1
                 if nm not in best or bal < best[nm][0]:
                     best[nm] = (bal, pt, ov, un)
+                if nm not in fair or bal2 < fair[nm][0]:
+                    fair[nm] = (bal2, pt)
+            for nm in best:
+                MAINCHK["players"] += 1
+                if seen[nm] > 1:
+                    MAINCHK["multi"] += 1
+                    if fair[nm][1] != best[nm][1]:
+                        MAINCHK["differ"] += 1
+                        MAINCHK["by_book"][bk.get("key", "")] = MAINCHK["by_book"].get(bk.get("key", ""), 0) + 1
             for nm, (_, pt, ov, un) in best.items():
                 out.append("|".join([bk.get("key", ""), m.get("key", ""), nm, fmt(pt), fmt(ov, True), fmt(un, True)]))
     return out
@@ -187,20 +219,31 @@ def chosen(lg, evs):
 
 
 def save(what, lg, name, head, body, **meta):
+    """Write one data file. v4.17.0: the readable copy and the half-made encrypted copy live in a temporary folder outside the
+    repository, and the finished encrypted file is moved in only after the encrypt step succeeds. The job's save step adds
+    everything in the folder, so a readable file must never be in it, even for a moment and even if this step fails."""
     os.makedirs("data/" + what, exist_ok=True)
-    p = f"data/{what}/{name}.txt"
-    with open(p, "w", encoding="utf-8") as f:
-        f.write(head + "\n" + "\n".join(body) + "\n")
-    subprocess.run(["openssl", "enc", "-aes-256-cbc", "-pbkdf2", "-iter", "200000", "-md", "sha256", "-salt", "-pass", "env:RELAY_PASS",
-                    "-in", p, "-out", p + ".enc"], check=True)
-    plain = os.environ.get("RELAY_PLAIN")
+    dest = f"data/{what}/{name}.txt.enc"
+    text = head + "\n" + "\n".join(body) + "\n"
+    tmp = tempfile.mkdtemp(prefix="relay_")
+    try:
+        p = os.path.join(tmp, name + ".txt")
+        with open(p, "w", encoding="utf-8") as f:
+            f.write(text)
+        subprocess.run(["openssl", "enc", "-aes-256-cbc", "-pbkdf2", "-iter", "200000", "-md", "sha256", "-salt", "-pass", "env:RELAY_PASS",
+                        "-in", p, "-out", p + ".enc"], check=True)
+        if os.path.getsize(p + ".enc") < 32:
+            raise RuntimeError("encrypted file is empty")
+        shutil.move(p + ".enc", dest)
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+    plain = os.environ.get("RELAY_PLAIN")      # the job's own working folder, outside the repository
     if plain:
         os.makedirs(f"{plain}/{what}", exist_ok=True)
-        with open(p, encoding="utf-8") as src_f, open(f"{plain}/{what}/{name}.txt", "w", encoding="utf-8") as dst_f:
-            dst_f.write(src_f.read())
-    os.remove(p)
-    ST["files"] = [f for f in ST["files"] if f.get("path") != p + ".enc"] + [dict(path=p + ".enc", what=what, lg=lg, date=TODAY, kind=KIND,
-                                                                                et=NOW.strftime("%Y-%m-%d %H:%M"), **meta)]
+        with open(f"{plain}/{what}/{name}.txt", "w", encoding="utf-8") as dst_f:
+            dst_f.write(text)
+    ST["files"] = [f for f in ST["files"] if f.get("path") != dest] + [dict(path=dest, what=what, lg=lg, date=TODAY, kind=KIND,
+                                                                         et=NOW.strftime("%Y-%m-%d %H:%M"), **meta)]
 
 
 def pull_lines(lg):
@@ -212,7 +255,7 @@ def pull_lines(lg):
         return
     quota(h)
     mk = (LITE if TIER == "lite" else MARKETS)[lg] + (ALT[lg] if TIER == "full" and KIND == "midday" else [])
-    body, books, games = [], {}, 0
+    body, books, games, short = [], {}, 0, set()
     picked = chosen(lg, evs)
     for e, t in picked:
         if spent + len(mk) > CAP:
@@ -220,17 +263,20 @@ def pull_lines(lg):
             break
         label = f"{code(lg, e.get('away_team'))} @ {code(lg, e.get('home_team'))}"
         j = None
+        bks = list(BOOKS)      # v4.17.0: a shorter list is tried for this game only; one refused call no longer shrinks the list for every game after it
         for attempt in (1, 2, 3):
             try:
-                j, h = get(API + SPORT[lg] + "/events/" + e["id"] + "/odds", {"apiKey": KEY, "bookmakers": ",".join(BOOKS),
+                j, h = get(API + SPORT[lg] + "/events/" + e["id"] + "/odds", {"apiKey": KEY, "bookmakers": ",".join(bks),
                                                                              "markets": ",".join(mk), "oddsFormat": "american"})
                 break
             except RuntimeError as x:
-                if attempt < 3 and "bookmaker" in str(x).lower() and len(BOOKS) > 7:
-                    BOOKS = BOOKS[:7]
+                if attempt < 3 and "bookmaker" in str(x).lower() and len(bks) > 7:
+                    bks = bks[:7]
+                    short.add(label)
                     continue
-                if attempt < 3 and "bookmaker" in str(x).lower() and len(BOOKS) > 4:
-                    BOOKS = BOOKS[:4]
+                if attempt < 3 and "bookmaker" in str(x).lower() and len(bks) > 4:
+                    bks = bks[:4]
+                    short.add(label)
                     continue
                 errors.append(f"{lg} {label}: {x}")
                 break
@@ -248,6 +294,8 @@ def pull_lines(lg):
             for r in rows:
                 b = r.split("|", 1)[0]
                 books[b] = books.get(b, 0) + 1
+    if short:
+        notes.append(f"{lg}: {len(short)} games were pulled with a shorter book list after the full list was refused")
     if not body:
         notes.append(f"{lg}: no lines to save ({len(picked)} games in the window)")
         return
@@ -264,16 +312,17 @@ def pull_games(lg):
         notes.append(f"{lg}: game odds skipped at credit cap {CAP}")
         return
     evs = h = None
+    bks = list(BOOKS)      # v4.17.0: local, as in pull_lines
     for attempt in (1, 2, 3):
         try:
-            evs, h = get(API + SPORT[lg] + "/odds", {"apiKey": KEY, "bookmakers": ",".join(BOOKS), "markets": "h2h,spreads,totals", "oddsFormat": "american", "dateFormat": "iso"})
+            evs, h = get(API + SPORT[lg] + "/odds", {"apiKey": KEY, "bookmakers": ",".join(bks), "markets": "h2h,spreads,totals", "oddsFormat": "american", "dateFormat": "iso"})
             break
         except RuntimeError as x:
-            if attempt < 3 and "bookmaker" in str(x).lower() and len(BOOKS) > 7:
-                BOOKS = BOOKS[:7]
+            if attempt < 3 and "bookmaker" in str(x).lower() and len(bks) > 7:
+                bks = bks[:7]
                 continue
-            if attempt < 3 and "bookmaker" in str(x).lower() and len(BOOKS) > 4:
-                BOOKS = BOOKS[:4]
+            if attempt < 3 and "bookmaker" in str(x).lower() and len(bks) > 4:
+                bks = bks[:4]
                 continue
             errors.append(f"{lg} game odds: {x}")
             return

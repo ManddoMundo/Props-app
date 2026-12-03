@@ -9,7 +9,7 @@
 # v4.2.7: WHAT chooses the job. "close" is the closing props above. "morning" is the same props as they stood at 11:30 AM
 # Eastern on game day, the time the desk bets (files end _am). "games" is moneylines, spreads and totals, at 11:30 AM and
 # again ten minutes before each start time (files under data/history/games). Each job keeps its own list of finished days.
-import os, sys, json, time, datetime, subprocess, threading, urllib.request, urllib.parse, urllib.error
+import os, sys, json, time, shutil, tempfile, datetime, subprocess, threading, urllib.request, urllib.parse, urllib.error
 from concurrent.futures import ThreadPoolExecutor
 from zoneinfo import ZoneInfo
 
@@ -91,6 +91,8 @@ def get(url, params):
             break
         except urllib.error.HTTPError as e:
             msg = e.read().decode('utf8', 'replace')[:200]
+            _k = os.environ.get("ODDS_API_KEY", "").strip()
+            msg = msg.replace(_k, "***") if _k else msg      # v4.17.0: the key can never ride along in an error
             # 429 with a "too frequent" message means slow down, not out of credits: wait and try again
             if e.code == 429 and wait is not None and "quota" not in msg.lower():
                 time.sleep(wait)
@@ -157,12 +159,21 @@ def save(lg, day, body, kind="close"):
     what = {"close": "closing snapshot ten minutes before the start", "am": "morning snapshot, 11:30 AM Eastern on game day (90 minutes before an early start)",
             "g": "game odds, closing snapshot ten minutes before each start", "gam": "game odds, morning snapshot, 11:30 AM Eastern on game day"}[kind]
     head = "bookmaker_key|market_key|team|point|price" if kind.startswith("g") else "bookmaker_key|market_key|player|line|over_price|under_price"
-    with open(p, "w") as f:
-        f.write(f"# history pulled {NOW:%Y-%m-%d %H:%M} UTC, {what}, books: {','.join(GBOOKS if kind.startswith('g') else books_for(day))}\n"
-                + head + "\n" + "\n".join(body) + "\n")
-    subprocess.run(["openssl", "enc", "-aes-256-cbc", "-pbkdf2", "-iter", "200000", "-md", "sha256", "-salt", "-pass", "env:RELAY_PASS",
-                    "-in", p, "-out", p + ".enc"], check=True)
-    os.remove(p)
+    # v4.17.0: the readable copy is written in a temporary folder outside the repository and only the finished encrypted
+    # file is moved in. The save step adds everything in the folder, so a readable file must never be in it.
+    tmp = tempfile.mkdtemp(prefix="hist_")
+    try:
+        t = os.path.join(tmp, os.path.basename(p))
+        with open(t, "w") as f:
+            f.write(f"# history pulled {NOW:%Y-%m-%d %H:%M} UTC, {what}, books: {','.join(GBOOKS if kind.startswith('g') else books_for(day))}\n"
+                    + head + "\n" + "\n".join(body) + "\n")
+        subprocess.run(["openssl", "enc", "-aes-256-cbc", "-pbkdf2", "-iter", "200000", "-md", "sha256", "-salt", "-pass", "env:RELAY_PASS",
+                        "-in", t, "-out", t + ".enc"], check=True)
+        if os.path.getsize(t + ".enc") < 32:
+            raise RuntimeError("encrypted file is empty")
+        shutil.move(t + ".enc", p + ".enc")
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
 
 
 def z(t):

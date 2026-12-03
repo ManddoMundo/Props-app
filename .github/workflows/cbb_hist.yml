@@ -42,20 +42,43 @@ jobs:
           python-version: "3.12"
       - name: Bring back earlier pulls, if any
         run: |
-          if git fetch -q origin cbb-lab 2>/dev/null; then
-            git checkout -q origin/cbb-lab -- data/cbb 2>/dev/null || true
+          # v4.17.0: the save step replaces the cbb-lab branch with what is in this folder. So if earlier pulls exist they
+          # must be here before anything else happens: a fetch that fails for a passing network reason stops the run and
+          # is never read as "no earlier pulls".
+          set +e; git ls-remote --exit-code --heads origin cbb-lab >/dev/null; HAS=$?; set -e
+          if [ "$HAS" = "0" ]; then
+            for TRY in 1 2 3; do
+              if git fetch -q origin cbb-lab; then break; fi
+              if [ "$TRY" = "3" ]; then echo "STOPPED: could not fetch the cbb-lab branch; nothing was pulled or saved"; exit 1; fi
+              sleep 5
+            done
+            if git cat-file -e origin/cbb-lab:data/cbb 2>/dev/null; then git checkout -q origin/cbb-lab -- data/cbb; fi
+          elif [ "$HAS" != "2" ]; then
+            echo "STOPPED: could not ask GitHub about the cbb-lab branch (exit $HAS); nothing was pulled or saved"; exit 1
           fi
       - name: Pull from the archive
         env:
           ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+          RELAY_PASS: ${{ secrets.RELAY_PASS }}
           CAP: ${{ github.event.inputs.cap || '300' }}
-        run: python3 pipeline/cbb_hist.py ${{ github.event.inputs.what }} ${{ github.event.inputs.start }} ${{ github.event.inputs.end }} ${{ github.event.inputs.step }}
+          # v4.17.0: what was typed into the form reaches the command as plain values, checked first, never as part of the command itself.
+          IN_WHAT: ${{ github.event.inputs.what }}
+          IN_START: ${{ github.event.inputs.start }}
+          IN_END: ${{ github.event.inputs.end }}
+          IN_STEP: ${{ github.event.inputs.step }}
+        run: |
+          case "$IN_WHAT" in probe|spreads|props) ;; *) echo "STOPPED: 'what' must be probe, spreads or props"; exit 1;; esac
+          D='^([0-9]{4}-[0-9]{2}-[0-9]{2})?$'
+          if ! [[ "$IN_START" =~ $D && "$IN_END" =~ $D && "$IN_STEP" =~ ^[0-9]{0,3}$ && "$CAP" =~ ^[0-9]{1,6}$ ]]; then echo "STOPPED: dates must look like 2026-01-31, step and cap must be numbers"; exit 1; fi
+          python3 pipeline/cbb_hist.py "$IN_WHAT" ${IN_START:+"$IN_START"} ${IN_END:+"$IN_END"} ${IN_STEP:+"$IN_STEP"}
       - name: Save to the cbb-lab branch
         if: always()
         run: |
           git config user.name "fair-line"
           git config user.email "fair-line@users.noreply.github.com"
           git checkout -q -B cbb-lab
+          # v4.17.0: only encrypted history is ever saved. Anything readable still in the folder (a run cut short) is dropped.
+          find data/cbb/hist -type f -name '*.json.gz' -delete 2>/dev/null || true
           git add -f data/cbb
           if git diff --cached --quiet; then echo "nothing to save"; exit 0; fi
           git commit -q -m "cbb history $(date -u +%Y-%m-%dT%H:%MZ)"
