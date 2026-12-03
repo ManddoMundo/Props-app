@@ -1,5 +1,19 @@
 # Changelog
 
+## 2026-12-02 v4.16.1 The price trail spells players the way the Odds API files do, and a 3:50 AM start is added (asked for by Armanddo: "find the missing names and make sure that's corrected", "add a 3:50 AM start time to catch the very first lines". TRACKING ONLY: no model, pick policy, grading or display change)
+What was wrong: the first real BestBook pull (10:59 PM) was laid beside the 5:58 PM Odds API pull for the NFL. Of 434 names in the Odds API file, 350 were spelled identically, 17 differed only by a suffix, dots or an apostrophe (Kyle Pitts Sr., D.J. Moore, Tre' Harris), and 67 had no match by name. Of those 67: 8 were first-name forms (Cameron Ward for Cam Ward, Cameron Skattebo, Benjamin Yurosek, Patrick Bryant, Irvin Charles, Kenneth Gainwell, Reginald Virgil, Gregory Desrosiers), 27 were team defenses named differently (ATL Defense for Atlanta Falcons Defense), and the rest are not name problems (see below).
+What changes: every player in the trail is now written with the spelling the relay's own files use, so the two feeds line up row for row.
+- The job reads the relay's files from the last three weeks at the start of each day and learns every spelling in them.
+- Same name apart from Jr., Sr., III, dots, hyphens or apostrophes: the relay's most common spelling is used. This is the same name key the desk itself matches on (common.norm), so the two can never disagree about it.
+- Short and long first names (Cam and Cameron, Pat and Patrick, Kenny and Kenneth): matched only when the last name is the same, the relay has listed that player with one of the two teams in that game, and there is exactly one such player. Otherwise the name is left alone. A wrong match would be worse than a missed one.
+- Team defenses are written the relay's way.
+- Each rewrite is recorded in the file on a "# name:" line under the game, so BestBook's own spelling is never lost.
+- A player the relay's files have not listed in three weeks keeps BestBook's spelling and is listed in bb_status.json, so a new mismatch shows up the day it appears and does not sit unnoticed.
+What cannot be lined up, because one feed does not carry it at all: "No Scorer" and the "D/ST" touchdown listings (Odds API only), and any player one feed lists and the other does not at that hour. One Odds API row is itself wrong: a book lists the 49ers' Jordan James as "James Jordan". The trail keeps the correct name; it is not rewritten to match a typo.
+Schedule: the Claude scheduled task now starts the trail at 3:50 AM, 8:50 AM, 2:50 PM and 7:50 PM Eastern. Each start runs up to 5 hours 45 minutes and waits its turn if the one before is still going, so the board is covered around the clock and the first price of the day is caught when it posts.
+Tested: 55 checks in test_bb.py (21 new: each rule above, the cases that must not match, the record lines, the status counts, and that the name key equals the desk's). Then run for real; the result is in the note to Armanddo of the same night.
+Files: bb_pull.py, test_bb.py, VERSION, CHANGELOG.md, RUNBOOK.md.
+
 ## 2026-12-02 v4.16.0 A second price source starts recording: the BestBook trail (asked for by Armanddo: "let's build it", pull more often, schedule it from Claude. TRACKING ONLY: no model, pick policy, grading or display change. The app looks and picks exactly as before)
 What it is: BestBook (bestbook.app/api) is a flat-fee price feed with no credits. From this release a new job reads it every 15 minutes through the day and saves every price that moved, so each line has a record from the first price seen to the last one before the game starts.
 What it covers: NBA, NFL and college basketball. Player props (the same markets the desk already pulls) plus moneylines, spreads and totals, alternate lines included. Eleven books and exchanges: Hard Rock, DraftKings, FanDuel, BetMGM, BetRivers, Fanatics, Pinnacle, Novig, Kalshi, Polymarket and ProphetX.
