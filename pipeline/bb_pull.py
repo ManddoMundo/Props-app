@@ -27,7 +27,7 @@
 #   resolve() below has the rules. A "# name: <BestBook's spelling> => <written as>" line under the game records each
 #   change, so nothing is lost. Players the relay's files have never listed keep BestBook's spelling and are counted in
 #   bb_status.json under names.
-import os, re, sys, json, gzip, time, datetime, subprocess, unicodedata, urllib.request, urllib.parse, urllib.error
+import os, re, sys, json, gzip, time, shutil, tempfile, datetime, subprocess, unicodedata, urllib.request, urllib.parse, urllib.error
 from zoneinfo import ZoneInfo
 
 KEY = os.environ.get("BESTBOOK_KEY", "").strip()
@@ -403,7 +403,9 @@ def replay(lg, day, upto=None):
 def save(lg, now, kind, games, rows):
     os.makedirs(trail_dir(), exist_ok=True)
     name = f"{lg}_{now:%Y-%m-%d}_{now:%H%M%S}.txt.gz"
-    p = os.path.join(trail_dir(), name)
+    # v4.16.2: the readable copy is written outside the repository folder and only the encrypted file goes in.
+    # If the encrypt step ever failed, a readable file left in the folder would be saved to the public repo by the next push.
+    p = os.path.join(tempfile.mkdtemp(prefix="bbtrail_"), name)
     head = f"# bestbook trail {lg} pulled {now:%Y-%m-%d %H:%M:%S} ET, {kind}\nbook|market|subject|line|yes|no|since"
     body = []
     for gid, label, st, rs, names in games:
@@ -411,9 +413,11 @@ def save(lg, now, kind, games, rows):
             body += [f"# game: {label} | {gid} | {st}"] + [f"# name: {a} => {b}" for a, b in sorted(names.items())] + rs
     with gzip.open(p, "wt", encoding="utf8", compresslevel=9) as f:
         f.write(head + "\n" + "\n".join(body) + "\n")
-    subprocess.run(["openssl", "enc", "-aes-256-cbc", "-pbkdf2", "-iter", "200000", "-md", "sha256", "-salt", "-pass", "env:RELAY_PASS",
-                    "-in", p, "-out", p + ".enc"], check=True)
-    os.remove(p)
+    try:
+        subprocess.run(["openssl", "enc", "-aes-256-cbc", "-pbkdf2", "-iter", "200000", "-md", "sha256", "-salt", "-pass", "env:RELAY_PASS",
+                        "-in", p, "-out", os.path.join(trail_dir(), name + ".enc")], check=True)
+    finally:
+        shutil.rmtree(os.path.dirname(p), ignore_errors=True)
     return name + ".enc", rows
 
 

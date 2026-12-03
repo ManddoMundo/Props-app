@@ -271,6 +271,22 @@ def run():
     ok(set(s) == {"updated_utc", "et", "run_started_et", "requests", "every_minutes", "run_minutes", "leagues", "errors", "notes"}, "status file fields")
     ok("-115" not in json.dumps(s) and "27.5" not in json.dumps(s), "status holds counts and names only, no lines or prices")
 
+    # 8b. Only encrypted files are ever in the folder that gets saved, even when the encrypt step fails.
+    ok(all(x.endswith(".enc") for x in os.listdir(bb.trail_dir())), "nothing readable in the trail folder")
+    real_run = bb.subprocess.run
+    def boom(cmd, **kw):
+        if cmd[:2] == ["openssl", "enc"] and "-d" not in cmd:
+            raise subprocess.CalledProcessError(1, cmd)
+        return real_run(cmd, **kw)
+    bb.subprocess.run = boom
+    W.lines["nba:G1"][0]["prices"][0] = px("hr", "yes", -135, since=1796002400000)
+    try:
+        pull()
+    except Exception:
+        pass
+    bb.subprocess.run = real_run
+    ok(all(x.endswith(".enc") for x in os.listdir(bb.trail_dir())), "a failed encrypt leaves nothing readable behind")
+
     # 9. A wrong key is a clear error without the key in it.
     bb.KEY = "bb_wrong"
     try:
