@@ -393,3 +393,8 @@ Display only. Since 4.9.0 the team badges show the clubs' logos, at Armanddo's r
 
 ## The helpline line (index.src.html, v4.17.0)
 - `<footer id="rgf">` after `<main>`: "Gambling problem? Call 1-800-MY-RESET", the number a `tel:` link. It is outside `#main`, so every page of every league carries it, and it is never fixed over content. Do not remove it. Spanish is the `'Gambling problem? Call'` entry in i18n.js.
+
+## Calibration test (floor_calib.js, floor_calib.py, v4.17.1)
+- Lab tools, never run by the daily job. With the books open at /home/claude/props/out: `cd pipeline && node floor_calib.js && python3 floor_calib.py`. Prints, with counts and 95% ranges: main-line calibration (desk and model alone, by league) and NBA milestone floors computed with engine.js and the model's own dispersion, for three means (model alone, centred, desk number).
+- Result of Dec 3, 2026 (Nov 11 to Dec 1 record): floors at the desk number (`muf`) are calibrated from 50% to 99%; the model alone is not to be quoted on main lines; desk main-line chances above 70% are unproven. Any card or page that prints a floor chance uses the desk number as the mean. Rerun monthly and before any card starts quoting a new kind of chance.
+- Polymarket closing price (sharps.py `_pin_close_home`, v4.17.1): the last relay game file pulled before the start time, any file of the day. Test: `python3 pipeline/test_sharps_close.py`.

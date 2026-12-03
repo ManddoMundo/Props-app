@@ -1,5 +1,33 @@
 # Changelog
 
+## 2026-12-03 v4.17.1 Calibration test of the desk's chances, and the Polymarket closing-price lookup (asked for by Armanddo: "do the calibration test for what you mentioned and what ever other fixes you also mentioned". NO MODEL OR PICK POLICY CHANGE. One tracking-lane fix; the rest is a test and its result)
+THE TEST. Question: before a card prints a chance like "73%" for a floor such as 10+ rebounds, does 73% really happen 73% of the time? Record used: every side the desk priced against a book line and graded, Nov 11 to Dec 1 (23,213 sides, 20 days). Each was priced before its game, so nothing here was fitted to these results. One row per player, game and market. The 95% ranges come from resampling whole days.
+Result 1, floors (the parlay pieces question): calibrated.
+- Floors under the main line, one per player, game and market, where the app's own distribution says 70 to 84%. Desk number as the mean: 2,586 floors over 15 days, said 76.8%, happened 77.5%.
+- By band: 70 to 75% said 72.6%, happened 73.7%. 75 to 80% said 77.6%, happened 78.5%. 80 to 84% said 82.0%, happened 81.9%. Every range includes zero.
+- Holds in both halves of the sample (+0.1 and +1.2 points), in every market (largest gap +3.1 points, PRA), and whether the floor is close to the line or far under it.
+- All floors from 50% to 99%: said 77.5%, happened 77.4% (9,286 rows).
+- The model alone (no market in it) runs about 2 points low in this band (said 76.9%, happened 78.9%). The desk number is the better mean. Use it for any floor a card prints.
+- Worth printing on a card: ten such floors drawn at random from one night averaged 7.7 hits; all ten hit 7% of the time. Each leg is likely. The ten together are not.
+Result 2, main lines, desk chance: calibrated where the data is, thin above 70%.
+- NBA, 10,098 lines: 40 to 50% said 47.0%, happened 47.7%. 50 to 60% said 53.0%, happened 51.9%. 60 to 70% said 62.6%, happened 66.4% (351). Overall gap 1.2 points on average.
+- Where the desk says 70 to 80% on a main line: 43 NBA sides, said 73.3%, happened 53.5% (range -30 to -4 points). Nine NFL sides, said 75%, happened 33%. Small samples, same direction: do not print a main-line chance above 70% as fact.
+Result 3, the model alone on main lines: overconfident away from 50%, as the report already showed.
+- NBA: said 63.4%, happened 53.7% (615). Said 36.3%, happened 48.4% (1,587). NFL is worse.
+- This is the "said 56%, happened 47%" line. It is the model disagreeing with the market and mostly losing, not the spread of its distribution: the same distribution prices the floors correctly. The desk already answers it by centring on the market. So no dispersion change is made, and none is recommended from this evidence.
+Verdicts: floors at the desk number, well calibrated on this sample. Desk main-line chances, usable, with the tail above 70% unproven. Model alone on main lines, not to be quoted as a chance.
+Limits, stated plainly: three weeks of one November. NBA only for floors. A player who did not play has no row. The blueprint's extra filters (8 of his last 10, minutes, opponent) were not tested here; choosing on a hot last ten usually picks players due to cool off, so the card should print the desk's chance, not the last-ten rate, as the number.
+THE FIX (tracking lane only): the Polymarket wallet score compares each wallet's price with Pinnacle's last price before the game. It looked only in the newest file of the day, and a game leaves the files once it starts, so it usually found nothing and used Polymarket's own last price. On the Dec 2 files that was 9 of the 11 games Pinnacle had priced. It now tries every file of the day, newest first, and only files pulled before the start. The two prices were within 2 points in all nine (typical gap half a point), so past scores are barely affected; games scored from now on use the right one. Wallet scores feed the shadow game lane only.
+Looked at again and left alone, with the reason:
+- Dispersion: no change, see result 3.
+- Shadow rows "stuck ungraded": 25 rows, all players who did not play (lines of 2.5, 6.5), none a push. They are not counted in any record. Left.
+- Book picker on the midday pull: the midday file is the only one with alternate lines and the whole slate (2.4 MB against 0.3 MB at 6 PM and 0.06 MB at 8 PM). Switching to the newest file would empty the board each evening. The right fix is a per-game overlay, and it belongs with the fresher-prices build from the trail.
+- NFL league average over every season: affects the back test's reported score only, by a hair; the live fit uses every season by design. NFL bets are paused. Left for the NFL recheck.
+- Whole-number lines in the sim and closing-value scores: NBA and NFL prop lines are almost all half points. Left.
+- Main-line rule: counting since v4.17.0; decide on the numbers.
+Tested: test_sharps_close.py (6 checks, new), test_gline.py, test_fairline.py, test_bb.py 68, test_relay.py 18 all pass. On the real Dec 2 files the lookup finds a Pinnacle pre-start price for 11 of 25 games (2 before).
+Files: sharps.py, test_sharps_close.py (new), floor_calib.js and floor_calib.py (new, lab tools, never run by the job), VERSION, CHANGELOG.md, RUNBOOK.md.
+
 ## 2026-12-02 v4.17.0 Safety and display fixes from Gemini's two audits, each checked against the live code first (asked for by Armanddo: "re examine the rest of the list very well and also yes do the other fixes". NO MODEL OR PICK POLICY CHANGE. Which bets the desk makes, and at what price, is exactly as before)
 What you will see in the app (DISPLAY):
 - A line at the foot of every page, pro and college: "Gambling problem? Call 1-800-MY-RESET". The number is a link a phone can dial. The app had no helpline anywhere; the website already prints this one. In Spanish when the app is in Spanish.
