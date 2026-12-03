@@ -1,32 +1,31 @@
 {
- "updated_utc": "2026-12-03 04:23",
- "et": "2026-12-02 23:23",
- "run_started_et": "2026-12-02 23:08",
- "requests": 91,
+ "updated_utc": "2026-12-03 04:27",
+ "et": "2026-12-02 23:27",
+ "run_started_et": "2026-12-02 23:27",
+ "requests": 46,
  "every_minutes": 15.0,
  "run_minutes": 345.0,
  "leagues": {
   "NBA": {
-   "pulls": 2,
-   "files": 2,
-   "changed": 1393,
+   "pulls": 1,
+   "files": 1,
+   "changed": 623,
    "last": {
-    "et": "2026-12-02 23:23:23",
+    "et": "2026-12-02 23:27:20",
     "kind": "delta",
     "games": 3,
-    "on_board": 1462,
-    "changed": 711,
+    "on_board": 1633,
+    "changed": 623,
     "books": {
-     "hardrockbet": 200,
-     "kalshi": 267,
-     "novig": 63,
-     "polymarket": 160,
-     "prophetx": 7,
-     "betrivers": 6,
-     "draftkings": 3,
-     "fanduel": 4
+     "fanduel": 3,
+     "hardrockbet": 115,
+     "kalshi": 180,
+     "novig": 107,
+     "pinnacle": 23,
+     "polymarket": 134,
+     "prophetx": 6
     },
-    "file": "NBA_2026-12-02_232323.txt.gz.enc",
+    "file": "NBA_2026-12-02_232720.txt.gz.enc",
     "names": {
      "relay_known": 287,
      "rewritten": 0,
@@ -36,66 +35,62 @@
    }
   },
   "NFL": {
-   "pulls": 2,
-   "files": 2,
-   "changed": 14387,
+   "pulls": 1,
+   "files": 1,
+   "changed": 2975,
    "last": {
-    "et": "2026-12-02 23:23:24",
+    "et": "2026-12-02 23:27:25",
     "kind": "delta",
     "games": 15,
-    "on_board": 48948,
-    "changed": 5521,
+    "on_board": 48962,
+    "changed": 2975,
     "books": {
-     "fanatics": 1493,
-     "fanduel": 47,
-     "hardrockbet": 109,
-     "kalshi": 211,
-     "novig": 1603,
-     "pinnacle": 1,
-     "polymarket": 940,
-     "prophetx": 507,
-     "betmgm": 60,
-     "draftkings": 474
+     "betmgm": 21,
+     "betrivers": 21,
+     "draftkings": 99,
+     "fanatics": 207,
+     "fanduel": 179,
+     "hardrockbet": 76,
+     "kalshi": 107,
+     "novig": 1144,
+     "pinnacle": 4,
+     "polymarket": 660,
+     "prophetx": 213
     },
-    "file": "NFL_2026-12-02_232324.txt.gz.enc",
+    "file": "NFL_2026-12-02_232725.txt.gz.enc",
     "names": {
      "relay_known": 562,
-     "rewritten": 53,
-     "new": 6,
+     "rewritten": 54,
+     "new": 5,
      "new_list": [
       "John FitzPatrick",
       "Jordan James",
       "Ke'Shawn Williams",
       "Kedon Slovis",
-      "SF Defense",
       "Tank Bigsby"
      ]
     }
    }
   },
   "CBB": {
-   "pulls": 2,
-   "files": 2,
-   "changed": 3027,
+   "pulls": 1,
+   "files": 1,
+   "changed": 992,
    "last": {
-    "et": "2026-12-02 23:23:27",
+    "et": "2026-12-02 23:27:31",
     "kind": "delta",
     "games": 24,
-    "on_board": 5062,
-    "changed": 1620,
+    "on_board": 5081,
+    "changed": 992,
     "books": {
-     "kalshi": 182,
-     "novig": 456,
-     "pinnacle": 181,
-     "polymarket": 396,
-     "prophetx": 232,
-     "draftkings": 147,
-     "betmgm": 7,
-     "betrivers": 3,
-     "fanduel": 2,
-     "fanatics": 2
+     "kalshi": 94,
+     "novig": 402,
+     "polymarket": 243,
+     "prophetx": 120,
+     "betmgm": 6,
+     "draftkings": 125
     },
-    "file": "CBB_2026-12-02_232327.txt.gz.enc",
+    "file": "CBB_2026-12-02_232731.txt.gz.enc",
     "names": {
      "relay_known": 127,
      "rewritten": 0,
@@ -106,5 +101,6 @@
   }
  },
  "errors": [],
- "notes": []
+ "notes": [],
+ "save_failures": []
 }
