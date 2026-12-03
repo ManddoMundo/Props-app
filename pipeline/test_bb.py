@@ -22,7 +22,7 @@ def px(book, side, american, since=1796000000000, **kw):
 class World:
     """What the stand-in server answers. Tests change it between pulls."""
     def __init__(self):
-        self.calls, self.refuse_filter, self.busy, self.down = [], False, 0, set()
+        self.calls, self.refuse_filter, self.busy, self.down, self.refuse_code = [], False, 0, set(), 400
         self.events = {
             "nba": [dict(id="nba:G1", league="nba", date="2026-12-03", start=iso(5), away=dict(id="BOS", name="Celtics"), home=dict(id="MIA", name="Heat")),
                     dict(id="nba:OLD", league="nba", date="2026-12-03", start=iso(-1), away=dict(id="LAL", name="Lakers"), home=dict(id="DEN", name="Nuggets")),
@@ -92,7 +92,7 @@ class H(BaseHTTPRequestHandler):
             if gid in W.down:
                 return self.send(503, {"error": "starting"})
             if q and W.refuse_filter:
-                return self.send(400, {"error": "unknown book"})
+                return self.send(W.refuse_code, {"error": "unknown book"})
             if gid not in W.lines:
                 return self.send(404, {"error": "no such game"})
             return self.send(200, {"seq": 5, "live": True, "event": {"id": gid}, "lines": W.lines[gid]})
@@ -240,7 +240,12 @@ def run():
     real_sleep(1.1)
     st, log = pull()
     ok(len(files("NBA")) == 3 and st["NBA"]["last"]["changed"] == 1, "fallback without the filter still saves the move")
-    W.refuse_filter = False
+    W.refuse_code = 422
+    W.lines["nba:G1"][0]["prices"][0] = px("hr", "yes", -131, since=1796001300000)
+    real_sleep(1.1)
+    st, log = pull()
+    ok(st["NBA"]["last"]["changed"] == 1, "a 422 on the filter falls back the same way")
+    W.refuse_filter, W.refuse_code = False, 400
 
     # 6. A game's call fails: nothing is read as taken down, the error is noted, the other league still saves.
     W.down.add("nba:G1")
@@ -248,7 +253,7 @@ def run():
     del bb.errors[:]
     real_sleep(1.1)
     st, log = pull()
-    ok(len(files("NBA")) == 3 and len(files("NFL")) == 2, "failed game saves nothing; other league saved its move")
+    ok(len(files("NBA")) == 4 and len(files("NFL")) == 2, "failed game saves nothing; other league saved its move")
     ok(any("NBA BOS @ MIA: HTTP 503" in e for e in bb.errors), "the failure is in the error list")
     ok(len(states["NBA"]["games"]["nba:G1"]) == 6, "the last good board is kept for the failed game")
     W.down.clear()
@@ -268,7 +273,7 @@ def run():
                 blob += fh.read().decode("latin1")
     ok(KEY not in blob and "test-pass" not in blob, "key and passphrase never written")
     s = json.load(open(os.path.join(tmp, "bb_status.json")))
-    ok(set(s) == {"updated_utc", "et", "run_started_et", "requests", "every_minutes", "run_minutes", "leagues", "errors", "notes"}, "status file fields")
+    ok(set(s) == {"updated_utc", "et", "run_started_et", "requests", "every_minutes", "run_minutes", "leagues", "errors", "notes", "save_failures"}, "status file fields")
     ok("-115" not in json.dumps(s) and "27.5" not in json.dumps(s), "status holds counts and names only, no lines or prices")
 
     # 8b. Only encrypted files are ever in the folder that gets saved, even when the encrypt step fails.
@@ -279,6 +284,7 @@ def run():
             raise subprocess.CalledProcessError(1, cmd)
         return real_run(cmd, **kw)
     bb.subprocess.run = boom
+    before_boom = sorted(os.listdir(bb.trail_dir()))
     W.lines["nba:G1"][0]["prices"][0] = px("hr", "yes", -135, since=1796002400000)
     try:
         pull()
@@ -286,6 +292,39 @@ def run():
         pass
     bb.subprocess.run = real_run
     ok(all(x.endswith(".enc") for x in os.listdir(bb.trail_dir())), "a failed encrypt leaves nothing readable behind")
+
+    # 8c. Price handling (v4.16.3): an empty or impossible price never wipes a good one; of several, the best for the bettor is kept.
+    j = {"lines": [dict(type="player_points", period="full", team=None, player=dict(name="Jayson Tatum"), line=27.5, prices=[
+        px("hr", "yes", -115), px("hr", "yes", None), px("hr", "no", float("inf")), px("hr", "no", -105), px("hr", "no", 50),
+        px("kalshi", "yes", -120), px("kalshi", "yes", -108), px("kalshi", "yes", -112), px("dk", "yes", "x"), px("dk", "no", True)])]}
+    b, _ = bb.board("NBA", j)
+    ok(b["hardrockbet|player_points|Jayson Tatum|27.5"][:2] == ("-115", "-105"), "missing, infinite and impossible prices are skipped")
+    ok(b["kalshi|player_points|Jayson Tatum|27.5"][0] == "-108", "the best of several listed prices is kept")
+    ok(not any(k.startswith("draftkings") for k in b), "a book with no usable price writes no row")
+    # 8d. Team codes are written the relay's way in spreads and game headers.
+    b, _ = bb.board("NFL", {"lines": [dict(type="spread", period="full", team="LAR", player=None, line=-3.5, prices=[px("hr", "yes", -110)])]})
+    ok("hardrockbet|spreads|LA|-3.5" in b, "spread team code LAR is written LA")
+    ok(bb.game_teams("NBA", dict(away=dict(id="GSW"), home=dict(id="NYK"))) == ("GS", "NY") and bb.fix_team("CBB", "Duke") == "Duke", "team codes mapped, others untouched")
+    # 8e. A failed encrypt adds no file at all, readable or broken.
+    ok(before_boom == sorted(os.listdir(bb.trail_dir())), "a failed encrypt adds nothing to the trail folder")
+    # 8f. A refused save brings in what is on the branch and goes through; a save that cannot go through is remembered.
+    g = tempfile.mkdtemp()
+    def sh(cmd, cwd):
+        return subprocess.run(cmd, cwd=cwd, shell=True, capture_output=True, text=True, env={**os.environ, "GIT_AUTHOR_NAME": "t", "GIT_AUTHOR_EMAIL": "t@t",
+                              "GIT_COMMITTER_NAME": "t", "GIT_COMMITTER_EMAIL": "t@t", "GIT_CONFIG_GLOBAL": "/dev/null"})
+    os.environ.update(GIT_AUTHOR_NAME="t", GIT_AUTHOR_EMAIL="t@t", GIT_COMMITTER_NAME="t", GIT_COMMITTER_EMAIL="t@t", GIT_CONFIG_GLOBAL="/dev/null")
+    sh("git init -q --bare o.git && git init -q a && cd a && git checkout -q -b bb-trail && echo 1 > one && git add -A && git commit -q -m 1 && git remote add origin ../o.git && git push -q origin bb-trail", g)
+    sh("git clone -q -b bb-trail o.git b && cd b && echo 2 > two && git add -A && git commit -q -m 2 && git push -q origin bb-trail", g)
+    keep = (bb.OUT, bb.PUSH)
+    bb.OUT, bb.PUSH = os.path.join(g, "a"), True
+    open(os.path.join(g, "a", "three"), "w").write("3")
+    ok(bb.push("three") is True and not bb.PUSH_FAILS, "a refused save is retried on top of the branch and goes through")
+    ok(sh("git --git-dir=o.git ls-tree --name-only bb-trail", g).stdout.split() == ["one", "three", "two"], "both sides' files are on the branch")
+    sh("git remote set-url origin /nonexistent.git", os.path.join(g, "a"))
+    open(os.path.join(g, "a", "four"), "w").write("4")
+    ok(bb.push("four") is False and len(bb.PUSH_FAILS) == 1, "a save that cannot go through returns False and is remembered")
+    bb.OUT, bb.PUSH = keep
+    del bb.errors[:]
 
     # 9. A wrong key is a clear error without the key in it.
     bb.KEY = "bb_wrong"

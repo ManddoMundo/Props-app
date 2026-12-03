@@ -39,13 +39,23 @@ jobs:
         run: |
           git config user.name "fair-line"
           git config user.email "fair-line@users.noreply.github.com"
-          if git fetch -q --depth 1 origin bb-trail; then
+          # v4.16.3: ask GitHub whether the branch exists before deciding. A fetch that fails for a passing network reason
+          # must never be read as "no branch yet": that would start an unrelated branch and every save in the run would be refused.
+          set +e; git ls-remote --exit-code --heads origin bb-trail >/dev/null; HAS=$?; set -e
+          if [ "$HAS" = "0" ]; then
+            for TRY in 1 2 3; do
+              if git fetch -q --depth 1 origin bb-trail; then break; fi
+              if [ "$TRY" = "3" ]; then echo "TRAIL FAILED: could not fetch the bb-trail branch"; exit 1; fi
+              sleep 5
+            done
             git worktree add -q -B bb-trail trail FETCH_HEAD
-          else
+          elif [ "$HAS" = "2" ]; then
             echo "first run: starting the bb-trail branch"
             git worktree add -q --detach trail
             git -C trail checkout -q --orphan bb-trail
             git -C trail rm -rfq .
+          else
+            echo "TRAIL FAILED: could not ask GitHub about the bb-trail branch (exit $HAS)"; exit 1
           fi
       - name: Pull prices and save what moved
         env:
