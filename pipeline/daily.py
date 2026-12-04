@@ -1805,6 +1805,17 @@ def cmd_gpicks(date, mode="grade"):
         res.update({("NBA", str(r.game_id)): (float(r.team_score - r.opponent_team_score), float(r.team_score + r.opponent_team_score)) for r in b.itertuples() if not pd.isna(r.team_score)})
     except Exception as e:
         print("gpicks: results not read:", e)
+    # v4.19.0: finals from ESPN's own scoreboard (espn_scores.py) for NBA games the season file does not have yet.
+    # The file always wins where it has the game; an ESPN final is only ever added, never used to replace one.
+    try:
+        import espn_scores
+        ahead = 0
+        for gid, e in espn_scores.finals("NBA").items():
+            if ("NBA", str(gid)) not in res:
+                res[("NBA", str(gid))] = (float(e["hs"] - e["as"]), float(e["hs"] + e["as"])); ahead += 1
+        if ahead: print(f"gpicks: {ahead} NBA finals taken from ESPN's scoreboard ahead of the season file")
+    except Exception as e:
+        print("gpicks: ESPN finals not read:", e)
     n = 0
     for x in P:
         if x["status"] != "open" or (x["lg"], x["id"]) not in res: continue

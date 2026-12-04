@@ -1,5 +1,25 @@
 # Changelog
 
+## 2026-12-04 v4.19.0 The app is checked every hour through the night, and game picks and college picks are graded from ESPN's own scoreboard (asked for by Armanddo: "keep updating the app throughout the night", "use other references like ESPN or other sources with box scores to confirm that the bet was either lost or won". GRADING SOURCE AND SCHEDULE ONLY. NO MODEL OR PICK POLICY CHANGE. Which bets the desk makes, at what price and stake, is exactly as before)
+What you will see:
+- At night the app no longer stops at the 9 PM lineups run. Every hour from about 9:40 PM to 2:40 AM Eastern a night check grades whatever has finished and rebuilds the app, so a West coast reader at 9 PM their time sees the East games settled, and the late games are settled before morning.
+- NBA game picks close the night the game ends. They used to wait for the morning box score file.
+- College paper picks close the night the game ends. They were running a day or more behind: at 10:30 PM on Dec 3 all 59 college games of Dec 2 were still open.
+- NBA prop tickets already closed from ESPN's box score (v4.18.0); they now do it at night too, not only at 7 AM.
+One thing to clear up: grading has never used the Odds API. A bet is settled from the box score, and the delay was always the box score files, which other people rebuild once a day. This release reads the finals from ESPN directly.
+How the night check works (new run kind `night`, started by a Claude scheduled task, never by GitHub's timer):
+- No lines, no credits, no picks. It runs the same grading the morning run does.
+- It counts settled tickets, game picks and college picks before and after. If nothing finished since the last save, it stops there and saves nothing. The app is rebuilt and saved only when a result came in. That matters because every save adds about 15 MB to the repository.
+How the ESPN finals are kept honest (new step espn_scores.py, same rules as espn_box.py):
+- A final is accepted only when ESPN's own status says the game is over, there is one home team and one away team with whole-number scores, and the scores are a real basketball final (not equal, both at least 20).
+- The feed is proved on every run before it is used: ESPN's scoreboard for the newest day the season file has is compared game by game. NBA must match on every game. College may differ on one game and must match on at least five. If the proof fails, nothing from ESPN is used for that league on that run.
+- The season file always wins where it has the game. An ESPN final is only added for a game the file does not have as finished. For college it is used only when ESPN's two team numbers are that game's team numbers. When the file catches up, the two are compared once and the log says whether they agree.
+- A pick that is already graded is never touched.
+Not changed, on purpose: NFL game picks still wait for the nflverse schedule (their game numbers are not ESPN's, and matching by team name is where mistakes come from); NFL prop bets are paused. The shadow books (college props, combined fair price, sim log) still grade from the files.
+A warning that is not new but is now pressing: the repository is at 1.05 GB. GitHub asks that a repository stay under 1 GB. Each save stores the encrypted books whole (11.8 MB) plus the built app, about 15 MB a save and roughly 110 MB a day before this release. The night check is built to save only on results, which adds two to five saves a night. The real fix is to keep the books on their own branch that is replaced at each save, so main stops growing. That is a change to where the bet record lives and needs Armanddo's go-ahead.
+Tested: test_espn_scores.py (25 checks, new: the scoreboard reader and every refusal, the proof passing and failing, nothing asked twice, ESPN down, the file catching up, and college grading from an ESPN final with the right and the wrong team numbers). test_fairline.py, test_gline.py, test_cbb.py, test_relay.py, test_bb.py pass. Then run for real on GitHub the same morning; the result is in the note to Armanddo.
+Files: espn_scores.py (new), night_sig.py (new), test_espn_scores.py (new), daily.py, cbb.py, run.sh, site_job.sh, lines.yml (live copy .github/workflows/lines.yaml), VERSION, CHANGELOG.md, RUNBOOK.md.
+
 ## 2026-12-04 v4.18.2 The main-line rule in the daily pull is switched to implied chance, and the midday run now starts from Claude (Armanddo's go-ahead: "Let's do it". PULL RULE. NO MODEL OR PICK POLICY CHANGE. It changes which line is saved for a handful of Novig rows a pull, and no row at any book the desk bets at)
 What it is: when a book lists several lines for one player under the main market, the pull keeps the most balanced one as the main line. "Balanced" was judged on the raw American odds, which reads +100/-128 as lopsided only because the two numbers sit on either side of 100. It is now judged on the chance each price implies. The history job has always done it this way.
 The evidence, counted on every pull since v4.17.0 with nothing changed:

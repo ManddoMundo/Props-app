@@ -409,3 +409,11 @@ Display only. Since 4.9.0 the team badges show the clubs' logos, at Armanddo's r
 - Claude's workspace cannot reach ESPN, so in a work session the step prints "ESPN could not be reached" and that is expected. Do not add another source or relax the four tests to make a ticket close; a frozen in-progress table was seen on Dec 3 (see the CHANGELOG entry).
 - Not covered: the model's training data, `sim.py grade` and `gline.py grade` still read the season file.
 - `python3 espn_box.py show` lists what is cached. `python3 test_espn_box.py` after any edit to espn_box.py or nba_box().
+
+## Night check and ESPN finals (v4.19.0)
+- Run kind `night`: `gh api -X POST repos/ManddoMundo/Props-app/actions/workflows/lines.yaml/dispatches -f ref=main -f 'inputs[mode]=night'`. No lines, no credits, no picks. site_job.sh prints `night check, before:` and `after:` (night_sig.py: settled tickets, game picks, college picks). Same line twice means nothing finished: the run stops, nothing is rebuilt or saved. Different: the app is rebuilt and the books saved as on any run.
+- Schedule: the Claude scheduled task "Fair Line night check" starts it at 9:42, 10:42, 11:42 PM and 12:42, 1:42, 2:42 AM Eastern. GitHub's timer does not start it. It messages Armanddo only when a run fails.
+- ESPN finals: `espn_scores.py` runs in run.sh right after `espn_box.py`. It writes `out/espn_scores.json` (NBA and CBB finals for open game picks and open college paper games that the season files do not have yet). `python3 espn_scores.py show` lists it. Used by `daily.cmd_gpicks` (NBA only) and `cbb.paper_grade`. The file always wins; ESPN is only added. Log lines to look for: `espn scores: NBA check day ...`, `... ESPN CHECK FAILED`, `gpicks: N NBA finals taken from ESPN's scoreboard`, `college: N finals taken from ESPN's scoreboard`, and `... is now in the season file, the two agree` or `THEY DIFFER`.
+- If `THEY DIFFER` ever prints: say so to Armanddo with both scores. The pick was graded on ESPN's number and is not regraded automatically.
+- Tests: `python3 pipeline/test_espn_scores.py`.
+- Repository size: about 15 MB is added per save (the encrypted books are stored whole each time). At v4.19.0 the repository was 1.05 GB. Do not add runs that save on every start. The planned fix is a `books` branch replaced at each save.
