@@ -2307,6 +2307,53 @@ body:has(#tabs [data-sec="record"][aria-selected="true"]) .subnav{--sn:var(--c-m
   header.top .tabs button{font-size:17px;padding-block:14px}
   header.top .brand{font-size:30px}
 }
+
+/* ===== v4.21.0 navigation, defaults, access and links. Display only. ===== */
+/* Phones (under 760 wide): the five section tabs share the row, icon over name, so Record is never off screen. */
+@media (max-width:759px){
+  .tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;overflow:visible;-webkit-mask-image:none!important;mask-image:none!important}
+  .tabs button{flex-direction:column;justify-content:center;gap:4px;min-width:0;min-height:56px;padding:12px 1px 7px;font-size:12px;letter-spacing:-.01em}
+  .tabs button svg{width:19px;height:19px}
+  .tabs button .tab-l{max-width:100%;overflow:hidden}
+  .tabs button::before{left:8px;right:8px}
+  .top-in.tabs-more-r::after{content:none}
+}
+@media (max-width:379px){.tabs button{font-size:11.5px}}
+/* Tap targets: 40px of reach on every control, for fingers. The drawn size stays where the design is tight. */
+.subnav button{min-height:40px}
+.rgf a{display:inline-block;padding:11px 2px}
+@media (pointer:coarse){
+  :where(.dk-btn,.sw,.shr){position:relative}
+  .dk-btn::after{content:"";position:absolute;left:-6px;right:-6px;top:50%;height:44px;transform:translateY(-50%)}
+  .sw::before{content:"";position:absolute;left:-3px;right:-3px;top:50%;height:44px;transform:translateY(-50%)}
+}
+/* The watch list parks itself while a small control sits under it, and comes back when the page moves on. */
+.tray.duck{transform:translate(-50%,calc(100% + 4px));opacity:.5;pointer-events:none}
+/* Credit memo as a dialog: focus lands on the sheet itself, so it draws no ring of its own. */
+.memo:focus{outline:none}
+.nm-fin{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin:8px 0 0;padding:10px 2px 2px;border-top:3px double var(--ink);font:500 11px/1.4 var(--mono);color:var(--mute)}
+.nm-fin b{font:700 11px/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ink)}
+.scroll:focus-visible,.mvt:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+/* The way out to the website: a margin note low on the Desk and under Record, a Share key on tickets, and the footer links. */
+.site-row{display:flex;align-items:center;gap:4px;max-width:720px;margin:18px 0 8px;padding:0 2px 0 14px;background:var(--paper);border:1px solid var(--rule);border-left:3px double var(--margin);border-radius:2px}
+.site-row[hidden]{display:none}
+.site-row a{flex:1 1 auto;min-width:0;display:block;padding:11px 0;color:var(--ink);text-decoration:none;font:400 13.5px/1.4 var(--text)}
+.site-row a b{font-weight:700}
+.site-row a i{font-style:normal;color:var(--accent);margin-left:4px}
+.site-row a:hover span,.site-row a:focus-visible span{text-decoration:underline;text-underline-offset:3px}
+.site-row a:focus-visible,.site-row button:focus-visible,.shr:focus-visible,.rgf-links a:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:2px}
+.site-row button{flex:0 0 auto;width:40px;height:40px;border:0;background:none;color:var(--mute);font:700 17px/1 var(--mono)}
+.site-slot{position:relative;max-width:1500px;margin:-66px auto 0}
+.site-slot .site-row{margin:0 0 10px}
+@media (min-width:1180px){.site-slot{max-width:1600px;padding-left:28px!important;padding-right:28px!important}}
+.shr{display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:0 12px;border:0;background:none;color:var(--accent);font:600 10.5px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase}
+.shr svg{width:15px;height:15px;flex:0 0 auto;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.shr:active{transform:translateY(1px)}
+.tk-acts{display:flex;justify-content:flex-end;padding:0 4px;border-top:1.5px solid var(--rule)}
+.pk-ta .shr{margin-left:auto}
+.rgf-links{display:flex;flex-wrap:wrap;justify-content:center;gap:0 2px;margin-top:-6px}
+.rgf-links[hidden]{display:none}
+.rgf .rgf-links a{min-width:40px;padding:11px 5px;font-weight:500;text-align:center}
 </style>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
   <pattern id="hOver" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" fill="var(--accent-soft)"/><rect width="2.6" height="5" fill="var(--accent)"/></pattern>
@@ -2319,7 +2366,7 @@ body:has(#tabs [data-sec="record"][aria-selected="true"]) .subnav{--sn:var(--c-m
   <div class="lg" id="lg" role="group" aria-label="League" data-lg="NBA"><span class="lg-puck" aria-hidden="true"></span>
     <button id="lgNBA" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="var(--ball)" stroke="var(--wood-ink)" stroke-width="1.5"/><path d="M2 12h20M12 2v20M5 5c3.2 2.4 3.2 11.6 0 14M19 5c-3.2 2.4-3.2 11.6 0 14" fill="none" stroke="var(--wood-ink)" stroke-width="1.3"/></svg><span>NBA</span></button>
     <button id="lgNFL" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><g transform="rotate(-32 12 12)"><path d="M1.5 12C5 5.5 19 5.5 22.5 12 19 18.5 5 18.5 1.5 12Z" fill="var(--pig)" stroke="var(--wood-ink)" stroke-width="1.5"/><path d="M8 12h8M9.5 10.4v3.2M12 10.4v3.2M14.5 10.4v3.2" fill="none" stroke="var(--turf-ink)" stroke-width="1.3" stroke-linecap="round"/></g></svg><span>NFL</span></button>
-    <button id="lgCBB" aria-pressed="false" aria-label="College basketball"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2.5v19" fill="none" stroke="var(--wood-ink)" stroke-width="1.8" stroke-linecap="round"/><path d="M5.5 4.2 21 9.4 5.5 14.6Z" fill="var(--ball)" stroke="var(--wood-ink)" stroke-width="1.5" stroke-linejoin="round"/><path d="M8.6 7.6v3.6M11.6 8.5v1.8" fill="none" stroke="var(--wood-ink)" stroke-width="1.2" stroke-linecap="round"/></svg><span>CBB</span></button></div>
+    <button id="lgCBB" aria-pressed="false" aria-label="CBB, college basketball"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2.5v19" fill="none" stroke="var(--wood-ink)" stroke-width="1.8" stroke-linecap="round"/><path d="M5.5 4.2 21 9.4 5.5 14.6Z" fill="var(--ball)" stroke="var(--wood-ink)" stroke-width="1.5" stroke-linejoin="round"/><path d="M8.6 7.6v3.6M11.6 8.5v1.8" fill="none" stroke="var(--wood-ink)" stroke-width="1.2" stroke-linecap="round"/></svg><span>CBB</span></button></div>
   <div class="hud" id="hud"><span class="stamp" id="stamp" role="status" aria-live="polite"></span><div class="arc" id="arc" aria-hidden="true"></div></div>
   <nav class="tabs" role="tablist" id="tabs"><span class="tab-ink" id="tabInk" aria-hidden="true"></span>
     <button role="tab" data-tab="desk" data-sec="today" aria-selected="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v4a2 2 0 0 0 0 4v4H4v-4a2 2 0 0 0 0-4z"/><path d="M14.5 8.5v7" stroke-dasharray="1.5 2.5"/></svg><span class="tab-l">Desk</span><small class="tab-s" aria-hidden="true"><span>Tonight's card</span></small></button>
@@ -2331,9 +2378,11 @@ body:has(#tabs [data-sec="record"][aria-selected="true"]) .subnav{--sn:var(--c-m
 </div></header>
 <div id="subnav" class="gut subnav" role="group" aria-label="Section pages"></div>
 <main id="main" class="gut"></main>
-<footer class="gut rgf" id="rgf"><span>Gambling problem? Call</span> <a href="tel:+18006973738">1-800-MY-RESET</a></footer>
+<div class="gut site-slot" id="siteSlot" hidden></div>
+<footer class="gut rgf" id="rgf"><span>Gambling problem? Call</span> <a href="tel:+18006973738">1-800-MY-RESET</a>
+  <nav class="rgf-links" id="rgfLinks" aria-label="Fair Line website" hidden><a href="https://fairlinedesk.com/terms" target="_blank" rel="noopener" data-site="terms">Terms</a><a href="https://fairlinedesk.com/privacy" target="_blank" rel="noopener" data-site="privacy">Privacy</a><a href="https://fairlinedesk.com/responsible-play" target="_blank" rel="noopener" data-site="responsible-play">Responsible Play</a><a href="https://x.com/FairLineDesk" target="_blank" rel="noopener" data-site="x" data-noi18n aria-label="X, @FairLineDesk">X</a></nav></footer>
 <button class="memo-back" data-act="close" aria-label="Close the credit memo" tabindex="-1"></button>
-<aside class="memo" id="memo" aria-label="Credit memo"></aside>
+<div class="memo" id="memo" role="dialog" aria-modal="false" aria-label="Credit memo" tabindex="-1"></div>
 <script>/*__ENGINE__*/</script>
 <script>const DATA=/*__DATA__*/;</script>
 <script>
@@ -2348,6 +2397,37 @@ const odds = a => { a = Math.round(a); return a > 0 ? '+' + a : String(a); };   
 const money = x => (x < 0 ? '-$' : '$') + Math.abs(x).toFixed(2);
 const sum = a => a.reduce((s, v) => s + v, 0);
 const RM = () => { try { return matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } };
+/* v4.21.0 the viewer's clock on Eastern time, where the slate's days and tip times live. Display only. */
+const etParts = ms => { try { const p = {}; new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(new Date(ms)).forEach(x => p[x.type] = x.value); return p; } catch (e) { return null; } };
+const etNow = () => { const p = etParts(Date.now()); return p ? `${p.year}-${p.month}-${p.day} ${p.hour === '24' ? '00' : p.hour}:${p.minute}` : ''; };
+const etDay = back => { const p = etParts(Date.now() - (back || 0) * 36e5); return p ? `${p.year}-${p.month}-${p.day}` : ''; };      // etDay(5): the sports day, which turns over at 5 AM Eastern so a late West coast game still belongs to its night
+const gStarted = g => !!(g && g.day) && (g.day + ' ' + (g.time || '23:59')) <= etNow();      // tipped or kicked off already, by the viewer's clock
+const upFirst = gs => gs.filter(g => !gStarted(g)).concat(gs.filter(gStarted).sort((a, b) => String(b.day).localeCompare(String(a.day))));      // what is still to come, in order, then what has started or finished, latest day first
+/* v4.21.0 inside another page (the Claude artifact) the app shows no install help, and for the same reason no website links, no Share key and no counts. Same test as site.py INSTALL. */
+const FRAMED = (() => { try { return window.top !== window; } catch (e) { return true; } })();
+const lsGet = k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, lsSet = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
+/* v4.21.0 anonymous counts for the website (the shared contract: POST /api/event, text/plain, counts only, no ids, no cookies).
+   Not sent inside another page, on a test address, or when the browser asks not to be tracked. A failed call is silent. */
+function flEvent(e, p) {
+  try {
+    if (FRAMED || navigator.globalPrivacyControl === true || navigator.doNotTrack === '1' || navigator.doNotTrack === 'yes' || window.doNotTrack === '1' || navigator.msDoNotTrack === '1') return;
+    if (location.protocol !== 'https:' || /^(localhost$|127\.|0\.0\.0\.0$|\[?::1)/.test(location.hostname)) return;
+    const o = { e, s: 'app' }; if (p) o.p = String(p).slice(0, 40);
+    const body = JSON.stringify(o), u = 'https://fairlinedesk.com/api/event';
+    if (navigator.sendBeacon) { try { if (navigator.sendBeacon(u, body)) return; } catch (x) {} }
+    if (window.fetch) fetch(u, { method: 'POST', body, keepalive: true, mode: 'no-cors', credentials: 'omit', headers: { 'Content-Type': 'text/plain' } }).catch(() => {});
+  } catch (x) {}
+}
+function flOpenEvents() {      // once a day per device; the first time it runs as a saved app; once if it comes back within a week
+  try {
+    const d = new Date(), day = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`, first = lsGet('fl-ev-first');
+    if (lsGet('fl-ev-day') !== day) { lsSet('fl-ev-day', day); flEvent('app_open', NAV.word()); }
+    if (!first) lsSet('fl-ev-first', day);
+    else if (first !== day && !lsGet('fl-ev-ret')) { const n = Math.round((new Date(day + 'T12:00:00') - new Date(first + 'T12:00:00')) / 864e5); if (n >= 1 && n <= 7) { lsSet('fl-ev-ret', '1'); flEvent('app_return_7d'); } else if (n > 7) lsSet('fl-ev-ret', '0'); }
+    const sa = navigator.standalone === true || (window.matchMedia && matchMedia('(display-mode: standalone)').matches);
+    if (sa && !lsGet('fl-ev-inst')) { lsSet('fl-ev-inst', '1'); flEvent('app_installed'); }
+  } catch (x) {}
+}
 
 const MK = {
   NBA: { pts:{n:'Points',s:'PTS'}, reb:{n:'Rebounds',s:'REB'}, ast:{n:'Assists',s:'AST'}, fg3:{n:'Threes made',s:'3PM'},
@@ -2883,8 +2963,8 @@ function boardHtml() {
   const lg = S.lg, L = DATA[lg], a = filtered(), nl = PROPS.filter(p => getLine(p.key)).length, ns = Object.keys(S.scen[lg]).length;
   BOARD_TOP = a.slice(0, 15); BOARD_RATED = S.sort === 'rated' && !!(a[0] && assess(a[0]));
   clearInterval(nfT); setTimeout(() => { const t = document.getElementById('nfTimer'); if (!t) return; let n = 600; nfT = setInterval(() => { const e = document.getElementById('nfTimer'); if (!e) return clearInterval(nfT); n = Math.max(0, n - 1); e.textContent = n ? `${Math.floor(n / 60)}:${String(n % 60).padStart(2, '0')}` : 'PICK IN'; if (!n) { e.parentNode.classList.add('in-pick'); clearInterval(nfT); } }, 1000); }, 50);
-  const days = [...new Set(L.games.map(g => g.day))];
-  const gopts = lg === 'NBA' ? days.map(dy => `<optgroup label="${dy}">${L.games.filter(g => g.day === dy).map(g => `<option value="${g.id}"${S.game === g.id ? ' selected' : ''}>${esc(gameLabel(lg, g))}</option>`).join('')}</optgroup>`).join('')
+  const days0 = [...new Set(L.games.map(g => g.day))], dayUp = dy => L.games.some(g => g.day === dy && !gStarted(g)), days = days0.filter(dayUp).concat(days0.filter(dy => !dayUp(dy)).sort().reverse());      // v4.21.0: days still to play lead the game picker
+  const gopts = lg === 'NBA' ? days.map(dy => `<optgroup label="${dy}${dayUp(dy) ? '' : ' · finished'}">${L.games.filter(g => g.day === dy).map(g => `<option value="${g.id}"${S.game === g.id ? ' selected' : ''}>${esc(gameLabel(lg, g))}</option>`).join('')}</optgroup>`).join('')
     : L.games.map(g => `<option value="${g.id}"${S.game === g.id ? ' selected' : ''}>${esc(gameLabel(lg, g))}</option>`).join('');
   const rated = PROPS.filter(p => getLine(p.key) && assess(p)).length, mks = Object.keys(MK[lg]);
   const tick = (n, k, lbl, sub, cls) => `<div class="tv-t${cls ? ' ' + cls : ''}"><small>${lbl}</small><b class="tick" data-to="${n}" data-k="${k}">${S.enter ? 0 : n.toLocaleString()}</b><em>${sub}</em></div>`;
@@ -2968,7 +3048,7 @@ function verdictHtml(pr) {
 function memoHtml(pr) {
   const p = pr.e.p, lg = pr.lg, side = pr.e.side, g = IDX[lg].games[side.game], M = MK[lg][pr.mkt], ln = draftLine(pr), v = logVals(pr);
   const hits = v.filter(z => pr.binary ? z > 0 : z > ln.line).length, mk = marketsFor(lg, pr.e), ns = Object.keys(S.scen[lg]).length;
-  return `<div class="memo-h"><button class="x" data-act="close">Close</button><div class="mh">${jersey(lg, p, 1, 1)}<div><div class="eyebrow">Credit memo · ${lg}</div><h2>${esc(p.name)}</h2>
+  return `<div class="memo-h"><button class="x" data-act="close">Close</button><div class="mh">${jersey(lg, p, 1, 1)}<div><div class="eyebrow" id="memoK">Credit memo · ${lg}</div><h2 id="memoT">${esc(p.name)}</h2>
       <div class="stamp">${teamTag(lg, p.team, 1)}${esc(p.pos)}${p.num != null && p.num !== '' ? ' · #' + esc(p.num) : ''} · ${esc(gameLabel(lg, g))}</div></div></div></div>
     <div class="memo-b">
       <div class="mrail" role="group" aria-label="Market">${mk.map(k => { const q = PMAP[lg + '|' + pr.ek + '|' + k], v = !q ? '' : q.binary ? Math.round((1 - Math.exp(-q.mu)) * 100) + '%' : f1(q.mu);
@@ -3035,7 +3115,7 @@ const vol = (lg, e) => !e ? 0 : lg === 'NBA' ? e.parts.mn : e.mu.tgt + e.mu.rush
 function stressCtx() {
   const lg = S.lg, L = DATA[lg];
   if (!L.sides || !L.sides.length) return null;      // v4.17.0: a day with no games has no team to sit a player on; the callers show a plain line and stop
-  if (!S.stressSide || !L.sides.some(s => s.game + '|' + s.team === S.stressSide)) S.stressSide = L.sides[0].game + '|' + L.sides[0].team;
+  if (!S.stressSide || !L.sides.some(s => s.game + '|' + s.team === S.stressSide)) { const s0 = L.sides.find(s => !gStarted(IDX[lg].games[s.game])) || L.sides[0]; S.stressSide = s0.game + '|' + s0.team; }      // v4.21.0: opens on the next game to start
   const side = L.sides.find(s => s.game + '|' + s.team === S.stressSide), base = compute(lg, false), sc = compute(lg, true), roster = IDX[lg].byTeam[side.team] || [];
   const changed = roster.filter(p => p.id in S.scen[lg] && S.scen[lg][p.id] !== p.active);
   return { lg, L, side, base, sc, roster, changed, k: p => side.game + '|' + p.id };
@@ -3112,7 +3192,8 @@ function stressHtml() {
   const num = (lp && lp.num) || top.num || '';
   return `${mast('stress', 'Stress test the lineup').replace('<div class="mast-t">', stressFig(lg, side.team, num, changed.some(p => !S.scen[lg][p.id])) + '<div class="mast-t">')}
     <p class="prose">Sit a player and the desk hands his ${lg === 'NBA' ? 'minutes' : 'targets and carries'} to the teammates most likely to absorb them, then reprices every prop. Each card shows the change from the base case. Under the shift, what actually happened in the games he missed.</p>
-    <div class="filters"><select id="sSide" aria-label="Team">${L.sides.map(s => { const g = IDX[lg].games[s.game]; return `<option value="${s.game}|${s.team}"${S.stressSide === s.game + '|' + s.team ? ' selected' : ''}>${esc(s.team)} ${s.home ? 'vs' : '@'} ${esc(s.opp)}${lg === 'NBA' ? ' · ' + g.day.slice(5) : ''}</option>`; }).join('')}</select></div>
+    <div class="filters"><select id="sSide" aria-label="Team">${(() => { const opt = s => { const g = IDX[lg].games[s.game]; return `<option value="${s.game}|${s.team}"${S.stressSide === s.game + '|' + s.team ? ' selected' : ''}>${esc(s.team)} ${s.home ? 'vs' : '@'} ${esc(s.opp)}${lg === 'NBA' ? ' · ' + g.day.slice(5) : ''}</option>`; }, st = s => gStarted(IDX[lg].games[s.game]), dy = s => String((IDX[lg].games[s.game] || {}).day || ''), up = L.sides.filter(s => !st(s)), fin = L.sides.filter(st).sort((a, b) => dy(b).localeCompare(dy(a)));
+      return fin.length ? (up.length ? `<optgroup label="Still to play">${up.map(opt).join('')}</optgroup>` : '') + `<optgroup label="Started or finished">${fin.map(opt).join('')}</optgroup>` : up.map(opt).join(''); })()}</select></div>
     <div id="stBody">${stressBody()}</div>`;
 }
 function stressPaint(id, on) {          // repaint the cards only: the figure keeps its pose so it can move to the new one
@@ -3197,6 +3278,33 @@ function caseHtml(b) {
     ${closeHtml(b)}
     ${b.status === 'open' ? `<div><button class="btn ghost sm" data-desk="${esc(b.lg + '|' + b.game + '|' + b.pid + '|' + b.mkt)}">Open the full memo and move the line</button></div>` : ''}</div>`;
 }
+/* v4.21.0 the card's heading follows the calendar: it read "Tonight's card" the next morning over games that had finished.
+   Each open ticket's game day against the viewer's sports day (Eastern, turning over at 5 AM). Display only. */
+function cardTitle(open) {
+  const today = etDay(5), dayOf = b => { const g = IDX[b.lg] && IDX[b.lg].games[b.game]; return (g && g.day) || b.date; }, ds = open.map(dayOf).filter(Boolean).sort();
+  if (!today || !ds.length || ds.includes(today)) return S.lg === 'NFL' ? "Today's card" : "Tonight's card";
+  const gap = d => Math.round((new Date(d + 'T12:00:00') - new Date(today + 'T12:00:00')) / 864e5), md = d => new Date(d + 'T12:00:00').toLocaleDateString([], { month: 'short', day: 'numeric' });
+  const next = ds.find(d => d > today);
+  if (next) return gap(next) === 1 ? "Tomorrow's card" : S.lg === 'NFL' ? "This week's card" : 'The next card';
+  const last = ds[ds.length - 1];
+  return gap(last) === -1 ? (S.lg === 'NFL' ? "Yesterday's card" : "Last night's card") : `The card from ${md(last)}`;
+}
+/* v4.21.0 Share: the bet in plain words and its price, marked paper only, with a link that opens the app on the Desk. No advice in it. */
+const shareIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3.500M7.500 7.500 12 3l4.500 4.500M5 12v7a1.500 1.500 0 0 0 1.500 1.500h11A1.500 1.500 0 0 0 19 19v-7"/></svg>';
+const shareBtn = (kind, key) => FRAMED ? '' : `<button type="button" class="shr" data-share="${kind}"${key ? ` data-k="${esc(key)}"` : ''}>${shareIcon}<span>Share</span></button>`;
+function shareText(what) { const es = document.documentElement.dataset.flLang === 'es'; return es ? `Mesa de Fair Line: ${what}. Solo en papel. fairlinedesk.com` : `Fair Line desk: ${what}. Paper only. fairlinedesk.com`; }
+function shareSend(btn, text, tab, tag) {
+  const url = NAV.link({ lg: S.lg, tab }), lab = btn.querySelector('span'), say = m => { if (!lab) return; const en = btn.dataset.l0 || (btn.dataset.l0 = 'Share'); lab.textContent = m; clearTimeout(btn._t); btn._t = setTimeout(() => { lab.textContent = en; }, 2200); };
+  flEvent('share_tap', tag);
+  const copy = () => { const t = text + ' ' + url, ok = () => say('Link copied'), no = () => say('Copy failed');
+    if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(t).then(ok, () => legacy(t) ? ok() : no()); return; } legacy(t) ? ok() : no(); };
+  const legacy = t => { try { const ta = document.createElement('textarea'); ta.value = t; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;left:0;top:0;opacity:0'; document.body.appendChild(ta); ta.select(); const r = document.execCommand('copy'); ta.remove(); btn.focus({ preventScroll: true }); return r; } catch (e) { return false; } };
+  if (navigator.share) { try { navigator.share({ title: 'Fair Line', text, url }).catch(e => { if (!e || e.name !== 'AbortError') copy(); }); return; } catch (e) {} }
+  copy();
+}
+/* v4.21.0 the row out to the website: one quiet line, low on the Desk and under Record. Dismissed once, it stays away (fl-site-row). */
+const siteRowOn = () => !FRAMED && lsGet('fl-site-row') !== 'x';
+const siteRowHtml = () => siteRowOn() ? `<aside class="site-row" aria-label="Fair Line website"><a href="https://fairlinedesk.com/sign-up" target="_blank" rel="noopener" data-site="sign-up"><span><b>Free account:</b> get the card each morning</span><i aria-hidden="true">&rarr;</i></a><button type="button" data-site-x aria-label="Hide this line">&times;</button></aside>` : '';
 function ticketHtml(b, i) {
   const k = tkKey(b), op = S.open.has(k), w = b.why, g = IDX[b.lg].games[b.game], be = 1 / E.dec(b.odds);
   const serial = b.date.slice(5).replace('-', '') + '-' + String(DESK.bets.indexOf(b) + 1).padStart(3, '0');
@@ -3209,7 +3317,7 @@ function ticketHtml(b, i) {
         <span class="tk-cells">${b.lane === 'confident' ? cell('Books say', pct(b.p)) + cell('Needs', pct(be)) + cell('Edge', sgn(b.edge * 100), 'pos') + cell('Model says', pct(b.p0)) : cell('Desk says', pct(b.p)) + cell('Needs', pct(be)) + cell('Edge', sgn(b.edge * 100), 'pos') + cell('Model', f1(b.mu))}${b.mm != null ? cell('Books', f1(b.mm)) : ''}${b.muf != null ? cell('Desk no.', f1(b.muf)) : ''}${b.close ? cell('Line val.', sgn(b.close.clv * 100) + '%', b.close.clv >= 0 ? 'pos' : 'neg') : ''}</span>${retestStrip(b)}</span>
       <span class="tk-stub"><span class="odds">${odds(b.odds)}</span><span class="stake">${stakeTxt(b)}</span><span class="seal sm g">${esc(b.rating)}</span><span class="bar" aria-hidden="true"></span><span class="serial">No. ${serial}</span></span>
       <span class="tk-more"><span>${op ? 'Close the case file' : 'Open the case file: why the desk made this bet'}</span><i aria-hidden="true">&#9662;</i></span>
-    </button>
+    </button>${FRAMED ? '' : `<div class="tk-acts">${shareBtn('tk', k)}</div>`}
     <div class="tk-file"${op ? '' : ' inert'}><div>${caseHtml(b)}</div></div></article>`;
 }
 function deskHtml() {
@@ -3274,11 +3382,12 @@ function deskHtml() {
       <div class="tote-g">${tc('rec')}${tc('hit')}${tc('units')}${tc('clv')}</div>
       <div class="tape${S.tapePaused ? ' paused' : ''}" id="tape"><button class="tape-b" data-act="tape" aria-pressed="${S.tapePaused}">${S.tapePaused ? 'Run' : 'Hold'}</button><div class="tape-w"><div class="tape-r"><div class="tape-s">${tape}</div><div class="tape-s" aria-hidden="true">${tape}</div></div></div></div>
     </section>
-    <div class="hd"><h2>${open.length ? 'Tonight\'s card' : 'No open tickets'}</h2><span>${eveTxt ? `<b class="eve ${eveMiss ? 'neg' : ''}">${eveTxt}</b> · ` : ''}${dd.map(d => `${esc(d.lg)}: ${d.sides_priced} sides priced, ${d.cleared_bar} cleared every test, ${d.picks} bet${d.conf ? `, ${d.conf.picks} confident of ${d.conf.quotes} likely quotes` : ''}`).join(' · ')}</span></div>
+    <div class="hd"><h2>${open.length ? cardTitle(open) : 'No open tickets'}</h2><span>${eveTxt ? `<b class="eve ${eveMiss ? 'neg' : ''}">${eveTxt}</b> · ` : ''}${dd.map(d => `${esc(d.lg)}: ${d.sides_priced} sides priced, ${d.cleared_bar} cleared every test, ${d.picks} bet${d.conf ? `, ${d.conf.picks} confident of ${d.conf.quotes} likely quotes` : ''}`).join(' · ')}</span></div>
     ${open.length ? `<div class="cards">${open.slice().sort((a, b) => (b.best ? 1 : 0) - (a.best ? 1 : 0)).map(ticketHtml).join('')}</div>` : '<p class="prose">The next daily run posts the card here. A night with no bet is a normal night.</p>'}
     <details class="prose scr desk-how"><summary>How the desk picks and stakes</summary><p class="mut">Logged before ${S.lg === 'NFL' ? 'kickoff' : 'tip'} at the best price among seven sportsbooks (Hard Rock only before Nov 18) and graded from the box score. Two lanes. <b>Edge plays</b> need two other books quoting the same prop, an edge of 3 points after the market check, and no open question about the player. <b>Confident plays</b> are outcomes the other books rate at least 72% likely (main or alternate line), that the model agrees with on its own, at a price no worse than that fair chance: heavy prices are fine, overpaying is not. Up to three a league a day, kept on their own record. <b>Stakes</b>: one unit is $25 and each lane has $500. Edge plays: AAA 1½ units, AA 1, A ¾, BBB ½, plus ½ on the day's best bet. Confident plays: ½ to 2 units, more when the price beats the books' fair chance by more and the books rate it more likely. If the lanes log fewer than two bets, the best remaining positive sides go on as <b>leans</b> at a quarter unit; nothing below break-even is ever bet. No bet over 2 units, no day over 10. About 6 PM an <b>evening pass</b> reprices the games still to come with fresh lines and injuries, under the same rules; it never adds a second ticket on a player and never changes a midday ticket.${cenTxt}</p></details>
     ${movesHtml}
     ${passed.length ? `<div class="hd"><h2>Passed on</h2><span>the closest calls from ${esc(lastDate)} and the test each one failed${B.some(b => b.lean && b.date === lastDate) ? '. Leans are the exception to the 3-point bar: on a day nothing clears it, the desk logs its top one or two edges of 1 point or more at a quarter unit, so a lean can sit below the bar while a smaller edge here is passed' : ''}</span></div><div class="passes">${passed.map(passHtml).join('')}</div>` : ''}
+    ${siteRowHtml()}
     <div class="hd"><h2>The ledger</h2><span>${(() => { const g = settled.filter(b => !b.superseded && (st(b) === 'won' || st(b) === 'lost')).length, rp = settled.filter(b => b.superseded).length, ot = settled.length - g - rp; return `${settled.length} settled: ${g} graded${ot ? `, ${ot} push or void` : ''}${rp ? `, ${rp} replaced by a later ticket` : ''}`; })()}</span></div>
     ${n ? `<div class="grid2" style="margin-bottom:14px">${split('By market', b => b.lg + '|' + b.mkt, k => k.split('|')[0] + ' ' + MK[k.split('|')[0]][k.split('|')[1]].n)}${split('By rating', b => b.rating, k => k)}</div>` : ''}
     <div class="ledger">${settled.length ? settled.map(srow).join('') : '<div class="row"><span class="mut">Nothing settled yet. Bets settle on the next daily refresh after the game.</span></div>'}</div>
@@ -3396,7 +3505,7 @@ function loadResearch() {
     d.by = by; RS.d = d; RS.st = 'ready'; if (S.tab === 'research') rsPaint();
   }).catch(() => { RS.st = 'error'; if (S.tab === 'research') rsPaint(); });
 }
-const rsGame = R => R.games.find(g => g.id === S.rs.game) || R.games.find(g => IDX.NFL.games[g.id]) || R.games[0];
+const rsGame = R => R.games.find(g => g.id === S.rs.game) || R.games.find(g => IDX.NFL.games[g.id] && !gStarted(g)) || R.games.find(g => IDX.NFL.games[g.id]) || R.games.find(g => !gStarted(g)) || R.games[0];      // v4.21.0: the next game to kick off, not one already played
 const NFLNUM = () => { if (!NFLNUM.m) { NFLNUM.m = {}; (DATA.NFL.players || []).forEach(q => { NFLNUM.m[q.id] = q.num; }); } return NFLNUM.m; };
 const rjy = p => jersey('NFL', { team: p.t, num: NFLNUM()[p.id], pos: p.pos });
 function pname(p, gid, mkts, bare) {       // a name the desk has priced opens his credit memo
@@ -3872,7 +3981,7 @@ function nmuHtml() {
   loadMat();
   if (MAT.st === 'error') return `<div class="banner"><span>The matchup file did not load.</span><button class="btn ghost sm" data-act="matRetry">Try again</button></div>`;
   if (MAT.st !== 'ready') return `<div class="card"><span class="lbl">Charting every defense by position</span><div class="wait"><i></i><i></i><i></i></div></div>`;
-  const M = MAT.d, G = IDX.NBA.games, gs = Object.values(G).sort((a, b) => (a.day + a.time).localeCompare(b.day + b.time));
+  const M = MAT.d, G = IDX.NBA.games, gs = upFirst(Object.values(G).sort((a, b) => (a.day + a.time).localeCompare(b.day + b.time))), nUp = gs.filter(g => !gStarted(g)).length;      // v4.21.0: the next game to start leads; what has tipped goes under a Finished rule
   if (!gs.length) return '<p class="prose">No NBA games on the slate.</p>';
   const n = Object.keys(M.teams).length, T = t => M.teams[t] || { pace: M.lg.pace, pace_rk: 15, dvp: {}, g: 0 };
   const K = [['pts', 'PTS'], ['reb', 'REB'], ['ast', 'AST'], ['fg3', '3PM']], P = [['G', 'Guards'], ['F', 'Forwards'], ['C', 'Centers']];
@@ -3903,7 +4012,7 @@ function nmuHtml() {
     const side = (t, D, dn) => `<div class="nm-side" style="${tcol('NBA', t)}"><div class="nm-band"><b>${esc(t)}</b><span>minutes against ${esc(dn)}</span></div>${roster(t).map((r, i) => pcard(r, D, i)).join('') || '<p class="prose">No rotation on file.</p>'}</div>`;
     return `${head}<div class="two w">${dvp(g.away, H, g.home)}${dvp(g.home, A, g.away)}</div><div class="two w nm-two">${side(g.away, H, g.home)}${side(g.home, A, g.away)}</div>`;
   };
-  return `<div class="nm-list">${gs.map(card).join('')}</div>
+  return `<div class="nm-list">${gs.slice(0, nUp).map(card).join('')}${nUp < gs.length ? `<div class="nm-fin" role="separator"><b>${nUp ? 'Started or finished' : 'All of these have started or finished'}</b><span>the next slate posts with the morning run</span></div>` : ''}${gs.slice(nUp).map(card).join('')}</div>
     <p class="note">Tap a game to open it. Pace is possessions a game from the box score. Defense by position is what each defense gives up a game to guards, forwards and centers this season against the league average, and its rank (#1 gives up the most; green is a top-10 soft spot, red a bottom-10 tough one). Under each game, the softest spot each offense gets tonight. Minutes: the desk's projection, last five (L5) and season. Through ${esc(M.asof)}.</p>`;
 }
 
@@ -4286,10 +4395,11 @@ function pxOpen(btn) {
     pan.style.cssText = `width:${w}px;left:${Math.max(12, Math.min(r.left, innerWidth - w - 12))}px;` + (up ? `bottom:${innerHeight - r.top + 6}px;max-height:${Math.max(160, r.top - 22)}px;transform-origin:20% 100%` : `top:${r.bottom + 6}px;max-height:${Math.max(160, below)}px;transform-origin:20% 0`); }
   pan.querySelectorAll('.px-o').forEach((o, i) => o.style.setProperty('--i', Math.min(i, 9)));
   btn.setAttribute('aria-expanded', 'true'); PX = { el, btn, sel, id: sel.id, t: performance.now() };
+  if (!wide) NAV.open('picker', () => pxClose());      // v4.21.0: on a phone the picker is a full sheet, so Back closes it
   requestAnimationFrame(() => { el.classList.add('on'); const cur = pan.querySelector('[aria-selected="true"]') || pan.querySelector('.px-o'); if (cur) { cur.scrollIntoView({ block: 'center' }); cur.focus({ preventScroll: true }); } });
 }
 function pxClose(now) {
-  if (!PX) return; const { el, btn } = PX; PX = null; if (btn.isConnected) btn.setAttribute('aria-expanded', 'false');
+  if (!PX) return; const { el, btn } = PX; PX = null; NAV.closed('picker'); if (btn.isConnected) btn.setAttribute('aria-expanded', 'false');
   el.classList.remove('on'); setTimeout(() => el.remove(), now || RM() ? 0 : 230);
 }
 function pxBack() { const b = PX && PX.btn; pxClose(); if (b && b.isConnected) b.focus({ preventScroll: true }); }
@@ -4596,6 +4706,7 @@ function trayPaint(popIdx) {
   const live = WATCH.filter(k => PMAP[k]); t.innerHTML = trayHtml(); t.hidden = !live.length || !['board', 'research'].includes(S.tab); document.body.classList.toggle('has-tray', !t.hidden);
   const gl = t.querySelector('[data-glow]'); t.style.setProperty('--glow', gl ? gl.dataset.glow : 'transparent');
   if (popIdx != null) { const sl = t.querySelectorAll('.slot')[popIdx]; if (sl) { sl.classList.remove('pop'); void sl.offsetWidth; sl.classList.add('pop'); } }
+  if (!duckF) duckF = requestAnimationFrame(trayDuck);
 }
 function trayMsg(m) { const t = $('#tray'); if (!t) return; t.querySelectorAll('.tray-msg').forEach(x => x.remove()); const d = document.createElement('span'); d.className = 'tray-msg'; d.textContent = m; t.appendChild(d); setTimeout(() => d.remove(), 2200); }
 function watchToggle(key, src) {
@@ -4676,17 +4787,51 @@ function irisGo(fn) {               // league change: a disc in the new league's
   a.onfinish = swap; setTimeout(swap, 760);      // never leave the page waiting on the disc
 }
 let memoT;
+/* v4.21.0 the credit memo is a dialog. On a phone (700 wide or less, where it is a sheet over a dimmed page) it is modal: the page
+   behind is inert and Tab stays inside. Wider, it is a panel beside a page that stays usable, so it is a dialog without the trap.
+   Either way focus moves in when it opens and goes back to the row that opened it when it closes. Display only. */
+const memoIsModal = () => innerWidth <= 700;
+let memoFrom = null;
+function memoModal(on) {
+  const m = $('#memo'), modal = on && memoIsModal(); m.setAttribute('aria-modal', modal ? 'true' : 'false');
+  if (on) m.setAttribute('aria-labelledby', 'memoK memoT'); else m.removeAttribute('aria-labelledby');
+  for (const el of document.body.children) {
+    if (el === m || /^(SCRIPT|STYLE|svg)$/i.test(el.tagName) || el.classList.contains('memo-back') || el.classList.contains('px-layer') || el.classList.contains('mghost')) continue;
+    if (modal) { if (!el.inert) { el.inert = true; el.setAttribute('data-mi', ''); } } else if (el.hasAttribute('data-mi')) { el.inert = false; el.removeAttribute('data-mi'); }
+  }
+}
+const memoKeyOf = el => !el || el.id === 'memo' ? '' : el.id ? '#' + el.id : el.dataset.mk ? `[data-mk="${el.dataset.mk}"]` : el.dataset.step ? `[data-step="${el.dataset.step}"]` : el.dataset.act ? `[data-act="${el.dataset.act}"]` : '';
+function memoReturn() {
+  const f = memoFrom; memoFrom = null; if (!f) return;
+  const q = v => String(v).replace(/["\\]/g, '\\$&'), el = [...document.querySelectorAll(`#main [data-open="${q(f.key)}"],#main [data-desk="${q(f.key)}"]`), ...(f.last && f.last !== f.key ? document.querySelectorAll(`#main [data-open="${q(f.last)}"]`) : [])].find(x => x.getClientRects().length && x.focus);
+  if (el) el.focus({ preventScroll: true }); else if (document.activeElement && document.activeElement !== document.body && document.activeElement.blur) document.activeElement.blur();
+}
 function showMemo() {
   const m = $('#memo'); clearTimeout(memoT);
   if (S.memo) { const first = S.memoShown !== S.memo, sw = S.memoSwap || 0; S.memoSwap = 0; m.classList.remove('swap'); m.classList.toggle('still', !first && !sw && document.body.classList.contains('memo-open'));
+    const wasOpen = document.body.classList.contains('memo-open'), ae = document.activeElement, held = wasOpen && ae && m.contains(ae) ? memoKeyOf(ae) : null;
+    if (!wasOpen) memoFrom = { key: S.memo }; if (memoFrom) memoFrom.last = S.memo;
     const orl = m.querySelector('.mrail'), osl = orl ? orl.scrollLeft : null;
-    m.innerHTML = memoHtml(PMAP[S.memo]); m.inert = false; document.body.classList.add('memo-open');
+    m.innerHTML = memoHtml(PMAP[S.memo]); m.inert = false; document.body.classList.add('memo-open'); memoModal(true);
+    if (!wasOpen) m.focus({ preventScroll: true }); else if (held != null) { const f = held && m.querySelector(held); (f || m).focus({ preventScroll: true }); }
     const rl = m.querySelector('.mrail'), on = rl && rl.querySelector('[aria-pressed="true"]');      // keep the rail where it was, then glide the lit tile to the middle
     if (on) { const to = Math.max(0, on.offsetLeft - (rl.clientWidth - on.offsetWidth) / 2); if (osl == null || first) rl.scrollLeft = to; else { rl.scrollLeft = osl; rl.scrollTo({ left: to, behavior: RM() ? 'auto' : 'smooth' }); } }
     if (sw && !RM()) { m.style.setProperty('--sx', sw * 28 + 'px'); void m.offsetWidth; m.classList.add('swap'); }
     if (first || sw) { const d = $('#mDist'); if (d) d.classList.add('grow'); } S.memoShown = S.memo; }
-  else { document.body.classList.remove('memo-open'); m.inert = true; S.memoShown = null; memoT = setTimeout(() => { if (!S.memo) m.innerHTML = ''; }, 240); }
+  else { const wasOpen = document.body.classList.contains('memo-open'), inside = wasOpen && m.contains(document.activeElement);
+    document.body.classList.remove('memo-open'); memoModal(false); m.inert = true; S.memoShown = null; memoT = setTimeout(() => { if (!S.memo) m.innerHTML = ''; }, 240);
+    if (wasOpen && (inside || document.activeElement === document.body || !document.activeElement)) memoReturn(); else memoFrom = null; }
 }
+document.addEventListener('keydown', e => {      // Tab stays inside the memo while it is modal
+  if (e.key !== 'Tab' || !S.memo || !memoIsModal() || PX) return;
+  const m = $('#memo'), f = [...m.querySelectorAll('button,[href],input,select,textarea,summary,[tabindex]:not([tabindex="-1"])')].filter(el => !el.disabled && !el.classList.contains('px-native') && el.getClientRects().length && !el.closest('[inert]'));
+  const cur = document.activeElement, a = f[0], z = f[f.length - 1];
+  if (!f.length) { e.preventDefault(); m.focus({ preventScroll: true }); }
+  else if (!m.contains(cur)) { e.preventDefault(); (e.shiftKey ? z : a).focus(); }
+  else if (e.shiftKey && (cur === a || cur === m)) { e.preventDefault(); z.focus(); }
+  else if (!e.shiftKey && cur === z) { e.preventDefault(); a.focus(); }
+});
+try { matchMedia('(max-width:700px)').addEventListener('change', () => { if (S.memo) memoModal(true); }); } catch (e) {}
 
 /* ---------- the story on the Model page: raw box scores become one priced number, as you scroll ---------- */
 let STORY = null;
@@ -4878,7 +5023,7 @@ function render() {
   $('#lgCBB').setAttribute('aria-pressed', S.lg === 'CBB');
   $('#lg').dataset.lg = S.lg; document.documentElement.dataset.lg = S.lg; $('#main').dataset.tab = S.tab;
   document.querySelectorAll('#tabs .tab-s').forEach(s => { if (s.dataset.s0 == null) s.dataset.s0 = s.innerHTML; const c = S.lg === 'CBB' && CB_SUB[s.closest('button').dataset.sec]; s.innerHTML = c ? `<span>${c}</span>` : s.dataset.s0; });
-  if (S.lg === 'CBB') return cbRender();      // v4.12.0: college draws its own pages under the same five sections
+  if (S.lg === 'CBB') { cbRender(); pageExtras(); NAV.note(); return; }      // v4.12.0: college draws its own pages under the same five sections
   const bt = new Date(DATA.built.replace(' UTC', 'Z').replace(' ', 'T'));
   const ageH = isNaN(bt) ? 0 : (Date.now() - bt) / 36e5;      // a page that has missed its daily refresh says so, in red
   const L = DATA[S.lg], dd = x => { const m = /(\d{4})-(\d\d)-(\d\d)/.exec(x); return m ? new Date(+m[1], m[2] - 1, +m[3]) : null; }, md = d => d.toLocaleDateString([], { month: 'short', day: 'numeric' });
@@ -4906,7 +5051,14 @@ function render() {
   if (S.tab === 'sim') requestAnimationFrame(() => simAfter(wasEnter)); else simStop();
   if (S.tab === 'parlay') requestAnimationFrame(() => parlayAfter(wasEnter));
   if (S.tab === 'games' || S.tab === 'grec') requestAnimationFrame(() => { document.querySelectorAll('#main .seg').forEach(sg => placeSeg(sg, false)); jbRun(); });
-  beamWatch();
+  beamWatch(); pageExtras(); NAV.note();
+}
+/* v4.21.0 what sits outside the sheet: the website row under Record and the Desk tab's small print. Display only. */
+function pageExtras() {
+  const slot = $('#siteSlot'); if (slot) { const on = secOf(S.tab) === 'record' && siteRowOn(); slot.hidden = !on; if (on && !slot.firstChild) slot.innerHTML = siteRowHtml(); if (!on) slot.innerHTML = ''; }
+  const fl = $('#rgfLinks'); if (fl) fl.hidden = FRAMED;
+  const ts = document.querySelector('#tabs [data-tab="desk"] .tab-s span'); if (ts && S.lg !== 'CBB') { const op = DESK.bets.filter(b => b.lg === S.lg && !b.superseded && b.status === 'open'); if (op.length) { const v = cardTitle(op); if (ts.textContent !== v) ts.textContent = v; } }
+  requestAnimationFrame(trayDuck);
 }
 let beamIO = null;
 function beamWatch() {      // the border beam only runs while the ticket is on screen
@@ -5001,7 +5153,126 @@ const endDrag = () => { if (drag) { drag = false; refreshMain(); } };
 document.addEventListener('pointerup', endDrag); document.addEventListener('pointercancel', endDrag);
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && S.memo) closeMemo(); });
 
-grade(); render(); enhance(); cloud(true); watchTop(); FX.boot();
+
+/* ---------- v4.21.0 place, Back and deep links. Display only. ----------
+   The place is league / section / page, written as #nba/props/parlay. Changing place adds a history entry, so the phone's
+   Back gesture steps back through the app instead of leaving it; opening the memo or a full-screen sheet adds one too, and
+   Back closes it. The place is saved on the device (fl-place) and a reload or a shared link opens there.
+   Inside another page (the Claude artifact) history is left alone: the place is still remembered, nothing else. */
+const NAV = (() => {
+  const KEY = 'fl-place', LGS = { nba: 'NBA', nfl: 'NFL', cbb: 'CBB' };
+  const WORD = { desk: ['desk', ''], board: ['props', ''], parlay: ['props', 'parlay'], games: ['games', ''], research: ['research', ''], sim: ['research', 'sim'], stress: ['research', 'stress'], grec: ['record', ''], book: ['record', 'book'], model: ['record', 'model'] };
+  const ALIAS = { board: 'board', matchups: 'research', rankings: 'research', matchup: 'sim', games: 'grec', paper: 'grec' };
+  let can = !FRAMED && !!(window.history && history.pushState && history.replaceState), cur = null, skip = 0, pending = false, popping = false;
+  const ovs = [];
+  const word = p => p.lg.toLowerCase() + '/' + WORD[p.tab][0] + (WORD[p.tab][1] ? '/' + WORD[p.tab][1] : '');
+  const st = p => ({ fl: 1, lg: p.lg, tab: p.tab, memo: p.memo || null, on: 0 });
+  const now = () => ({ lg: S.lg, tab: TABS.includes(S.tab) ? S.tab : 'desk', memo: S.memo || null });
+  function parse(h) {
+    const m = /^#?\/?(nba|nfl|cbb)(?:\/([a-z]+))?(?:\/([a-z]+))?\/?$/i.exec(String(h || '')); if (!m) return null;
+    const lg = LGS[m[1].toLowerCase()], sec = (m[2] || 'desk').toLowerCase(), sub = (m[3] || '').toLowerCase(), inSec = TABS.filter(t => WORD[t][0] === sec);
+    let tab = inSec.find(t => WORD[t][1] === sub) || inSec.find(t => t === sub || ALIAS[sub] === t) || inSec[0] || (TABS.includes(sec) ? sec : null);
+    if (!tab) return null; if (lg === 'CBB') tab = cbTab(tab);
+    return { lg, tab };
+  }
+  function boot() {      // before the first draw: a link's place first, then the one saved on this device
+    const p = parse(location.hash) || parse(lsGet(KEY)); if (!p) return;
+    S.lg = p.lg; S.tab = p.tab; if (p.lg !== 'NBA') S.mkt = 'rec_yds';
+  }
+  function start() {     // after the first draw
+    cur = now(); lsSet(KEY, word(cur)); if (!can) return;
+    try { history.replaceState(st(cur), ''); } catch (e) { can = false; }
+  }
+  function note() {      // called at the end of every draw
+    if (!cur) return; const p = now(), same = p.lg === cur.lg && p.tab === cur.tab;
+    if (same && p.memo === cur.memo) return;
+    if (!same) lsSet(KEY, word(p));
+    if (popping || !can) { cur = p; return; }
+    if (skip > 0) { pending = true; return; }      // a step back is still on its way; write once it lands
+    try {
+      if (same && cur.memo && !p.memo) { cur = p; if (history.state && history.state.fl && history.state.memo) { skip++; history.back(); } return; }      // the memo was closed on the page: step back over its entry
+      if (cur.memo) { cur = p; history.replaceState(st(p), '', '#' + word(p)); return; }      // another market in the memo, or a jump out of it: same entry
+      history.replaceState(Object.assign({}, history.state && history.state.fl ? history.state : st(cur), { y: Math.round(window.scrollY) }), '');
+      history.pushState(st(p), '', '#' + word(p)); cur = p;
+    } catch (e) { can = false; cur = p; }
+  }
+  function apply(p) {
+    const lg = LGS[String(p.lg).toLowerCase()], tab0 = TABS.includes(p.tab) ? p.tab : null; if (!lg || !tab0) return;
+    const tab = lg === 'CBB' ? cbTab(tab0) : tab0, memo = p.memo || null;
+    popping = true;
+    try {
+      if (PX) pxClose(true);
+      if (lg === S.lg && tab === S.tab) { if (memo !== (S.memo || null)) { if (!memo) closeMemo(); else { S.memo = memo; render(); } } }
+      else {
+        if (S.lg !== lg) { S.lg = lg; S.game = 'all'; S.mkt = lg === 'NBA' ? 'pts' : 'rec_yds'; S.q = ''; S.limit = 40; S.stressSide = null; S.relMkt = null; }
+        S.tab = tab; S.memo = memo; S.fresh = true; S.enter = true; render();
+        const y = p.y || 0; window.scrollTo(0, y); requestAnimationFrame(() => window.scrollTo(0, y));
+      }
+    } finally { popping = false; }
+    cur = now(); lsSet(KEY, word(cur));
+  }
+  addEventListener('popstate', e => {
+    if (skip > 0) { skip--; if (!skip && pending) { pending = false; note(); } return; }
+    const s = e.state && e.state.fl ? e.state : null, want = s ? (s.on || 0) : 0;
+    while (ovs.length > want) { const o = ovs.pop(); try { o.close(); } catch (x) {} }      // Back closes the sheet on top
+    const p = s || parse(location.hash); if (!p || !cur) return;
+    apply(p);
+    if (!s && can) { try { history.replaceState(st(cur), ''); } catch (x) {} }      // an address typed or tapped by hand becomes a normal entry
+  });
+  return { boot, start, note, parse,
+    word: () => word(cur || now()),
+    link: p => location.origin + location.pathname + '#' + word({ lg: p.lg, tab: p.lg === 'CBB' ? cbTab(p.tab) : p.tab }),
+    /* a full-screen sheet opened: Back will close it. closed() is for when it was closed on the page instead. */
+    open(name, close) {
+      ovs.push({ name, close }); if (!can || !cur) return;
+      try { if (/^#install\b/.test(location.hash)) history.replaceState(history.state, '', '#' + word(cur));      // the #install link has done its job; Back must not open the steps again
+        history.pushState(Object.assign(st(cur), { on: ovs.length, ov: name }), ''); } catch (e) { can = false; }
+    },
+    closed(name) {
+      let i = -1; ovs.forEach((o, j) => { if (o.name === name) i = j; }); if (i < 0) return; ovs.splice(i, 1);
+      try { if (can && history.state && history.state.ov === name && history.state.on === i + 1) { skip++; history.back(); } } catch (e) {}
+    },
+    get state() { return { can, cur, sheets: ovs.map(o => o.name), skip }; } };
+})();
+try { window.FL_NAV = NAV; } catch (e) {}
+
+/* v4.21.0 Share keys, the website row and the footer links */
+document.addEventListener('click', e => {
+  const t = e.target.closest && e.target.closest('[data-share],[data-site-x],a[data-site]'); if (!t) return;
+  if (t.dataset.share === 'tk') { const b = DESK.bets.find(x => tkKey(x) === t.dataset.k); if (!b) return;
+    const es = document.documentElement.dataset.flLang === 'es', what = `${b.name} ${b.mkt === 'any_td' ? (es ? 'anota touchdown: ' : 'anytime touchdown: ') + b.side : `${b.side} ${b.line} ${es ? MK[b.lg][b.mkt].s : MK[b.lg][b.mkt].n.toLowerCase()}`} ${odds(b.odds)}`;
+    shareSend(t, shareText(what), 'desk', 'desk-ticket'); }
+  else if (t.dataset.share === 'pk') { const what = typeof pkShareWhat === 'function' ? pkShareWhat() : ''; if (what) shareSend(t, shareText(what), 'parlay', 'parlay-ticket'); }
+  else if ('siteX' in t.dataset) { lsSet('fl-site-row', 'x'); document.querySelectorAll('.site-row').forEach(n => n.remove()); const sl = $('#siteSlot'); if (sl) sl.hidden = true; }
+  else if (t.dataset.site) flEvent('site_link_tap', t.dataset.site);
+});
+
+/* v4.21.0 the watch list parks itself while a small control sits under it (it used to cover the Spotlight's buttons) */
+let duckF = 0;
+function trayDuck() {
+  duckF = 0; const t = $('#tray'); if (!t) return; if (t.hidden) { t.classList.remove('duck'); return; }
+  const w = t.offsetWidth, h = t.offsetHeight, bot = parseFloat(getComputedStyle(t).bottom) || 12, vw = document.documentElement.clientWidth, x0 = (vw - w) / 2, y0 = innerHeight - bot - h; let hit = false;
+  if (document.elementsFromPoint) for (const fx of [.1, .5, .9]) { if (hit) break; for (const fy of [.2, .8]) {
+    const el = document.elementsFromPoint(x0 + w * fx, y0 + h * fy).find(x => !t.contains(x)), c = el && el.closest && el.closest('button,a,input,select,summary,label,[role="button"]');
+    if (c && c.closest('#main') && c.getBoundingClientRect().height < 90) { hit = true; break; } } }
+  t.classList.toggle('duck', hit);
+}
+addEventListener('scroll', () => { if (!duckF) duckF = requestAnimationFrame(trayDuck); }, { passive: true });
+addEventListener('resize', () => { if (!duckF) duckF = requestAnimationFrame(trayDuck); });
+
+/* v4.21.0 a table that scrolls sideways can be reached and scrolled from the keyboard */
+let scrF = 0;
+function scrollFix() {
+  scrF = 0;
+  document.querySelectorAll('#main .scroll,#main .mvt,#memo .scroll').forEach(el => { const over = el.scrollWidth > el.clientWidth + 1;
+    if (over && !el.hasAttribute('data-sf')) { const c = el.closest('.card,details,section,article'), hd = c && c.querySelector('h3,h2,summary,.lbl');
+      el.setAttribute('data-sf', ''); el.tabIndex = 0; el.setAttribute('role', 'region'); el.setAttribute('aria-label', (hd && hd.textContent.replace(/\s+/g, ' ').trim().slice(0, 70)) || 'Table'); }
+    else if (!over && el.hasAttribute('data-sf')) { el.removeAttribute('data-sf'); el.removeAttribute('tabindex'); el.removeAttribute('role'); el.removeAttribute('aria-label'); } });
+}
+try { const mo = new MutationObserver(() => { if (!scrF) scrF = requestAnimationFrame(scrollFix); }); mo.observe($('#main'), { childList: true, subtree: true }); mo.observe($('#memo'), { childList: true, subtree: true }); } catch (e) {}
+addEventListener('resize', () => { if (!scrF) scrF = requestAnimationFrame(scrollFix); });
+
+NAV.boot(); grade(); render(); NAV.start(); enhance(); cloud(true); watchTop(); FX.boot(); flOpenEvents();
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(placeInk);
 })();
 

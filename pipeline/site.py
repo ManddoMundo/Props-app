@@ -32,18 +32,25 @@ pictured steps for that phone: iPhone (Safari, or another browser), Android (one
 Chrome's menu, Samsung Internet's menu), and a warning with a copy-link button inside X, Instagram and other in-app browsers,
 which cannot add apps. English and Spanish, following the page's own language key. It never shows in the saved app, on a
 computer, or inside another page (the Claude artifact). "Not now" hides the slip for 14 days. Opening the app with #install
-at the end of the address shows the steps at once (the website's account page links that way). Display only."""
+at the end of the address shows the steps at once (the website's account page links that way). Display only.
+v4.21.0: the page says it is not for search listings and names the website as the address that counts (robots noindex,follow and
+a canonical link to fairlinedesk.com), so search traffic arrives through the website's front door. The title is fuller and the
+description names college basketball. The steps sheet tells the page when it opens and closes (FL_NAV), so the phone's Back
+gesture closes it. Display only."""
 import json, os, re, shutil
 O="/home/claude/props/out/"; S="/home/claude/props/src/"; D="/home/claude/props/site/docs/"
 URL="https://manddomundo.github.io/Props-app/"
-DESC="NBA and NFL player props priced from ten thousand simulated games, with a paper-bet desk that keeps score."
+SITE="https://fairlinedesk.com/"
+TITLE="Fair Line: NBA, NFL and College Prop Research"
+DESC="NBA, NFL and college basketball player props priced from ten thousand simulated games, with a paper-bet desk that keeps score."
 os.makedirs(D+"research",exist_ok=True)
 page=open(O+"index.html").read()
 # the head tags the built page starts with (title, metas, font links) belong in <head>
 m=re.match(r'(?:\s*(?:<title>[^<]*</title>|<meta\b[^>]*>|<link\b[^>]*>))+',page)
 lead=m.group(0).strip() if m else ""
 body=page[m.end():] if m else page
-if "<title>" not in lead: lead="<title>Fair Line</title>\n"+lead
+# v4.21.0 the fuller title; the built page still carries the short one for the artifact
+lead=re.sub(r"<title>[^<]*</title>","<title>"+TITLE+"</title>",lead,count=1) if "<title>" in lead else "<title>"+TITLE+"</title>\n"+lead
 VER=open(S+"VERSION").read().strip()
 # v4.4.1 the cover column fix for the saved app (see the note at the top). Kept out of the f-string below so its braces stay plain.
 COLFIX=r"""<script>/* Fair Line v4.4.1: saved app on the folded iPhone Duo. iOS 27.2 leaves the status column out of the page and reports no inset. */
@@ -192,8 +199,8 @@ function sheet(){var l=L(),mine=(osTab==='ios'&&IOS)||(osTab==='and'&&AND),h='<d
  if(deferred&&osTab==='and'&&AND&&!INAPP)h+='<div class="fli-note"><strong>'+esc(l.one)+'</strong><p>'+esc(l.oneP)+'</p><button type="button" class="fli-go" data-fli="inst">'+esc(l.oneB)+'</button></div><p class="fli-or">'+esc(l.or)+'</p>';
  h+=steps(l)+'<p class="fli-foot">'+esc(l.foot)+'</p><button type="button" class="fli-go fli-done" data-fli="close">'+esc(l.done)+'</button></div>';
  ov.innerHTML=h}
-function open(){if(!ov)return;back=d.activeElement;sheet();ov.hidden=false;d.body.style.overflow='hidden';var x=ov.querySelector('.fli-x');if(x)x.focus()}
-function shut(){if(!ov||ov.hidden)return;ov.hidden=true;d.body.style.overflow='';if(back&&back.focus)try{back.focus()}catch(e){}}
+function open(){if(!ov)return;var was=!ov.hidden;back=d.activeElement;sheet();ov.hidden=false;d.body.style.overflow='hidden';var x=ov.querySelector('.fli-x');if(x)x.focus();if(!was)try{if(W.FL_NAV)W.FL_NAV.open('install',shut)}catch(e){}}
+function shut(){if(!ov||ov.hidden)return;ov.hidden=true;d.body.style.overflow='';try{if(W.FL_NAV)W.FL_NAV.closed('install')}catch(e){}if(back&&back.focus)try{back.focus()}catch(e){}}
 function install(){if(!deferred){open();return}var p=deferred;deferred=null;try{p.prompt();p.userChoice.then(function(c){if(c&&c.outcome==='accepted'){put('fl-install-done','1');shut()}strip()},function(){strip()})}catch(e){open()}}
 function copy(b){var u=location.href.split('#')[0],l=L(),ok=function(){b.textContent=l.copied;setTimeout(function(){b.textContent=L().copy},2200)};
  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(ok,ok);return}
@@ -219,6 +226,7 @@ if(d.readyState==='loading')d.addEventListener('DOMContentLoaded',boot);else boo
 head=f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 {lead}
 <meta name="description" content="{DESC}">
+<meta name="robots" content="noindex,follow"><link rel="canonical" href="{SITE}">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Fair Line"><meta property="og:title" content="Fair Line">
 <meta property="og:description" content="{DESC}"><meta property="og:url" content="{URL}">
 <meta property="og:image" content="{URL}og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">

@@ -1235,7 +1235,7 @@ function pkTicketHtml(lg, T, stale) {
     ${P.multi ? `<p class="pk-tx">Legs from the same game hit together <b class="${P.pj >= P.pm ? 'pos' : 'neg'}">${(P.pj / P.pm).toFixed(2)}x</b> as often as multiplying them says.</p>` : ''}
     <div class="pk-tf"><div><p class="pk-tb">${P.dec && P.multi ? `The single prices multiply to ${odds(smAm(P.dec))}, but a book prices legs from one game together and pays less. Type the price you are offered to see the edge.` : P.dec ? `Books ${odds(smAm(P.dec))} (implied ${pct(1 / P.dec)}): <b class="${ev >= 0 ? 'pos' : 'neg'}">${ev >= 0 ? '+' : '−'}$${Math.abs(ev * 100).toFixed(0)}</b> per $100 on the runs.` : `The books price ${P.priced} of the ${n} legs, so there is no books total to hold it against.`}</p>
     <p class="pk-ty" id="pkYp"></p></div><span class="pk-stamp" id="pkStamp"></span></div>
-    <div class="pk-ta"><button class="btn ghost sm" data-sm="clear">Start over</button></div>
+    <div class="pk-ta"><button class="btn ghost sm" data-sm="clear">Start over</button>${stale ? '' : shareBtn('pk')}</div>
     ${stale ? `<div class="pk-stale"><span>The slip has changed since this was packed.</span><button class="btn sm" data-sm="pack">Pack it again</button></div>` : ''}
   </article>`;
 }
@@ -1247,6 +1247,9 @@ function pkYours(lg) {
   else el.textContent = `Type the price you are offered under the slip to see the edge at it. It breaks even at ${odds(smAm(1 / Math.max(P.pj, .0001)))}.`;
   if (st) { st.className = 'pk-stamp ' + (ev == null ? 'k' : ev >= 0 ? 'g' : 'b'); st.textContent = ev == null ? 'Packed' : ev >= 0 ? 'Good price' : 'Short price'; }
 }
+/* v4.21.0 the packed ticket in plain words for the Share key: the legs and the fair price from the runs. Display only. */
+function pkShareWhat() { const T = S.sm.pk[S.lg]; if (!T || !T.legs.length) return ''; const es = document.documentElement.dataset.flLang === 'es', n = T.legs.length;
+  return `${es ? `Parlay de ${n} selecciones` : `${n}-leg parlay`} (${T.legs.map(l => l.label).join('; ')}), ${es ? 'precio justo' : 'fair price'} ${smOdds(T.P.pj)}`; }
 function pkOutPaint(lg, fresh) {
   const out = $('#pkOut'); if (!out) return; const T = S.sm.pk[lg], legs = smLegsOf(lg);
   if (!T) { if (!out.querySelector('.pk-ph')) out.innerHTML = `<div class="pk-ph"><span>The ticket prints here</span></div>`; return; }

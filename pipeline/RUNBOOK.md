@@ -427,3 +427,23 @@ Display only. Since 4.9.0 the team badges show the clubs' logos, at Armanddo's r
 - To read the books in a session: `RELAY_PASS=... python3 daily.py mirror` (books branch first, then main), passphrase on the command line only.
 - Log lines to look for: `books unlocked from the books branch: N bets on record`, `books: the books branch and main's copy are the same file` (stage 1 only), `books saved to the books branch`, and the failures `BOOKS NOT OPENED`, `BOOKS SAVE REFUSED`, `BOOKS SAVE FAILED`.
 - Stage 1 (v4.20.0) keeps saving the file to main as well. Stage 2 removes it from main and purges the old copies from history; do not start stage 2 without a clean day of stage 1 behind it.
+
+## Place, Back and deep links (index.src.html NAV, v4.21.0)
+Display only.
+- The place is league / section / page, written at the end of the address: `#nba/desk`, `#nba/props`, `#nba/props/parlay`, `#nfl/games`, `#nba/research`, `#nba/research/sim`, `#nba/research/stress`, `#nba/record`, `#nba/record/book`, `#nba/record/model`, and the same under `#nfl/` and `#cbb/` (college has no parlay, stress, book or model page; those words open the nearest college page). An address the app does not know is ignored. `#install` still belongs to the install help.
+- `NAV` in index.src.html owns it. `render()` ends with `NAV.note()`, which adds a history entry when the place changes. To add a page: add it to `TABS` and `SECS` as before, then give it a word in `NAV`'s `WORD` table.
+- Back closes what is on top first: the credit memo (it has its own history entry), then any sheet that called `NAV.open(name, closeFn)`. Today those are the picker sheet on a phone (`pxOpen`), the install steps (site.py, through `window.FL_NAV`) and the morning reveal (fx.js). A new full-screen sheet should call `NAV.open` when it opens and `NAV.closed(name)` when it is closed on the page.
+- Inside another page (the Claude artifact) `FRAMED` is true: no history entries and no address changes are written. The place is still saved.
+- Saved on the device: `fl-place` (for example `nfl/research/stress`). A link's place wins over the saved one.
+- Testing: use real Back presses (`page.go_back()` in Playwright), not `history.back()` typed into the console alone, and test once inside an iframe. `FL_NAV.state` in the console shows what the page thinks.
+
+## Website links, Share and counts (v4.21.0)
+Display only. None of this shows or runs inside another page (`FRAMED`), the same rule as the install help.
+- The row "Free account: get the card each morning" is `siteRowHtml()`. It is printed above "The ledger" on the Desk, on the college Desk, and in `#siteSlot` under every Record page. Its close key saves `fl-site-row` = `x` and it does not come back on that device.
+- Share: `shareBtn()` draws the key, `shareSend()` sends. Open desk tickets (`ticketHtml`) and the packed parlay ticket (`pkTicketHtml`, wording from `pkShareWhat()` in simtab.js). Wording lives in `shareText()`: the bet, the price, "Paper only", fairlinedesk.com. Keep advice and profit words out of it.
+- Footer links are in `<footer id="rgf">` beside the helpline: Terms, Privacy, Responsible Play, X. If the website moves a page or the X handle changes, change them there.
+- Counts: `flEvent(name, place)` posts to `https://fairlinedesk.com/api/event` as text/plain, `{"e":name,"s":"app","p":place}`. Names the website accepts from the app: `app_open`, `app_installed`, `app_return_7d`, `share_tap`, `site_link_tap`. `flOpenEvents()` sends the first three and keeps `fl-ev-day`, `fl-ev-first`, `fl-ev-ret` and `fl-ev-inst` on the device so each is sent once. Nothing is sent with Global Privacy Control or Do Not Track on, off https, on localhost, or inside another page. The website's Worker must keep `https://manddomundo.github.io` as an allowed origin; if the app moves to its own address, add that origin there.
+- site.py writes `robots noindex,follow` and a canonical link to fairlinedesk.com into the public page. Remove both only if the app is ever meant to be found by search on its own address.
+
+## Clock rules on the page (v4.21.0)
+Display only. `gStarted(g)` says a game has started when its day and time (Eastern) have passed on the viewer's clock. Research matchups, the Stress test picker, the Board's game picker and the NFL research rooms put games still to play first. `cardTitle()` names the Desk's card from each open ticket's game day against the sports day (`etDay(5)`, which turns over at 5 AM Eastern). Nothing here reads or changes a pick.
