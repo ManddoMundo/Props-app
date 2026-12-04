@@ -20,7 +20,7 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "build (rebuild the app, no credits, no picks), college (college odds and props only, no picks), early, midday, evening, close, lineups, test or auto"
+        description: "build (rebuild the app, no credits, no picks), night (grade what finished and rebuild only if something did, no credits, no picks), college (college odds and props only, no picks), early, midday, evening, close, lineups, test or auto"
         required: false
         default: "build"
 permissions:
@@ -50,12 +50,12 @@ jobs:
           ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
           RELAY_PASS: ${{ secrets.RELAY_PASS }}
           RELAY_PLAIN: /home/claude/props/out
-          MODE: ${{ github.event.inputs.mode == 'build' && 'none' || github.event.inputs.mode || 'auto' }}
+          MODE: ${{ (github.event.inputs.mode == 'build' || github.event.inputs.mode == 'night') && 'none' || github.event.inputs.mode || 'auto' }}
         run: python3 pipeline/relay_pull.py
       - name: Run the day and rebuild the app
         env:
           RELAY_PASS: ${{ secrets.RELAY_PASS }}
-          FORCE: ${{ github.event.inputs.mode == 'build' && 'build' || '' }}
+          FORCE: ${{ github.event.inputs.mode == 'build' && 'build' || github.event.inputs.mode == 'night' && 'night' || '' }}
         run: bash pipeline/site_job.sh run
       - name: Save to the repository
         if: always()

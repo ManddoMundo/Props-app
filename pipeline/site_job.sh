@@ -1,7 +1,7 @@
 #!/bin/bash
 # Fair Line daily job (v4.2.9). Runs inside GitHub Actions, from the repo root.
 #   site_job.sh open   make the fixed work folders, install what the models need, unlock yesterday's books
-#   site_job.sh run    run the day (kind comes from the relay step: early, midday, evening, close, lineups, or FORCE=build), rebuild the app, lock the books
+#   site_job.sh run    run the day (kind comes from the relay step: early, midday, evening, close, lineups, or FORCE=build or FORCE=night), rebuild the app, lock the books
 # The books (bets, audit, priced lines) are stored encrypted with RELAY_PASS because they hold sportsbook prices.
 set -eo pipefail
 R=$(pwd); P=/home/claude/props; ENC="$R/state/state.tar.gz.enc"
@@ -56,6 +56,18 @@ case "$KIND" in
     timeout 300 python3 cbb.py close $D || echo "COLLEGE CLOSE STEP FAILED"      # v4.11.0: later college lines for the paper test (and first lines for games that had none at midday)
     # v4.2.9: a later price for the shadow book's open sides
     F=$P/out/lines/NBA_${D}_pm_today.txt; if [ -f "$F" ]; then timeout 120 python3 fairshadow.py close $D "$(TZ=America/New_York date '+%-I:%M %p ET'), evening" "$F" || echo "FAIR SHADOW CLOSE FAILED"; fi ;;
+  night)
+    # v4.19.0: the night check, started from Claude's schedule every hour from about 9:40 PM to 2:40 AM Eastern. No credits,
+    # no lines, no picks: it only grades what has finished (ESPN's box score for NBA tickets, final scores for game picks and
+    # college) and rebuilds the app. If nothing finished since the last save it stops here and saves nothing, so the
+    # repository grows only when a result came in.
+    BEFORE=$(python3 night_sig.py); echo "night check, before: $BEFORE"
+    bash run.sh
+    node check.js > /tmp/check_job.log && { grep 'worst row' /tmp/check_job.log || true; } && head -2 /tmp/check_job.log | python3 -c "import sys,re; v=[float(x) for x in re.findall(r'rel diff ([0-9.e+-]+)', sys.stdin.read())]; print('engine check', v); sys.exit(0 if v and max(v) < 1e-2 else 1)"
+    AFTER=$(python3 night_sig.py); echo "night check, after:  $AFTER"
+    if [ "$BEFORE" = "$AFTER" ]; then echo "night check: nothing new was settled; the app is left as it is and nothing is saved"; exit 0; fi
+    echo "night check: results came in; rebuilding the app"
+    NOTE="Night update: results settled as games finished." ;;
   close|lineups)
     # v3.24/v3.39: close (Sunday ~12:30 PM) and lineups (~6:40 and ~9:15 PM): fresh injuries, NBA starting lineups, late prices.
     fresh(){ [ -f "$1" ] && [ -n "$(find "$1" -mmin -25)" ]; }

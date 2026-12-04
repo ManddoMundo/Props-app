@@ -43,6 +43,9 @@ node check.js > /tmp/check.log && head -2 /tmp/check.log      # JS engine must m
 # v4.18.0: last night's NBA box scores straight from ESPN for games the season file does not have yet, so tickets close at
 # the first run of the morning. Never fatal: if ESPN cannot be read or fails its own check, grading waits for the file as before.
 timeout 150 python3 espn_box.py || echo "ESPN BOX STEP FAILED: grading waits for the season file, as before"
+# v4.19.0: final scores from ESPN's scoreboard for NBA game picks and college paper picks whose game is over but not in the
+# season files yet. Never fatal: if ESPN cannot be read or fails its own check, those picks wait for the files as before.
+timeout 150 python3 espn_scores.py || echo "ESPN SCORES STEP FAILED: game picks and college picks wait for the season files, as before"
 python3 daily.py grade
 # research room sheets. Not fatal: if this fails the page keeps the last research/nfl.json.
 { [ -f research_nfl.py ] && python3 research_nfl.py; } || echo "RESEARCH STEP FAILED: the Research tab keeps its last file"

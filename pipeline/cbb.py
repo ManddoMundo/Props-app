@@ -512,15 +512,28 @@ def _settle(side, line, price, m):
 
 def paper_grade(M):
     X = M["X"].set_index("game_id"); pap = paper_load(); n = 0
+    # v4.19.0: finals from ESPN's own scoreboard (espn_scores.py) for games the schedule file does not have as finished yet.
+    # The file always wins where it has the game. An ESPN final is used only when its two team numbers are this game's.
+    try:
+        import espn_scores
+        ES = espn_scores.finals("CBB")
+    except Exception as x:
+        ES = {}; print("college: ESPN finals not read:", x)
+    ahead = 0
     for k, e in pap["games"].items():
         if e.get("status") != "open": continue
         gid = int(k)
-        if gid not in X.index:
-            if e["date"] < str((now_et() - datetime.timedelta(days=5)).date()): e["status"] = "void"
-            continue
-        r = X.loc[gid]
-        if not r.done: continue
-        m = float(r.hs - r.as_); e["final"] = [int(r.as_), int(r.hs)]; e["m"] = m; e["status"] = "done"; n += 1
+        r = X.loc[gid] if gid in X.index else None
+        if r is not None and r.done:
+            hs, as_ = int(r.hs), int(r.as_)
+        else:
+            f = ES.get(str(gid))
+            if f and int(f["h"]) == int(e["h"]) and int(f["a"]) == int(e["a"]):
+                hs, as_ = int(f["hs"]), int(f["as"]); e["src"] = "espn"; ahead += 1
+            else:
+                if r is None and e["date"] < str((now_et() - datetime.timedelta(days=5)).date()): e["status"] = "void"
+                continue
+        m = float(hs - as_); e["final"] = [as_, hs]; e["m"] = m; e["status"] = "done"; n += 1
         if e.get("pick"):
             e["won"], e["units"] = _settle(e["pick"], e["first"]["line"], e.get("price"), m)
             e["move"] = round((e["first"]["line"] - e["last"]["line"]) * (1 if e["pick"] == "h" else -1), 2)      # + means the line moved toward the pick
@@ -529,6 +542,7 @@ def paper_grade(M):
         if (not e["neutral"]) and e["date"][5:7] != "11" and e["last"]["book"] == BET_BOOK and abs(gap) >= RULE_GAP:
             sd = "h" if gap > 0 else "a"; px = e["last"].get("ph" if sd == "h" else "pa")
             w, u = _settle(sd, lc, px, m); e["cpick"] = sd; e["cwon"] = w; e["cunits"] = u; e["cprice"] = px
+    if ahead: print(f"college: {ahead} finals taken from ESPN's scoreboard ahead of the schedule file")
     _wj(CB + "paper.json", pap)
     return pap, n
 
