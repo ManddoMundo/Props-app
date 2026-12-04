@@ -1099,7 +1099,7 @@
    "lg": "CBB",
    "date": "2026-12-03",
    "kind": "evening",
-   "et": "2026-12-03 19:09",
+   "et": "2026-12-03 19:15",
    "rows": 1710,
    "games": 30
   },
@@ -1109,7 +1109,7 @@
    "lg": "NBA",
    "date": "2026-12-03",
    "kind": "evening",
-   "et": "2026-12-03 19:09",
+   "et": "2026-12-03 19:15",
    "rows": 2032,
    "games": 3,
    "books": {
@@ -1131,7 +1131,7 @@
    "lg": "NBA",
    "date": "2026-12-03",
    "kind": "evening",
-   "et": "2026-12-03 19:09",
+   "et": "2026-12-03 19:15",
    "rows": 416,
    "games": 7
   },
@@ -1141,8 +1141,8 @@
    "lg": "NFL",
    "date": "2026-12-03",
    "kind": "evening",
-   "et": "2026-12-03 19:09",
-   "rows": 630,
+   "et": "2026-12-03 19:15",
+   "rows": 628,
    "games": 1,
    "books": {
     "draftkings": 81,
@@ -1150,7 +1150,7 @@
     "fanduel": 72,
     "novig": 79,
     "betrivers": 67,
-    "hardrockbet": 77,
+    "hardrockbet": 75,
     "pinnacle": 66,
     "fanatics": 36,
     "betmgm": 74
@@ -1163,7 +1163,7 @@
    "lg": "NFL",
    "date": "2026-12-03",
    "kind": "evening",
-   "et": "2026-12-03 19:09",
+   "et": "2026-12-03 19:15",
    "rows": 896,
    "games": 15
   },
@@ -1173,7 +1173,7 @@
    "lg": "NBA",
    "date": "2026-12-03",
    "kind": "evening",
-   "et": "2026-12-03 19:09",
+   "et": "2026-12-03 19:15",
    "rows": 101
   },
   {
@@ -1182,7 +1182,7 @@
    "lg": "NFL",
    "date": "2026-12-03",
    "kind": "evening",
-   "et": "2026-12-03 19:09",
+   "et": "2026-12-03 19:15",
    "rows": 800
   },
   {
@@ -1191,7 +1191,7 @@
    "lg": "NBA",
    "date": "2026-12-03",
    "kind": "evening",
-   "et": "2026-12-03 19:09",
+   "et": "2026-12-03 19:15",
    "rows": 55,
    "confirmed": 35
   }
@@ -1205,11 +1205,11 @@
   "close_early": "2026-11-29"
  },
  "quota": {
-  "remaining": 64922,
-  "used": 35078
+  "remaining": 64880,
+  "used": 35120
  },
- "updated_utc": "2026-12-04 00:09",
- "et": "2026-12-03 19:09",
+ "updated_utc": "2026-12-04 00:15",
+ "et": "2026-12-03 19:15",
  "kind": "evening",
  "tier": "full",
  "spent": 42,
@@ -1218,13 +1218,13 @@
   "CBB props: none posted"
  ],
  "main_line_check": {
-  "players": 2662,
+  "players": 2660,
   "multi": 344,
-  "differ": 19,
+  "differ": 20,
   "by_book": {
-   "novig": 19
+   "novig": 20
   },
-  "et": "2026-12-03 19:09",
+  "et": "2026-12-03 19:15",
   "kind": "evening"
  },
  "main_line_log": [
@@ -1248,6 +1248,13 @@
    "players": 2662,
    "multi": 344,
    "differ": 19
+  },
+  {
+   "et": "2026-12-03 19:15",
+   "kind": "evening",
+   "players": 2660,
+   "multi": 344,
+   "differ": 20
   }
  ]
 }
