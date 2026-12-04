@@ -1,5 +1,16 @@
 # Changelog
 
+## 2026-12-04 v4.18.2 The main-line rule in the daily pull is switched to implied chance, and the midday run now starts from Claude (Armanddo's go-ahead: "Let's do it". PULL RULE. NO MODEL OR PICK POLICY CHANGE. It changes which line is saved for a handful of Novig rows a pull, and no row at any book the desk bets at)
+What it is: when a book lists several lines for one player under the main market, the pull keeps the most balanced one as the main line. "Balanced" was judged on the raw American odds, which reads +100/-128 as lopsided only because the two numbers sit on either side of 100. It is now judged on the chance each price implies. The history job has always done it this way.
+The evidence, counted on every pull since v4.17.0 with nothing changed:
+- Dec 3 midday: 2,642 book-and-player rows, 338 with several lines, 16 where the two rules disagree.
+- Dec 3 evening pulls: 15, 19 and 20 of about 2,650. Lineups pull: 9 of 647.
+- Every disagreement where the book was recorded was at Novig, an exchange. The desk does not bet at Novig. No row at Hard Rock, DraftKings, FanDuel, BetMGM, Caesars, BetRivers or Fanatics would have changed in any of the five pulls.
+What can change on screen: Novig's row for those few players (in the book list and anywhere Novig's price is counted among the market's) shows its true main line. Nothing about which bets are made is expected to change; the count stays in status.json (main_line_check) so that stays checkable. `differ` now means rows where the new rule saved a different line than the old one would have.
+Midday start: GitHub's own timer started the midday run 55 minutes late on Dec 3 (12:25 PM for an 11:30 run). A Claude scheduled task, "Fair Line midday run (lines and picks)", now starts it at 11:26 AM Eastern, the same way the morning and evening runs are started. GitHub's own tries stay as a backstop; a run that finds midday already done exits in seconds and spends nothing.
+Tested: test_relay.py 20 checks (the disagreement case now saves the implied-chance line; agreement cases, one-sided lines, alternates and no-line markets are unchanged). test_fairline.py, test_gline.py, test_bb.py pass.
+Files: relay_pull.py, test_relay.py, VERSION, CHANGELOG.md, RUNBOOK.md.
+
 ## 2026-12-03 v4.18.1 The price trail reads "Last, First" names and one misspelled NFL name (from the first full day of the trail. TRACKING ONLY: no model, pick policy, grading or display change)
 What the first full day showed (midnight to 12:13 PM, a pull every 15 minutes with no gap, no errors, no failed saves):
 - NBA: props for all 5 games, 67 players, 2,543 Hard Rock prop prices. Every NBA name lined up with the Odds API spelling with no new rule needed (5 rewritten, none unmatched).

@@ -143,9 +143,10 @@ def _imp(a):
 def rows_for(ev):
     """One row per book, market and player: bookmaker|market|player|line|over|under (anytime TD: line empty, yes|no).
     Where a book lists several lines for a player under the main market, the most balanced one is kept as the main line.
-    v4.17.0, COUNT ONLY: "balanced" is still judged on the raw American odds, as it always has been. The count of rows where
-    judging it on the chance each price implies would pick a different line is kept in status.json (main_line_check), so the
-    size of the difference is known before the rule is changed. Nothing about which line is saved changes in this release."""
+    v4.18.2: "balanced" is judged on the chance each price implies (Armanddo's go-ahead of Dec 4, 2026, after two days of
+    counts: 9 to 20 rows a pull, every one at Novig, none at a book the desk bets at). relay_history.py has always done it
+    this way. status.json still carries main_line_check: differ is now the number of rows where this rule saved a different
+    line than the old raw-odds rule would have."""
     if not isinstance(ev, dict):
         return []
     out = []
@@ -175,7 +176,7 @@ def rows_for(ev):
                 if nm not in best or bal < best[nm][0]:
                     best[nm] = (bal, pt, ov, un)
                 if nm not in fair or bal2 < fair[nm][0]:
-                    fair[nm] = (bal2, pt)
+                    fair[nm] = (bal2, pt, ov, un)
             for nm in best:
                 MAINCHK["players"] += 1
                 if seen[nm] > 1:
@@ -183,7 +184,9 @@ def rows_for(ev):
                     if fair[nm][1] != best[nm][1]:
                         MAINCHK["differ"] += 1
                         MAINCHK["by_book"][bk.get("key", "")] = MAINCHK["by_book"].get(bk.get("key", ""), 0) + 1
-            for nm, (_, pt, ov, un) in best.items():
+            # v4.18.2: the line saved is the one most balanced by implied chance (fair). Until now it was the one most
+            # balanced by raw American odds (best), which reads +100/-128 as lopsided because the two numbers are far apart.
+            for nm, (_, pt, ov, un) in fair.items():
                 out.append("|".join([bk.get("key", ""), m.get("key", ""), nm, fmt(pt), fmt(ov, True), fmt(un, True)]))
     return out
 
