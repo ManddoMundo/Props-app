@@ -26,6 +26,14 @@ const I18N = (() => {
     'Tested at the close': 'Probado al cierre', 'The picker this season': 'El modelo esta temporada', 'First line of the day': 'Primera línea del día', 'Line moved our way': 'La línea se movió a favor',
     'Same rule at the last line': 'Misma regla en la última línea', 'Clean record at the close': 'Récord limpio al cierre', 'Against the closing spread': 'Contra el spread de cierre',
     'Projection only, no totals picks': 'Solo proyección, sin picks de totales', 'What this page is, and how far to trust it': 'Qué es esta página y cuánto confiar en ella',
+    /* v4.21.0 the card heading by date, the Finished rule, Share, the website row and the footer links */
+    "Last night's card": 'La cartelera de anoche', "Today's card": 'La cartelera de hoy', "Tomorrow's card": 'La cartelera de mañana', "Yesterday's card": 'La cartelera de ayer',
+    "This week's card": 'La cartelera de la semana', 'The next card': 'La próxima cartelera',
+    'Started or finished': 'Empezados o terminados', 'All of these have started or finished': 'Todos estos ya empezaron o terminaron', 'Still to play': 'Por jugar',
+    'the next slate posts with the morning run': 'la próxima cartelera sale con la corrida de la mañana',
+    'Share': 'Compartir', 'Link copied': 'Enlace copiado', 'Copy failed': 'No se pudo copiar',
+    'Free account:': 'Cuenta gratis:', 'get the card each morning': 'recibe la cartelera cada mañana', 'Hide this line': 'Ocultar esta línea', 'Fair Line website': 'Sitio web de Fair Line',
+    'Terms': 'Términos', 'Privacy': 'Privacidad', 'Responsible Play': 'Juego responsable', 'CBB, college basketball': 'CBB, baloncesto universitario', 'Table': 'Tabla',
     /* sections and pages */
     'Desk': 'Mesa', 'Games': 'Juegos', 'Research': 'Análisis', 'Record': 'Récord', 'The desk': 'La mesa', 'Board': 'Tablero',
     'Matchups': 'Duelos', 'Stress test': 'Prueba de estrés', 'Game record': 'Récord de juegos', 'Your book': 'Tu libro', 'Model': 'Modelo',
@@ -466,6 +474,8 @@ const I18N = (() => {
   const ROOF = { 'Outdoors': 'Al aire libre', 'Dome': 'Domo', 'Retractable roof': 'Techo retráctil' };
   const POS = { guards: 'guardias', forwards: 'aleros', centers: 'centros' };
   const RX = [
+    [/^The card from (.+)$/, m => `La cartelera del ${m[1]}`],
+    [/^(\d{4}-\d\d-\d\d) · finished$/, m => `${m[1]} · terminado`],
     [new RegExp('^(.+) (Over|Under) ([\\d.]+) (' + SK + ')$', 'i'), m => `${m[1]} ${m[2]} ${m[3]} ${stat(m[4])}`],
     [new RegExp('^(Over|Under) ([\\d.]+) (' + SK + ')$', 'i'), m => `${m[1]} ${m[2]} ${stat(m[3])}`],
     [new RegExp('^(.+) · (' + SK + ')$', 'i'), m => `${m[1]} · ${m[2].charAt(0) === m[2].charAt(0).toLowerCase() ? stat(m[2]) : Stat(m[2])}`],
@@ -644,7 +654,7 @@ const I18N = (() => {
   const watch = () => mo.observe(document.body, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ATTRS });
 
   function mark() { const R = document.documentElement; R.lang = lang; R.dataset.flLang = lang;
-    const k = document.getElementById('flLang'); if (k) k.setAttribute('aria-label', lang === 'es' ? 'Idioma: español. Cambiar a inglés' : 'Language: English. Switch to Spanish'); }
+    const k = document.getElementById('flLang'); if (k) k.setAttribute('aria-label', lang === 'es' ? 'EN ES. Idioma: español. Cambiar a inglés' : 'EN ES. Language: English. Switch to Spanish'); }      // v4.21.0: the name a screen reader hears starts with the letters on the key
   function set(l, save) {
     lang = l === 'es' ? 'es' : 'en';
     if (save !== false) try { localStorage.setItem(KEY, lang); } catch (e) {}
@@ -671,7 +681,7 @@ html[data-fl-lang="es"] .fl-lang [data-l="es"],html:not([data-fl-lang="es"]) .fl
   document.head.appendChild(css);
   const brand = document.querySelector('.top-in .brand');
   if (brand) { const k = document.createElement('button'); k.id = 'flLang'; k.className = 'fl-lang'; k.type = 'button'; k.setAttribute('data-noi18n', '');
-    k.innerHTML = '<span data-l="en" aria-hidden="true">EN</span><span data-l="es" aria-hidden="true">ES</span>';
+    k.innerHTML = '<span data-l="en" aria-hidden="true">EN</span> <span data-l="es" aria-hidden="true">ES</span>';
     k.addEventListener('click', () => set(lang === 'es' ? 'en' : 'es')); brand.insertAdjacentElement('afterend', k); }
   let chosen = null; try { chosen = localStorage.getItem(KEY); } catch (e) {}
   const wants = (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || '']).some(l => /^es\b/i.test(l));

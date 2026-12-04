@@ -124,6 +124,7 @@ function cbbHtml() {
     return `${cbMast(d, `${cbDay(live)} · ${T.length} games · ${picks.length} paper pick${picks.length === 1 ? '' : 's'} · tracked, no stake`)}${tv(chips)}
       <div class="gpl">${lead}${rest.map((g, i) => g.done && g.fs ? cbFinal(g, i + 1) : cbCard(g, i + 1)).join('')}</div>
       <button class="pv-link" data-go="games"><b>All ${T.length} games on the slate</b><span>Games</span></button>
+      ${siteRowHtml()}
       ${cbNote(`Paper picks are home-court games where the model is ${d.k.gap} or more points off Hard Rock\u2019s first spread of the day. Each is logged once at that line, one unit, and never changed. The college model is still in testing and nothing here is staked.`, 'grec', 'The record and the method')}`; }
   if (view === 'rank') return `${cbMast(d, `${d.teams.length} teams · ratings through ${esc(cbMD(d.through))}`)}${cbRank(d, H)}`;
   if (view === 'mu') return `${cbMast(d, 'Any two teams, on either floor')}${cbMatch(d, H)}`;
