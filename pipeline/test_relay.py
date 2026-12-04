@@ -37,7 +37,7 @@ def run():
     rp = importlib.import_module("relay_pull")
     rp._load_st()
 
-    # 1. Which line is saved has not changed. The rows match the rule as it stood before this release, case by case.
+    # 1. Where the two rules agree, the saved line is what it always was.
     e = ev(("hardrockbet", {"player_points": [("A One", 24.5, -115, -115)]}),
            ("kalshi", {"player_points": [("A One", 22.5, -260, 200), ("A One", 24.5, -130, -105), ("A One", 25.5, 100, -125), ("B Two", 9.5, -110, None)]}),
            ("draftkings", {"player_points_alternate": [("A One", 29.5, 250, None), ("A One", 19.5, -400, None)],
@@ -45,15 +45,20 @@ def run():
     rows = rp.rows_for(e)
     ok("hardrockbet|player_points|A One|24.5|-115|-115" in rows, "a single line is saved as it is")
     ok("kalshi|player_points|A One|24.5|-130|-105" in rows and not any(r.startswith("kalshi|player_points|A One|25.5") for r in rows),
-       "of several lines, the one the old rule picks is still the one saved")
+       "of several lines, the most balanced one is saved (both rules agree here)")
     ok("kalshi|player_points|B Two|9.5|-110|" in rows, "a one-sided line is kept")
     ok(sum(r.startswith("draftkings|player_points_alternate|A One") for r in rows) == 2, "alternate lines all kept")
     # 2. The count: one player had several lines; the implied-chance rule would pick the same one here (-130/-105 is 0.053 apart, +100/-125 is 0.056).
     ok(rp.MAINCHK["multi"] == 1 and rp.MAINCHK["differ"] == 0 and rp.MAINCHK["players"] == 3, "the check counts players with several lines")
     e2 = ev(("novig", {"player_rebounds": [("C Three", 7.5, 100, -128), ("C Three", 8.5, -160, -102)]}))
     rows2 = rp.rows_for(e2)
-    ok("novig|player_rebounds|C Three|8.5|-160|-102" in rows2, "old rule still decides: raw odds 58 apart beats 228 apart")
-    ok(rp.MAINCHK["differ"] == 1 and rp.MAINCHK["by_book"] == {"novig": 1}, "and the check records that the implied-chance rule would take 7.5 (0.06 apart, against 0.11)")
+    ok("novig|player_rebounds|C Three|7.5|100|-128" in rows2 and not any("|8.5|" in r for r in rows2),
+       "v4.18.2: implied chance decides. 7.5 at +100/-128 (0.06 apart) is saved, not 8.5 at -160/-102 (0.11 apart)")
+    ok(rp.MAINCHK["differ"] == 1 and rp.MAINCHK["by_book"] == {"novig": 1}, "and the check records one row where the old rule would have saved another line")
+    e3 = ev(("fanduel", {"player_assists": [("D Four", 5.5, -110, -110), ("D Four", 6.5, 135, None), ("D Four", 4.5, None, 150)]}))
+    ok(rp.rows_for(e3) == ["fanduel|player_assists|D Four|5.5|-110|-110"], "a two-sided line always beats a one-sided one")
+    e4 = ev(("draftkings", {"player_anytime_td": [("E Five", None, 150, None)]}))
+    ok(len(rp.rows_for(e4)) == 1 and rp.rows_for(e4)[0].startswith("draftkings|player_anytime_td|E Five||"), "a market with no line is unchanged")
 
     # 3. A saved file: only the encrypted file is in the folder, and it opens to the right text.
     rp.KIND = "midday"

@@ -387,9 +387,10 @@ Display only. Since 4.9.0 the team badges show the clubs' logos, at Armanddo's r
 - cbb-lab branch: `data/cbb/hist/*.json.gz.enc` are encrypted with the relay passphrase since v4.17.0 (`cbb_hist.py`). To read one: `openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -md sha256 -pass env:RELAY_PASS -in FILE | gunzip`, passphrase on the command line only. `python3 pipeline/cbb_hist.py seal` encrypts any readable file left in the folder. The ESPN odds files beside them (`espn_odds_*.jsonl.gz`) are ESPN's public feed and stay readable. Lab scripts that read the history must decrypt first.
 - The college lab jobs replace the cbb-lab branch at every save (main plus `data/cbb`). They ask GitHub whether the branch exists first and stop if they cannot fetch it.
 
-## Main-line check (relay_pull.py rows_for, v4.17.0, count only)
-- `status.json` carries `main_line_check` (last pull: `players`, `multi`, `differ`, `by_book`) and `main_line_log` (last 30 pulls). `differ` is the number of book-and-player rows where judging balance on implied chance would save a different line than the rule in use (raw American odds).
-- To switch the rule: in `rows_for`, save `fair[nm]`'s line in place of `best[nm]`'s. That changes what the desk reads, so it needs Armanddo's go-ahead and a CHANGELOG entry that says so. `relay_history.py` already uses implied chance.
+## Main-line rule (relay_pull.py rows_for; counted from v4.17.0, switched in v4.18.2)
+- Where a book lists several lines for a player under the main market, the saved line is the one most balanced by implied chance. Before v4.18.2 it was the one most balanced by raw American odds. `relay_history.py` has always used implied chance.
+- `status.json` carries `main_line_check` (last pull: `players`, `multi`, `differ`, `by_book`) and `main_line_log` (last 30 pulls). Since v4.18.2 `differ` is the number of rows where the rule saved a different line than the old raw-odds rule would have. Through Dec 3, 2026 every such row was at Novig. If a bet book ever shows up in `by_book`, say so to Armanddo: that is the first time the switch touches a price the desk can take.
+- Midday start (v4.18.2): the Claude scheduled task "Fair Line midday run (lines and picks)" starts the daily job with mode midday at 11:26 AM Eastern. GitHub's cron tries remain as a backstop.
 
 ## The helpline line (index.src.html, v4.17.0)
 - `<footer id="rgf">` after `<main>`: "Gambling problem? Call 1-800-MY-RESET", the number a `tel:` link. It is outside `#main`, so every page of every league carries it, and it is never fixed over content. Do not remove it. Spanish is the `'Gambling problem? Call'` entry in i18n.js.
