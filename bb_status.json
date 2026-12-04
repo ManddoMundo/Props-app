@@ -1,31 +1,31 @@
 {
- "updated_utc": "2026-12-04 07:43",
- "et": "2026-12-04 02:43",
+ "updated_utc": "2026-12-04 07:58",
+ "et": "2026-12-04 02:58",
  "run_started_et": "2026-12-03 21:33",
- "requests": 926,
+ "requests": 963,
  "every_minutes": 15.0,
  "run_minutes": 345.0,
  "leagues": {
   "NBA": {
-   "pulls": 24,
-   "files": 24,
-   "changed": 85038,
+   "pulls": 25,
+   "files": 25,
+   "changed": 85890,
    "last": {
-    "et": "2026-12-04 02:43:00",
+    "et": "2026-12-04 02:58:00",
     "kind": "delta",
     "games": 2,
     "on_board": 15817,
-    "changed": 1239,
+    "changed": 852,
     "books": {
-     "betmgm": 6,
-     "hardrockbet": 2,
-     "kalshi": 146,
-     "novig": 522,
-     "pinnacle": 7,
-     "polymarket": 173,
-     "prophetx": 382
+     "draftkings": 57,
+     "hardrockbet": 5,
+     "kalshi": 86,
+     "novig": 290,
+     "pinnacle": 20,
+     "polymarket": 119,
+     "prophetx": 273
     },
-    "file": "NBA_2026-12-04_024300.txt.gz.enc",
+    "file": "NBA_2026-12-04_025800.txt.gz.enc",
     "names": {
      "relay_known": 287,
      "rewritten": 1,
@@ -35,26 +35,25 @@
    }
   },
   "NFL": {
-   "pulls": 24,
-   "files": 24,
-   "changed": 160921,
+   "pulls": 25,
+   "files": 25,
+   "changed": 163513,
    "last": {
-    "et": "2026-12-04 02:43:00",
+    "et": "2026-12-04 02:58:00",
     "kind": "delta",
     "games": 14,
-    "on_board": 52852,
-    "changed": 3350,
+    "on_board": 52880,
+    "changed": 2592,
     "books": {
-     "betmgm": 18,
-     "draftkings": 174,
-     "hardrockbet": 53,
-     "kalshi": 170,
-     "novig": 1499,
-     "polymarket": 802,
-     "prophetx": 490,
-     "fanduel": 105
+     "draftkings": 137,
+     "hardrockbet": 14,
+     "kalshi": 139,
+     "novig": 1225,
+     "pinnacle": 3,
+     "polymarket": 681,
+     "prophetx": 377
     },
-    "file": "NFL_2026-12-04_024300.txt.gz.enc",
+    "file": "NFL_2026-12-04_025800.txt.gz.enc",
     "names": {
      "relay_known": 563,
      "rewritten": 54,
@@ -71,31 +70,32 @@
    }
   },
   "CBB": {
-   "pulls": 24,
-   "files": 24,
-   "changed": 31600,
+   "pulls": 25,
+   "files": 25,
+   "changed": 32275,
    "last": {
-    "et": "2026-12-04 02:43:03",
+    "et": "2026-12-04 02:58:03",
     "kind": "delta",
     "games": 18,
-    "on_board": 4364,
-    "changed": 783,
+    "on_board": 4378,
+    "changed": 675,
     "books": {
-     "betmgm": 3,
-     "draftkings": 102,
-     "kalshi": 56,
-     "novig": 213,
-     "polymarket": 143,
-     "prophetx": 238,
-     "fanduel": 2
+     "betmgm": 1,
+     "draftkings": 24,
+     "kalshi": 36,
+     "novig": 181,
+     "polymarket": 131,
+     "prophetx": 301
     },
-    "file": "CBB_2026-12-04_024303.txt.gz.enc",
+    "file": "CBB_2026-12-04_025803.txt.gz.enc",
     "names": {
      "relay_known": 128,
      "rewritten": 0,
-     "new": 11,
+     "new": 18,
      "new_list": [
+      "Andrej Stojakovic",
       "Brandon Rechsteiner",
+      "Braylon Mullins",
       "Brock Vice",
       "Dezdrick Lindsay",
       "Elijah Fisher",
@@ -104,8 +104,13 @@
       "Jaden Schutt",
       "Jaylen Alexander",
       "Mihailo Petrovic",
+      "Quentin Coleman",
       "Roddie Anderson III",
-      "Timo Malovec"
+      "Silas Demary Jr.",
+      "Solo Ball",
+      "Stefan Vaaks",
+      "Timo Malovec",
+      "Tomislav Ivisic"
      ]
     }
    }
