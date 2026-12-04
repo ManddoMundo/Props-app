@@ -1,5 +1,22 @@
 # Changelog
 
+## 2026-12-04 v4.20.0 The books move to their own branch, so the repository stops growing by 12 MB a save (Armanddo: "Do this however you think would be best without compromising any of the data". STORAGE ONLY. NO MODEL, PICK POLICY, GRADING OR DISPLAY CHANGE. The app, the record and every bet are exactly as before)
+Why: the bet record, audit and priced lines are one encrypted file, and every run saved a whole new copy of it into the repository's history, on top of every copy before it. About 12 MB a save, 110 MB a day. The repository reached 1.05 GB; GitHub asks for under 1 GB and strongly under 5 GB. Space cannot be bought for this; the copies have to stop piling up.
+What changes: the live copy of the books is now on a branch named `books` that holds one commit, the newest copy, and is replaced at each save. Nothing piles up there.
+STAGE 1, this release (nothing is removed yet): the books are saved to the `books` branch AND to main as before. Every run opens the branch, compares it with main's copy and logs whether they are the same file. This runs for a day so the new path is proved on real runs before the old one is retired.
+STAGE 2, after a clean day (a later release): main stops carrying the file, and the old copies are purged from the repository's history.
+What keeps the record safe, in the order it happens on every save:
+1. The new file is opened and read before it replaces anything. It must decrypt, unpack and hold a bet history.
+2. It must hold at least as many bets as the copy the run opened. Bets are never deleted, so fewer bets means something went wrong and the save is refused.
+3. The copy being replaced is kept: on `books-prev` (always) and on `books-yesterday` (the last copy of the day before). Once a day it is also attached to a release named `books-backup`; the newest 14 daily copies are kept there, outside the branches.
+4. After the save the branch is read back and must be the commit just made.
+5. The books are saved before main. If the books save is refused or fails, main is not saved either, so the app can never show a record the books do not hold.
+And on opening: a run never starts from an empty record. If the branch exists but cannot be fetched, or the file will not open, or it has no bet history, the run stops before doing anything.
+Also: a dated copy of the books as they stood before this release is on the branch `books-backup-2026-12-04`.
+For anyone reading the books outside the job: `daily.py mirror` now reads the `books` branch first. The raw address is https://raw.githubusercontent.com/ManddoMundo/Props-app/books/state/state.tar.gz.enc. Main's `state/report.txt` and `state/summary.json` stay where they are.
+Tested: both scripts rehearsed against a stand-in repository through eight cases: first run with no branch, an unchanged run (no save), a normal save (old copy to books-prev, branch still one commit), a run that would lose bets (refused, branch untouched), a broken file (refused, branch untouched), a day change (books-yesterday), a branch that cannot be reached (run stops), and a read-back of the saved record. Then on GitHub; the result is in the note to Armanddo.
+Files: books_open.sh (new), books_save.sh (new), site_job.sh, daily.py, lines.yml (live copy .github/workflows/lines.yaml), VERSION, CHANGELOG.md, RUNBOOK.md.
+
 ## 2026-12-04 v4.19.0 The app is checked every hour through the night, and game picks and college picks are graded from ESPN's own scoreboard (asked for by Armanddo: "keep updating the app throughout the night", "use other references like ESPN or other sources with box scores to confirm that the bet was either lost or won". GRADING SOURCE AND SCHEDULE ONLY. NO MODEL OR PICK POLICY CHANGE. Which bets the desk makes, at what price and stake, is exactly as before)
 What you will see:
 - At night the app no longer stops at the 9 PM lineups run. Every hour from about 9:40 PM to 2:40 AM Eastern a night check grades whatever has finished and rebuilds the app, so a West coast reader at 9 PM their time sees the East games settled, and the late games are settled before morning.

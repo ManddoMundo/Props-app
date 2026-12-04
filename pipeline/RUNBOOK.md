@@ -417,3 +417,13 @@ Display only. Since 4.9.0 the team badges show the clubs' logos, at Armanddo's r
 - If `THEY DIFFER` ever prints: say so to Armanddo with both scores. The pick was graded on ESPN's number and is not regraded automatically.
 - Tests: `python3 pipeline/test_espn_scores.py`.
 - Repository size: about 15 MB is added per save (the encrypted books are stored whole each time). At v4.19.0 the repository was 1.05 GB. Do not add runs that save on every start. The planned fix is a `books` branch replaced at each save.
+
+## Where the books live (v4.20.0)
+- The books (out/: history.json, audit.json, priced lines and the rest) are one encrypted file, `state/state.tar.gz.enc`. The live copy is on the branch `books`: one commit, replaced at each save. `BOOKS.json` beside it is plain and holds only the save time, day, version, bet counts, file size and sha256.
+- Opening: `pipeline/books_open.sh` (run by `site_job.sh open`). The `books` branch if it exists, else main's copy. It stops the run if the branch cannot be fetched, the file will not open, or there is no bet history. A run never starts empty. `ALLOW_EMPTY_BOOKS=1` exists only for a brand new repository.
+- Saving: `pipeline/books_save.sh` (run by the workflow's save step, before main is saved). It refuses a file that will not open or that holds fewer bets than the copy opened. A refused or failed books save stops the step, so main is not saved either.
+- Backups, oldest protection last: `books-prev` (the copy before the last save), `books-yesterday` (the last copy of the day before), the release `books-backup` (one file a day, books-<day>.tar.gz.enc, newest 14), and the dated branch `books-backup-2026-12-04` (the copy from before the changeover).
+- To restore: pick the copy, then `git push -f origin <commit>:refs/heads/books`. For a release file, download it, put it at state/state.tar.gz.enc in a scratch checkout and run `bash pipeline/books_save.sh` with RELAY_PASS set and /tmp/books_open.* removed. Tell Armanddo before restoring anything.
+- To read the books in a session: `RELAY_PASS=... python3 daily.py mirror` (books branch first, then main), passphrase on the command line only.
+- Log lines to look for: `books unlocked from the books branch: N bets on record`, `books: the books branch and main's copy are the same file` (stage 1 only), `books saved to the books branch`, and the failures `BOOKS NOT OPENED`, `BOOKS SAVE REFUSED`, `BOOKS SAVE FAILED`.
+- Stage 1 (v4.20.0) keeps saving the file to main as well. Stage 2 removes it from main and purges the old copies from history; do not start stage 2 without a clean day of stage 1 behind it.
