@@ -592,10 +592,16 @@ def cmd_today(date, src, dst):
 def cmd_mirror():
     """GitHub now runs the day. Copy its books here: download the encrypted state and unpack it into out/."""
     import subprocess
-    r = subprocess.run(f"curl -sfL -m 120 {RELAY}state/state.tar.gz.enc | openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -md sha256 -pass env:RELAY_PASS | tar -C /home/claude/props -xzf -",
-                       shell=True, capture_output=True, text=True, executable="/bin/bash")
-    print("MIRROR:", "books unpacked into /home/claude/props/out" if r.returncode == 0 else "FAILED " + r.stderr[-200:])
-    return 0 if r.returncode == 0 else 3
+    # v4.20.0: the live books are on the `books` branch. Main's copy is tried second, for the days both exist.
+    r = None
+    for src, url in (("the books branch", RELAY.replace("/main/", "/books/")), ("main's copy", RELAY)):
+        r = subprocess.run(f"set -o pipefail; curl -sfL -m 120 {url}state/state.tar.gz.enc | openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -md sha256 -pass env:RELAY_PASS | tar -C /home/claude/props -xzf -",
+                           shell=True, capture_output=True, text=True, executable="/bin/bash")
+        if r.returncode == 0:
+            print(f"MIRROR: books unpacked into /home/claude/props/out (from {src})")
+            return 0
+    print("MIRROR: FAILED " + r.stderr[-200:])
+    return 3
 
 
 def cmd_summary(date, kind, note):

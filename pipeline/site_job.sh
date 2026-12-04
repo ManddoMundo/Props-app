@@ -3,6 +3,8 @@
 #   site_job.sh open   make the fixed work folders, install what the models need, unlock yesterday's books
 #   site_job.sh run    run the day (kind comes from the relay step: early, midday, evening, close, lineups, or FORCE=build or FORCE=night), rebuild the app, lock the books
 # The books (bets, audit, priced lines) are stored encrypted with RELAY_PASS because they hold sportsbook prices.
+# v4.20.0: they live on the `books` branch (one commit, replaced at each save). books_open.sh opens them, this script writes
+# the new file to state/state.tar.gz.enc at the end of a run, and the workflow's save step runs books_save.sh before main is saved.
 set -eo pipefail
 R=$(pwd); P=/home/claude/props; ENC="$R/state/state.tar.gz.enc"
 OSSL="openssl enc -aes-256-cbc -pbkdf2 -iter 200000 -md sha256 -pass env:RELAY_PASS"
@@ -14,7 +16,9 @@ if [ "$1" = open ]; then
   # v4.8.0: NBA tracking days (saved by the scheduled task on Armanddo's computer) for nba.py. No folder: the model runs as it did in 4.7.1.
   if [ -d "$R/data/tracking" ]; then mkdir -p $P/data/tracking && cp -r "$R/data/tracking/." $P/data/tracking/ && echo "tracking days: $(find $P/data/tracking -name '*.json.gz' | wc -l)"; fi
   [ -n "$SKIP_PIP" ] || python3 -m pip install -q numpy scipy pandas pyarrow
-  if [ -f "$ENC" ]; then $OSSL -d -in "$ENC" | tar -C $P -xzf - && echo "books unlocked"; else echo "no saved books yet: starting empty"; fi
+  # v4.20.0: the books open from their own branch (`books`), or from main's copy while the branch does not exist yet.
+  # books_open.sh stops the run if the record cannot be opened whole. A run never starts from an empty record.
+  P=$P bash "$R/pipeline/books_open.sh"
   exit 0
 fi
 KIND=$(cat /tmp/relay_kind 2>/dev/null || echo none); [ -n "$FORCE" ] && KIND=$FORCE

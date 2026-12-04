@@ -59,9 +59,16 @@ jobs:
         run: bash pipeline/site_job.sh run
       - name: Save to the repository
         if: always()
+        env:
+          RELAY_PASS: ${{ secrets.RELAY_PASS }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           git config user.name "fair-line"
           git config user.email "fair-line@users.noreply.github.com"
+          # v4.20.0: the books go to their own branch first (one commit, replaced each time, so main stops growing by 12 MB
+          # a save). If that save is refused or fails, this step stops here and main is not saved either: the app can
+          # never show a record the books do not hold.
+          bash pipeline/books_save.sh
           # v4.17.0: nothing readable is ever saved. The pull writes readable copies outside this folder, .gitignore refuses
           # them, and this removes any that are here anyway before the save looks at the folder.
           find data -type f \( -name '*.txt' -o -name '*.tmp' \) -delete 2>/dev/null || true
