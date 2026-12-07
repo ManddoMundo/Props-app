@@ -128,12 +128,12 @@ market lane (books only, no model; 430 sides priced the v3.45 way, 33 rebuilt fr
     NFL rush_yds (older, rebuilt) 1-0  hit 100.0%  books said 55.0%  break-even 53.5%  flat units +0.87  per bet +87.0%
 GAME PRICE LANE (v4.2 shadow, not staked). Hard Rock's price against the sharp-weighted market.
   no sides logged yet
-  fair number check, 237 graded Hard Rock markets (474 sides): log-loss 0.68152 vs HR 0.68138 | Brier 0.2442 vs HR 0.24403
-    value -100% to -4%: 291 sides, hit 49.8% (avg EV -6.0%), return +4.1%
-    value -4% to +0%: 181 sides, hit 49.7% (avg EV -2.8%), return -14.7%
+  fair number check, 240 graded Hard Rock markets (480 sides): log-loss 0.67891 vs HR 0.67879 | Brier 0.24319 vs HR 0.24303
+    value -100% to -4%: 296 sides, hit 49.7% (avg EV -6.1%), return +3.6%
+    value -4% to +0%: 182 sides, hit 50.0% (avg EV -2.8%), return -14.6%
     value +0% to +2%: 2 sides, hit 100.0% (avg EV +0.1%), return +90.9%
-  FL EXCHANGES (shadow): novig 7-8 (-2.35u, 4 open, CLV -2.0%/17); kalshi 6-6 (-1.16u, 2 open, CLV -4.0%/13)
-  does the fair chance come true (1 canonical side/market): said 51% hit 46% [39-54%] (167); said 58% hit 50% [24-76%] (10); said 65% hit 52% [34-69%] (27); said 78% hit 76% [59-87%] (33)
+  FL EXCHANGES (shadow): novig 7-8 (-2.35u, 4 open, CLV -1.9%/17); kalshi 6-6 (-1.16u, 2 open, CLV -4.0%/13)
+  does the fair chance come true (1 canonical side/market): said 51% hit 47% [39-54%] (169); said 58% hit 50% [24-76%] (10); said 65% hit 52% [34-69%] (27); said 78% hit 76% [60-88%] (34)
   PROMOTION TEST: not met
     -- graded sides: 0 (needs >= 200)
     -- closed sides: 0 (needs >= 200)
@@ -141,17 +141,17 @@ GAME PRICE LANE (v4.2 shadow, not staked). Hard Rock's price against the sharp-w
     -- clustered CLV t-stat: None (needs >= 2.0)
     -- share that beat the close: None (needs >= 0.5)
     -- ROI z-score guard: None (needs >= -2.0)
-POLYMARKET WALLET BOARD (v4.2 tracking only). 1043 wallets seen, 0 with 60+ directional NFL/NBA games.
-  last pull: 2026-12-06 17:56 ET, tracked list: 150 wallets from Polymarket sports leaderboard; errors: none
+POLYMARKET WALLET BOARD (v4.2 tracking only). 1048 wallets seen, 0 with 60+ directional NFL/NBA games.
+  last pull: 2026-12-06 19:17 ET, tracked list: 150 wallets from Polymarket sports leaderboard; errors: none
   no wallet has enough directional scored games yet. The board fills as games are played.
 
 COMBINED FAIR PRICE, SHADOW BOOK (tracking only; settings fixed from 2025-26; judge at 200 graded sides under the full price)
 days logged: 8, first 2026-11-29, last 2026-12-06
 Best price at any of the seven books
   US books only        logged   26 (10 unders)  graded   24  won 50.0%  return +2.1% a unit (+0.5 units)  | against the later price on 19: +2.84%, beat it 89%
-  + over shift         logged   81 (80 unders)  graded   67  won 43.3%  return -12.6% a unit (-8.5 units)  | against the later price on 58: -0.47%, beat it 47%
+  + over shift         logged   81 (80 unders)  graded   67  won 43.3%  return -12.6% a unit (-8.5 units)  | against the later price on 58: -0.46%, beat it 47%
   + Pinnacle + model   logged   37 (13 unders)  graded   31  won 41.9%  return -14.0% a unit (-4.3 units)  | against the later price on 25: +1.91%, beat it 64%
-  + all three          logged  116 (109 unders)  graded  101  won 43.6%  return -13.2% a unit (-13.3 units)  | against the later price on 81: -0.80%, beat it 48%
+  + all three          logged  116 (109 unders)  graded  101  won 43.6%  return -13.2% a unit (-13.3 units)  | against the later price on 81: -0.79%, beat it 48%
 Hard Rock only
   US books only        no sides yet
   + over shift         logged    2 (2 unders)  graded    1  won 0.0%  return -100.0% a unit (-1.0 units)  | against the later price on 2: -3.00%, beat it 50%
