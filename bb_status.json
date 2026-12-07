@@ -1,115 +1,113 @@
 {
- "updated_utc": "2026-12-07 14:21",
- "et": "2026-12-07 09:21",
- "run_started_et": "2026-12-07 03:51",
- "requests": 913,
+ "updated_utc": "2026-12-07 19:51",
+ "et": "2026-12-07 14:51",
+ "run_started_et": "2026-12-07 14:50",
+ "requests": 47,
  "every_minutes": 15.0,
  "run_minutes": 345.0,
  "leagues": {
   "NBA": {
-   "pulls": 23,
-   "files": 23,
-   "changed": 191841,
+   "pulls": 1,
+   "files": 1,
+   "changed": 37489,
    "last": {
-    "et": "2026-12-07 09:21:06",
+    "et": "2026-12-07 14:50:59",
     "kind": "delta",
     "games": 6,
-    "on_board": 39414,
-    "changed": 7760,
+    "on_board": 44475,
+    "changed": 37489,
     "books": {
-     "betmgm": 72,
-     "betrivers": 479,
-     "draftkings": 642,
-     "hardrockbet": 46,
-     "kalshi": 732,
-     "novig": 1540,
-     "pinnacle": 70,
-     "polymarket": 529,
-     "prophetx": 1493,
-     "fanatics": 1603,
-     "fanduel": 457
+     "betmgm": 1575,
+     "betrivers": 2464,
+     "draftkings": 3805,
+     "fanatics": 6325,
+     "fanduel": 4787,
+     "hardrockbet": 1509,
+     "kalshi": 2291,
+     "novig": 2997,
+     "pinnacle": 274,
+     "polymarket": 1673,
+     "prophetx": 8940
     },
-    "file": "NBA_2026-12-07_092106.txt.gz.enc",
+    "file": "NBA_2026-12-07_145059.txt.gz.enc",
     "names": {
-     "relay_known": 291,
-     "rewritten": 8,
-     "new": 1,
-     "new_list": [
-      "Stephen Curry"
-     ]
+     "relay_known": 292,
+     "rewritten": 7,
+     "new": 0,
+     "new_list": []
     }
    }
   },
   "NFL": {
-   "pulls": 23,
-   "files": 23,
-   "changed": 65758,
+   "pulls": 1,
+   "files": 1,
+   "changed": 16366,
    "last": {
-    "et": "2026-12-07 09:21:10",
+    "et": "2026-12-07 14:51:09",
     "kind": "delta",
     "games": 16,
-    "on_board": 19710,
-    "changed": 2691,
+    "on_board": 22466,
+    "changed": 16366,
     "books": {
-     "betmgm": 91,
-     "draftkings": 58,
-     "fanatics": 335,
-     "fanduel": 187,
-     "hardrockbet": 10,
-     "kalshi": 256,
-     "novig": 713,
-     "pinnacle": 84,
-     "polymarket": 465,
-     "prophetx": 439,
-     "betrivers": 6
+     "betmgm": 1172,
+     "betrivers": 803,
+     "draftkings": 1891,
+     "fanatics": 2214,
+     "fanduel": 1999,
+     "hardrockbet": 1654,
+     "kalshi": 1535,
+     "novig": 1278,
+     "pinnacle": 359,
+     "polymarket": 1230,
+     "prophetx": 1580
     },
-    "file": "NFL_2026-12-07_092110.txt.gz.enc",
+    "file": "NFL_2026-12-07_145109.txt.gz.enc",
     "names": {
      "relay_known": 574,
-     "rewritten": 26,
+     "rewritten": 24,
      "new": 3,
      "new_list": [
       "Jordan James",
       "Marcus Mariota",
-      "No Td Scorer"
+      "Zach Charbonnett"
      ]
     }
    }
   },
   "CBB": {
-   "pulls": 23,
-   "files": 23,
-   "changed": 25637,
+   "pulls": 1,
+   "files": 1,
+   "changed": 6107,
    "last": {
-    "et": "2026-12-07 09:21:15",
+    "et": "2026-12-07 14:51:19",
     "kind": "delta",
-    "games": 15,
-    "on_board": 5049,
-    "changed": 2379,
+    "games": 21,
+    "on_board": 6559,
+    "changed": 6107,
     "books": {
-     "betmgm": 77,
-     "fanatics": 132,
-     "kalshi": 201,
-     "novig": 255,
-     "pinnacle": 201,
-     "polymarket": 352,
-     "prophetx": 552,
-     "betrivers": 105,
-     "hardrockbet": 98,
-     "draftkings": 326,
-     "fanduel": 38
+     "betmgm": 211,
+     "betrivers": 293,
+     "draftkings": 917,
+     "fanatics": 883,
+     "fanduel": 269,
+     "hardrockbet": 283,
+     "kalshi": 376,
+     "novig": 399,
+     "pinnacle": 219,
+     "polymarket": 664,
+     "prophetx": 1367
     },
-    "file": "CBB_2026-12-07_092115.txt.gz.enc",
+    "file": "CBB_2026-12-07_145119.txt.gz.enc",
     "names": {
-     "relay_known": 240,
-     "rewritten": 0,
+     "relay_known": 244,
+     "rewritten": 12,
      "new": 5,
      "new_list": [
-      "Cooper Koch",
-      "Isaia Howard",
-      "Kael Combs",
+      "King Grace",
+      "ND Okafor",
       "Samet Yi\u011fito\u011flu",
-      "Tate Sage"
+      "TJ Simpkins",
+      "Tajuan Simpkins"
      ]
     }
    }
