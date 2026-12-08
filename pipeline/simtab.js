@@ -53,7 +53,7 @@ function simHtml() {
 }
 function smStrip(lg, d) {
   const days = {}; d.games.forEach(g => (days[g.day] = days[g.day] || []).push(g));
-  const dl = x => new Date(x + 'T12:00:00').toLocaleDateString([], { weekday: 'short', month: 'short', day: 'numeric' });
+  const dl = x => new Date(x + 'T12:00:00').toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
   return `<nav class="sm-strip" aria-label="Games">${Object.keys(days).map(k => `<div class="sm-day"><span class="lbl">${dl(k)}</span><div class="sm-gs">${days[k].map(g => { const ph = g.p.home, on = g.id === S.sm.g[lg];
     return `<button class="sm-g" data-sm="g:${g.id}" aria-pressed="${on}" style="--ph:${ph};${tcol(lg, g.home).replace(/--t/g, '--h')};${tcol(lg, g.away).replace(/--t/g, '--a')}">
       <span class="sm-gt">${badge(lg, g.away, 'xs')}<b>${esc(g.away)}</b><i>@</i>${badge(lg, g.home, 'xs')}<b>${esc(g.home)}</b></span>
@@ -138,7 +138,7 @@ function smOddsHtml(lg, g) {
 }
 function smLegBtn(lg, g, key, label, p, b64, neg, px, cls, show) {
   const on = smLegsOf(lg).some(l => l.g === g.id && l.key === key);
-  return `<button class="sm-leg${on ? ' on' : ''}${cls ? ' ' + cls : ''}" data-sm="leg" data-g="${esc(g.id)}" data-k="${esc(key)}" data-b="${b64}" data-n="${neg ? 1 : 0}" data-l="${esc(label)}" data-p="${p}"${px != null ? ` data-px="${px}"` : ''} aria-pressed="${on}"${show ? ` aria-label="${esc(label)}, ${pct(p)}"` : ''}><span class="slp"><span>${esc(show || label)}</span><b class="num">${pct(p)}</b>${px != null ? `<em class="num">${odds(px)}</em>` : ''}<i aria-hidden="true"></i></span></button>`;
+  return `<button class="sm-leg${on ? ' on' : ''}${cls ? ' ' + cls : ''}" data-sm="leg" data-g="${esc(g.id)}" data-k="${esc(key)}" data-b="${b64}" data-n="${neg ? 1 : 0}" data-l="${esc(label)}" data-p="${p}"${px != null ? ` data-px="${px}"` : ''} aria-pressed="${on}"><span class="slp"><span>${show ? `<span class="vh">${esc(label)}: </span>` : ''}${esc(show || label)}</span><b class="num">${pct(p)}</b>${px != null ? `<em class="num">${odds(px)}</em>` : ''}<i aria-hidden="true"></i></span></button>`;
 }
 // the books' price for a game leg: the consensus moneyline, spreads and totals at the standard -110
 function smGamePx(lg, g, k) { const G = ((DATA.games || {})[lg] || {}).games || [], x = G.find(y => y.id === g.id), ml = x && x.ml_mkt;
@@ -172,6 +172,7 @@ function smPropRows(lg, g) {
   rows.sort(S.sm.sort === 'lean' ? (a, b) => Math.abs(lean(b)) - Math.abs(lean(a)) : S.sm.sort === 'over' ? (a, b) => b.p - a.p : (a, b) => a.p - b.p);
   return rows;
 }
+function smPdHtml(lg, g, r) { const p = IDX[lg].byId[r.pid] || { name: '?', team: '', pos: '' }, st = smStat(g, r); return `<div class="sm-pdi">${st ? smRange(st, r.line, r.mkt) : ''}<div class="sm-pl">${smPropLegs(lg, g, r, p)}</div></div>`; }
 function smPropsHtml(lg, g) {
   const rows = smPropRows(lg, g), anyBook = g.props.some(r => r.book);
   const mk = SM_MK[lg].filter(([k]) => k === 'all' || g.props.some(r => r.mkt === k));
@@ -193,7 +194,7 @@ function smPropsHtml(lg, g) {
         <span class="sm-mt" role="img" aria-label="Chance of ${esc(side)}: sim ${pct(r.p)}${r.pm != null ? ', desk ' + pct(r.pm) : ''}${r.pk != null ? ', books ' + pct(r.pk) : ''}">
           <span class="sm-mh"><span>Chance ${esc(side)}</span>${vd}</span>${mrow('s', 'Sim', r.p, sc)}${mrow('m', 'Desk', r.pm, sc)}${mrow('k', 'Books', r.pk, sc)}</span>
         <span class="sm-pxl"><span>${px}</span><i aria-hidden="true"></i></span></button>
-      <div class="sm-pd"><div><div class="sm-pdi">${st ? smRange(st, r.line, r.mkt) : ''}<div class="sm-pl">${smPropLegs(lg, g, r, p)}</div></div></div></div></li>`; };
+      <div class="sm-pd"><div>${open ? smPdHtml(lg, g, r) : ''}</div></div></li>`; };      // v4.22.0: a card's range and legs are drawn when it is opened
   return `<section class="sm-props"><div class="hd"><h2>Props, priced by the runs</h2><span>${anyBook ? 'Each line the books post, and how often the runs clear it' : 'No book lines yet for this game: sim lines at each player\'s median'}</span></div>
     <div class="hrk sm-pf-row" role="group" aria-label="Prop filters"><div class="hrk-r"><small>Market</small><div class="hrk-sc"><div class="seg sm-mk" data-seg="smmk"><span class="seg-ink"></span>${mk.map(([k, t]) => `<button data-sm="mk:${k}" aria-pressed="${S.sm.mkt === k}">${t}</button>`).join('')}</div></div></div>
       <div class="hrk-r"><small>Order</small><div class="hrk-sc"><div class="seg sm-so" data-seg="smso"><span class="seg-ink"></span>${[['lean', 'Biggest lean'], ['over', 'Most likely over'], ['under', 'Most likely under']].map(([k, t]) => `<button data-sm="so:${k}" aria-pressed="${S.sm.sort === k}">${t}</button>`).join('')}</div></div></div></div>
@@ -375,6 +376,7 @@ document.addEventListener('click', e => {
   if (key === 'more') { S.sm.lim += 30; smPropsPaint(); return; }
   if (key === 'open') { const li = t.closest('.sm-pr'), on = S.sm.open !== val; S.sm.open = on ? val : null;
     document.querySelectorAll('.sm-pr.open').forEach(x => { if (x !== li) { x.classList.remove('open'); x.querySelector('.sm-ph').setAttribute('aria-expanded', false); } });
+    const pd = li.querySelector('.sm-pd > div'); if (on && pd && !pd.firstChild) { const g = smGame(S.lg), r = g && g.props.find(x => x.pid + '|' + x.mkt === val); if (r) { pd.innerHTML = smPdHtml(S.lg, g, r); void pd.offsetHeight; } }
     li.classList.toggle('open', on); t.setAttribute('aria-expanded', on); return; }
   if (key === 'leg') { const legs = smLegsOf(lg), k = t.dataset.k, gid = t.dataset.g, at = legs.findIndex(l => l.g === gid && l.key === k);
     if (at >= 0) legs.splice(at, 1);
@@ -1101,7 +1103,7 @@ const pkBx = i => PK_X0 + pkCol(i) * PK_SP, pkBy = i => PK_FL - PK_H - pkRow(i) 
 const PK_MK = { pass_yds: 'PYD', pass_att: 'ATT', pass_cmp: 'CMP', pass_td: 'PTD', rush_yds: 'RYD', rush_att: 'CAR', rec: 'REC', rec_yds: 'RCYD', any_td: 'TD' };
 const pkSig = legs => legs.map(l => smUid(l.g, l.key)).sort().join(',');
 const pkNo = sig => { let h = 2166136261; for (let i = 0; i < sig.length; i++) { h ^= sig.charCodeAt(i); h = Math.imul(h, 16777619); } return (h >>> 0).toString(16).toUpperCase().slice(-5).padStart(5, '0'); };
-const pkWhen = a => { const m = /(\d{4})-(\d\d)-(\d\d)\s*(.*)/.exec(String(a)); return m ? `runs of ${new Date(+m[1], m[2] - 1, +m[3]).toLocaleDateString([], { month: 'short', day: 'numeric' })}${m[4] ? ', ' + m[4] : ''}` : `runs of ${a}`; };
+const pkWhen = a => { const m = /(\d{4})-(\d\d)-(\d\d)\s*(.*)/.exec(String(a)); return m ? `runs of ${new Date(+m[1], m[2] - 1, +m[3]).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}${m[4] ? ', ' + m[4] : ''}` : `runs of ${a}`; };
 const pkWait = ms => new Promise(r => setTimeout(r, ms));
 const pkGame = (lg, id) => ((SMD[lg].d || {}).games || []).find(x => x.id === id);
 function pkTag(lg, l) {
@@ -1249,7 +1251,7 @@ function pkYours(lg) {
 }
 /* v4.21.0 the packed ticket in plain words for the Share key: the legs and the fair price from the runs. Display only. */
 function pkShareWhat() { const T = S.sm.pk[S.lg]; if (!T || !T.legs.length) return ''; const es = document.documentElement.dataset.flLang === 'es', n = T.legs.length;
-  return `${es ? `Parlay de ${n} selecciones` : `${n}-leg parlay`} (${T.legs.map(l => l.label).join('; ')}), ${es ? 'precio justo' : 'fair price'} ${smOdds(T.P.pj)}`; }
+  return `${es ? `Parlay de ${n} selecciones` : `${n}-leg parlay`} (${T.legs.map(l => es && window.FL_LANG && FL_LANG.tr(l.label) || l.label).join('; ')}), ${es ? 'precio justo' : 'fair price'} ${smOdds(T.P.pj)}`; }
 function pkOutPaint(lg, fresh) {
   const out = $('#pkOut'); if (!out) return; const T = S.sm.pk[lg], legs = smLegsOf(lg);
   if (!T) { if (!out.querySelector('.pk-ph')) out.innerHTML = `<div class="pk-ph"><span>The ticket prints here</span></div>`; return; }

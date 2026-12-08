@@ -33,8 +33,8 @@ Chrome's menu, Samsung Internet's menu), and a warning with a copy-link button i
 which cannot add apps. English and Spanish, following the page's own language key. It never shows in the saved app, on a
 computer, or inside another page (the Claude artifact). "Not now" hides the slip for 14 days. Opening the app with #install
 at the end of the address shows the steps at once (the website's account page links that way). Display only.
-v4.21.0: the page says it is not for search listings and names the website as the address that counts (robots noindex,follow and
-a canonical link to fairlinedesk.com), so search traffic arrives through the website's front door. The title is fuller and the
+v4.21.0: the page says it is not for search listings and names the website as the address that counts (robots noindex,follow; v4.22.0
+dropped the canonical link to fairlinedesk.com that 4.21.0 paired with it, because Google advises against the pair), so search traffic arrives through the website's front door. The title is fuller and the
 description names college basketball. The steps sheet tells the page when it opens and closes (FL_NAV), so the phone's Back
 gesture closes it. Display only."""
 import json, os, re, shutil
@@ -226,12 +226,12 @@ if(d.readyState==='loading')d.addEventListener('DOMContentLoaded',boot);else boo
 head=f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 {lead}
 <meta name="description" content="{DESC}">
-<meta name="robots" content="noindex,follow"><link rel="canonical" href="{SITE}">
-<meta property="og:type" content="website"><meta property="og:site_name" content="Fair Line"><meta property="og:title" content="Fair Line">
+<meta name="robots" content="noindex,follow">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Fair Line"><meta property="og:title" content="Fair Line: NBA, NFL and College Prop Research">
 <meta property="og:description" content="{DESC}"><meta property="og:url" content="{URL}">
 <meta property="og:image" content="{URL}og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Fair Line: NBA and NFL player props, with a tote board showing a fair line, the desk's chance and the edge">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Fair Line"><meta name="twitter:description" content="{DESC}"><meta name="twitter:image" content="{URL}og.png">
+<meta property="og:image:alt" content="Fair Line: NBA, NFL and college player props, with a tote board showing a fair line, the desk's chance and the edge">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Fair Line: NBA, NFL and College Prop Research"><meta name="twitter:description" content="{DESC}"><meta name="twitter:image" content="{URL}og.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Fair Line">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#f5f7ea" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#22302a" media="(prefers-color-scheme: dark)">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" type="image/png" href="icon-192.png">

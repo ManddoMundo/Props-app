@@ -17,7 +17,7 @@ const I18N = (() => {
     /* v4.11.0 the College page (main labels; team names, notes and the long explanations stay in English) */
     'Pro and college': 'Pro y universitario', 'Pro': 'Pro', 'College': 'Universitario', 'College hoops': 'Baloncesto universitario', 'Slate': 'Cartelera', 'Rankings': 'Clasificación',
     'Matchup': 'Duelo', 'Paper test': 'Prueba en papel', 'Page': 'Página', 'Day': 'Día', 'Show': 'Mostrar', 'Order': 'Orden', 'Paper picks': 'Picks en papel', 'Paper pick': 'Pick en papel',
-    'Tip-off': 'Hora de inicio', 'Biggest gap': 'Mayor diferencia', 'Best teams': 'Mejores equipos', 'Game of the day': 'Juego del día', 'Winner': 'Ganador', 'To win': 'Para ganar',
+    'Biggest gap': 'Mayor diferencia', 'Best teams': 'Mejores equipos', 'Game of the day': 'Juego del día', 'Winner': 'Ganador', 'To win': 'Para ganar',
     'Sat last game': 'No jugó el último', 'Compare the two teams': 'Comparar los dos equipos', 'Power rankings': 'Clasificación de poder', 'Find a team': 'Buscar un equipo', 'Against': 'Contra',
     'Where': 'Dónde', 'Neutral floor': 'Cancha neutral', 'Model line': 'Línea del modelo', 'Net rating': 'Rating neto', 'Offense per #': 'Ataque por #', 'Defense per #': 'Defensa por #',
     'Pace': 'Ritmo', 'Schedule so far': 'Calendario hasta hoy', 'Own home edge': 'Ventaja propia en casa', 'Market memory': 'Memoria del mercado', 'The paper test': 'La prueba en papel',
@@ -37,7 +37,7 @@ const I18N = (() => {
     /* sections and pages */
     'Desk': 'Mesa', 'Games': 'Juegos', 'Research': 'Análisis', 'Record': 'Récord', 'The desk': 'La mesa', 'Board': 'Tablero',
     'Matchups': 'Duelos', 'Stress test': 'Prueba de estrés', 'Game record': 'Récord de juegos', 'Your book': 'Tu libro', 'Model': 'Modelo',
-    'Slate': 'Cartelera', 'Stats through': 'Datos hasta', 'Updated': 'Actualizado', 'Stale': 'Atrasado',
+    'Stats through': 'Datos hasta', 'Updated': 'Actualizado', 'Stale': 'Atrasado',
     /* mastheads */
     'The big board': 'El gran tablero', 'Stress test the lineup': 'Pon a prueba la alineación', 'The model audit': 'La auditoría del modelo',
     'Game picks': 'Picks de juegos', 'Weather report': 'Reporte del clima', 'Research room': 'Sala de análisis',
@@ -66,10 +66,10 @@ const I18N = (() => {
     'Edge': 'Ventaja', 'Grade': 'Nota', 'Desk proj.': 'Proy. mesa', 'Fair line': 'Línea justa', 'Books': 'Casas', 'Odds': 'Cuotas', 'Desk said': 'La mesa dijo',
     'Result': 'Resultado', 'Desk number': 'Número de la mesa', 'Desk no.': 'N.º mesa', 'Desk says': 'La mesa dice', 'Needs': 'Necesita', 'Form': 'Forma', 'Math': 'Cuentas',
     'What beats it': 'Qué lo tumba', 'The pick': 'El pick', 'points': 'puntos', 'receiving yards': 'yardas por recepción', 'Other books': 'Otras casas',
-    'Hard Rock, no cut': 'Hard Rock, sin comisión', 'Gambling problem? Call': '¿Problemas con el juego? Llama al', 'Model alone': 'Solo el modelo', 'Model, centred': 'Modelo, centrado', 'Lineup': 'Alineación', 'Matchup': 'Duelo',
+    'Hard Rock, no cut': 'Hard Rock, sin comisión', 'Gambling problem? Call': '¿Problemas con el juego? Llama al', 'Model alone': 'Solo el modelo', 'Model, centred': 'Modelo, centrado', 'Lineup': 'Alineación', 
     'Case file': 'Expediente', 'Lean over': 'Tiende al Over', 'Lean under': 'Tiende al Under', 'Lean yes': 'Tiende al sí', 'Lean no': 'Tiende al no', 'Lean': 'Tendencia',
-    'Pace': 'Ritmo', 'Line move': 'Movimiento de línea', 'Consensus': 'Consenso', 'Watch list': 'Lista de seguimiento', 'Injuries': 'Lesiones', 'Catches': 'Recepciones',
-    'Yards': 'Yardas', 'Market': 'Mercado', 'Order': 'Orden', 'Player': 'Jugador', 'Team': 'Equipo', 'no play': 'sin jugada', 'Open': 'Abrir', 'Out': 'Fuera',
+    'Line move': 'Movimiento de línea', 'Consensus': 'Consenso', 'Watch list': 'Lista de seguimiento', 'Injuries': 'Lesiones', 'Catches': 'Recepciones',
+    'Yards': 'Yardas', 'Market': 'Mercado', 'Player': 'Jugador', 'Team': 'Equipo', 'no play': 'sin jugada', 'Open': 'Abrir', 'Out': 'Fuera',
     'Questionable': 'Dudoso', 'Where his runs land': 'Dónde caen sus corridas', 'Projected · line': 'Proyectado · línea', 'Picks · best price': 'Picks · mejor precio',
     'Open the memo': 'Abrir el memo', '+ Watch': '+ Seguir', 'Open the full memo and move the line': 'Abrir el memo completo y mover la línea',
     'Would not be picked now.': 'Hoy no se elegiría.', 'Could not be retested.': 'No se pudo volver a probar.', 'no move since the open': 'sin movimiento desde la apertura',
@@ -98,7 +98,7 @@ const I18N = (() => {
     'War room': 'Sala de guerra', 'On the slate': 'En la cartelera', 'games': 'juegos', 'Scouted': 'Analizados', 'props priced by the model': 'props con precio del modelo',
     'Lines in': 'Líneas recibidas', 'book prices on file': 'precios de casas en archivo', 'On the board': 'En el tablero', 'after your filters': 'después de tus filtros',
     'Best grade': 'Mejor nota', 'Biggest number': 'Mayor número', 'Best of # books': 'Mejor de # casas', 'Prices at': 'Precios en', 'Game': 'Juego', 'Every game': 'Todos los juegos',
-    'Clear': 'Borrar', 'Edges': 'Ventajas', 'Leans': 'Tendencias', 'Biggest gap': 'Mayor diferencia', 'Show # more of #': 'Mostrar # más de #', 'Show': 'Mostrar', 'No edge': 'Sin ventaja',
+    'Clear': 'Borrar', 'Edges': 'Ventajas', 'Leans': 'Tendencias', 'Show # more of #': 'Mostrar # más de #', 'No edge': 'Sin ventaja',
     /* stats */
     'Points': 'Puntos', 'Rebounds': 'Rebotes', 'Assists': 'Asistencias', 'Threes made': 'Triples', 'Passing yards': 'Yardas por pase', 'Receiving yards': 'Yardas por recepción',
     'Rushing yards': 'Yardas por tierra', 'Receptions': 'Recepciones', 'Pass attempts': 'Intentos de pase', 'Completions': 'Pases completos', 'Rush attempts': 'Acarreos',
@@ -108,12 +108,12 @@ const I18N = (() => {
     'Your price': 'Tu precio', 'optional, to see the edge at it': 'opcional, para ver la ventaja a ese precio', 'Pick your legs': 'Elige tus selecciones',
     'Game lines': 'Líneas de juego', 'Find a player': 'Busca un jugador',
     /* games */
-    'Winners, this season': 'Ganadores, esta temporada', 'Spread, this season': 'Spread, esta temporada', 'Logged picks, to win': 'Picks registrados, a ganar',
+    'Spread, this season': 'Spread, esta temporada', 'Logged picks, to win': 'Picks registrados, a ganar',
     'Hard Rock price check.': 'Revisión de precios de Hard Rock.', '# units flat': '# unidades fijas', 'Closing line': 'Línea de cierre',
     'starts with the evening pull': 'empieza con la consulta de la tarde', 'The test': 'La prueba', 'Does the fair chance come true?': '¿Se cumple la probabilidad justa?',
     'Yesterday': 'Ayer', 'Today': 'Hoy', 'Tomorrow': 'Mañana', 'Tip-off': 'Salto inicial', 'Kickoff': 'Patada inicial', 'Weather': 'Clima', 'Wind # mph': 'Viento # mph',
     'Away': 'Visitante', 'Home': 'Local', 'Favourite': 'Favorito', 'Week': 'Semana', 'Week #': 'Semana #', 'week #': 'semana #', 'Round #': 'Ronda #', 'Round # ·': 'Ronda # ·',
-    'Total # or less': 'Total # o menos', 'Winners': 'Ganadores', 'Totals': 'Totales', 'Spread, tested': 'Spread, probado', 'How it would have done': 'Cómo le habría ido',
+    'Total # or less': 'Total # o menos', 'Totals': 'Totales', 'Spread, tested': 'Spread, probado', 'How it would have done': 'Cómo le habría ido',
     'What a move has meant': 'Qué ha significado un movimiento', 'How much to trust it.': 'Cuánto confiar en él.', 'Edge spots': 'Puntos con ventaja',
     'Yesterday, Today, Tomorrow · # games': 'Ayer, hoy, mañana · # juegos', 'Week # · # games': 'Semana # · # juegos', 'Week # finals': 'Finales de la semana #',
     /* research, sim, stress */
@@ -156,7 +156,7 @@ const I18N = (() => {
     'The model\'s say against the market': 'El voto del modelo frente al mercado', 'When the model says #, does it happen #?': 'Cuando el modelo dice #, ¿pasa #?',
     'Market for calibration chart': 'Mercado para el gráfico de calibración', 'What this audit does and does not prove.': 'Lo que esta auditoría prueba y lo que no.',
     'Why centring is needed:': 'Por qué hace falta centrar:', '# band held': 'Banda de # cumplida',
-    'Screen check': 'Revisión de pantalla', 'Screen': 'Pantalla', 'Page': 'Página', 'Layout width': 'Ancho del diseño', 'Visible area': 'Área visible',
+    'Screen check': 'Revisión de pantalla', 'Screen': 'Pantalla', 'Layout width': 'Ancho del diseño', 'Visible area': 'Área visible',
     'Side space, right': 'Espacio lateral, derecha', 'Side space, left': 'Espacio lateral, izquierda', 'Top / bottom space': 'Espacio arriba / abajo', 'Rail width': 'Ancho del riel',
     'Opened as': 'Abierto como', 'browser tab': 'pestaña del navegador', 'Side strip fix': 'Arreglo de la franja lateral', 'saved app only': 'solo app guardada',
     'Phone software': 'Software del teléfono', 'not reported': 'sin dato', 'Pixel ratio': 'Proporción de píxeles',
@@ -458,7 +458,7 @@ const I18N = (() => {
     'Chance of Under # by source, against the # the price needs': 'Probabilidad del Under # según la fuente, contra el # que necesita el precio'
   };
   /* shorter words where the room is tight: the page switch under the header */
-  const SUB = { 'Game record': 'Juegos', 'Stress test': 'Estrés' };
+  const SUB = { 'Game record': 'Juegos', 'Stress test': 'Estrés', 'Desk record': 'Mesa' };
   /* sentences with inline pieces: {} marks each bold number or name, # each number in the plain text */
   const BL = {
 /*__BL__*/
@@ -491,8 +491,8 @@ const I18N = (() => {
       `Total ${m[1]}${m[2] ? ` → ${m[2]} (${m[3] === 'up' ? 'subió' : 'bajó'} ${m[4]})` : ', sin movimiento'}${m[5] ? ` · el favorito regresó a ${m[6]}` : ''} · apertura: ${m[8] ? 'primera consulta ' + m[8] : 'nfelo'}`],
     [/^(\w+) at (\w+) · inputs from the books' spread and total$/, m => `${m[1]} en ${m[2]} · datos del spread y el total de las casas`],
     [/^(.+) ([\d.]+) (pts|yds) or less$/, m => `${m[1]} ${m[2]} ${m[3]} o menos`],
-    [/^lines moved toward the healthier side ([\d-]+) in tests; against the closing line ([\d-]+), no edge · ESPN (\w+) ([\d:]+ [AP]M)$/, m => `las líneas se movieron hacia el lado más sano ${m[1]} en pruebas; contra la línea de cierre ${m[2]}, sin ventaja · ESPN ${DAY[m[3]] || m[3]} ${m[4]}`],
-    [/^starters: (\d+%)\+ of snaps over the last three games · ESPN (\w+) ([\d:]+ [AP]M)$/, m => `titulares: ${m[1]}+ de los snaps en los últimos tres juegos · ESPN ${DAY[m[2]] || m[2]} ${m[3]}`],
+    [/^lines moved toward the healthier side ([\d-]+) in tests; against the closing line ([\d-]+), no edge · ESPN (\S+) (.+)$/, m => `las líneas se movieron hacia el lado más sano ${m[1]} en pruebas; contra la línea de cierre ${m[2]}, sin ventaja · ESPN ${DAY[m[3]] || m[3]} ${m[4]}`],
+    [/^starters: (\d+%)\+ of snaps over the last three games · ESPN (\S+) (.+)$/, m => `titulares: ${m[1]}+ de los snaps en los últimos tres juegos · ESPN ${DAY[m[2]] || m[2]} ${m[3]}`],
     [/^His last (\d+) in (.+), against (this week's|tonight's) line of ([\d.]+)\.$/, m => `Sus últimos ${m[1]} en ${un(m[2])}, contra la línea de ${m[3] === "tonight's" ? 'esta noche' : 'esta semana'} de ${m[4]}.`],
     [/^\{\}, (\w+) ([\d.]+), (\w+) ([\d.]+)\.$/, m => m[0]],
     [/^best · (\w+)$/, m => `mejor · ${m[1]}`], [/^(.+) · best bet$/, m => `${m[1]} · mejor apuesta`],
@@ -549,6 +549,418 @@ const I18N = (() => {
     [/^(.+?) has the (Over|Under|Yes|No) ([\d.]+) at \{\} now\.$/, m => `${m[1]} tiene el ${m[2]} ${m[3]} a {} ahora.`],
     [new RegExp('^The ticket as held \\((Over|Under|Yes|No) ([\\d.]+) at (' + O + ')\\) is a \\{\\} shot by the desk\'s latest number, edge \\{\\}\\.$'), m => `El boleto como está (${m[1]} ${m[2]} a ${m[3]}) tiene una probabilidad de {} según el número más reciente de la mesa, ventaja {}.`]
   ];
+  /* ==========================================================================
+     v4.22.0 Spanish finished inside tickets, case files, the memo, the Board, Record, Games, Research, Sim, the Stress test and
+     the college pages. Same three mechanisms as above: ES2 is text as shown (# for a number), RX2 is text that carries a name,
+     SX2 is one sentence of a paragraph built from several. Over, Under, Parlay, Spread and Moneyline stay in English.
+     ========================================================================== */
+  const ES2 = {
+    /* the Desk, v4.22.0 */
+    "Model's chance": 'Prob. del modelo', 'Model projection': 'Proyección del modelo',
+    "Books' projection": 'Proyección de las casas', 'Desk projection': 'Proyección de la mesa', 'More figures': 'Más cifras', 'Close the case file': 'Cerrar el expediente',
+    'The last # settled': 'Los últimos # resueltos', 'See the full record: all # settled tickets': 'Ver el récord completo: los # boletos resueltos', 'Show fewer': 'Mostrar menos',
+    'Show all # closest calls': 'Mostrar los # casos más cerrados', 'Show all # line moves': 'Mostrar los # movimientos de línea', 'Last graded card': 'Última cartelera calificada',
+    'Last night': 'Anoche', 'Yesterday': 'Ayer', 'Tonight': 'Esta noche', 'Today': 'Hoy', 'and # more': 'y # más',
+    'The next card posts with the late morning run, about # AM Eastern. A night with no bet is a normal night.': 'La próxima cartelera sale con la corrida de media mañana, cerca de las # AM del Este. Una noche sin apuesta es una noche normal.',
+    "Today's run is in and made no bet that is still open. A night with no bet is a normal night.": 'La corrida de hoy ya salió y no dejó ninguna apuesta abierta. Una noche sin apuesta es una noche normal.',
+    'Desk record': 'Récord de la mesa', 'Every ticket the desk has logged, graded from the box score. Paper only.': 'Cada boleto que la mesa ha registrado, calificado con el box score. Solo en papel.',
+    '# ticket is still open: see the card': '# boleto sigue abierto: ver la cartelera', '# tickets are still open: see the card': '# boletos siguen abiertos: ver la cartelera',
+    'Leans are the exception to the #-point bar: on a day nothing clears it, the desk logs its top one or two edges of # point or more at a quarter unit, so a lean can sit below the bar while a smaller edge here is passed.':
+      'Las tendencias son la excepción a la barra de # puntos: el día que nada la supera, la mesa registra sus una o dos mejores ventajas de # punto o más a un cuarto de unidad, así que una tendencia puede quedar bajo la barra mientras aquí se descarta una ventaja menor.',
+    'PLAY BY PLAY': 'JUGADA A JUGADA', 'ANALYST': 'ANALISTA', 'On air': 'Al aire', '. Press to flip.': '. Pulsa para voltear.', '. Open the memo.': '. Abrir el memo.',
+    'Evening pass runs about # PM': 'El pase de la tarde corre cerca de las # PM', 'Evening pass due by # PM': 'El pase de la tarde debe salir antes de las # PM', 'Evening pass did not run today': 'El pase de la tarde no corrió hoy',
+    /* ticket heads and case file sentences that had no Spanish */
+    'A lean at a quarter unit, logged so the day has a bet.': 'Una tendencia a un cuarto de unidad, registrada para que el día tenga una apuesta.', 'A price play.': 'Una jugada de precio.', 'A model play.': 'Una jugada de modelo.',
+    'Price and model agree.': 'El precio y el modelo coinciden.', 'A thin one.': 'Una ajustada.', 'A small price gap and a small model lean add up to just enough.': 'Una pequeña diferencia de precio y una pequeña inclinación del modelo suman lo justo.',
+    'The ticket is void, as a book would void it.': 'El boleto queda anulado, como lo anularía una casa.', 'He played after being listed out, so the ticket stands and is graded.': 'Jugó después de aparecer como fuera, así que el boleto sigue en pie y se califica.',
+    /* the Board, v4.22.0 */
+    'Watch, edge too thin to bet': 'Seguir, ventaja muy corta para apostar', 'Pass, no value at this price': 'Pasar, sin valor a este precio', 'No book line yet': 'Aún sin línea de casa',
+    'Top graded, not picks.': 'Los mejor calificados, no son picks.', 'Watch list, not picks.': 'Lista de seguimiento, no son picks.',
+    'No row here clears the bar the desk bets at, so none is called a pick. They are in grade order, best first.': 'Ninguna fila supera la barra con la que apuesta la mesa, así que a ninguna se le llama pick. Van en orden de nota, la mejor primero.',
+    'Every row at the top is on hold: the model is too far from the books to trust without checking the news.': 'Todas las filas de arriba están en espera: el modelo está demasiado lejos de las casas para confiar sin revisar las noticias.',
+    'Spotlight: the top of the board': 'En foco: lo más alto del tablero', 'Mock draft, by projection': 'Draft simulado, por proyección', 'The pick is in': 'El pick está listo', 'Top graded, no pick': 'Mejor calificados, sin pick',
+    'Waiting on a book line': 'Esperando la línea de una casa', '· ordered by projection': '· ordenados por proyección', '· enter your book\'s line to grade it': '· ingresa la línea de tu casa para calificarla',
+    'waiting on the books': 'esperando a las casas', 'A to Z': 'De la A a la Z', 'Chance to score': 'Prob. de anotar', 'Does not': 'No anota', 'scored in # of #': 'anotó en # de #', '# to score': '# de anotar', 'over in # of #': 'over en # de #', 'of #': 'de #',
+    'At least one rushing or receiving touchdown. Fair price #.': 'Al menos un touchdown por tierra o por recepción. Precio justo #.',
+    'Every prop has a fair line, but none is graded until a book price lands with the late morning pull. Tap any prop to enter your book\'s line and the desk grades it AAA to C on the spot.': 'Cada prop tiene una línea justa, pero ninguno recibe nota hasta que llega el precio de una casa con la consulta de media mañana. Toca cualquier prop para ingresar la línea de tu casa y la mesa lo califica de AAA a C al instante.',
+    /* the credit memo */
+    'Outcome distribution · drag the line': 'Distribución de resultados · arrastra la línea', 'How the number is built': 'Cómo se arma el número', 'Every book\'s price': 'El precio de cada casa',
+    'Matchup and team share factor': 'Factor de duelo y de participación en el equipo', 'Calibration from backtest': 'Calibración con pruebas históricas', 'Then calibrated from backtest': 'Luego calibrado con pruebas históricas', 'His target share': 'Su participación en objetivos',
+    'Log Over to book': 'Registrar Over en tu libro', 'Log Under to book': 'Registrar Under en tu libro', 'Log Yes to book': 'Registrar Sí en tu libro', 'Log No to book': 'Registrar No en tu libro',
+    'The model alone, until a book line is entered.': 'Solo el modelo, hasta que se ingrese la línea de una casa.', 'Showing the model fair line. Enter the book line and odds, or drag the marker, to get a rating.': 'Se muestra la línea justa del modelo. Ingresa la línea y el precio de la casa, o arrastra el marcador, para obtener una nota.',
+    'Enter the book price for Yes to get a rating.': 'Ingresa el precio de la casa para el Sí y obtén una nota.', 'The outcome chart shows the model alone.': 'El gráfico de resultados muestra solo el modelo.',
+    'Fewer than two other books quote it, so the desk will not bet it.': 'Menos de dos casas más lo cotizan, así que la mesa no lo apuesta.',
+    'Small number under each price: the desk\'s expected value per # at that book\'s own line, on the desk\'s number.': 'Número pequeño bajo cada precio: el valor esperado de la mesa por cada # en la línea de esa casa, con el número de la mesa.',
+    'Green is the best payout on each side among the sportsbooks.': 'En verde, el mejor pago de cada lado entre las casas de apuestas.', 'Exchanges are shown for reference; the desk does not bet them.': 'Los mercados de intercambio se muestran como referencia; la mesa no apuesta en ellos.',
+    'Distribution of outcomes': 'Distribución de resultados', 'Recent games against the line': 'Juegos recientes contra la línea',
+    /* parlay */
+    '# LEGS ON THE BELT': '# SELECCIONES EN LA BANDA', '# LEG ON THE BELT': '# SELECCIÓN EN LA BANDA', 'READY TO PACK': 'LISTO PARA ARMAR', 'Press lever. Pull down to pack the parlay.': 'Palanca de la prensa. Tira hacia abajo para armar el parlay.',
+    /* stress test */
+    '# without · # with': '# sin él · # con él', '# in · # out · # change by you': '# dentro · # fuera · # cambio tuyo', '# in · # out · # changes by you': '# dentro · # fuera · # cambios tuyos', 'Rest of the roster (# players)': 'Resto de la plantilla (# jugadores)',
+    'When it actually happened': 'Cuando pasó de verdad', 'Sat by you': 'Lo sentaste tú', 'minutes to hand out. Here is where the desk sends them.': 'minutos por repartir. Aquí es donde la mesa los manda.',
+    'targets and carries to hand out. Here is where the desk sends them.': 'objetivos y acarreos por repartir. Aquí es donde la mesa los manda.',
+    "Held back: in past games about a fifth of a missing player's minutes went to players outside the rotation": 'Retenido: en juegos pasados cerca de una quinta parte de los minutos de un ausente fue a jugadores fuera de la rotación',
+    'Held back: not every freed touch goes to a listed teammate': 'Retenido: no todo toque liberado va a un compañero de la lista', 'He missed': 'Se perdió', "of this club's games in the ## and ## seasons. In those games, per game:": 'de los juegos de este equipo en las temporadas ## y ##. En esos juegos, por juego:',
+    'not in the desk lineup': 'no está en la alineación de la mesa', 'His # minutes go to the men still in.': 'Sus # minutos van a los que siguen dentro.', 'His targets and carries go to the men still in.': 'Sus objetivos y acarreos van a los que siguen dentro.',
+    'No games without him for this club in the # and # regular seasons, so there is nothing to check the shift against.': 'No hay juegos sin él para este equipo en las temporadas regulares # y #, así que no hay con qué comparar el cambio.',
+    'Where his min go': 'A dónde van sus minutos', 'Where his touches go': 'A dónde van sus toques',
+    /* sim */
+    'Spread from the same inputs, so near # by design': 'Spread con los mismos datos, así que cerca de # por diseño', "No book lines yet for this game: sim lines at each player's median": 'Aún sin líneas de casas para este juego: líneas del sim en la mediana de cada jugador',
+    'Sim only, no book line': 'Solo sim, sin línea de casa', "No book line yet: the sim's own median": 'Aún sin línea de casa: la mediana del propio sim', '# to #': '# a #', 'Hour by hour': 'Hora por hora',
+    /* record: games and model */
+    'the side the spread moved toward, after it moved': 'el lado hacia el que se movió el spread, después de moverse', '## · the value was early': '## · el valor estaba temprano', 'Our ratings #+ off the opener': 'Nuestros ratings a #+ de la apertura',
+    'Our ratings #+ off, bet at the opener': 'Nuestros ratings a #+, apostado en la apertura', 'Moves of #+ points, at the close': 'Movimientos de #+ puntos, al cierre', 'no better than a coin flip at calling moves': 'no mejor que una moneda al aire para anticipar movimientos',
+    'moves of #+ points': 'movimientos de #+ puntos', 'an early read on where the number is going': 'una lectura temprana de hacia dónde va el número', 'at the close the same picks went ##': 'al cierre los mismos picks fueron ##',
+    'nfelo plays at the close, all years': 'jugadas de nfelo al cierre, todos los años', 'nfelo plays at the opener': 'jugadas de nfelo en la apertura', 'Underdog after the favourite is pushed through #': 'El no favorito después de que empujan al favorito más allá de #',
+    'the hook matters for price, not for picking a side': 'el medio punto importa para el precio, no para elegir un lado', 'opening totals on file since #': 'totales de apertura en archivo desde #', '## · the one venue effect': '## · el único efecto de sede',
+    'Home team against the spread, in domes': 'Equipo local contra el spread, en domos', 'model / books, from # graded lines': 'modelo / casas, de # líneas calificadas', 'no line on file yet': 'aún sin línea en archivo',
+    'Wins and losses take hundreds of bets to mean anything. Whether the price taken beat the closing price shows up in weeks. Tracked on # bets so far.': 'Las ganadas y perdidas necesitan cientos de apuestas para significar algo. Si el precio tomado le ganó al precio de cierre se ve en semanas. Seguido en # apuestas hasta ahora.',
+    'A quarter unit to two units, set by the grade before the bet, never after a result. No doubling after a loss and no extra bets to get even.': 'De un cuarto de unidad a dos unidades, fijado por la nota antes de la apuesta, nunca después de un resultado. No se dobla tras una pérdida ni se hacen apuestas extra para emparejar.',
+    'Even a real edge has long losing runs. Professionals keep the roll apart from living money for that reason.': 'Hasta una ventaja real tiene rachas largas de pérdidas. Por eso los profesionales separan ese fondo del dinero para vivir.',
+    'The desk takes each side at whichever of seven books pays the most for it (since Nov #; Hard Rock only before). Shopping alone was worth about # cents a dollar on the same lines last season. The lever is still to pass unless a price is out of line with the other books, or the model disagrees about one player by more than it does about the rest.':
+      'La mesa toma cada lado en la casa, de siete, que más paga por él (desde el # de nov; antes solo Hard Rock). Solo comparar precios valió cerca de # centavos por dólar en las mismas líneas la temporada pasada. La palanca sigue siendo pasar, salvo que un precio esté fuera de línea con las otras casas o que el modelo difiera sobre un jugador más de lo que difiere sobre el resto.',
+    "The bar is # graded bets with closing line value above zero and a hit rate above break even. Today: # graded bets and # graded sides in the audit, which so far show the desk about level with a coin flip against Hard Rock's own line. That is not an edge yet.":
+      'La barra son # apuestas calificadas con valor de línea de cierre sobre cero y una tasa de acierto sobre el punto de equilibrio. Hoy: # apuestas calificadas y # lados calificados en la auditoría, que hasta ahora muestran a la mesa más o menos a la par de una moneda al aire contra la propia línea de Hard Rock. Eso todavía no es una ventaja.',
+    'Status column outside the page': 'Columna de estado fuera de la página', '# minutes × his rate': '# minutos × su ritmo', 'what # books imply': 'lo que implican # casas', 'Tested and left out:': 'Probado y descartado:',
+    'Film: how one number is made, from the box score to the price': 'Película: cómo se hace un número, del box score al precio',
+    /* your book: the effects list */
+    'In a credit memo, ten thousand balls fall through pegs and pile into the outcome curve, with the book line as the gate.': 'En un memo de crédito, diez mil bolas caen entre clavijas y se apilan en la curva de resultados, con la línea de la casa como compuerta.',
+    'Changing tabs turns the camera from one room to the next instead of sliding a sheet.': 'Cambiar de pestaña gira la cámara de una sala a la siguiente en vez de deslizar una hoja.',
+    'Split-flap digits that really flip, LED glow, and glare that moves across the glass as you scroll or tilt.': 'Dígitos de paletas que de verdad voltean, brillo LED y un reflejo que cruza el vidrio al deslizar o inclinar.',
+    'Spotlight cards have thickness and tilt under your finger. A grades carry a foil sheen.': 'Las tarjetas en foco tienen grosor y se inclinan bajo tu dedo. Las notas A llevan un brillo metálico.',
+    'Tickets can be picked up, dragged and flicked, and settle back like paper. Settled tickets stack on a spike.': 'Los boletos se pueden levantar, arrastrar y lanzar, y vuelven a su sitio como papel. Los boletos resueltos se apilan en un pincho.',
+    'Live flame on hot numbers and frost that creeps over cold cards. Wipe the frost off with a finger.': 'Llama viva en los números calientes y escarcha que avanza sobre las tarjetas frías. Quita la escarcha con un dedo.',
+    'Pull the lever on the parlay press yourself. Sparks and a jolt when the ram lands.': 'Tira tú mismo de la palanca de la prensa de parlays. Chispas y una sacudida cuando cae el pistón.',
+    'Unfolding the phone opens the app like a case, with a soft crease at the hinge.': 'Al desplegar el teléfono la app se abre como un estuche, con un pliegue suave en la bisagra.',
+    'The Sim replay cuts between camera angles and slows down for the deciding score.': 'La repetición del Sim corta entre ángulos de cámara y baja la velocidad en la anotación decisiva.',
+    "Last night's tickets are stamped one by one while the units counter rolls. Paid tickets land on a brass spike.": 'Los boletos de anoche se sellan uno por uno mientras gira el contador de unidades. Los pagados caen en un pincho de latón.',
+    'Line-move charts draw in ink and ring a move through # or #. Rain and wind show on the NFL weather sheet. Keys press down and warm up.': 'Los gráficos de movimiento de línea se dibujan en tinta y marcan con un aro un cruce por # o #. La lluvia y el viento aparecen en la hoja del clima de la NFL. Las teclas se hunden y se calientan.',
+  };
+  Object.assign(ES2, {
+    /* games */
+    "the line's favourite · our ratings #": 'el favorito de la línea · nuestros ratings #', '## our ratings vs the line': '## nuestros ratings contra la línea', 'No side on this pull is # or better to win with # of value.': 'Ningún lado en esta consulta tiene # o más de ganar con # de valor.',
+    'lines at midday': 'líneas al mediodía', "Our ratings · the books' spread comes with the midday pull": 'Nuestros ratings · el spread de las casas llega con la consulta del mediodía', 'Our ratings · no market total yet': 'Nuestros ratings · aún sin total de mercado',
+    'up #': 'subió #', 'down #': 'bajó #', 'Out · OT': 'Fuera · OT', 'Out · TE': 'Fuera · TE', 'Out · QB': 'Fuera · QB', 'Out · WR': 'Fuera · WR', 'Out · G': 'Fuera · G', 'Out · RB': 'Fuera · RB', 'Out · C': 'Fuera · C', 'Out · T': 'Fuera · T',
+    '# of # outdoor games have weather worth a look:': '# de # juegos al aire libre tienen un clima que vale la pena mirar:', 'Roof or no forecast': 'Techo o sin pronóstico', 'Rain, snow or storms': 'Lluvia, nieve o tormentas', 'Wind #+ or gusts #+': 'Viento #+ o ráfagas #+',
+    'at': 'en', 'The weather outside. It only matters if the roof is open.': 'El clima afuera. Solo importa si el techo está abierto.', 'Roof closed. Weather is not a factor.': 'Techo cerrado. El clima no influye.',
+    '# sims · the roughest forecast of the week': '# sims · el pronóstico más duro de la semana', 'share of sims under the total': 'parte de los sims por debajo del total', 'half of sims land # to #': 'la mitad de los sims cae entre # y #',
+    'Tested on the games on file · since #': 'Probado con los juegos en archivo · desde #', 'What this weather has meant': 'Lo que ha significado este clima', 'wind as recorded at the game': 'viento registrado en el juego', 'The same, since #': 'Lo mismo, desde #',
+    'the last few seasons only': 'solo las últimas temporadas', 'the comparison group': 'el grupo de comparación', 'How to read it.': 'Cómo leerlo.', 'Display only.': 'Solo visual.',
+    'Rain, snow and cold have no tested record here: the schedule file keeps wind and temperature for past games, not rain. Treat those tints as a heads-up, not as a signal.': 'La lluvia, la nieve y el frío no tienen aquí un récord probado: el archivo del calendario guarda viento y temperatura de juegos pasados, no lluvia. Toma esos tonos como un aviso, no como una señal.',
+    'Weather does not change any projection, price or pick on this page, and NFL bets stay paused.': 'El clima no cambia ninguna proyección, precio ni pick en esta página, y las apuestas de NFL siguen en pausa.',
+    "The forecast is Open-Meteo's, taken at the stadium for the four hours from kickoff. Temperature and wind are the average of those hours; gusts and the chance of rain are the highest of them. The labels follow fixed rules: rain at a # chance, showers possible at #, breezy at # mph, windy at # mph or # mph gusts, very windy at # mph or # mph gusts, freezing at #°. For a retractable or covered building the numbers are the weather outside, shown in grey, because whether a roof is open is decided on the day and is not known here.":
+      'El pronóstico es de Open-Meteo, tomado en el estadio para las cuatro horas desde el kickoff. La temperatura y el viento son el promedio de esas horas; las ráfagas y la probabilidad de lluvia son las más altas de ellas. Las etiquetas siguen reglas fijas: lluvia con # de probabilidad, posibles chubascos con #, brisa con # mph, ventoso con # mph o ráfagas de # mph, muy ventoso con # mph o ráfagas de # mph, helado a #°. En un estadio retráctil o cubierto los números son el clima de afuera, en gris, porque si el techo se abre se decide ese día y aquí no se sabe.',
+    'What the colours mean': 'Qué significan los colores', 'Sims for the worst weather game': 'Sims del juego con peor clima',
+    /* research room */
+    'times he went over # in his last # games. A count, not a chance.': 'veces que superó # en sus últimos # juegos. Un conteo, no una probabilidad.', 'Off the bench': 'Desde la banca', 'On the tape': 'En la cinta', 'props with a line on file': 'props con línea en archivo',
+    'over in #+ of the last #': 'over en #+ de los últimos #', 'over in # or fewer of the last #': 'over en # o menos de los últimos #', 'streak and desk lean the same way': 'la racha y la mesa se inclinan igual', 'Trends by split': 'Tendencias por situación',
+    "with #+ games in tonight's spots": 'con #+ juegos en las situaciones de esta noche', '#+ points above his usual': '#+ puntos sobre lo habitual', '#+ points below his usual': '#+ puntos bajo lo habitual', 'Players on file': 'Jugadores en archivo',
+    'The bet': 'La apuesta', 'Every split': 'Cada situación', 'Back to back': 'Noches seguidas', 'Hard Rock A or B': 'Hard Rock A o B', 'priced at or better than the books': 'con precio igual o mejor que las casas', 'Hard Rock line out of step': 'línea de Hard Rock fuera de paso',
+    'Best at Hard Rock': 'Mejor en Hard Rock', 'Its under vs books': 'Su under contra las casas', 'Its over vs books': 'Su over contra las casas', 'Grid, every market': 'Cuadrícula, todos los mercados',
+    'Alignment matchups, receiver against cornerback, coverage scheme by defense.': 'Duelos por alineación, receptor contra esquinero, esquema de cobertura por defensa.',
+    "Each split is his own games, up to the last # across this season and last. Splits overlap and samples are small: four games in a spot is a hint, not a pattern. The book sees the same games. A split that agrees with the desk's lean is worth more than one that stands alone.":
+      'Cada situación son sus propios juegos, hasta los últimos # entre esta temporada y la pasada. Las situaciones se cruzan y las muestras son pequeñas: cuatro juegos en una situación son una pista, no un patrón. La casa ve los mismos juegos. Una situación que coincide con la inclinación de la mesa vale más que una que va sola.',
+    "Each bar is one of his last ten games, oldest on the left, with the opponent under it; the dashed line is tonight's line, and a bar that clears it is lit.": 'Cada barra es uno de sus últimos diez juegos, el más antiguo a la izquierda, con el rival debajo; la línea punteada es la línea de esta noche, y la barra que la supera se enciende.',
+    'The book has seen the same ten games and set the line with them in mind, so a streak on its own is not an edge.': 'La casa vio los mismos diez juegos y puso la línea pensando en ellos, así que una racha por sí sola no es una ventaja.',
+    'The desk column is the chance after the model and the other books are weighed.': 'La columna de la mesa es la probabilidad después de pesar el modelo y las otras casas.', 'Where the streak and the desk disagree, open the memo before leaning on either.': 'Donde la racha y la mesa no coinciden, abre el memo antes de apoyarte en cualquiera.',
+    'On points and threes, the line under the facts shows what sits under the streak: his shots and his shooting over the last ten against his last sixty games.': 'En puntos y triples, la línea bajo los datos muestra lo que hay detrás de la racha: sus tiros y su puntería en los últimos diez frente a sus últimos sesenta juegos.',
+    'More shots is a change in role.': 'Más tiros es un cambio de rol.', 'Shooting far above his own norm usually fades and far below usually recovers, and since v# the model prices that in.': 'Una puntería muy por encima de su norma suele bajar y muy por debajo suele recuperarse, y desde la v# el modelo ya lo incluye en el precio.',
+    'NFL marks can reach back into last season.': 'Las marcas de NFL pueden llegar hasta la temporada pasada.',
+    "A: Hard Rock's better side is at least # points better than the other books' fair price. B: better than fair. C: a normal margin, about what a # side costs. D: a heavy margin. F: well out of line. Off market: Hard Rock's line implies a number more than # from the other books, or sits # or more off their middle line. Green chip: the best over across the books; blue: the best under. A grade is about price, not about whether the bet wins, and it does not change the desk's picks.":
+      'A: el mejor lado de Hard Rock es al menos # puntos mejor que el precio justo de las otras casas. B: mejor que justo. C: un margen normal, más o menos lo que cuesta un lado a #. D: un margen pesado. F: muy fuera de línea. Fuera de mercado: la línea de Hard Rock implica un número a más de # de las otras casas, o está a # o más de su línea media. Ficha verde: el mejor over entre las casas; azul: el mejor under. Una nota habla del precio, no de si la apuesta gana, y no cambia los picks de la mesa.',
+    '# of games': '# de los juegos', 'No NFL lines on file for this slate yet. They land with the late morning pull, or enter a book line on the Board and the prop shows up here.': 'Aún no hay líneas de NFL en archivo para esta cartelera. Llegan con la consulta de media mañana, o ingresa la línea de una casa en el Tablero y el prop aparece aquí.',
+    'No NBA lines on file for this slate yet. They land with the late morning pull, or enter a book line on the Board and the prop shows up here.': 'Aún no hay líneas de NBA en archivo para esta cartelera. Llegan con la consulta de media mañana, o ingresa la línea de una casa en el Tablero y el prop aparece aquí.',
+    "No NFL props with a line and enough games in tonight's spots yet.": 'Aún no hay props de NFL con línea y suficientes juegos en las situaciones de esta noche.', 'Anytime touchdown: who scores, and how often': 'Touchdown en cualquier momento: quién anota y qué tan seguido',
+    "Share of team's looks": 'Parte de las oportunidades del equipo', 'TDs a game the opponent allows his role': 'TD por juego que el rival le permite a su rol', 'First touchdown of the game': 'Primer touchdown del juego', 'Touches on the first two drives': 'Toques en las dos primeras series',
+    "Share of team's early touches": 'Parte de los primeros toques del equipo', 'No book lines on file for the NFL slate yet.': 'Aún no hay líneas de casas en archivo para la cartelera de NFL.', 'No book lines on file for the NBA slate yet.': 'Aún no hay líneas de casas en archivo para la cartelera de NBA.',
+    'Market grades fill in with the late morning pull, when all seven books are read.': 'Las notas de mercado se llenan con la consulta de media mañana, cuando se leen las siete casas.', 'Who gets the ball inside the #': 'Quién recibe el balón dentro de la #',
+    "A trip is a drive that ran a play from the # or closer. Share is his looks over the team's looks in the games he played.": 'Un viaje es una serie con una jugada desde la # o más cerca. La parte es sus oportunidades sobre las del equipo en los juegos que jugó.',
+    'How each team chooses to play': 'Cómo elige jugar cada equipo', 'League low to high': 'Liga, de menor a mayor', 'Pass rate, score and clock neutral': 'Tasa de pase, con marcador y reloj neutrales', 'Seconds of possession a play': 'Segundos de posesión por jugada',
+    'Play action on dropbacks': 'Play action en jugadas de pase', 'Motion at the snap': 'Movimiento al snap', 'Goes for it on #th and # or less': 'Se la juega en #.ª y # o menos', 'Defense: men in the box against the run': 'Defensa: hombres en la caja contra la carrera',
+    'Pass protection against the rush': 'Protección de pase contra la presión', 'Blitz rate faced, and sent': 'Tasa de blitz que enfrenta y que manda', 'Run blocking against the front': 'Bloqueo de carrera contra el frente', 'Yards before contact': 'Yardas antes del contacto',
+    'Stuffed for no gain': 'Frenado sin ganancia', 'Runs of # or more': 'Carreras de # o más', 'His looks came with another club': 'Sus oportunidades fueron con otro equipo',
+    'Rushing and receiving touchdowns only. A red zone look is a carry or a target from the # or closer. The fair price is the model\'s own, before any book line: compare it with the anytime price your book shows, and expect the book to shade every name.':
+      'Solo touchdowns por tierra y por recepción. Una oportunidad en zona roja es un acarreo o un objetivo desde la # o más cerca. El precio justo es el del propio modelo, antes de cualquier línea de casa: compáralo con el precio de anotar en cualquier momento que muestra tu casa, y cuenta con que la casa recorta cada nombre.',
+    'First TDs counts games where he scored the first offensive touchdown by either team. A touch is a carry or a target. The sample is small by nature: nine or ten games, one first score each. Read the early touches, which repeat, before the count, which mostly does not.':
+      'Primeros TD cuenta los juegos en que anotó el primer touchdown ofensivo de cualquiera de los dos equipos. Un toque es un acarreo o un objetivo. La muestra es pequeña por naturaleza: nueve o diez juegos, una primera anotación en cada uno. Mira los primeros toques, que se repiten, antes que el conteo, que casi nunca lo hace.',
+    'Each column is a lane, seen from behind the offense. The bar is how much of his running goes that way. Under it: his yards a carry in that lane, then what this defense allows there and where that ranks (rank # allows the most). League average: left #, middle #, right #. Scrambles are left out. Backs need # charted runs to appear, anyone else #.':
+      'Cada columna es un carril, visto desde atrás de la ofensiva. La barra es cuánto de su carrera va por ahí. Debajo: sus yardas por acarreo en ese carril, luego lo que esta defensa permite ahí y en qué puesto queda (el puesto # es el que más permite). Promedio de la liga: izquierda #, centro #, derecha #. Las escapadas del quarterback quedan fuera. Un corredor necesita # carreras registradas para aparecer, cualquier otro #.',
+    "Counts are a game. Shares are his part of the team's total in the games he played, inside the period picked. A back whose share climbs in the second half is the one closing games; a receiver whose share lives in the first quarter is scripted in.":
+      'Los conteos son por juego. Las partes son su porción del total del equipo en los juegos que jugó, dentro del periodo elegido. Un corredor cuya parte sube en la segunda mitad es el que cierra los juegos; un receptor cuya parte vive en el primer cuarto está en el guion inicial.',
+    'A game, except rates. Rank # is the best at it for the side shown, and a column header sorts by it. The two teams in the fixture are shaded. On the defense side each figure is what that defense gives up, apart from sacks, pressure, QB hits, interceptions, turnovers and stuffs, which it creates. Depth of target, deep throws and blitz rate are styles, not grades, so they carry no colour. Explosive: a pass of # or a run of #.':
+      'Por juego, salvo las tasas. El puesto # es el mejor en eso para el lado mostrado, y el encabezado de una columna ordena por ella. Los dos equipos del partido van sombreados. Del lado defensivo cada cifra es lo que esa defensa permite, salvo capturas, presión, golpes al QB, intercepciones, pérdidas y frenadas, que son las que genera. La profundidad del objetivo, los pases profundos y la tasa de blitz son estilos, no notas, así que no llevan color. Explosiva: un pase de # o una carrera de #.',
+    'Each rank is # for the best at it on that side of the ball. The edge stamp names a side when the two ranks sit ten or more places apart. The coverage table is as close as free data gets to a receiver against cornerback sheet: it shows what each defender has given up when targeted, as charted by Pro Football Reference, not who he will line up across from.':
+      'Cada puesto es # para el mejor en eso de ese lado del balón. El sello de ventaja nombra un lado cuando los dos puestos están a diez o más lugares. La tabla de cobertura es lo más cerca que llegan los datos gratuitos a una hoja de receptor contra esquinero: muestra lo que cada defensor ha permitido cuando le lanzan, según Pro Football Reference, no frente a quién se va a alinear.',
+    /* college */
+    'GAME OF THE DAY': 'JUEGO DEL DÍA', 'On this page': 'En esta página', 'ratings only': 'solo ratings', "The model's number · the book's spread comes with the late morning pull": 'El número del modelo · el spread de la casa llega con la consulta de media mañana',
+    'projection only, no totals picks': 'solo proyección, sin picks de totales', 'The college desk': 'La mesa universitaria', 'No paper picks yet': 'Aún sin picks en papel', 'All # games on the slate': 'Los # juegos de la cartelera', 'The record and the method': 'El récord y el método',
+    'Hard Rock’s college lines come with the late morning pull. Picks are logged then, once, and never changed.': 'Las líneas universitarias de Hard Rock llegan con la consulta de media mañana. Los picks se registran entonces, una vez, y nunca se cambian.',
+    'Paper picks are home-court games where the model is # or more points off Hard Rock’s first spread of the day. Each is logged once at that line, one unit, and never changed. The college model is still in testing and nothing here is staked.':
+      'Los picks en papel son juegos en cancha propia donde el modelo está a # puntos o más del primer spread del día en Hard Rock. Cada uno se registra una vez en esa línea, una unidad, y nunca se cambia. El modelo universitario sigue en pruebas y aquí no se apuesta nada.',
+    'the favourite # · # games': 'el favorito # · # juegos', 'the closing line #': 'la línea de cierre #', '# games to come · tracked, no stake': '# juegos por venir · seguido, sin apuesta', "Regulars who did not play in the team's last game · the model counts them as doubtful": 'Habituales que no jugaron el último partido del equipo · el modelo los cuenta como dudosos',
+    'Every Division I game on the slate with the model’s projected score, spread, total and chance to win. A game tagged “off” sits # or more points from the book’s spread. Totals are projections only and are never picked.':
+      'Cada juego de División I en la cartelera con el marcador proyectado del modelo, spread, total y probabilidad de ganar. Un juego marcado “off” está a # puntos o más del spread de la casa. Los totales son solo proyecciones y nunca se eligen.',
+    'How it tested.': 'Cómo salió en las pruebas.', '# lines priced · # games with props · tracked, no stake': '# líneas con precio · # juegos con props · seguido, sin apuesta', 'By game': 'Por juego', 'Where the testing stands': 'Cómo van las pruebas', 'How the player model works': 'Cómo funciona el modelo de jugadores',
+    'The model.': 'El modelo.', 'What is not known.': 'Lo que no se sabe.', 'Whether it beats the books. That is still being tested, and nothing here is staked or reaches the desk.': 'Si les gana a las casas. Eso todavía se está probando, y aquí nada se apuesta ni llega a la mesa.',
+    "No college props are on file for today yet. Books post them on game day, for the bigger games. Until the next pull, these are the model's own numbers for today's ranked games.": 'Aún no hay props universitarios en archivo para hoy. Las casas los publican el día del juego, para los juegos más grandes. Hasta la próxima consulta, estos son los números del propio modelo para los juegos clasificados de hoy.',
+    'Each card shows the side the player model leans at the books’ line, its chance, a fair price and every book’s number. A tag marks lines where the model and the books are # or more apart. College props are still in testing and nothing here is staked.':
+      'Cada tarjeta muestra el lado al que se inclina el modelo de jugadores en la línea de las casas, su probabilidad, un precio justo y el número de cada casa. Una etiqueta marca las líneas donde el modelo y las casas están a # o más. Los props universitarios siguen en pruebas y aquí no se apuesta nada.',
+    "Each player's minutes and his points, rebounds, assists and threes per minute, weighted to recent games and pulled toward last season early on, then scaled by how many points the team model expects his team to score tonight. The over and under chances come from a count curve fitted on six past seasons.":
+      'Los minutos de cada jugador y sus puntos, rebotes, asistencias y triples por minuto, con más peso en los juegos recientes y acercados a la temporada pasada al inicio, luego ajustados por cuántos puntos espera el modelo de equipos que anote su equipo esta noche. Las probabilidades de over y under salen de una curva de conteos ajustada con seis temporadas pasadas.',
+    "On two seasons held back, its points number missed by # and # a game, against # and # for a player's plain season average. That is better, by about one part in seventy. Its over chances for points were off by up to # points in a hundred at the extremes, even after one correction, so treat a big gap on points with care. Rebounds and assists were closer.":
+      'En dos temporadas apartadas, su número de puntos falló por # y # por juego, frente a # y # del simple promedio de temporada de un jugador. Eso es mejor, por cerca de una parte en setenta. Sus probabilidades de over en puntos se desviaron hasta # puntos de cada cien en los extremos, incluso después de una corrección, así que trata con cuidado una diferencia grande en puntos. Rebotes y asistencias quedaron más cerca.',
+    '# of #': '# de #', 'First line of the day, one unit a pick, no stake': 'Primera línea del día, una unidad por pick, sin apuesta', 'How it is scored': 'Cómo se califica', '# · # units at the prices logged': '# · # unidades a los precios registrados',
+    '# points on average after the pick': '# puntos en promedio después del pick', '# · # of # picks · needs #': '# · # de # picks · necesita #', '# games · the favourite #': '# juegos · el favorito #', 'the closing line # · lower is better': 'la línea de cierre # · menos es mejor',
+    '# · home-court games, every game': '# · juegos en cancha propia, todos los juegos', '## on the seasons the rule was built on': '## en las temporadas con las que se armó la regla', 'Player props, also on paper': 'Props de jugadores, también en papel',
+    '# units at the price logged · # of # graded': '# unidades al precio registrado · # de # calificados', "the book's line missed by # · lower is better": 'la línea de la casa falló por # · menos es mejor', '# or more apart': 'a # o más', 'average miss in ## · his season average # · last five #': 'error medio en ## · su promedio de temporada # · últimos cinco #',
+    "November is the model's weakest month: ratings still lean on last season and it knows nothing of injuries beyond who sat the last game. That is why the paper rule starts in December.": 'Noviembre es el mes más débil del modelo: los ratings todavía se apoyan en la temporada pasada y no sabe nada de lesiones más allá de quién no jugó el último partido. Por eso la regla en papel empieza en diciembre.',
+    'No past college prop lines exist to test against, so every line the books post is logged on paper and graded. The record is read once at # graded lines.': 'No existen líneas pasadas de props universitarios para probar, así que cada línea que publican las casas se registra en papel y se califica. El récord se lee una vez a las # líneas calificadas.',
+    'The full method, and how far to trust it': 'El método completo y cuánto confiar en él', 'Nothing here is staked': 'Aquí no se apuesta nada', 'and none of it reaches the pro desk.': 'y nada de esto llega a la mesa profesional.', 'not': 'no', 'The paper test.': 'La prueba en papel.',
+    "Home-court games, December on, the model # or more points off Hard Rock's spread, one unit on the model's side at the first line seen that day. Neutral floors and games with no Hard Rock line are never picked. A pick is logged once and never changed. The clean record starts from the ## season (##) and adds live games read at the last line seen before tip.":
+      'Juegos en cancha propia, de diciembre en adelante, el modelo a # puntos o más del spread de Hard Rock, una unidad del lado del modelo en la primera línea vista ese día. Canchas neutrales y juegos sin línea de Hard Rock nunca se eligen. Un pick se registra una vez y nunca se cambia. El récord limpio empieza en la temporada ## (##) y suma juegos en vivo leídos en la última línea vista antes del salto inicial.',
+    "for men's college basketball. It rates every Division I team from this season's games (offense, defense and pace, adjusted for opponent and site), starts each team from last season and its roster, takes shooting luck out, and reads who sat out a team's last game. It projects every game and is graded on every game.":
+      'para el baloncesto universitario masculino. Califica a cada equipo de División I con los juegos de esta temporada (ataque, defensa y ritmo, ajustados por rival y sede), arranca a cada equipo desde la temporada pasada y su plantilla, quita la suerte en el tiro y lee quién no jugó el último partido de un equipo. Proyecta cada juego y se califica en cada juego.',
+    'On ten seasons of closing lines it lands within about a tenth of a point of the line on the final margin and picks winners about as often as the favourite. It did': 'En diez temporadas de líneas de cierre queda a cerca de una décima de punto de la línea en el margen final y acierta ganadores casi tan seguido como el favorito. Eso sí,',
+    'beat the closing spread by enough to bet: ## (#) on the one season held back for a clean test, where a bet at # needs #. Totals showed nothing, so totals here are projections only.': 'le ganó al spread de cierre por lo suficiente para apostar: ## (#) en la única temporada apartada para una prueba limpia, donde una apuesta a # necesita #. Los totales no mostraron nada, así que aquí los totales son solo proyecciones.',
+    "The model did better against the first line of the day than against the close (##, #, over three seasons of opening lines), and the line then moved its way about four times in five. Opening lines take small bets and that test could not use Hard Rock's own number, so it is being measured live: each morning, home-court games where the model is # or more points off Hard Rock's spread are logged on paper at that line and price, then graded. It is read once at # picks.":
+      'Al modelo le fue mejor contra la primera línea del día que contra el cierre (##, #, en tres temporadas de líneas de apertura), y luego la línea se movió a su favor unas cuatro veces de cada cinco. Las líneas de apertura aceptan apuestas pequeñas y esa prueba no pudo usar el número propio de Hard Rock, así que se mide en vivo: cada mañana, los juegos en cancha propia donde el modelo está a # puntos o más del spread de Hard Rock se registran en papel a esa línea y precio, y luego se califican. Se lee una vez a los # picks.',
+    'Net is offense minus defense, in points per # possessions against an average team on a neutral floor. Ratings start from last season and the roster, and this season\'s games take over as they are played. Tap a team to load it into the matchup page.':
+      'Neto es ataque menos defensa, en puntos por cada # posesiones contra un equipo promedio en cancha neutral. Los ratings arrancan de la temporada pasada y la plantilla, y los juegos de esta temporada toman el mando a medida que se juegan. Toca un equipo para cargarlo en la página de duelo.',
+    'Any two teams, on either floor': 'Dos equipos cualquiera, en cualquiera de las dos canchas',
+    "Own home edge is how many points a team's own floor is worth beyond the league's usual home edge. Market memory is how far earlier closing lines this season have sat from the model for that team, in points. The projection is the same sum the slate uses.":
+      'La ventaja propia en casa es cuántos puntos vale la cancha de un equipo más allá de la ventaja de local habitual de la liga. La memoria del mercado es qué tan lejos del modelo han quedado las líneas de cierre anteriores de esta temporada para ese equipo, en puntos. La proyección es la misma suma que usa la cartelera.',
+    'Points scored per # possessions against an average team': 'Puntos anotados por cada # posesiones contra un equipo promedio', 'Points allowed per # possessions against an average team': 'Puntos permitidos por cada # posesiones contra un equipo promedio', 'Where it is played': 'Dónde se juega',
+    '# of # clean picks': '# de # picks limpios', '# of # graded': '# de # calificados',
+  });
+  Object.assign(ES2, {
+    'one unit # · # a lane · paper only · tickets before Nov # at # a unit': 'una unidad # · # por carril · solo en papel · boletos antes del # de nov a # la unidad', 'one unit # · # a lane · paper only': 'una unidad # · # por carril · solo en papel',
+    'Average #, but a few big games lift it: he lands under # in # of outcomes.': 'Promedio #, pero unos pocos juegos grandes lo suben: queda por debajo de # en # de los resultados.',
+    'Average #, but a few short games pull it down: he lands over # in # of outcomes.': 'Promedio #, pero unos pocos juegos cortos lo bajan: queda por encima de # en # de los resultados.',
+    'The Under is the less likely side (#).': 'El Under es el lado menos probable (#).', 'The Over is the less likely side (#).': 'El Over es el lado menos probable (#).',
+    'It is shown because its price is the better of the two, and neither has value.': 'Se muestra porque su precio es el mejor de los dos, y ninguno tiene valor.', 'It is shown because its price is the better of the two.': 'Se muestra porque su precio es el mejor de los dos.',
+    "These are the other books' numbers, in grade order.": 'Estos son los números de las otras casas, en orden de nota.',
+    'Desk chances: the model blended with what the other books imply (desk number #, model alone #).': 'Probabilidades de la mesa: el modelo combinado con lo que implican las otras casas (número de la mesa #, solo el modelo #).',
+    'Desk chances: the model blended with what the other books imply (desk number #, model alone #), moved by your lineup change.': 'Probabilidades de la mesa: el modelo combinado con lo que implican las otras casas (número de la mesa #, solo el modelo #), movidas por tu cambio de alineación.',
+    'Desk chances: the model blended with what the other books imply (desk number #, model alone #), at the line you set.': 'Probabilidades de la mesa: el modelo combinado con lo que implican las otras casas (número de la mesa #, solo el modelo #), en la línea que pusiste.',
+    'Odds use a market-anchored projection of #: the model alone says #, # other books imply #.': 'Las probabilidades usan una proyección anclada al mercado de #: el modelo solo dice #, # casas más implican #.',
+    'Odds use a market-anchored projection of #: the model alone says #, # other book imply #.': 'Las probabilidades usan una proyección anclada al mercado de #: el modelo solo dice #, # casa más implica #.',
+    'Odds use a market-anchored projection of #: the model alone says #, this book implies #.': 'Las probabilidades usan una proyección anclada al mercado de #: el modelo solo dice #, esta casa implica #.',
+    'The brass gate is the line: right of it is the Over.': 'La compuerta de latón es la línea: a su derecha está el Over.', 'Right of the gate, he scores.': 'A la derecha de la compuerta, anota.',
+    'Any weather effect is already in the total the books post: this one opened # and is # now.': 'Cualquier efecto del clima ya está en el total que publican las casas: este abrió en # y ahora está en #.',
+    "The sim is centred on the books' spread and total and does not know the weather, so the under sits near a coin flip by design.": 'El sim está centrado en el spread y el total de las casas y no sabe del clima, así que el under queda cerca de una moneda al aire por diseño.',
+    'Ranks count from the most, except pace, where rank # is the fastest.': 'Los puestos cuentan desde el que más, salvo el ritmo, donde el puesto # es el más rápido.',
+    'Pass rate over expected compares each call with what the league does in the same down, distance, score and clock.': 'La tasa de pase sobre lo esperado compara cada jugada con lo que hace la liga en el mismo down, distancia, marcador y reloj.',
+    'A pass-heavy team against a defense that invites the pass lifts every receiving line on the card; a slow, run-first pairing shrinks the whole game.': 'Un equipo que pasa mucho contra una defensa que invita al pase sube todas las líneas de recepción de la cartelera; un duelo lento y de carrera encoge todo el juego.',
+    "Each book's line and prices are turned into the number they imply, the books other than Hard Rock are averaged by their middle, and every price is checked against that.": 'La línea y los precios de cada casa se convierten en el número que implican, las casas distintas de Hard Rock se promedian por su punto medio y cada precio se compara con eso.',
+    'That ratio is the job, not a slow night.': 'Esa proporción es el trabajo, no una noche floja.', 'The last # settled tickets: # paid, # lost': 'Los últimos # boletos resueltos: # pagados, # perdidos', 'The last # settled tickets: # paid, # lost, # void or push': 'Los últimos # boletos resueltos: # pagados, # perdidos, # anulados o empate',
+    'Running hot: over in # of his last #': 'En racha: over en # de sus últimos #', 'Ice cold: over in only # of his last #': 'Helado: over en solo # de sus últimos #', 'Middle # of runs # to #, median #, line #': 'El # central de las corridas de # a #, mediana #, línea #',
+    'of # opening drives ended in a touchdown, rank': 'de # series iniciales terminaron en touchdown, puesto',
+  });
+  const KW = { Watch: 'Seguir', 'On hold': 'En espera', Pass: 'Pasar' }, md2 = (m, d) => `${d} de ${MON[m] || m}`, cnt2 = (n, one, many) => `${n} ${n === '1' ? one : many}`;
+  const extraEs = x => x.replace(/(\d+) confident plays?/, (_, n) => cnt2(n, 'jugada de confianza', 'jugadas de confianza')).replace(/(\d+) leans?/, (_, n) => cnt2(n, 'tendencia', 'tendencias')).replace(' and ', ' y ');
+  const TICK = [[/\bBOOKS\b/g, 'CASAS'], [/\bMODEL\b/g, 'MODELO'], [/\bEDGE\b/g, 'VENTAJA'], [/\bTO WIN\b/g, 'DE GANAR'], [/TRACKED, NO STAKE/g, 'SEGUIDO, SIN APUESTA']];
+  const RX2 = [
+    /* the Desk's one sentence for the day */
+    [/^Of ([\d,]+) (NBA|NFL) prop sides priced for (\w+) (\d+), (\d+) passed every test at midday and the desk logged (\d+) edge plays?( counting the evening pass)?(?:, plus (.+))?\.$/, m => `De ${m[1]} lados de props de ${m[2]} con precio para el ${md2(m[3], m[4])}, ${m[5]} ${m[5] === '1' ? 'pasó' : 'pasaron'} todas las pruebas al mediodía y la mesa registró ${cnt2(m[6], 'jugada con ventaja', 'jugadas con ventaja')}${m[7] ? ' contando el pase de la tarde' : ''}${m[8] ? `, más ${extraEs(m[8])}` : ''}.`],
+    [/^Of ([\d,]+) (NBA|NFL) prop sides priced for (\w+) (\d+), (\d+) passed every test but none was logged as an edge play(?:; the desk logged (.+)|, so the desk made no bet)\.$/, m => `De ${m[1]} lados de props de ${m[2]} con precio para el ${md2(m[3], m[4])}, ${m[5]} ${m[5] === '1' ? 'pasó' : 'pasaron'} todas las pruebas pero ninguno se registró como jugada con ventaja${m[6] ? `; la mesa registró ${extraEs(m[6])}` : ', así que la mesa no apostó'}.`],
+    [/^Of ([\d,]+) (NBA|NFL) prop sides priced for (\w+) (\d+), none passed every test for an edge play, so the desk logged (.+) instead\.$/, m => `De ${m[1]} lados de props de ${m[2]} con precio para el ${md2(m[3], m[4])}, ninguno pasó todas las pruebas para una jugada con ventaja, así que la mesa registró ${extraEs(m[5])} en su lugar.`],
+    [/^Of ([\d,]+) (NBA|NFL) prop sides priced for (\w+) (\d+), none passed every test, so the desk made no bet\.$/, m => `De ${m[1]} lados de props de ${m[2]} con precio para el ${md2(m[3], m[4])}, ninguno pasó todas las pruebas, así que la mesa no apostó.`],
+    [/^(NBA|NFL) props are on hold while the model is rechecked: ([\d,]+) sides were priced for (\w+) (\d+) and none was bet\.$/, m => `Los props de ${m[1]} están en pausa mientras se revisa el modelo: se les puso precio a ${m[2]} lados para el ${md2(m[3], m[4])} y no se apostó ninguno.`],
+    [/^(NBA|NFL) props are on hold while the model is rechecked\.$/, m => `Los props de ${m[1]} están en pausa mientras se revisa el modelo.`],
+    [/^(\w+) (\d+) in numbers: ([\d,]+) sides priced, (\d+) passed every edge test, (\d+) logged at midday(?:, (\d+) held for an edge too large to trust)?\.(?: Confident lane: ([\d,]+) prices checked(?: \(([\d,]+) on alternate lines\))?, (?:(\d+) passed, )?(\d+) logged\.)?$/, m =>
+      `El ${md2(m[1], m[2])} en números: ${m[3]} lados con precio, ${m[4]} pasaron todas las pruebas de ventaja, ${m[5]} registrados al mediodía${m[6] ? `, ${m[6]} en espera por una ventaja demasiado grande para confiar` : ''}.${m[7] ? ` Carril de confianza: ${m[7]} precios revisados${m[8] ? ` (${m[8]} en líneas alternas)` : ''}, ${m[9] != null ? m[9] + ' pasaron, ' : ''}${m[10]} registrados.` : ''}`],
+    [/^(?:NBA|NFL) at \S+ [AP]M: .*$/, m => { const o = []; for (const x of m[0].split(' · ')) { const q = /^(NBA|NFL) at (\S+ [AP]M): (\d+) of (\d+) props moved, (\d+) sides cleared every test, (\d+) new tickets?$/.exec(x); if (!q) return null;
+      o.push(`${q[1]} a las ${q[2]}: ${q[3]} de ${q[4]} props se movieron, ${q[5]} lados pasaron todas las pruebas, ${cnt2(q[6], 'boleto nuevo', 'boletos nuevos')}`); } return o.join(' · '); }],
+    [/^the closest calls from (\w+) (\d+) and the test each one failed$/, m => `los casos más cerrados del ${md2(m[1], m[2])} y la prueba que falló cada uno`],
+    [/^Evening pass ran (\S+ [AP]M)(?:, late prices (\S+ [AP]M))?(?: · (\d+) scratched)?$/, m => `El pase de la tarde corrió a las ${m[1]}${m[2] ? `, precios tardíos ${m[2]}` : ''}${m[3] ? ` · ${cnt2(m[3], 'retirado', 'retirados')}` : ''}`],
+    [new RegExp('^(Last night|Yesterday|Tonight|Today) · (' + MK + ') (\\d+)$'), m => `${{ 'Last night': 'Anoche', Yesterday: 'Ayer', Tonight: 'Esta noche', Today: 'Hoy' }[m[1]]} · ${md2(m[2], m[3])}`],
+    /* Board rank words */
+    [/^Pick (\d+)(: ?| · )(.*)$/, m => `Pick ${m[1]}${m[2]}${m[3]}`],
+    [/^Top graded (\d+) · (Watch|On hold|Pass)(: ?| · )?(.*)$/, m => `Mejor calificado ${m[1]} · ${KW[m[2]]}${m[3] || ''}${m[4]}`],
+    [/^No\. (\d+) by projection(: ?| · )?(.*)$/, m => `N.º ${m[1]} por proyección${m[2] || ''}${m[3]}`],
+    [/^The desk is not betting (NBA|NFL) props while its model is rechecked\.$/, m => `La mesa no está apostando props de ${m[1]} mientras se revisa su modelo.`],
+    [/^Model projection ([\d.%]+) (.+?) · No book line yet · fair line (\S+) (.+)$/, m => `Proyección del modelo ${m[1]} ${m[2]} · Aún sin línea de casa · línea justa ${m[3]} ${m[4]}`],
+    [/^Model projection ([\d.%]+) (.+?) · (Over|Under|Yes|No) ?([\d.]*) ?(.+?) at ([+\-−]?\d+) · rated (\w+)$/, m => `Proyección del modelo ${m[1]} ${m[2]} · ${m[3]}${m[4] ? ' ' + m[4] : ''} ${m[5]} a ${m[6]} · ${m[7] === 'HOLD' ? 'en espera' : 'nota ' + m[7]}`],
+    [/^Desk projection ([\d.]+) (.+?) \(model ([\d.]+)\) · (Over|Under) ([\d.]+) (.+?) at ([+\-−]?\d+) · rated HOLD$/, m => `Proyección de la mesa ${m[1]} ${m[2]} (modelo ${m[3]}) · ${m[4]} ${m[5]} ${m[6]} a ${m[7]} · en espera`],
+    [/^at ([A-Z][\w .']*)$/, m => `en ${m[1]}`],
+    /* the memo */
+    [/^(\d+) sportsbooks?(?: and (\d+) exchanges?)? · best value at (.+)$/, m => `${cnt2(m[1], 'casa de apuestas', 'casas de apuestas')}${m[2] ? ` y ${cnt2(m[2], 'mercado de intercambio', 'mercados de intercambio')}` : ''} · mejor valor en ${m[3]}`],
+    [/^Stress test (\w+): sit a teammate and reprice$/, m => `Prueba de estrés ${m[1]}: sienta a un compañero y recalcula`],
+    [/^His last (\d+) games, oldest first: ([\d., ]+)\. The line is ([\d.]+)\.$/, m => `Sus últimos ${m[1]} juegos, del más antiguo al más reciente: ${m[2]}. La línea es ${m[3]}.`],
+    /* sim, games */
+    [/^([A-Z]{2,4}) by ([\d.]+\+?)$/, m => `${m[1]} por ${m[2]}`], [/^([A-Z]{2,4}) by ([\d.]+) to ([A-Z]{2,4}) by ([\d.]+)$/, m => `${m[1]} por ${m[2]} a ${m[3]} por ${m[4]}`],
+    [/^([A-Z]{2,4}) ([\d.]+) to ([\d.]+) · ([A-Z]{2,4}) ([\d.]+) to ([\d.]+)$/, m => `${m[1]} ${m[2]} a ${m[3]} · ${m[4]} ${m[5]} a ${m[6]}`],
+    [/^Model had ([A-Z]{2,4}) by ([\d.]+)$/, m => `El modelo tenía a ${m[1]} por ${m[2]}`], [/^([A-Z]{2,4}) at ([A-Z]{2,4})$/, m => `${m[1]} en ${m[2]}`],
+    [/^([\d.]+) toward ([A-Z]{2,4}) · (away from|toward) our side$/, m => `${m[1]} hacia ${m[2]} · ${m[3] === 'toward' ? 'hacia' : 'lejos de'} nuestro lado`],
+    [/^(?:BOOKS|MODEL) [A-Z].*$/, m => { let s = m[0]; for (const [re, es] of TICK) s = s.replace(re, es); return s; }],
+    [/^as of (.+)$/, m => `al ${dEs(m[1])}`], [/^Sims as of (.+)\.$/, m => `Sims al ${dEs(m[1])}.`],
+    [/^(\d+) games this week sit in the (.+?) group: (.+)\. The dashed mark is ([\d.%]+), break-even at ([+\-−]?\d+)\.$/, m => `${m[1]} juegos de esta semana están en el grupo de ${m[2].replace('wind', 'viento')}: ${m[3].replace(/ at /g, ' en ')}. La marca punteada es ${m[4]}, el punto de equilibrio a ${m[5]}.`],
+    [/^One simulated run of ([A-Z]{2,4}) at ([A-Z]{2,4}), played out$/, m => `Una corrida simulada de ${m[1]} en ${m[2]}, jugada completa`],
+    [/^Histogram of final margins\. ([A-Z]{2,4}) wins ([\d.%]+) of runs\.$/, m => `Histograma de márgenes finales. ${m[1]} gana ${m[2]} de las corridas.`],
+    [/^Chance of (over [\d.]+|scores): sim ([\d.%]+)(?:, desk ([\d.%]+))?(?:, books ([\d.%]+))?$/, m => `Probabilidad de ${m[1].replace('scores', 'anotar')}: sim ${m[2]}${m[3] ? ', mesa ' + m[3] : ''}${m[4] ? ', casas ' + m[4] : ''}`],
+    /* research */
+    [/^(RB|WR|TE|QB|FB)(\d*) · (\w+) · (\d+) runs · ([\d.%]+) of team carries$/, m => `${m[1]}${m[2]} · ${m[3]} · ${m[4]} carreras · ${m[5]} de los acarreos del equipo`],
+    [/^receiving against the (.+) defense$/, m => `recibiendo contra la defensa de los ${m[1]}`], [/^The (.+) have allowed one on ([\d.%]+) of (\d+), rank$/, m => `Los ${m[1]} han permitido uno en ${m[2]} de ${m[3]}, puesto`],
+    [/^(\w+) inside the (\d+)$/, m => `${m[1]} dentro de la ${m[2]}`], [/^of ([\d.]+) trips a game end in a touchdown\. The (.+) allow one on ([\d.%]+) of ([\d.]+) trips a game, rank$/, m => `de ${m[1]} viajes por juego terminan en touchdown. Los ${m[2]} permiten uno en ${m[3]} de ${m[4]} viajes por juego, puesto`],
+    [/^(\w+) line against the (.+) front$/, m => `Línea de ${m[1]} contra el frente de los ${m[2]}`], [/^(\w+) in coverage: what each defender has allowed$/, m => `${m[1]} en cobertura: lo que ha permitido cada defensor`],
+    [/^The open circle is (\w+), the diamond is (\w+), the dashed tick is the league's middle team\.$/, m => `El círculo abierto es ${m[1]}, el rombo es ${m[2]}, la marca punteada es el equipo medio de la liga.`],
+    [/^The line is Hard Rock's where it has one, otherwise the middle line across the other books in the (.+) pull, plus any you entered on the Board\.$/, m => `La línea es la de Hard Rock donde tiene una; si no, la línea media entre las otras casas en la consulta de ${m[1]}, más las que ingresaste en el Tablero.`],
+    [/^From the (.+) pull\.$/, m => `De la consulta de ${m[1]}.`],
+    [/^On (.+) the desk priced ([\d,]+) (NBA|NFL) sides and bet (\d+)\.$/, m => `El ${m[1]} la mesa puso precio a ${m[2]} lados de ${m[3]} y apostó ${m[4]}.`],
+    [/^(Next|Previous) sheet: (.+)$/, m => `Hoja ${m[1] === 'Next' ? 'siguiente' : 'anterior'}: ${(tr(m[2]) || m[2]).trim()}`], [/^(NBA|NFL) trends by split$/, m => `Tendencias por situación de ${m[1]}`],
+    [/^(\w+) allows (\w+?)s ([\d.%+\-−]+) yards against the league$/, m => `${m[1]} permite a los ${m[2]} ${m[3]} yardas frente a la liga`],
+    /* college record rows and the header's spoken line */
+    [/^(.+) at (.+) · (\S+) · (missed|covered) by ([\d.]+)(?: · closed (.+) ([+\-−]?[\d.]+))?$/, m => `${m[1]} en ${m[2]} · ${m[3]} · ${m[4] === 'missed' ? 'falló' : 'cubrió'} por ${m[5]}${m[6] ? ` · cerró ${m[6]} ${m[7]}` : ''}`],
+    [/^(College|NBA|NFL) slate (.+?), stats through (.+?), updated (.+?)(, stale)?$/, m => `Cartelera ${m[1] === 'College' ? 'universitaria' : m[1]} ${dEs(m[2]).replace(' to ', ' a ')}, datos hasta ${dEs(m[3])}, actualizado ${dEs(m[4])}${m[5] ? ', atrasado' : ''}`],
+    /* ticket heads with names */
+    [new RegExp("^A confident play: the books rate (over|under) ([\\d.]+) (.+?) an? ([\\d.]+%) shot, the model agrees, and (.+?) charges no more than that\\.$"), m => `Una jugada de confianza: las casas le dan al ${m[1] === 'over' ? 'Over' : 'Under'} ${m[2]} ${un(m[3])} una probabilidad de ${m[4]}, el modelo coincide y ${m[5]} no cobra más que eso.`],
+    [/^Takes the slot of (.+?), scratched(?: at (.+?))?\.$/, m => `Toma el lugar de ${m[1]}, retirado${m[2] ? ' a las ' + m[2] : ''}.`],
+    [/^Scratched at (.+?): (.+?) is (.+)\.$/, m => `Retirado a las ${m[1]}: ${m[2]} está ${{ out: 'fuera', doubtful: 'en duda', questionable: 'dudoso', inactive: 'inactivo' }[m[3]] || m[3]}.`],
+    [new RegExp("^(?!.*\\. [A-Z])Each ball is one game from the desk's curve for (.+), ([^.,]+)\\.$"), m => `Cada bola es un juego de la curva de la mesa para ${m[1]}, ${stat(m[2]) || un(m[2])}.`],
+  ];
+  for (const k in ES2) ES[k] = ES2[k];
+  RX.unshift(...RX2);
+  /* weather words (weather.py writes them) and the lines built from them */
+  const WXW = { 'thunderstorms': 'tormentas eléctricas', 'heavy snow': 'nieve fuerte', 'snow': 'nieve', 'heavy rain': 'lluvia fuerte', 'rain': 'lluvia', 'showers possible': 'posibles chubascos', 'very windy': 'muy ventoso', 'windy': 'ventoso',
+    'breezy': 'con brisa', 'frigid': 'gélido', 'freezing': 'helado', 'hot': 'caluroso', 'dry': 'seco', 'light wind': 'viento suave', 'clear': 'despejado', 'cloudy': 'nublado', 'overcast': 'cubierto', 'fog': 'niebla', 'drizzle': 'llovizna', 'partly cloudy': 'parcialmente nublado', 'mostly clear': 'mayormente despejado' };
+  const wxEs = s => { const o = []; for (const p0 of s.split(', ')) { const p = p0.trim(), k = WXW[p.toLowerCase()]; let v = null;
+      if (k) v = p.charAt(0) === p.charAt(0).toUpperCase() ? k.charAt(0).toUpperCase() + k.slice(1) : k;
+      else if (/^[\d.]+ mph$/.test(p) || /^-?[\d.]+°$/.test(p)) v = p; else if (/^gusts [\d.]+$/.test(p)) v = 'ráfagas ' + p.slice(6); else if (/^[\d.]+% rain$/.test(p)) v = p.replace('rain', 'de lluvia');
+      if (v == null) return null; o.push(v); } return o.join(', '); };
+  for (const k in WXW) { const K = k.charAt(0).toUpperCase() + k.slice(1); if (ES[K] == null && k !== 'clear') ES[K] = WXW[k].charAt(0).toUpperCase() + WXW[k].slice(1); }
+  Object.assign(ES, {
+    '# of # outdoor game has weather worth a look:': '# de # juego al aire libre tiene un clima que vale la pena mirar:', '# of # outdoor games has weather worth a look:': '# de # juegos al aire libre tiene un clima que vale la pena mirar:',
+    '# of # outdoor game have weather worth a look:': '# de # juego al aire libre tienen un clima que vale la pena mirar:',
+    'No outdoor game has rain at # or wind at # mph. # to keep an eye on:': 'Ningún juego al aire libre tiene lluvia al # ni viento de # mph. # para vigilar:', 'A calm week. None of the # outdoor games has wind at # mph or a # chance of rain.': 'Una semana tranquila. Ninguno de los # juegos al aire libre tiene viento de # mph ni # de probabilidad de lluvia.',
+    'No forecast is on file for the outdoor games yet. It comes with the next daily run.': 'Aún no hay pronóstico en archivo para los juegos al aire libre. Llega con la próxima corrida diaria.', 'Every game left this week is indoors.': 'Todos los juegos que quedan esta semana son bajo techo.',
+    'Covered, open sides': 'Cubierto, lados abiertos', 'Neutral site': 'Sede neutral', 'Roof not on file': 'Techo sin dato',
+  });
+  RX.unshift(
+    [/^\((.+?)\)(;|, and (\d+) more\.|\.)?$/, m => { const w = wxEs(m[1]); return w == null ? null : `(${w})${m[3] ? `, y ${m[3]} más.` : m[2] || ''}`; }],
+    [/^([A-Z]{2,4}) at ([A-Z]{2,4}) · (.+)$/, m => { const w = wxEs(m[3]); return w == null ? null : `${m[1]} en ${m[2]} · ${w}`; }],
+    [/^(.+) · ([\d,]+) · was ([+\-−]?[\d.]+%?)$/, m => `${(tr(m[1]) || m[1]).trim().replace(/\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\b/g, x => MON[x]).replace(' to ', ' a ')} · ${m[2]} · antes ${m[3]}`]
+  );
+  Object.assign(ES, {
+    /* short labels: tickets, the memo, the Board */
+    'Confident play': 'Jugada de confianza', 'Evening': 'Tarde', 'Late swap': 'Cambio tardío', 'Line, midday → evening': 'Línea, mediodía → tarde', 'desk over # → #': 'over de la mesa # → #', 'Desk over': 'Over de la mesa',
+    'Close': 'Cerrar', 'Line': 'Línea', 'Projection': 'Proyección', 'Push': 'Empate', 'Stake $': 'Monto $', 'Suggested stake': 'Monto sugerido', 'Fair odds': 'Precio justo', 'EV per #': 'Valor esperado por #', 'Desk Over': 'Over de la mesa', 'Desk Under': 'Under de la mesa',
+    'Desk Yes': 'Sí de la mesa', 'Desk No': 'No de la mesa', 'Clear line': 'Borrar la línea', 'Book terms': 'Condiciones de la casa', 'Projected minutes': 'Minutos proyectados', 'Points per # min': 'Puntos por # min', 'Assists per # min': 'Asistencias por # min',
+    'Rebounds per # min': 'Rebotes por # min', 'Shots per # min': 'Tiros por # min', 'Threes per # min': 'Triples por # min', 'Last # games': 'Últimos # juegos', 'best value': 'mejor valor', '(old build #)': '(versión anterior #)',
+    'Catch rate': 'Tasa de recepción', 'Fair': 'Justo', 'Fair price': 'Precio justo', 'Model proj.': 'Proy. modelo', 'Desk proj.': 'Proy. mesa', 'Opponent pass defense': 'Defensa de pase del rival', 'Opponent run defense': 'Defensa de carrera del rival', 'Scores': 'Anota',
+    'TD rate per carry': 'Tasa de TD por acarreo', 'TD rate per target': 'Tasa de TD por objetivo', 'Team pass attempts': 'Intentos de pase del equipo', 'Team rush attempts': 'Acarreos del equipo', 'Team scoring outlook': 'Panorama de anotación del equipo',
+    'Yards per catch': 'Yardas por recepción', 'Yards per carry': 'Yardas por acarreo', 'Yes': 'Sí', 'Yes odds': 'Precio del Sí', 'final': 'final', 'No score': 'No anota',
+    /* parlay, sim, stress */
+    '# more fit': 'caben # más', 'ADD LEGS BELOW': 'AGREGA SELECCIONES ABAJO', 'RUN': 'CORRIDA', 'Clear scenario': 'Borrar el escenario', 'history says less': 'el historial dice menos', 'history says more': 'el historial dice más',
+    /* games and game record */
+    'Final': 'Final', 'New': 'Nuevo', 'No games match.': 'Ningún juego coincide.', '# game': '# juego', '# games': '# juegos', 'Edge spots since #': 'Situaciones con ventaja desde #', 'Median total': 'Total mediano', 'Outdoor games': 'Juegos al aire libre',
+    'Unders outdoors, wind #+ mph': 'Unders al aire libre, viento de #+ mph', 'Unders outdoors, wind under #': 'Unders al aire libre, viento menor de #', 'Week # · kickoff forecast': 'Semana # · pronóstico al kickoff', 'Wind': 'Viento', 'Wind #+ mph': 'Viento #+ mph',
+    'Model # · final #': 'Modelo # · final #', '## · about break-even': '## · cerca del punto de equilibrio', '## · line then moved our way': '## · luego la línea se movió a nuestro favor', '## · no edge': '## · sin ventaja',
+    'Line moves · # games since ##': 'Movimientos de línea · # juegos desde ##', 'Line moves · # games since #': 'Movimientos de línea · # juegos desde #', 'late injury news keeps moving NBA lines': 'las noticias tardías de lesiones siguen moviendo las líneas de la NBA',
+    '## · open-source model': '## · modelo de código abierto', '## · see note': '## · ver nota', 'volume × share × efficiency': 'volumen × participación × eficiencia',
+    /* research, NBA */
+    '# day rest': '# día de descanso', '# days rest': '# días de descanso', '#+ days rest': '#+ días de descanso', 'Average': 'Promedio', 'Best over': 'Mejor over', 'Best under': 'Mejor under', 'Books a prop': 'Casas por prop', 'Books imply': 'Las casas implican',
+    'Desk agrees': 'La mesa coincide', 'Fewer shots': 'Menos tiros', 'More shots': 'Más tiros', 'Ice cold': 'Helado', 'Running hot': 'En racha', 'Last #': 'Últimos #', 'Market grades': 'Notas de mercado', 'Middle line': 'Línea media', 'Off market': 'Fuera de mercado',
+    'Reading a grade.': 'Cómo leer una nota.', 'Shooting cold': 'Puntería fría', 'Shooting hot': 'Puntería caliente', 'Shots a game': 'Tiros por juego', 'Show as': 'Mostrar como', "Tonight's spots": 'Situaciones de esta noche', 'Worst': 'Peor',
+    'average quotes per prop': 'cotizaciones promedio por prop', 'no games': 'sin juegos', 'tonight': 'esta noche', 'vs middle defense': 'contra defensa media', 'vs soft defense': 'contra defensa blanda', 'vs tough defense': 'contra defensa dura',
+    'vs middle defense · ##': 'contra defensa media · ##', 'vs soft defense · ##': 'contra defensa blanda · ##', 'vs tough defense · ##': 'contra defensa dura · ##',
+    /* research, NFL */
+    '# runs': '# carreras', '#nd half': '#.ª mitad', '#st half': '#.ª mitad', 'Air yards share': 'Parte de yardas aéreas', 'Carry share': 'Parte de acarreos', 'Defense': 'Defensa', 'Offense': 'Ataque', 'Defense: blitz rate': 'Defensa: tasa de blitz', 'EPA a play': 'EPA por jugada',
+    'First TDs': 'Primeros TD', 'First touchdown': 'Primer touchdown', 'Full game': 'Juego completo', 'League: #.': 'Liga: #.', 'Looks a game': 'Oportunidades por juego', 'Model fair price': 'Precio justo del modelo', 'Pass rate over expected': 'Tasa de pase sobre lo esperado',
+    'Plays a game': 'Jugadas por juego', 'Pressure rate': 'Tasa de presión', 'QB hits a game': 'Golpes al QB por juego', 'Rec yards': 'Yardas por recepción', 'Red zone looks a game': 'Oportunidades en zona roja por juego', 'Red zone share': 'Parte en zona roja',
+    'Run lanes': 'Carriles de carrera', 'Run-pass option': 'Opción de carrera o pase', 'Rush yards': 'Yardas por tierra', 'Sack rate': 'Tasa de capturas', 'Target share': 'Parte de objetivos', 'Team board': 'Tablero de equipos', 'Team share': 'Parte del equipo',
+    'Yards a carry': 'Yardas por acarreo', 'Yards a play': 'Yardas por jugada', 'Yards a target': 'Yardas por objetivo',
+    /* college */
+    '# units · needs #': '# unidades · necesita #', 'College basketball': 'Baloncesto universitario', 'Model #': 'Modelo #', 'PROJ. FINAL': 'FINAL PROY.', 'Paper record': 'Récord en papel', 'Season board': 'Tablero de la temporada', 'Tracked · no stake': 'Seguido · sin apuesta',
+    'Today · # games · # paper picks · tracked, no stake': 'Hoy · # juegos · # picks en papel · seguido, sin apuesta', 'Today · # games · # paper pick · tracked, no stake': 'Hoy · # juegos · # pick en papel · seguido, sin apuesta',
+    'Compare any two teams': 'Compara dos equipos cualquiera', 'FAIR': 'JUSTO', 'All games': 'Todos los juegos', 'College props': 'Props universitarios', 'Minutes': 'Minutos', 'More': 'Más', 'Show all # players': 'Mostrar los # jugadores',
+    'Show all # teams': 'Mostrar los # equipos', 'no line': 'sin línea', 'season # · last five #': 'temporada # · últimos cinco #', '# units': '# unidades', '# · # units': '# · # unidades', 'Average miss': 'Error medio', 'Model side': 'Lado del modelo',
+    'Tested, points': 'Probado, puntos', 'Tested, ten seasons': 'Probado, diez temporadas', 'tracked picker': 'modelo en seguimiento', 'sat last game: none': 'no jugó el último: ninguno',
+  });
+  const spotEs = (m, rest) => `Las situaciones de esta noche son en las que está hoy: local o visitante, ${rest} y cuánto permite el rival en esta estadística (#${m} es el que más permite). El número es qué tan seguido superó la línea de esta noche en juegos pasados en esas mismas situaciones, junto a su récord en todos ellos.`;
+  RX.unshift(
+    [/^Tonight's spots are the situations he is in tonight: home or away, (days of rest|the length of the week), and how much the opponent gives up in this stat \(#(\d+) gives up the most\)\. The number is how often he went over tonight's line in past games in those same spots, next to his record over all of them\.$/, m => spotEs(m[2], m[1] === 'days of rest' ? 'días de descanso' : 'lo larga que fue la semana')],
+    [new RegExp('^As a projection · (' + SK + ')$', 'i'), m => `Como proyección · ${stat(m[1])}`],
+    [/^(Over|Under|Yes|No) ([\d.]+) (.+?) ([+\-−]\d+) · edge ([+\-−][\d.]+)$/, m => `${m[1] === 'Yes' ? 'Sí' : m[1]} ${m[2]} ${m[3]} ${m[4]} · ventaja ${m[5]}`],
+    [/^([A-Z]{2,4}) @ ([A-Z]{2,4}) · books ([+\-−]?[\d.]+)$/, m => `${m[1]} @ ${m[2]} · casas ${m[3]}`],
+    [/^value missing (.+) \(Game Score\) · ESPN (.+)$/, m => `valor ausente ${m[1]} (Game Score) · ESPN ${dEs(m[2])}`],
+    [/^Our ratings ([A-Z]{2,4} [+\-−]?[\d.]+) · (.+) vs (.+) · unders went ([\d-]+) outdoors in (\d+)\+ mph wind$/, m => `Nuestros ratings ${m[1]} · ${m[2]} contra ${m[3]} · los unders fueron ${m[4]} al aire libre con viento de ${m[5]}+ mph`],
+    [/^([A-Z]{2,4}) wins ([\d.%]+)$/, m => `${m[1]} gana ${m[2]}`], [/^([A-Z]{2,4}) · fair ([+\-−]?\d+)$/, m => `${m[1]} · justo ${m[2]}`], [/^line ([A-Z]{2,4}) ([+\-−]?[\d.]+)$/, m => `línea ${m[1]} ${m[2]}`],
+    [/^Final margin, ([A-Z]{2,4}) minus ([A-Z]{2,4}), all ([\d,]+) runs$/, m => `Margen final, ${m[1]} menos ${m[2]}, las ${m[3]} corridas`],
+    [/^([A-Z]{2,4}) (defense|offense|first two drives)$/, m => `${{ defense: 'Defensa de', offense: 'Ataque de', 'first two drives': 'Dos primeras series de' }[m[2]]} ${m[1]}`], [/^([A-Z]{2,4}) allows ([\d.]+)$/, m => `${m[1]} permite ${m[2]}`],
+    [/^(\w+) · full game$/, m => `${m[1]} · juego completo`], [/^([A-Z]{2,5}) home$/, m => `${m[1]} en casa`],
+    [/^Today (\d[\d:]* [AP]M ET)$/, m => `Hoy ${m[1]}`], [/^Today · (\d[\d:]* [AP]M ET)( · Neutral site)?$/, m => `Hoy · ${m[1]}${m[2] ? ' · Sede neutral' : ''}`],
+    [/^(\w+) · ([A-Z]{1,2}) · (\d+) min projected( · sat last game)?$/, m => `${m[1]} · ${m[2]} · ${m[3]} min proyectados${m[4] ? ' · no jugó el último' : ''}`],
+    [/^(\d+) teams · ratings through (.+)$/, m => `${m[1]} equipos · ratings hasta ${dEs(m[2])}`], [/^games through (.+)$/, m => `juegos hasta ${dEs(m[1])}`],
+    [new RegExp('^(' + SK + '|Points|Rebounds|Assists) (over [\\d.]+ )?· (.+)$', 'i'), m => { const st = Stat(m[1]) || STAT[m[1].toLowerCase()]; return st ? `${st} ${m[2] ? m[2].replace('over', 'over') : ''}· ${m[3]}` : null; }]
+  );
+  /* v4.22.0 dates. The page now writes every date in English whatever the phone's language, and this layer turns it to Spanish
+     (4.21.0 could print "La cartelera del Dec 3" on an English phone, or a Spanish date inside an English page). */
+  const DAYL = { Sunday: 'domingo', Monday: 'lunes', Tuesday: 'martes', Wednesday: 'miércoles', Thursday: 'jueves', Friday: 'viernes', Saturday: 'sábado' }, DLK = Object.keys(DAYL).join('|');
+  const dEs = s => s.replace(new RegExp('\\b(' + DLK + ')\\b', 'g'), x => DAYL[x]).replace(new RegExp('\\b(' + DK + ')\\b(?=,| \\d| ' + '(?:' + MK + ')' + ')', 'g'), x => DAY[x]).replace(new RegExp('\\b(' + MK + ') (\\d{1,2})\\b', 'g'), (_, m, d) => `${d} de ${MON[m]}`).replace(/\bToday\b/g, 'Hoy').replace(/\bTomorrow\b/g, 'Mañana').replace(/\bYesterday\b/g, 'Ayer').replace(/\bTonight\b/g, 'Esta noche');
+  RX.unshift(
+    [new RegExp('^The card from (' + MK + ') (\\d+)$'), m => `La cartelera del ${m[2]} de ${MON[m[1]]}`],
+    [new RegExp('^(' + DLK + ')(?:, (' + MK + ') (\\d+))?$'), m => DAYL[m[1]] + (m[2] ? `, ${m[3]} de ${MON[m[2]]}` : '')],
+    [new RegExp('^(' + DLK + ') (night|afternoon|morning)$'), m => `${DAYL[m[1]]} por la ${{ night: 'noche', afternoon: 'tarde', morning: 'mañana' }[m[2]]}`], [new RegExp('^(' + DLK + ') ([\\d:]+ [AP]M)$'), m => `${DAYL[m[1]]} ${m[2]}`],
+    [new RegExp('^(?:Today|Tomorrow|Yesterday|(?:' + DK + '), (?:' + MK + ') \\d+)(?:, (?:Today|Tomorrow|Yesterday|(?:' + DK + '), (?:' + MK + ') \\d+))* · (\\d+) games?$'), m => dEs(m[0].replace(/ · \d+ games?$/, '')) + ` · ${m[1]} ${m[1] === '1' ? 'juego' : 'juegos'}`],
+    [new RegExp('^(' + DK + '), (' + MK + ') (\\d+) · ([\\d:]+ [AP]M) · (Outdoors|Dome|Retractable roof|Covered, open sides|Neutral site|Roof not on file)$'), m => `${DAY[m[1]]}, ${m[3]} de ${MON[m[2]]} · ${m[4]} · ${ROOF[m[5]] || ES[m[5]] || m[5]}`],
+    [new RegExp('^(' + DK + ') ([\\d:]+ [AP]M)$'), m => `${DAY[m[1]]} ${m[2]}`], [new RegExp('^(Tonight|Today|Tomorrow) ([\\d:]+ [AP]M)$'), m => `${dEs(m[1])} ${m[2]}`],
+    [new RegExp('^runs of (' + DK + '), (' + MK + ') (\\d+)(.*)$'), m => `corridas del ${DAY[m[1]]}, ${m[3]} de ${MON[m[2]]}${m[4]}`]
+  );
+  Object.assign(ES, { 'Show all # games': 'Mostrar los # juegos', 'Rest of the roster (# player)': 'Resto de la plantilla (# jugador)', 'Retractable roof': 'Techo retráctil', 'Dome': 'Domo', 'Points ▾': 'Puntos ▾', 'Points ▴': 'Puntos ▴' });
+  RX.unshift([/^Our ratings (.+?) · (.+) vs (.+) · unders went ([\d-]+) outdoors in (\d+)\+ mph wind$/, m => `Nuestros ratings ${m[1]} · ${m[2]} contra ${m[3]} · los unders fueron ${m[4]} al aire libre con viento de ${m[5]}+ mph`]);
+  Object.assign(ES, { 'Since midday': 'Desde el mediodía', 'Drop again': 'Soltar otra vez', 'Over odds': 'Precio del Over', 'Under odds': 'Precio del Under', 'proj #': 'proy. #', 'line #': 'línea #', '# over #. Hard Rock asks #.': '# sobre #. Hard Rock pide #.',
+    "Books' chance": 'Prob. casas', "Desk's chance": 'Prob. mesa', 'Break-even': 'Equilibrio', 'The 10,000 drop': 'La caída de 10,000' });
+  RX.unshift([/^Credit memo · (NBA|NFL)$/, m => `Memo de crédito · ${m[1]}`], [/^([\d-]+) in ([\d-]+) · needs ([\d.%]+)$/, m => `${m[1]} en ${m[2]} · necesita ${m[3]}`],
+    [new RegExp('^(' + MK + ') (\\d+), ([\\d:]+ [AP]M) ET$'), m => `${m[2]} de ${MON[m[1]]}, ${m[3]} ET`]);
+  Object.assign(ES, { "Nothing on the belt yet. Pick legs from the list: a team to win, a spread, a total or a player's line.": 'Todavía no hay nada en la banda. Elige selecciones de la lista: un equipo a ganar, un spread, un total o la línea de un jugador.',
+    'Total, open to now': 'Total, de la apertura a ahora', 'first line of the day, one unit, no stake': 'primera línea del día, una unidad, sin apuesta', '# teams · move is against a week ago': '# equipos · el movimiento es frente a hace una semana',
+    'Average rating of the opponents played': 'Rating promedio de los rivales enfrentados', 'fixed before it started': 'fijado antes de empezar', 'every game, priced from earlier games only': 'cada juego, con precio solo a partir de juegos anteriores',
+    'every line logged once, graded the next morning': 'cada línea registrada una vez, calificada a la mañana siguiente' });
+  RX.unshift([new RegExp('^tracking only, since (' + MK + ') (\\d+)$'), m => `solo seguimiento, desde el ${m[2]} de ${MON[m[1]]}`]);
+  Object.assign(ES, { 'Show all # paper picks': 'Mostrar los # picks en papel' });
+  /* v4.22.0, found on later days' data */
+  { const more = {
+    'Minutes have swung a lot over his last five.': 'Sus minutos han variado mucho en los últimos cinco.', 'Target volume has been uneven lately.': 'Su volumen de objetivos ha sido irregular últimamente.', 'Carry volume has been uneven lately.': 'Su volumen de acarreos ha sido irregular últimamente.',
+    'Missed his last game. His role on return is a guess.': 'Se perdió su último juego. Su rol al volver es una incógnita.', "Listed questionable on today's injury report. The desk will not bet him.": 'Aparece como dudoso en el reporte de lesiones de hoy. La mesa no lo apuesta.',
+    'New starting quarterback this week. Passing game numbers are less certain.': 'Nuevo quarterback titular esta semana. Los números del juego aéreo son menos seguros.', 'Low count prop. One play swings it.': 'Prop de conteo bajo. Una jugada lo cambia.',
+    'Thin history. Only # game on file.': 'Historial escaso. Solo # juego en archivo.', 'Thin history. Only # games on file.': 'Historial escaso. Solo # juegos en archivo.', 'Short history. # games on file.': 'Historial corto. # juegos en archivo.',
+    'Spread is # points. A blowout can cut or pad volume.': 'El spread es de # puntos. Una paliza puede recortar o inflar el volumen.',
+    '# · data trust #, see the notes below': '# · confianza en los datos #, ver las notas abajo', '# · no data warnings': '# · sin avisos de datos',
+    'Any weather effect is already in the total the books post: this total has not moved from its opener.': 'Cualquier efecto del clima ya está en el total que publican las casas: este total no se ha movido desde su apertura.',
+    'Any weather effect is already in the total the books post: there is no opening total on file for this one.': 'Cualquier efecto del clima ya está en el total que publican las casas: no hay total de apertura en archivo para este.',
+    'Home-court games where the model is # or more points off Hard Rock’s spread, logged once at the first line of the day.': 'Juegos en cancha propia donde el modelo está a # puntos o más del spread de Hard Rock, registrados una vez en la primera línea del día.',
+    'No home-court game is # or more points off Hard Rock’s spread right now.': 'Ningún juego en cancha propia está a # puntos o más del spread de Hard Rock en este momento.',
+    'Book # · # higher · projection only, no totals picks': 'Casa # · # más alto · solo proyección, sin picks de totales', 'Book # · # lower · projection only, no totals picks': 'Casa # · # más bajo · solo proyección, sin picks de totales',
+    "of this club's games in the # and # regular seasons. In those games, per game:": 'de los juegos de este equipo en las temporadas regulares # y #. En esos juegos, por juego:', 'OUT': 'FUERA', 'with the books': 'con las casas', 'HOW': 'CÓMO',
+    'Every run has to land on a real team score.': 'Cada corrida tiene que caer en un marcador real de equipo.', 'That is the sim siding with the team total, not a read on any one player.': 'Eso es el sim poniéndose del lado del total del equipo, no una lectura sobre un jugador en particular.' };
+    for (const k in more) if (ES[k] == null) ES[k] = more[k]; }
+  TICK.push([/\bBOOK\b/g, 'CASA']);
+  RX.unshift(
+    [/^BOOK [A-Z].*$/, m => { let s = m[0]; for (const [re, es] of TICK) s = s.replace(re, es); return s; }],
+    [/^Logged (.+?) ET at (.+) ([+\-−]?[\d.]+) \(([+\-−]?\d+)\)(?: · now (.+) ([+\-−]?[\d.]+))?$/, m => `Registrado ${m[1]} ET en ${m[2]} ${m[3]} (${m[4]})${m[5] ? ` · ahora ${m[5]} ${m[6]}` : ''}`],
+    [/^Old forecast · as of (.+)$/, m => `Pronóstico viejo · al ${dEs(m[1])}`],
+    [/^(\d+) games? this week sits? in the (.+?) group: (.+)\. The dashed mark is ([\d.%]+), break-even at ([+\-−]?\d+)\.$/, m => `${m[1]} ${m[1] === '1' ? 'juego de esta semana está' : 'juegos de esta semana están'} en el grupo de ${m[2].replace('wind', 'viento')}: ${m[3].replace(/ at /g, ' en ')}. La marca punteada es ${m[4]}, el punto de equilibrio a ${m[5]}.`],
+    [/^: the (\d+) players with a points line add up to ([\d.]+) on the desk's numbers, against a team total of ([\d.]+) from the books\. Every run has to land on a real team score, so (\w+)'s scorers lean under here\. That is the sim siding with the team total, not a read on any one player\.$/, m => `: los ${m[1]} jugadores con línea de puntos suman ${m[2]} con los números de la mesa, frente a un total de equipo de ${m[3]} según las casas. Cada corrida tiene que caer en un marcador real de equipo, así que los anotadores de ${m[4]} se inclinan al under aquí. Eso es el sim poniéndose del lado del total del equipo, no una lectura sobre un jugador en particular.`],
+    [/^((?:[A-Z(][\w.'’&()-]*)(?: [A-Z(][\w.'’&()-]*)*) at ((?:[A-Z(][\w.'’&()-]*)(?: [A-Z(][\w.'’&()-]*)*)$/, m => `${m[1]} en ${m[2]}`]
+  );
+  RX.unshift([/^(\d{4}-\d\d-\d\d) · started or finished$/, m => `${m[1]} · empezados o terminados`]);
+  /* v4.22.0, states seen on the Dec 5 to Dec 7 builds */
+  { const more = {
+    "Today's paper picks": 'Los picks en papel de hoy', 'Yesterday finals': 'Finales de ayer', 'Today finals': 'Finales de hoy', 'Its yes vs books': 'Su sí contra las casas', 'Its no vs books': 'Su no contra las casas',
+    "Mostly games with nothing (zero yards). The books' line and prices are compared as usual, but an average built from them is not meaningful.": 'Sobre todo juegos sin nada (cero yardas). La línea y los precios de las casas se comparan como siempre, pero un promedio armado con ellos no significa mucho.',
+    'The desk is not betting this league while its model is rechecked.': 'La mesa no está apostando en esta liga mientras se revisa su modelo.', "The number here is the other books' view, not a pick.": 'El número de aquí es la visión de las otras casas, no un pick.',
+    'The model alone: no market number for this prop.': 'Solo el modelo: no hay número de mercado para este prop.', 'The model alone: no market number for this prop at the line you set.': 'Solo el modelo: no hay número de mercado para este prop en la línea que pusiste.',
+    'The model on its own is too far from the market to trust.': 'El modelo por sí solo está demasiado lejos del mercado para confiar.', 'That is usually news or a role change the model has not seen.': 'Eso suele ser una noticia o un cambio de rol que el modelo no ha visto.', 'On hold until you check.': 'En espera hasta que lo revises.' };
+    for (const k in more) if (ES[k] == null) ES[k] = more[k]; }
+  const RTC = { 'thin edge': 'ventaja corta', 'haircut': 'recorte por confianza', 'cap': 'tope del día', 'price': 'precio fuera de rango', 'questionable': 'dudoso', 'role unknown': 'rol desconocido', 'hold: news?': 'en espera: ¿noticia?', 'no second book': 'sin segunda casa', 'thin file': 'poco historial', 'minutes': 'minutos', 'paused': 'en pausa', 'on trial': 'a prueba', 'no line': 'sin línea' };
+  RX.unshift(
+    [/^Would not be picked now: (.+)$/, m => `Hoy no se elegiría: ${RTC[m[1]] || m[1]}`],
+    [/^(On hold: verify|Approve:|Watch:) (Over|Under|Yes|No)( [\d.]+)?$/, m => `${{ 'On hold: verify': 'En espera: verificar', 'Approve:': 'Aprobar:', 'Watch:': 'Seguir:' }[m[1]]} ${m[2] === 'Yes' ? 'Sí' : m[2]}${m[3] || ''}`],
+    [/^(In|Not in) tonight's starting five \((expected|confirmed) by the team\) after (coming off the bench|starting) last game\. His minutes are projected about (\d+%) (higher|lower) for it\.$/, m => `${m[1] === 'In' ? 'En' : 'Fuera de'} el quinteto inicial de esta noche (${m[2] === 'expected' ? 'previsto' : 'confirmado'} por el equipo) después de ${m[3] === 'starting' ? 'ser titular' : 'salir de la banca'} el último juego. Por eso sus minutos se proyectan cerca de ${m[4]} más ${m[5] === 'higher' ? 'altos' : 'bajos'}.`],
+    [new RegExp('^(@|vs) (\\S+) · (Tonight|Today|Tomorrow) ([\\d:]+ [AP]M)$'), m => `${m[1]} ${m[2]} · ${dEs(m[3])} ${m[4]}`],
+    [new RegExp('^(' + DK + '), (' + MK + ') (\\d+) · (\\d+) games · (\\d+) paper picks? · tracked, no stake$'), m => `${DAY[m[1]]}, ${m[3]} de ${MON[m[2]]} · ${m[4]} juegos · ${m[5]} ${m[5] === '1' ? 'pick' : 'picks'} en papel · seguido, sin apuesta`],
+    [new RegExp('^(' + DK + '), (' + MK + ') (\\d+) · ([\\d:]+ [AP]M ET)( · Neutral site)?$'), m => `${DAY[m[1]]}, ${m[3]} de ${MON[m[2]]} · ${m[4]}${m[5] ? ' · Sede neutral' : ''}`]
+  );
   function one(x) { let v = core(x); if (v != null) return v; for (const [re, fn] of SX) { const m = re.exec(x); if (m) { v = fn(m); if (v != null) return v; } } return null; }
   function cut(s) { const out = []; let st = 0;
     for (let i = 0; i < s.length - 2; i++) if ((s[i] === '.' || s[i] === '?' || s[i] === '!') && s[i + 1] === ' ' && /[A-Z{\d]/.test(s[i + 2])) { const left = s.slice(st, i + 1); if (/(?:^|[\s(.])[A-Z]\.$/.test(left)) continue; out.push(left); st = i + 2; }

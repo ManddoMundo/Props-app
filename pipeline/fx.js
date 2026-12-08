@@ -315,9 +315,9 @@ FX.reg(() => {
       <div class="fxs-cap"><span class="lbl">On the spike</span><b>${w} paid · ${l} lost${o ? ' · ' + o + ' void' : ''}</b><small>last ${L.length} settled, ${S.lg}, ${net >= 0 ? '+' : '-'}$${Math.abs(net).toFixed(2)}</small><button class="btn ghost sm" data-fxa2="riffle">Riffle</button></div></section>`;
   }
   FX.reg(() => {
-    const m = $('#main'); if (!m || S.tab !== 'desk') return; const old = $('#fxSpike');
+    const m = $('#main'); if (!m || S.tab !== 'ledger') return; const old = $('#fxSpike');      // v4.22.0: the spike follows the full ledger to Record
     if (!FX.on('paper')) { if (old) old.remove(); return; }
-    const led = m.querySelector(':scope > .ledger'); if (!led || old) return;
+    const led = m.querySelector(':scope > #deskLedger'); if (!led || old) return;
     const L = DESK.bets.filter(b => b.lg === S.lg && !b.superseded && b.status !== 'open').slice(-12); if (L.length < 2) return;
     led.insertAdjacentHTML('beforebegin', spikeHtml(L)); const sp = $('#fxSpike');
     FX.watch(sp, vis => { if (vis) { sp.classList.add('in'); FX.unwatch(sp); } });
@@ -482,7 +482,7 @@ FX.reg(() => {
   let live = null;
   FX.revealPlay = manual => {
     if (RM() || (!manual && !FX.on('reveal'))) return false; const N = night(); if (!N) return false; if (live) live.close();
-    const L = N.list, n = L.length, d = new Date(N.date + 'T12:00:00'), day = isNaN(d) ? N.date : d.toLocaleDateString([], { weekday: 'long', month: 'short', day: 'numeric' });
+    const L = N.list, n = L.length, d = new Date(N.date + 'T12:00:00'), day = isNaN(d) ? N.date : d.toLocaleDateString('en-US', { weekday: 'long', month: 'short', day: 'numeric' });
     const el = document.createElement('div'); el.className = 'fx-rv'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', 'Last night at the desk');
     el.innerHTML = `<div class="fx-rv-in"><div class="fx-rv-h"><small>The morning grade</small><b>${esc(day)}</b></div>
       <div class="fx-rv-led"><span><small>Units</small><b id="fxRvU">+0.00</b></span><span><small>Record</small><b id="fxRvR">0-0</b></span><span><small>Paper</small><b id="fxRvD">$0.00</b></span></div>
@@ -534,7 +534,7 @@ FX.reg(() => {
   };
   FX.atBoot(() => { if (!FX.on('reveal') || S.tab !== 'desk') return; const N = night(); if (!N) return; let seen = ''; try { seen = localStorage.getItem(SEEN) || ''; } catch (e) { return; }
     if (seen >= N.date) return; try { localStorage.setItem(SEEN, N.date); } catch (e) { return; }
-    setTimeout(() => { if (S.tab === 'desk' && !S.memo && !document.hidden) FX.revealPlay(false); }, 900); });
+    setTimeout(() => { if (S.tab === 'desk' && !S.memo && !document.hidden && !NAV.state.sheets.length) FX.revealPlay(false); }, 900); });      // v4.22.0: not on top of a sheet that is already open (the #install link opens its steps first)
 })();
 
 /* ---- 11. Desk marks (v4.6.0). Four pieces from the Signature Motion Suite (Gemini's design, brought in by Armanddo), rebuilt
