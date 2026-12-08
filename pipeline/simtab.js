@@ -239,7 +239,7 @@ function smTestHtml(lg, d) {
     : `<div class="sm-rec"><span class="lbl">Live record</span><p>Every prop the sim prices before tip is logged with the model's own price and the books' price, and graded the next morning. Nothing graded yet.</p></div>`;
   return `<section class="sm-test"><div class="hd"><h2>Did it earn its say?</h2><span>Tested on games it never saw</span></div>
     <div class="two w"><div class="card"><span class="lbl">One prop at a time · CRPS gain over pricing each prop alone</span><table class="sm-tt"><tbody>${mg}</tbody></table><p class="note">Plus is better. Prop by prop the sim lands about level with the desk's own curve, ${lg === 'NBA' ? 'better on points and assists, about even on rebounds, and still a touch worse on threes' : 'better on the quarterback\'s attempts, completions and yards and on receiving yards, about even on catches and the run game'}. Level is the expected result: the averages are the same model's. ${B.was ? `"Was" is v${esc(B.was)} on the same games, before the v${esc(B.ver)} fixes.` : ''}</p></div>
-      <div class="card"><span class="lbl">Two legs from the same game · how often both hit</span><table class="sm-tt j sm-rsp"><thead><tr><th></th><th>Pairs</th><th>Actual</th><th>Sim</th><th>Legs multiplied</th><th>Log loss</th></tr></thead><tbody>${jt}</tbody></table><p class="note">Multiplying two legs assumes they have nothing to do with each other; ${lg === 'NBA' ? 'a scorer and his team winning, or his points and rebounds,' : 'a quarterback and his own receiver'} hit together far more often than that, and the runs see it.</p></div></div>
+      <div class="card"><span class="lbl">Two legs from the same game · how often both hit</span><table class="sm-tt j sm-rsp"><thead><tr><th><span class="vh">Pair</span></th><th>Pairs</th><th>Actual</th><th>Sim</th><th>Legs multiplied</th><th>Log loss</th></tr></thead><tbody>${jt}</tbody></table><p class="note">Multiplying two legs assumes they have nothing to do with each other; ${lg === 'NBA' ? 'a scorer and his team winning, or his points and rebounds,' : 'a quarterback and his own receiver'} hit together far more often than that, and the runs see it.</p></div></div>
     ${rec}<p class="note">${esc(B.test || '')} Display and tracking only: it gets a say in the desk's prices only if the weekly review finds it beating them on 200+ graded props.</p></section>`;
 }
 
@@ -657,10 +657,12 @@ class Arena {
     this.lg = lg; this.g = g; this.speed = S.sm.speed; this.floor = $('#smFloor'); this.live = $('#smLive'); this.stage = $('#smStage');
     this.cx = this.live.getContext('2d'); this.toks = new Map(); this.fx = []; this.ball = { x: 47, y: 25, z: 3, vx: 0, vy: 0 }; this.playing = false; this.vis = true; this.dead = false;
     this.sprites = new Map();
-    this.ro = new ResizeObserver(() => this.size()); this.ro.observe(this.stage);
+    this.ro = 'ResizeObserver' in window ? new ResizeObserver(() => this.size()) : { observe() {}, disconnect() {} }; this.ro.observe(this.stage);
     this.auto = !RM();       // v3.23: starts by itself the first time it comes into view (it used to need to be on screen at load)
-    this.io = new IntersectionObserver(es => { this.vis = es[0].isIntersecting; if (this.vis) this.kick();
-      if (this.vis && this.auto && !this.touched) { this.auto = false; setTimeout(() => { if (!this.dead && this.vis && !this.touched && !this.playing) this.play(); }, 450); } }); this.io.observe(this.stage);
+    const seen = vis => { this.vis = vis; if (this.vis) this.kick();
+      if (this.vis && this.auto && !this.touched) { this.auto = false; setTimeout(() => { if (!this.dead && this.vis && !this.touched && !this.playing) this.play(); }, 450); } };
+    // v4.22.1: a browser without IntersectionObserver treats the court as always in view (it used to throw and leave the Sim page empty)
+    this.io = 'IntersectionObserver' in window ? new IntersectionObserver(es => seen(es[0].isIntersecting)) : { observe() { setTimeout(() => seen(true), 0); }, disconnect() {} }; this.io.observe(this.stage);
     this.onVis = () => { if (!document.hidden) this.kick(); }; document.addEventListener('visibilitychange', this.onVis);
     this.load(ri, false);
     this.size();

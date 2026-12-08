@@ -94,6 +94,7 @@
 .cbp-m>b{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font:700 18px/1.15 var(--cond);letter-spacing:.02em}
 .cbp-r.nl .cbp-m>b{font-size:16px;color:var(--mute)}
 .cbp-m em{font:11.5px/1.4 var(--mono);font-style:normal;color:var(--mute)}
+.cbp-why{display:block;font:italic 400 12.5px/1.4 var(--text);color:var(--mute);max-width:56ch}
 .cbp-bs{display:flex;flex-wrap:wrap;gap:4px 6px;margin-top:3px}
 .cbp-b{padding:2px 7px;border:1px solid var(--rule);border-radius:6px;font:11px/1.5 var(--mono);color:var(--mute);white-space:nowrap}
 .cbp-b i{font-style:normal;font-weight:700;margin-right:5px;color:var(--ink)} .cbp-b b{font-weight:600;color:var(--ink)}

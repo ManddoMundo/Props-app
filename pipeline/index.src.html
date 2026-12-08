@@ -126,7 +126,7 @@ h1.pg{font:400 31px/1.1 var(--display);letter-spacing:.005em;margin:2px 0 10px;p
 .tk-body{padding:14px 16px 13px;min-width:0;display:block}
 .tk-eye{display:block}.tk-eye b{color:var(--bad);font-weight:700}
 .tk-title{display:block;font:800 21px/1.16 var(--text);margin:4px 0 5px;text-wrap:balance}
-.tk-title em{font-style:italic;font-weight:600;color:var(--accent)}
+.tk-title em{font-style:italic;font-weight:600;color:var(--accent);display:inline-block;max-width:100%}      /* v4.22.1: the bet line wraps as one piece, so "Under 2.5" never parts from its stat */
 .tk-head{display:block;font:italic 500 15px/1.42 var(--text);color:var(--mute);margin:0 0 11px;max-width:60ch}
 .tk-cells{display:flex;flex-wrap:wrap;gap:7px 20px}
 .cell small,.kv small{display:block;font:600 9.5px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
@@ -2266,6 +2266,7 @@ button.row.pl:hover .tg{animation:numpop .44s var(--thunk) .06s}
   /* the one-line reason keeps to three lines until the case file is opened, so the price stays on the first screen */
   .tk:not(.open) .tk-head{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
   .m-desk .mast-t p{display:none}
+  .m-desk .mast-po{display:block;position:absolute;top:11px;left:88px;z-index:2;padding:3px 6px 2px;border:1.5px solid currentColor;border-radius:3px;font:700 10px/1.1 var(--fx-ui);letter-spacing:.12em;text-transform:uppercase;white-space:nowrap;transform:rotate(-3deg);opacity:.9}      /* beside the On air sign, in space the band already has */
   .m-desk .mast-k{display:none}
   .m-desk h1{margin:0;font-size:clamp(22px,6.6vw,26px);line-height:1.05}
   .m-desk .vwall{display:none}
@@ -2279,7 +2280,8 @@ button.row.pl:hover .tg{animation:numpop .44s var(--thunk) .06s}
 .brd-say b{font-style:normal;font-weight:800}
 .brc-why{display:block;font:italic 400 13.5px/1.4 var(--text);color:var(--mute);max-width:56ch}
 .sp-info p.sp-why{font:italic 500 12.5px/1.4 var(--text);opacity:.95;max-width:44ch}
-.brd-lz{grid-column:1/-1;min-height:3000px;pointer-events:none}
+.mast-po{display:none}
+.brd-lz{grid-column:1/-1;min-height:3000px;pointer-events:none;overflow-anchor:none}
 /*__SIM_CSS__*/
 /*__CBB_CSS__*/
 /*__FX_CSS__*/
@@ -2440,7 +2442,7 @@ body:has(#tabs [data-sec="record"][aria-selected="true"]) .subnav{--sn:var(--c-m
     <button role="tab" data-tab="grec" data-sec="record" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h11a2 2 0 0 1 2 2v14H8a2 2 0 0 1-2-2z"/><path d="M10 8.500h5M10 12h5M6 17.500h13"/></svg><span class="tab-l">Record</span><small class="tab-s" aria-hidden="true"><span>Desk</span><i>·</i><span>Games</span><i>·</i><span>Book</span><i>·</i><span>Model</span></small></button>
   </nav>
 </div></header>
-<div id="subnav" class="gut subnav" role="group" aria-label="Section pages"></div>
+<nav id="subnav" class="gut subnav" aria-label="Section pages"></nav>
 <main id="main" class="gut"></main>
 <div class="gut site-slot" id="siteSlot" hidden></div>
 <footer class="gut rgf" id="rgf"><span>Gambling problem? Call</span> <a href="tel:+18006973738">1-800-MY-RESET</a>
@@ -2474,9 +2476,11 @@ const FRAMED = (() => { try { return window.top !== window; } catch (e) { return
 const lsGet = k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, lsSet = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
 /* v4.21.0 anonymous counts for the website (the shared contract: POST /api/event, text/plain, counts only, no ids, no cookies).
    Not sent inside another page, on a test address, or when the browser asks not to be tracked. A failed call is silent. */
+/* v4.22.1 one storage test for every count: if this browser cannot keep a note, nothing at all is sent (Share and website taps were still counted) */
+const STORE_OK = (() => { try { localStorage.setItem('fl-ev-t', '1'); const ok = localStorage.getItem('fl-ev-t') === '1'; localStorage.removeItem('fl-ev-t'); return ok; } catch (e) { return false; } })();
 function flEvent(e, p) {
   try {
-    if (FRAMED || navigator.globalPrivacyControl === true || navigator.doNotTrack === '1' || navigator.doNotTrack === 'yes' || window.doNotTrack === '1' || navigator.msDoNotTrack === '1') return;
+    if (!STORE_OK || FRAMED || navigator.globalPrivacyControl === true || navigator.doNotTrack === '1' || navigator.doNotTrack === 'yes' || window.doNotTrack === '1' || navigator.msDoNotTrack === '1') return;
     if (location.protocol !== 'https:' || /^(localhost$|127\.|0\.0\.0\.0$|\[?::1)/.test(location.hostname)) return;
     const o = { e, s: 'app' }; if (p) o.p = String(p).slice(0, 40);
     const body = JSON.stringify(o), u = 'https://fairlinedesk.com/api/event';
@@ -2486,7 +2490,7 @@ function flEvent(e, p) {
 }
 function flOpenEvents() {      // once a day per device; the first time it runs as a saved app; once if it comes back within a week
   try {
-    try { localStorage.setItem('fl-ev-t', '1'); if (localStorage.getItem('fl-ev-t') !== '1') return; localStorage.removeItem('fl-ev-t'); } catch (x) { return; }      // v4.22.0: with storage blocked nothing can be counted once, so nothing is sent (it was sent on every load)
+    if (!STORE_OK) return;      // v4.22.0: with storage blocked nothing can be counted once, so nothing is sent (it was sent on every load)
     const d = new Date(), day = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`, first = lsGet('fl-ev-first');
     if (lsGet('fl-ev-day') !== day) { lsSet('fl-ev-day', day); flEvent('app_open', NAV.word()); }
     if (!first) lsSet('fl-ev-first', day);
@@ -3000,13 +3004,24 @@ function filtered() {
 const rowKind = a => !a ? 'none' : a.hold ? 'hold' : a.decision === 'Approve' ? 'pick' : a.decision === 'Watch' ? 'watch' : 'pass';
 const KIND_WORD = { pick: 'The pick', watch: 'Watch, edge too thin to bet', pass: 'Pass, no value at this price', hold: 'On hold', none: 'No book line yet' };
 const rankWord = (a, i) => { const k = rowKind(a), n = i + 1; return k === 'pick' ? `Pick ${n}` : k === 'none' ? `No. ${n} by projection` : `Top graded ${n} · ${k === 'watch' ? 'Watch' : k === 'hold' ? 'On hold' : 'Pass'}`; };
-/* Where the side shown is not the side a reader gets by comparing the projection with the line, one plain line says why,
-   from numbers already on the card (the projection, the line, that side's chance, what its price needs). The projection is untouched. */
+/* v4.22.1 The gloss is for the rare card that reads wrong: the side shown disagrees with what a reader takes from the two
+   numbers printed on it (the projection as printed, one decimal, against the line). Equal as printed, or less than half a
+   point apart: no gloss. Its shares are the true share of simulated outcomes on each side (a whole-number line also names
+   the push), printed the way the card prints its chance. The side itself is chosen by assess(): the side whose price returns
+   more per $100 at the desk's chance, not the likelier side, so a less likely side says that plainly. Numbers untouched. */
 function sideGloss(pr, a, proj) {
-  if (!a || pr.binary) return ''; const b = a.best, L = a.ln.line, under = b.side === 'Under';
-  if (!(under ? proj > L : proj < L)) return '';
-  if (b.pn >= .5) return `Average ${f1(proj)}, but ${under ? 'a few big games lift it' : 'a few short games pull it down'}: he lands ${under ? 'under' : 'over'} ${L} in ${pct(b.pn)} of outcomes.`;
-  return `The ${b.side} is the less likely side (${pct(b.pn)}). It is shown because its price is the better of the two${b.edge < 0 ? ', and neither has value' : ''}.`;
+  if (!a || pr.binary) return ''; const b = a.best, L = +a.ln.line, under = b.side === 'Under', P = +f1(proj);
+  if (!(under ? P > L : P < L) || Math.abs(P - L) < .5) return '';
+  const sp = a.sp, tot = sp.over + sp.under + sp.push; if (!(tot > 0)) return '';
+  const mine = pct((under ? sp.under : sp.over) / tot), other = pct((under ? sp.over : sp.under) / tot), push = sp.push > 0 ? pct(sp.push / tot) : '';
+  const w = under ? 'under' : 'over', ow = under ? 'Over' : 'Under', dm = parseFloat(mine), dot = parseFloat(other);
+  if (dm === dot) return '';
+  if (dm > dot) return `Average ${f1(proj)}, but ${under ? 'a few big games lift it' : 'a few short games pull it down'}: he lands ${w} ${L} in ${mine} of outcomes`
+    + (push ? `, ${under ? 'over' : 'under'} in ${other} and exactly on ${L} in ${push}, a push.` : '.');
+  const why = a.sides.length < 2 ? 'It is listed because it is the only side this book quotes.'
+    : b.ev >= 0 ? `It is listed because its price pays enough to make up for that: the desk gives it ${pct(b.pn)}${push ? ' with pushes set aside' : ''} and the price needs ${pct(b.be)}.`
+    : `It is listed only because its price loses less per $100 than the ${ow}'s. Neither side is worth a bet at these prices.`;
+  return `${b.side} ${L} comes in ${mine} of outcomes, less often than the ${ow} (${other})${push ? `, with ${push} exactly on ${L}, a push` : ''}. ${why}`;
 }
 const vh = t => `<span class="vh">${t}</span>`;
 function rowHtml(pr, i) {
@@ -3095,16 +3110,45 @@ function ledgerHtml(a) {
 }
 function boardLazy() {      // called after the list is on the page
   const z = $('#brdLz'), L = $('#ledger'); if (brdIO) { brdIO.disconnect(); brdIO = null; } if (!z || !L) return;
-  const size = () => { const rows = L.querySelectorAll('.row.brc'), n = rows.length, left = (+z.dataset.to) - (+z.dataset.from); if (!n || left <= 0) return;
-    const r0 = rows[0].getBoundingClientRect(), cols = Math.max(1, Math.round(L.clientWidth / Math.max(1, r0.width + 12))); let hA = 0, nA = 0, hB = 0, nB = 0;
-    rows.forEach(r => { if (r.querySelector('.brc-m')) { hA += r.offsetHeight; nA++; } else { hB += r.offsetHeight; nB++; } });      // a row with a book line is taller than one without: each kind is held at its own measured height
-    const avA = nA ? hA / nA : nB ? hB / nB * 1.28 : 0, avB = nB ? hB / nB : avA * .78, rest = BRD_LIST.slice(+z.dataset.from, +z.dataset.to), lined = rest.filter(p => getLine(p.key) && assess(p)).length, gap = cols > 1 ? 12 : 0;
-    z.style.minHeight = Math.round((lined * (avA + gap) + (rest.length - lined) * (avB + gap)) / cols) + 'px'; };
+  /* v4.22.1 the held space is worked out row by row from rows already drawn at this width: a row with a gloss, a row with a
+     book line, a row without one, and the round headings, each at its own measured height. On phones it was about 1,400px
+     too tall, so a jump to the bottom moved the page (layout shift 0.19). */
+  const size = () => { const from = +z.dataset.from, to = +z.dataset.to, rest = BRD_LIST.slice(from, to); if (!rest.length) return;
+    const rows = [...L.querySelectorAll('.row.brc')]; if (!rows.length) return;
+    const cs = getComputedStyle(L), cols = cs.display === 'grid' ? Math.max(1, cs.gridTemplateColumns.split(' ').filter(Boolean).length) : 1, gap = cols > 1 ? parseFloat(cs.rowGap) || 0 : 0;
+    const kindOf = r => !r.querySelector('.brc-m') ? 'n' : 'a', M = { n: [], a: [] }, MK2 = {}, cpl = [], med = v => v.length ? v.reduce((t, x) => t + x, 0) / v.length : 0;      // the mean of rows drawn at this width
+    const nat = r => { if (cols < 2) return r.offsetHeight; const c = getComputedStyle(r); let b = 0;      // a row's own height: in two columns a grid row stretches to its taller neighbour. Layout boxes only, so an entrance animation cannot skew it
+      for (const k of r.children) { if (k.offsetParent !== r || getComputedStyle(k).position === 'absolute' || !k.offsetHeight) continue; b = Math.max(b, k.offsetTop + k.offsetHeight); }
+      return b ? b + (parseFloat(c.paddingBottom) || 0) + (parseFloat(c.borderTopWidth) || 0) + (parseFloat(c.borderBottomWidth) || 0) : r.offsetHeight; };
+    const nb = rows.map(r => r.querySelector('.hrc-who b')).filter(Boolean), bMin = nb.length ? Math.min(...nb.map(b => b.offsetHeight)) : 0;      // a long name wraps to a second line
+    const take = all => rows.forEach(r => { if (!all && r.classList.contains('top3')) return; const w = r.querySelector('.brc-why'), bn = r.querySelector('.hrc-who b'); let h = nat(r) - (bn && bMin ? bn.offsetHeight - bMin : 0);
+      if (w) { const lh = parseFloat(getComputedStyle(w).lineHeight) || 18, n = Math.max(1, Math.round(w.offsetHeight / lh)); cpl.push(w.textContent.length / n); h -= w.offsetHeight + 10; }
+      M[kindOf(r)].push(h); const pr = PMAP[r.dataset.open], k2 = pr && getLine(pr.key) ? rowKind(assess(pr)) : 'none'; (MK2[k2] = MK2[k2] || []).push(h); });      // the label above the bet wraps differently by kind
+    take(false); if (!M.n.length && !M.a.length) take(true);
+    let hA = med(M.a), hN = med(M.n); if (!hA) hA = hN * 1.28; if (!hN) hN = hA * .78;
+    const w0 = L.querySelector('.brc-why'), lh = w0 ? parseFloat(getComputedStyle(w0).lineHeight) || 18 : 18, cs0 = cpl.length ? Math.max(...cpl) : 0;
+    const r0 = rows[0], rc = getComputedStyle(r0), avail = w0 ? w0.clientWidth : r0.clientWidth - (parseFloat(rc.paddingLeft) || 0) - (parseFloat(rc.paddingRight) || 0);
+    let cx = null; if (w0) try { cx = (boardLazy.cv || (boardLazy.cv = document.createElement('canvas').getContext('2d'))); const wc = getComputedStyle(w0); cx.font = `${wc.fontStyle} ${wc.fontWeight} ${wc.fontSize} ${wc.fontFamily}`; } catch (e) { cx = null; }
+    const why = g => { if (!g) return 0; const n = cx && avail > 50 ? Math.max(1, Math.ceil(cx.measureText(g).width * 1.04 / avail)) : cs0 ? Math.max(1, Math.ceil(g.length / cs0 - .1)) : 2; return n * lh + 10; };      // a gloss: its own lines at this width (measured in its own font), plus the row's gap
+    const b0 = nb[0]; let nx = null, nw = 0; if (b0 && bMin) try { nx = document.createElement('canvas').getContext('2d'); const bc = getComputedStyle(b0); nx.font = `${bc.fontStyle} ${bc.fontWeight} ${bc.fontSize} ${bc.fontFamily}`; nw = b0.parentElement.clientWidth; } catch (e) { nx = null; }
+    const name = t => nx && nw > 40 ? (Math.max(1, Math.ceil(nx.measureText(t).width * 1.02 / nw)) - 1) * bMin : 0;
+    const rnds = [...L.querySelectorAll('.rnd')], hR = rnds.length ? rnds.reduce((t, r) => t + r.offsetHeight, 0) / rnds.length : 34;
+    let last = S.sort === 'rated' && from > 0 ? (r => r ? r.rating : 'NR')(assess(BRD_LIST[from - 1])) : null, total = 0, seg = [];
+    // in two columns the first rows still to come may sit beside the last rows drawn, in a grid row already counted
+    let fill = 0; if (cols > 1) { let n = 0; for (let e = z.previousElementSibling; e && !e.classList.contains('rnd'); e = e.previousElementSibling) if (e.classList.contains('brc')) n++; fill = n % cols ? cols - n % cols : 0; }
+    const flush = () => { if (!seg.length) return; if (cols > 1) { for (let i = 0; i < seg.length; i += cols) total += Math.max(...seg.slice(i, i + cols)) + gap; } else total += seg.reduce((t, h) => t + h, 0); seg = []; };
+    for (const p of rest) { const r = getLine(p.key) ? assess(p) : null;
+      if (S.sort === 'rated') { const k = r ? r.rating : 'NR'; if (k !== last) { last = k; flush(); fill = 0; total += hR + gap; } }
+      const am = r && !p.binary ? anchMu(p, r.ln) : null, g = r ? sideGloss(p, r, am != null ? am : p.mu) : '';
+      if (fill) { fill--; continue; }
+      const k2 = r ? rowKind(r) : 'none', base = MK2[k2] && MK2[k2].length >= 2 ? med(MK2[k2]) : r ? hA : hN; seg.push(base + why(g) + name(p.e.p.name)); }
+    flush(); z.style.minHeight = Math.round(total) + 'px'; };
   const grow = () => { if (!z.isConnected) return; const from = +z.dataset.from, to = +z.dataset.to, next = Math.min(to, from + BRD_STEP);
     z.insertAdjacentHTML('beforebegin', boardRows(BRD_LIST, from, next)); S.built = next; z.dataset.from = next;
     if (next >= to) { if (brdIO) brdIO.disconnect(); z.remove(); return; } size(); try { syncWatchBtns(); } catch (e) {}
     if (brdIO) { brdIO.unobserve(z); brdIO.observe(z); } };      // look again: the reader may already be past the new rows
-  size();
+  size(); requestAnimationFrame(() => { if (z.isConnected) size(); });
+  try { if (document.fonts && document.fonts.status !== 'loaded') document.fonts.ready.then(() => { if (z.isConnected) size(); }); } catch (e) {}      // rows measured before the fonts land are taller
   if (!('IntersectionObserver' in window)) { while (z.isConnected) grow(); return; }
   brdIO = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) grow(); }, { rootMargin: '1400px 0px' }); brdIO.observe(z);
 }
@@ -3345,7 +3389,7 @@ function bookHtml() {
       <div class="fld"><label for="sOdds">Default odds</label><input id="sOdds" value="${odds(st.odds)}"></div></div>
       <p class="prose" style="margin:10px 0 0">Stakes are sized by fractional Kelly, cut by the confidence haircut, and capped at 2% of bankroll per prop.</p>${/^This device/.test(S.sync) ? `<p class="prose mut" style="margin:8px 0 0">Your book is saved in this browser on this device. It stays until you clear this site's data, and it does not follow you to another phone or browser.</p>` : ''}</div>
       <div class="card prose"><b>How grading works.</b> Open tickets settle on their own when the next data refresh brings in the box score. You can also settle one by hand with the buttons on its row.</div></div>
-    <div class="card scroll">${B.length ? `<table><thead><tr><th>Ticket</th><th>Rating</th><th>Odds</th><th>Stake</th><th>Model</th><th>Result</th><th>P/L</th><th></th></tr></thead><tbody>
+    <div class="card scroll">${B.length ? `<table><thead><tr><th>Ticket</th><th>Rating</th><th>Odds</th><th>Stake</th><th>Model</th><th>Result</th><th>P/L</th><th><span class="vh">Settle</span></th></tr></thead><tbody>
       ${B.slice().reverse().map(b => `<tr><td><b style="font-weight:700">${esc(b.name)}</b> ${esc(b.side)}${b.binary ? ' TD' : ' ' + esc(String(b.line)) + ' ' + esc(((MK[b.lg] || {})[b.mkt] || {}).s || b.mkt)}<br><span class="mut num" style="font-size:12px">${esc(b.gl)}</span></td>
         <td><span class="rate ${esc(String(b.cls || ''))}">${esc(b.rating)}</span></td><td>${odds(b.odds)}</td><td>${money(b.stake)}</td><td>${pct(b.p)}</td>
         <td>${b.status === 'open' ? '<span class="mut">open</span>' : esc(b.status) + (b.result != null ? ' (' + esc(String(b.result)) + ')' : '')}</td><td class="${pl(b) > 0 ? 'pos' : pl(b) < 0 ? 'neg' : ''}">${b.status === 'open' ? '·' : money(pl(b))}</td>
@@ -3498,19 +3542,27 @@ function deskParts() {
   const settled = all.filter(b => st(b) !== 'open').reverse();
   /* v4.22.0 (display only): this function now hands back the Desk's pieces. deskHtml() lays out the short Desk (card first, then the
      record, then a summary of each long block); ledgerPageHtml() is the full ledger, moved whole to Record. No number is worked out differently. */
-  const md = d => { const t = new Date(d + 'T12:00:00'); return isNaN(t) ? d : t.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }); }, N = v => Number(v).toLocaleString('en-US'), cnt = (v, one, many) => `${v} ${v === 1 ? one : many}`;
+  const md = d => { const t = new Date(d + 'T12:00:00'); return isNaN(t) ? d : t.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }); }, N = v => Number(v).toLocaleString('en-US'), cnt = (v, one, many) => `${v} ${String(v) === '1' ? one : many}`;
   const day = dd[0] || null, dayB = lastDate ? B.filter(b => b.date === lastDate) : [], nC = dayB.filter(b => b.lane === 'confident').length, nL = dayB.filter(b => b.lean && b.lane !== 'confident').length, nE = dayB.length - nC - nL;
   const paused = lgPaused(S.lg);
   // One sentence for the day, from the day record (sides priced, sides that passed every edge test) and the tickets logged that day by lane.
+  // v4.22.1: each lane is named for what it is. In daily.py the confident lane runs on its own; only leans are a fallback (cmd_fill tops a
+  // short day up to the daily minimum). Counts agree with their nouns at 0, 1 and more.
   const say = (() => { if (!day) return paused ? `${S.lg} props are on hold while the model is rechecked.` : '';
-    const P = day.sides_priced, C = day.cleared_bar, on = md(lastDate), extra = [nC ? cnt(nC, 'confident play', 'confident plays') : '', nL ? cnt(nL, 'lean', 'leans') : ''].filter(Boolean).join(' and '), eve = dd.some(d => d.pm || d.late);
-    if (paused && !dayB.length) return `${S.lg} props are on hold while the model is rechecked: ${N(P)} sides were priced for ${on} and none was bet.`;
-    if (nE) return `Of ${N(P)} ${S.lg} prop sides priced for ${on}, ${C} passed every test at midday and the desk logged ${cnt(nE, 'edge play', 'edge plays')}${nE > C && eve ? ' counting the evening pass' : ''}${extra ? `, plus ${extra}` : ''}.`;
-    if (C) return `Of ${N(P)} ${S.lg} prop sides priced for ${on}, ${C} passed every test but none was logged as an edge play${extra ? `; the desk logged ${extra}` : ', so the desk made no bet'}.`;
-    if (extra) return `Of ${N(P)} ${S.lg} prop sides priced for ${on}, none passed every test for an edge play, so the desk logged ${extra} instead.`;
-    return `Of ${N(P)} ${S.lg} prop sides priced for ${on}, none passed every test, so the desk made no bet.`; })();
+    const P = day.sides_priced, C = day.cleared_bar, on = md(lastDate), eve = dd.some(d => d.pm || d.late);
+    const sides = `${N(P)} ${S.lg} prop ${P === 1 ? 'side' : 'sides'} priced for ${on}`, pass1 = C ? `${C} passed every test` : 'none passed every test';
+    const lanes = [nC ? `The confident lane, which runs on its own, logged ${cnt(nC, 'confident play', 'confident plays')}.` : '', nL ? `${nL === 1 ? '1 lean was' : nL + ' leans were'} added as the fallback for a day short of bets.` : ''].filter(Boolean).join(' ');
+    const tail = lanes ? ' ' + lanes : '';
+    if (paused && !dayB.length) return `${S.lg} props are on hold while the model is rechecked: ${N(P)} ${P === 1 ? 'side was' : 'sides were'} priced for ${on} and none was bet.`;
+    if (!P) return nE ? `No midday count is on file for ${S.lg} on ${on}; the desk logged ${cnt(nE, 'edge play', 'edge plays')}${eve ? ' counting the evening pass' : ''}.${tail}`
+      : lanes ? `No midday count is on file for ${S.lg} on ${on}.${tail}` : `No ${S.lg} prop sides were priced for ${on}, so the desk made no bet.`;
+    if (nE) return `Of ${sides}, ${pass1} at midday and the desk logged ${cnt(nE, 'edge play', 'edge plays')}${nE > C && eve ? ' counting the evening pass' : ''}.${tail}`;
+    if (C) return `Of ${sides}, ${pass1} but none was logged as an edge play.${tail || ' The desk made no bet.'}`;
+    if (lanes) return `Of ${sides}, none passed every test for an edge play.${tail}`;
+    return `Of ${sides}, none passed every test, so the desk made no bet.`; })();
   // The same day in full counts, for the reader who opens "How the desk picks and stakes". Every count the old status line carried is here.
-  const counts = day ? `${md(lastDate)} in numbers: ${N(day.sides_priced)} sides priced, ${day.cleared_bar} passed every edge test, ${day.picks} logged at midday${day.skipped_large_edge ? `, ${day.skipped_large_edge} held for an edge too large to trust` : ''}.${day.conf ? ` Confident lane: ${N(day.conf.quotes)} prices checked${day.conf.alt != null ? ` (${N(day.conf.alt)} on alternate lines)` : ''}, ${day.conf.cleared != null ? day.conf.cleared + ' passed, ' : ''}${day.conf.picks} logged.` : ''}` : '';
+  // v4.22.1: three of these counts were first shown in 4.22.0 (alternate-line quotes, confident sides passed, sides held for too large an edge); each now has a plain label.
+  const counts = day ? `${md(lastDate)} in numbers: ${cnt(N(day.sides_priced), 'side', 'sides')} priced, ${day.cleared_bar} passed every edge test, ${day.picks} logged at midday${day.skipped_large_edge ? `, ${day.skipped_large_edge} held back because the edge was too large to trust` : ''}.${day.conf ? ` Confident lane: ${cnt(N(day.conf.quotes), 'price', 'prices')} checked${day.conf.alt != null ? ` (${N(day.conf.alt)} of them on alternate lines, not the main line)` : ''}, ${day.conf.cleared != null ? day.conf.cleared + ' passed its tests, ' : ''}${day.conf.picks} logged.` : ''}` : '';
   // No open ticket: say so, then the last graded night and when the next card comes.
   const gradedB = B.filter(b => st(b) === 'won' || st(b) === 'lost' || st(b) === 'push'), lastG = gradedB.map(b => b.date).sort().pop(), LG = lastG ? gradedB.filter(b => b.date === lastG) : [];
   const today5 = etDay(5), gapOf = d => Math.round((new Date(d + 'T12:00:00') - new Date(today5 + 'T12:00:00')) / 864e5);
@@ -3532,11 +3584,12 @@ function deskParts() {
     </section>`;
   const howHtml = `<details class="prose scr desk-how"><summary>How the desk picks and stakes</summary><p class="mut">Logged before ${S.lg === 'NFL' ? 'kickoff' : 'tip'} at the best price among seven sportsbooks (Hard Rock only before Nov 18) and graded from the box score. Two lanes. <b>Edge plays</b> need two other books quoting the same prop, an edge of 3 points after the market check, and no open question about the player. <b>Confident plays</b> are outcomes the other books rate at least 72% likely (main or alternate line), that the model agrees with on its own, at a price no worse than that fair chance: heavy prices are fine, overpaying is not. Up to three a league a day, kept on their own record. <b>Stakes</b>: one unit is $25 and each lane has $500. Edge plays: AAA 1½ units, AA 1, A ¾, BBB ½, plus ½ on the day's best bet. Confident plays: ½ to 2 units, more when the price beats the books' fair chance by more and the books rate it more likely. If the lanes log fewer than two bets, the best remaining positive sides go on as <b>leans</b> at a quarter unit; nothing below break-even is ever bet. No bet over 2 units, no day over 10. About 6 PM an <b>evening pass</b> reprices the games still to come with fresh lines and injuries, under the same rules; it never adds a second ticket on a player and never changes a midday ticket.${cenTxt}</p>${counts ? `<p class="mut dk-counts">${esc(counts)}</p>` : ''}</details>`;
   // long blocks keep their first few rows; one key shows the rest in place
-  const unf = (key, n, shown, what) => n > shown ? `<button type="button" class="more dk-unf" data-act="unfold" data-k="${key}" aria-expanded="${!!S.unf[key]}">${S.unf[key] ? 'Show fewer' : `Show all ${n} ${what}`}</button>` : '';
-  const mvAll = pmd.flatMap(d => (d.pm.moves || []).map(m => [m, d.lg])), MV0 = 4;
+  const fit = (n, shown) => n <= shown + 1 ? n : shown;      // v4.22.1: never fold away a single row behind a "Show all" key
+  const unf = (key, n, shown, what) => n > fit(n, shown) ? `<button type="button" class="more dk-unf" data-act="unfold" data-k="${key}" aria-expanded="${!!S.unf[key]}">${S.unf[key] ? 'Show fewer' : `Show all ${n} ${what}`}</button>` : '';
+  const mvAll = pmd.flatMap(d => (d.pm.moves || []).map(m => [m, d.lg])), MV0 = fit(mvAll.length, 4);
   const movesHtml = pmd.length ? `<div class="hd"><h2>Since midday</h2><span>${pmd.map(d => `${esc(d.lg)} at ${esc(d.pm.t)}: ${d.pm.moved} of ${d.pm.compared} props moved, ${d.pm.cleared_bar} sides cleared every test, ${d.pm.picks} new ticket${d.pm.picks === 1 ? '' : 's'}`).join(' · ')}</span></div>
     ${mvAll.length ? `<div class="dk-fold${S.unf.mv ? ' all' : ''}" data-fold="mv"><div class="card scroll mvt"><table><thead><tr><th>Player</th><th>Line, midday → evening</th><th class="mv-c">Desk over</th></tr></thead><tbody>${mvAll.map(([m, lg], i) => mvRow(m, lg).replace('<tr>', i >= MV0 ? '<tr class="xr">' : '<tr>')).join('')}</tbody></table></div>${unf('mv', mvAll.length, MV0, 'line moves')}</div>` : ''}` : '';
-  const PS0 = 3, leanNote = B.some(b => b.lean && b.date === lastDate);
+  const PS0 = fit(passed.length, 3), leanNote = B.some(b => b.lean && b.date === lastDate);
   const passesHtml = passed.length ? `<div class="hd"><h2>Passed on</h2><span>the closest calls from ${esc(md(lastDate))} and the test each one failed</span></div>
     <div class="dk-fold${S.unf.ps ? ' all' : ''}" data-fold="ps"><div class="passes">${passed.map((x, i) => passHtml(x, i).replace('<div class="pass', i >= PS0 ? '<div class="xr pass' : '<div class="pass')).join('')}</div>
     ${leanNote ? `<p class="prose mut${passed.length > PS0 ? ' xr' : ''} dk-lean">Leans are the exception to the 3-point bar: on a day nothing clears it, the desk logs its top one or two edges of 1 point or more at a quarter unit, so a lean can sit below the bar while a smaller edge here is passed.</p>` : ''}${unf('ps', passed.length, PS0, 'closest calls')}</div>` : '';
@@ -3556,9 +3609,11 @@ function slateHtml() {
 /* v4.22.0 the Desk. Phone: a slim on-air band, then the card, then the record, so the first open ticket and its price are on the
    first screen. Unfolded: the card and the record side by side. Each long block below keeps a few rows and one key for the rest;
    the ledger keeps its last five and the whole of it is the first page of Record. */
+/* v4.22.1 on a phone the masthead sentence is hidden to keep the card on the first screen, so "Paper only" rides beside the title as a small stamp */
+const PAPER_TAG = '<span class="mast-po">Paper only</span>';
 function deskHtml() {
   const P = deskParts(), LAST = 5, last = P.settled.filter(b => !b.superseded).slice(0, LAST);
-  return `${mast('desk', 'The desk', `Logged before ${S.lg === 'NFL' ? 'kickoff' : 'tip'} at the best price across seven books. Paper only.`)}
+  return `${mast('desk', 'The desk', `Logged before ${S.lg === 'NFL' ? 'kickoff' : 'tip'} at the best price across seven books. Paper only.`).replace('<div class="mast-t">', PAPER_TAG + '<div class="mast-t">')}
     <div class="dk-top">${P.cardHtml}${P.toteHtml}</div>
     ${P.howHtml}
     ${P.passesHtml}
@@ -3572,7 +3627,7 @@ function deskHtml() {
 /* v4.22.0 Record, first page: the whole ledger, every row and every case file, with the record board and the splits that sat above it on the Desk. */
 function ledgerPageHtml() {
   const P = deskParts();
-  return `${mast('desk', 'Desk record', 'Every ticket the desk has logged, graded from the box score. Paper only.').replace('class="mast m-desk', 'class="mast m-desk m-led')}
+  return `${mast('desk', 'Desk record', 'Every ticket the desk has logged, graded from the box score. Paper only.').replace('class="mast m-desk', 'class="mast m-desk m-led').replace('<div class="mast-t">', PAPER_TAG + '<div class="mast-t">')}
     ${P.toteHtml}
     <div class="hd"><h2>The ledger</h2><span>${P.ledgerSay}</span></div>
     ${P.splitsHtml}
@@ -4189,7 +4244,7 @@ function nmuHtml() {
     const head = `<section class="nm-fx">${half(g.away, 'a', A)}<div class="nm-mid"><span>Pace tonight</span><b>${pace.toFixed(1)}</b><em class="${pd >= 0 ? 'pos' : 'neg'}">${pd >= 0 ? '+' : ''}${pd.toFixed(1)} vs league</em></div>${half(g.home, 'h', H)}</section>`;
     const cell = (D, pos, k) => { const z = D.dvp[pos] && D.dvp[pos][k]; if (!z) return '<td>·</td>'; const lg = M.lg.dvp[pos][k], pc = lg ? (z[0] / lg - 1) * 100 : 0, cls = z[1] <= 10 ? 'soft' : z[1] > n - 10 ? 'tough' : '';
       return `<td class="${cls}"><b>${z[0].toFixed(1)}</b><small><span class="pc">${pc >= 0 ? '+' : ''}${pc.toFixed(0)}% · </span>#${z[1]}</small></td>`; };
-    const dvp = (off, D, dn) => `<div class="nm-dvp"><span class="lbl">${esc(off)} offense against the ${esc(dn)} defense</span><table><colgroup><col class="c0"><col><col><col><col></colgroup><thead><tr><th></th>${K.map(k => `<th>${k[1]}</th>`).join('')}</tr></thead><tbody>${P.map(([pos, nm]) => `<tr><th scope="row"><span class="lf">${nm}</span><span class="sh">${pos}</span></th>${K.map(([k]) => cell(D, pos, k)).join('')}</tr>`).join('')}</tbody></table></div>`;
+    const dvp = (off, D, dn) => `<div class="nm-dvp"><span class="lbl">${esc(off)} offense against the ${esc(dn)} defense</span><table><colgroup><col class="c0"><col><col><col><col></colgroup><thead><tr><th><span class="vh">Position</span></th>${K.map(k => `<th>${k[1]}</th>`).join('')}</tr></thead><tbody>${P.map(([pos, nm]) => `<tr><th scope="row"><span class="lf">${nm}</span><span class="sh">${pos}</span></th>${K.map(([k]) => cell(D, pos, k)).join('')}</tr>`).join('')}</tbody></table></div>`;
     const base = compute('NBA', true), mins = M.min;
     const roster = t => (IDX.NBA.byTeam[t] || []).map(p => ({ p, e: base[g.id + '|' + p.id], m: mins[p.id] })).filter(r => r.e && r.e.parts.mn >= 8).sort((a, b) => b.e.parts.mn - a.e.parts.mn);
     const pcard = (r, D, i) => { const p = r.p, mn = r.e.parts.mn, m = r.m, tr = m ? m[1] - m[0] : 0, z = D.dvp[p.grp] && D.dvp[p.grp].pts;
@@ -4267,7 +4322,7 @@ function splitHtml() {
         <span class="trs-q ${r.lean >= .1 ? 'hi' : r.lean <= -.1 ? 'lo' : ''}"><small>Tonight's spots</small><b>${pcx(tq)}</b><em>${r.lean >= 0 ? '+' : ''}${Math.round(r.lean * 100)} vs all</em></span></button>
       <div class="trs-t">${r.tonight.map(chip).join('')}<span class="trs-c all"><small>${esc(r.all.lab)}</small><b>${r.all.h}<i>/${r.all.n}</i></b></span>${(() => { const t = r.rows.find(x => x.k === 'l10'), hk = t ? heatOf(t.h, t.n) : '', dk = 'split|' + pr.key;
         return hk ? `<span class="trs-c l10 ${hk}"><small>Last ${t.n}</small><b class="${drgT(hk, dk).trim()}">${t.h}<i>/${t.n}</i></b></span>${dragonHtml(hk, dk, t.h, t.n)}` : ''; })()}</div>
-      <details class="trs-d"><summary>Every split</summary><div class="scroll"><table><thead><tr><th>Split</th><th>Over ${L}</th><th></th><th>Avg</th></tr></thead><tbody>
+      <details class="trs-d"><summary>Every split</summary><div class="scroll"><table><thead><tr><th>Split</th><th>Over ${L}</th><th><span class="vh">Chart</span></th><th>Avg</th></tr></thead><tbody>
         ${r.rows.map(x => `<tr class="${x.now ? 'now' : ''}"><td>${esc(x.lab)}${x.now ? ' <span class="trs-tn">tonight</span>' : ''}</td><td>${x.n ? x.h + ' of ' + x.n : '·'}</td><td>${bar(x)}</td><td class="${x.n && x.avg > L ? 'pos' : x.n ? 'neg' : ''}">${x.n ? f1(x.avg) : '·'}</td></tr>`).join('')}</tbody></table></div></details></article>`; };
   return `<section class="wr fr2" aria-label="Split controls">
       ${vcrHtml('split|' + lg, lg + ' trends by split', tick(rows.length, 'sp-n', 'Props split', 'with 3+ games in tonight\'s spots') + tick(over, 'sp-o', 'Spots lean over', '15+ points above his usual', 'show') + tick(under, 'sp-u', 'Spots lean under', '15+ points below his usual', 'cold') + tick(Z.d.p ? Object.keys(Z.d.p).length : 0, 'sp-p', 'Players on file', `games through ${esc(Z.d.asof)}`), vcrTime(lg))}
@@ -5100,6 +5155,7 @@ function storyMount() {
   if (RM()) { STORY.t = FILM.dur; filmFrame(FILM.dur); st.classList.add('done'); return; }
   filmFrame(STORY.t);
   if (STORY.io) STORY.io.disconnect();
+  if (!('IntersectionObserver' in window)) { STORY.io = null; if (!STORY.played) filmPlay(true); return; }      // v4.22.1: no observer, play it once
   STORY.io = new IntersectionObserver(es => { for (const e of es) { if (e.isIntersecting && !STORY.played) filmPlay(true); else if (!e.isIntersecting && STORY.playing) filmPause(); } }, { threshold: .5 });
   STORY.io.observe(stage);
 }
@@ -5258,7 +5314,23 @@ function setLeague(lg) { if (S.lg === lg || S.irisBusy) return;
 $('#lgNBA').onclick = () => setLeague('NBA'); $('#lgNFL').onclick = () => setLeague('NFL'); $('#lgCBB').onclick = () => setLeague('CBB');
 const goTab = t => { if (S.lg === 'CBB') t = cbTab(t); if (!t || t === S.tab || !TABS.includes(t)) return; const dir = TABS.indexOf(t) > TABS.indexOf(S.tab) ? 'fwd' : 'back'; NAV.pre(); go(() => { S.tab = t; render(); window.scrollTo(0, 0); }, dir); };
 $('#tabs').onclick = e => { const b = e.target.closest('button'); if (!b || b.dataset.sec === secOf(S.tab)) return; goTab(SLAST[b.dataset.sec] || (S.lg !== 'CBB' && SECS[b.dataset.sec] ? SECS[b.dataset.sec][0][0] : b.dataset.tab)); };
-document.addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b) { e.preventDefault(); goTab(b.dataset.go); } });
+/* v4.22.1 keyboard focus follows the reader. A link that opens another page puts focus on that page's heading (a key in the
+   section row keeps it on the section row); Back to the page the link was on puts focus on the link again. Before, the link was
+   drawn away with the old page and focus fell to the page body. */
+const FOCUS_RET = [];
+const pageHead = () => { const m = $('#main'); return m && (m.querySelector('h1') || m.querySelector('h2,h3') || m); };      // a page with no heading of its own (Sim, Parlay) takes focus on the page itself
+function focusEl(el) { if (!el || !el.isConnected) return false; if (!el.matches('button,a[href],input,select,textarea,summary,[tabindex]')) el.setAttribute('tabindex', '-1');
+  try { el.focus({ preventScroll: true }); } catch (e) { el.focus(); } return document.activeElement === el; }
+function focusSoon(find) { let n = 0, got = 0; const t = () => { const a = document.activeElement; if (!got || !a || a === document.body) { const el = find(); if (el && focusEl(el)) got = 1; } if (++n < 90) requestAnimationFrame(t); }; requestAnimationFrame(t); }      // keeps watching for a moment: a page that draws in two steps must not drop it again
+document.addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (!b) return; e.preventDefault();
+  const from = { lg: S.lg, tab: S.tab, go: b.dataset.go }, sub = !!b.closest('#subnav'), inMain = !!b.closest('#main'), moved = () => S.tab !== from.tab || S.lg !== from.lg;
+  goTab(b.dataset.go);
+  if (!sub && inMain && b.dataset.go !== from.tab) { FOCUS_RET.push(from); if (FOCUS_RET.length > 20) FOCUS_RET.shift(); }
+  focusSoon(() => !moved() ? null : sub ? $(`#subnav [data-go="${S.tab}"]`) : pageHead()); });
+function focusOnReturn() {      // after Back or Forward drew another page
+  const r = FOCUS_RET.length && FOCUS_RET[FOCUS_RET.length - 1];
+  if (r && r.lg === S.lg && r.tab === S.tab) { FOCUS_RET.pop(); focusSoon(() => $(`#main [data-go="${r.go}"]`)); }
+  else focusSoon(pageHead); }
 
 document.addEventListener('pointerdown', e => { const p = document.getElementById('bkpPop'); if (p && !p.hidden && !e.target.closest('#bkp')) bkOpen(false); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') { const p = document.getElementById('bkpPop'); if (p && !p.hidden) { bkOpen(false); const b = document.querySelector('#bkp .bkp-b'); if (b) b.focus(); } } });
@@ -5395,6 +5467,7 @@ const NAV = (() => {
         if (S.lg !== lg) { S.lg = lg; S.game = 'all'; S.mkt = lg === 'NBA' ? 'pts' : 'rec_yds'; S.q = ''; S.limit = 40; S.stressSide = null; S.relMkt = null; }
         S.tab = tab; S.memo = memo; S.fresh = true; S.enter = true; render();
         const y = p.y || 0; window.scrollTo(0, y); requestAnimationFrame(() => window.scrollTo(0, y));
+        if (!memo) focusOnReturn();
       }
     } finally { popping = false; }
     cur = now(); lsSet(KEY, word(cur));

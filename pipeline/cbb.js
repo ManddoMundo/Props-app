@@ -151,13 +151,23 @@ function cbLineRead(rows) {
   const p = side === 'o' ? base.po : 1 - base.po, nv = side === 'o' ? base.nv : 1 - base.nv, e = side === 'o' ? best.eo : best.eu;
   return { base, side, best, p, nv, e, gap: p - nv, hr: !!hr };
 }
+/* v4.22.1 the same gloss as the pro Board, for the rare college card that reads wrong: the side shown disagrees with the projection
+   as printed against the line, by half a point or more. The chance on the card comes from a count model whose average is that
+   projection (cbb_pl.py p_over), with pushes left out; on a half-point line there is no push, so it is the true share of outcomes.
+   A whole-number line gets no gloss: the push share is not in the page. Display only; no number changes. */
+function cbGloss(R, mu) {
+  const L = +R.base.l, P = +(+mu).toFixed(1), under = R.side === 'u', pc = cbPc(R.p);
+  if (!isFinite(L) || !isFinite(P) || Number.isInteger(L) || !(under ? P > L : P < L) || Math.abs(P - L) < .5 || parseInt(pc, 10) <= 50) return '';
+  return `Average ${P.toFixed(1)}, but ${under ? 'a few big games lift it' : 'a few short games pull it down'}: he lands ${under ? 'under' : 'over'} ${L} in ${pc} of outcomes.`;
+}
 function cbPropCard(g, t, pl, H, i) {
   const mks = Object.keys(CB_MK).filter(k => H.pmk === 'all' || H.pmk === k), lined = mks.filter(k => pl.ln && pl.ln[k]);
   const row = k => { const R = pl.ln && pl.ln[k] ? cbLineRead(pl.ln[k]) : null, M = CB_MK[k];
     if (!R) return `<div class="cbp-r nl"><small>${M[1]}</small><span class="cbp-m"><b>${pl.pr[k].toFixed(1)}</b><em>season ${pl.avg[k].toFixed(1)} · last five ${pl.l5[k].toFixed(1)}</em></span><span class="cbp-x"><small>no line</small></span></div>`;
     const px = R.side === 'o' ? R.best.o : R.best.u, tag = R.gap >= .05 ? `<span class="gp-tg t-lean">${Math.round(R.gap * 100)}% apart</span>` : '';
     const bks = pl.ln[k].map(r => `<span class="cbp-b${r.b === 'hardrockbet' ? ' hr' : ''}"><i>${esc(cbBk(r.b))}</i>${r.l} <b>${odds(r.o)}</b>/<b>${odds(r.u)}</b></span>`).join('');
-    return `<div class="cbp-r"><small>${M[1]}</small><span class="cbp-m"><b>${R.side === 'o' ? 'Over' : 'Under'} ${R.base.l}${tag}</b><em>Model ${pl.pr[k].toFixed(1)} · ${cbPc(R.p)} · fair ${cbFair(R.p)} · books ${cbPc(R.nv)}</em><span class="cbp-bs">${bks}</span></span>
+    const gl = cbGloss(R, pl.pr[k]);
+    return `<div class="cbp-r"><small>${M[1]}</small><span class="cbp-m"><b>${R.side === 'o' ? 'Over' : 'Under'} ${R.base.l}${tag}</b><em>Model ${pl.pr[k].toFixed(1)} · ${cbPc(R.p)} · fair ${cbFair(R.p)} · books ${cbPc(R.nv)}</em>${gl ? `<span class="cbp-why">${esc(gl)}</span>` : ''}<span class="cbp-bs">${bks}</span></span>
       <span class="cbp-x"><b>${odds(px)}</b><small>${esc(cbBk(R.best.b))}</small></span></div>`; };
   const few = pl.n < 5 ? ` · ${pl.n} game${pl.n === 1 ? '' : 's'} so far` : '';
   return `<article class="cbp${lined.length ? '' : ' nl'}${S.fresh && i < 14 ? ' in' : ''}" style="${cbTc(t)};--i:${i}"><header class="cbp-h">${cbJersey(t, pl)}<span class="cbp-n"><b>${esc(pl.name)}</b><em>${esc(t.ab)} · ${pl.pos} · ${pl.mn.toFixed(0)} min projected${few}${pl.sat ? ' · sat last game' : ''}</em></span></header>

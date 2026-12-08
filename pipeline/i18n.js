@@ -241,7 +241,7 @@ const I18N = (() => {
     'It says whether the bet still passes the desk\'s test at the latest prices; at the # PM pull it had no line.': 'Dice si la apuesta todavía pasa la prueba de la mesa con los precios más recientes; en la consulta de las # PM no había línea.',
     'On that number the over # lands # of the time, after # points off for an early exit.': 'Con ese número el over # sale el # de las veces, tras quitar # puntos por una salida temprana.',
     'On that number the under # lands # of the time, after # points off for an early exit.': 'Con ese número el under # sale el # de las veces, tras quitar # puntos por una salida temprana.',
-    'the closest calls from ### and the test each one failed': 'los casos más cerrados del ### y la prueba que falló cada uno',
+    'the closest calls from ### and the test each one failed': 'los casos más reñidos del ### y la prueba que falló cada uno',
     'Later line check · # PM ET, # min before tip': 'Revisión posterior de línea · # PM ET, # min antes del salto inicial',
     'Later line check · # PM ET, # min before kickoff': 'Revisión posterior de línea · # PM ET, # min antes de la patada inicial',
     'The next daily run posts the card here.': 'La próxima corrida diaria publica la cartelera aquí.', 'A night with no bet is a normal night.': 'Una noche sin apuesta es una noche normal.',
@@ -502,11 +502,11 @@ const I18N = (() => {
     [/^(\S+) healthier$/, m => `${m[1]} más sano`], [/^(.+) playing$/, m => `${m[1]} juega`], [/^rated (AAA|AA|A|BBB|BB|B|C)$/, m => `nota ${m[1]}`], [/^rated HOLD$/, () => 'en espera'],
     [new RegExp('^(@|vs) (\\S+) · (' + DK + ') ([\\d:]+ [AP]M)$'), m => `${m[1]} ${m[2]} · ${DAY[m[3]]} ${m[4]}`],
     [new RegExp('^(?:(' + DK + '), )?(' + MK + ') (\\d+)(?: to (\\d+))?(?: · ([\\d:]+ [AP]M))?(?: · (Outdoors|Dome|Retractable roof))?( finals)?$'), m =>
-      (m[7] ? 'Finales del ' : '') + (m[1] ? DAY[m[1]] + ', ' : '') + MON[m[2]] + ' ' + m[3] + (m[4] ? ' a ' + m[4] : '') + (m[5] ? ' · ' + m[5] : '') + (m[6] ? ' · ' + ROOF[m[6]] : '')],
-    [new RegExp('^(' + MK + ') (\\d+), ([\\d:]+ [AP]M)$'), m => `${MON[m[1]]} ${m[2]}, ${m[3]}`], [/^Today ([\d:]+\s?[AaPp]\.?\s?[Mm]\.?)$/, m => `Hoy ${m[1]}`],
+      (m[7] ? 'Finales del ' : '') + (m[1] ? DAY[m[1]] + ', ' : '') + m[3] + (m[4] ? ' a ' + m[4] : '') + ' de ' + MON[m[2]] + (m[5] ? ' · ' + m[5] : '') + (m[6] ? ' · ' + ROOF[m[6]] : '')],      // v4.22.1: day before month, the Spanish way
+    [new RegExp('^(' + MK + ') (\\d+), ([\\d:]+ [AP]M)$'), m => `${m[2]} de ${MON[m[1]]}, ${m[3]}`], [/^Today ([\d:]+\s?[AaPp]\.?\s?[Mm]\.?)$/, m => `Hoy ${m[1]}`],
     [/^(\d{1,2} [a-zñ.]+) to (\d{1,2})$/i, m => `${m[1]} a ${m[2]}`],
     [/^(\d{1,2} [a-zñ.]+) to (\d{1,2} [a-zñ.]+)$/i, m => `${m[1]} a ${m[2]}`],
-    [new RegExp('^(' + MK + ') (\\d+) to (' + MK + ') (\\d+)$'), m => `${MON[m[1]]} ${m[2]} a ${MON[m[3]]} ${m[4]}`],
+    [new RegExp('^(' + MK + ') (\\d+) to (' + MK + ') (\\d+)$'), m => `${m[2]} de ${MON[m[1]]} a ${m[4]} de ${MON[m[3]]}`],
     [new RegExp('^Pick (\\d+): (.+), (\\w+), (' + SK + ')\\. (?:Rated (\\w+)|(On hold)): (Over|Under) ([\\d.]+) at ([+\\-−]?\\d+)\\. Desk projection ([\\d.]+)\\. Open the memo\\.$', 'i'), m =>
       `Pick ${m[1]}: ${m[2]}, ${m[3]}, ${Stat(m[4])}. ${m[6] ? 'En espera' : 'Nota ' + m[5]}: ${m[7]} ${m[8]} a ${m[9]}. Proyección de la mesa ${m[10]}. Abrir el memo.`]
   ];
@@ -559,7 +559,7 @@ const I18N = (() => {
     "Model's chance": 'Prob. del modelo', 'Model projection': 'Proyección del modelo',
     "Books' projection": 'Proyección de las casas', 'Desk projection': 'Proyección de la mesa', 'More figures': 'Más cifras', 'Close the case file': 'Cerrar el expediente',
     'The last # settled': 'Los últimos # resueltos', 'See the full record: all # settled tickets': 'Ver el récord completo: los # boletos resueltos', 'Show fewer': 'Mostrar menos',
-    'Show all # closest calls': 'Mostrar los # casos más cerrados', 'Show all # line moves': 'Mostrar los # movimientos de línea', 'Last graded card': 'Última cartelera calificada',
+    'Show all # closest calls': 'Mostrar los # casos más reñidos', 'Show all # line moves': 'Mostrar los # movimientos de línea', 'Last graded card': 'Última cartelera calificada',
     'Last night': 'Anoche', 'Yesterday': 'Ayer', 'Tonight': 'Esta noche', 'Today': 'Hoy', 'and # more': 'y # más',
     'The next card posts with the late morning run, about # AM Eastern. A night with no bet is a normal night.': 'La próxima cartelera sale con la corrida de media mañana, cerca de las # AM del Este. Una noche sin apuesta es una noche normal.',
     "Today's run is in and made no bet that is still open. A night with no bet is a normal night.": 'La corrida de hoy ya salió y no dejó ninguna apuesta abierta. Una noche sin apuesta es una noche normal.',
@@ -734,10 +734,22 @@ const I18N = (() => {
   });
   Object.assign(ES2, {
     'one unit # · # a lane · paper only · tickets before Nov # at # a unit': 'una unidad # · # por carril · solo en papel · boletos antes del # de nov a # la unidad', 'one unit # · # a lane · paper only': 'una unidad # · # por carril · solo en papel',
-    'Average #, but a few big games lift it: he lands under # in # of outcomes.': 'Promedio #, pero unos pocos juegos grandes lo suben: queda por debajo de # en # de los resultados.',
-    'Average #, but a few short games pull it down: he lands over # in # of outcomes.': 'Promedio #, pero unos pocos juegos cortos lo bajan: queda por encima de # en # de los resultados.',
-    'The Under is the less likely side (#).': 'El Under es el lado menos probable (#).', 'The Over is the less likely side (#).': 'El Over es el lado menos probable (#).',
-    'It is shown because its price is the better of the two, and neither has value.': 'Se muestra porque su precio es el mejor de los dos, y ninguno tiene valor.', 'It is shown because its price is the better of the two.': 'Se muestra porque su precio es el mejor de los dos.',
+    'Paper only': 'Solo en papel', 'Pair': 'Par', 'Settle': 'Resolver', 'Chart': 'Gráfico', 'Position': 'Posición',
+    /* v4.22.1 the Board gloss, reworded so every sentence is true to the rounding on the card */
+    'Average #, but a few big games lift it: he lands under # in # of outcomes.': 'Promedio #, pero unos pocos juegos grandes lo suben: queda por debajo de # en el # de los resultados.',
+    'Average #, but a few short games pull it down: he lands over # in # of outcomes.': 'Promedio #, pero unos pocos juegos cortos lo bajan: queda por encima de # en el # de los resultados.',
+    'Average #, but a few big games lift it: he lands under # in # of outcomes, over in # and exactly on # in #, a push.': 'Promedio #, pero unos pocos juegos grandes lo suben: queda por debajo de # en el # de los resultados, por encima en el # y justo en # en el #, un empate (push).',
+    'Average #, but a few short games pull it down: he lands over # in # of outcomes, under in # and exactly on # in #, a push.': 'Promedio #, pero unos pocos juegos cortos lo bajan: queda por encima de # en el # de los resultados, por debajo en el # y justo en # en el #, un empate (push).',
+    'Under # comes in # of outcomes, less often than the Over (#).': 'El Under # sale en el # de los resultados, menos seguido que el Over (#).',
+    'Over # comes in # of outcomes, less often than the Under (#).': 'El Over # sale en el # de los resultados, menos seguido que el Under (#).',
+    'Under # comes in # of outcomes, less often than the Over (#), with # exactly on #, a push.': 'El Under # sale en el # de los resultados, menos seguido que el Over (#), con un # justo en #, un empate (push).',
+    'Over # comes in # of outcomes, less often than the Under (#), with # exactly on #, a push.': 'El Over # sale en el # de los resultados, menos seguido que el Under (#), con un # justo en #, un empate (push).',
+    'It is listed because it is the only side this book quotes.': 'Aparece porque es el único lado que cotiza esta casa.',
+    'It is listed because its price pays enough to make up for that: the desk gives it # and the price needs #.': 'Aparece porque su precio paga lo suficiente para compensarlo: la mesa le da # y el precio necesita #.',
+    'It is listed because its price pays enough to make up for that: the desk gives it # with pushes set aside and the price needs #.': 'Aparece porque su precio paga lo suficiente para compensarlo: la mesa le da # sin contar los empates y el precio necesita #.',
+    "It is listed only because its price loses less per # than the Over's.": 'Aparece solo porque su precio pierde menos por cada # que el del Over.',
+    "It is listed only because its price loses less per # than the Under's.": 'Aparece solo porque su precio pierde menos por cada # que el del Under.',
+    'Neither side is worth a bet at these prices.': 'Ningún lado vale una apuesta a estos precios.',
     "These are the other books' numbers, in grade order.": 'Estos son los números de las otras casas, en orden de nota.',
     'Desk chances: the model blended with what the other books imply (desk number #, model alone #).': 'Probabilidades de la mesa: el modelo combinado con lo que implican las otras casas (número de la mesa #, solo el modelo #).',
     'Desk chances: the model blended with what the other books imply (desk number #, model alone #), moved by your lineup change.': 'Probabilidades de la mesa: el modelo combinado con lo que implican las otras casas (número de la mesa #, solo el modelo #), movidas por tu cambio de alineación.',
@@ -756,22 +768,27 @@ const I18N = (() => {
     'Running hot: over in # of his last #': 'En racha: over en # de sus últimos #', 'Ice cold: over in only # of his last #': 'Helado: over en solo # de sus últimos #', 'Middle # of runs # to #, median #, line #': 'El # central de las corridas de # a #, mediana #, línea #',
     'of # opening drives ended in a touchdown, rank': 'de # series iniciales terminaron en touchdown, puesto',
   });
-  const KW = { Watch: 'Seguir', 'On hold': 'En espera', Pass: 'Pasar' }, md2 = (m, d) => `${d} de ${MON[m] || m}`, cnt2 = (n, one, many) => `${n} ${n === '1' ? one : many}`;
-  const extraEs = x => x.replace(/(\d+) confident plays?/, (_, n) => cnt2(n, 'jugada de confianza', 'jugadas de confianza')).replace(/(\d+) leans?/, (_, n) => cnt2(n, 'tendencia', 'tendencias')).replace(' and ', ' y ');
+  const KW = { Watch: 'Seguir', 'On hold': 'En espera', Pass: 'Pasar' }, md2 = (m, d) => `${d} de ${MON[m] || m}`, cnt2 = (n, one, many) => `${n} ${n === '1' ? one : many}`, pas = n => n === 'none' ? 'ninguno pasó' : n === '1' ? '1 pasó' : `${n} pasaron`;
   const TICK = [[/\bBOOKS\b/g, 'CASAS'], [/\bMODEL\b/g, 'MODELO'], [/\bEDGE\b/g, 'VENTAJA'], [/\bTO WIN\b/g, 'DE GANAR'], [/TRACKED, NO STAKE/g, 'SEGUIDO, SIN APUESTA']];
   const RX2 = [
-    /* the Desk's one sentence for the day */
-    [/^Of ([\d,]+) (NBA|NFL) prop sides priced for (\w+) (\d+), (\d+) passed every test at midday and the desk logged (\d+) edge plays?( counting the evening pass)?(?:, plus (.+))?\.$/, m => `De ${m[1]} lados de props de ${m[2]} con precio para el ${md2(m[3], m[4])}, ${m[5]} ${m[5] === '1' ? 'pasó' : 'pasaron'} todas las pruebas al mediodía y la mesa registró ${cnt2(m[6], 'jugada con ventaja', 'jugadas con ventaja')}${m[7] ? ' contando el pase de la tarde' : ''}${m[8] ? `, más ${extraEs(m[8])}` : ''}.`],
-    [/^Of ([\d,]+) (NBA|NFL) prop sides priced for (\w+) (\d+), (\d+) passed every test but none was logged as an edge play(?:; the desk logged (.+)|, so the desk made no bet)\.$/, m => `De ${m[1]} lados de props de ${m[2]} con precio para el ${md2(m[3], m[4])}, ${m[5]} ${m[5] === '1' ? 'pasó' : 'pasaron'} todas las pruebas pero ninguno se registró como jugada con ventaja${m[6] ? `; la mesa registró ${extraEs(m[6])}` : ', así que la mesa no apostó'}.`],
-    [/^Of ([\d,]+) (NBA|NFL) prop sides priced for (\w+) (\d+), none passed every test for an edge play, so the desk logged (.+) instead\.$/, m => `De ${m[1]} lados de props de ${m[2]} con precio para el ${md2(m[3], m[4])}, ninguno pasó todas las pruebas para una jugada con ventaja, así que la mesa registró ${extraEs(m[5])} en su lugar.`],
-    [/^Of ([\d,]+) (NBA|NFL) prop sides priced for (\w+) (\d+), none passed every test, so the desk made no bet\.$/, m => `De ${m[1]} lados de props de ${m[2]} con precio para el ${md2(m[3], m[4])}, ninguno pasó todas las pruebas, así que la mesa no apostó.`],
-    [/^(NBA|NFL) props are on hold while the model is rechecked: ([\d,]+) sides were priced for (\w+) (\d+) and none was bet\.$/, m => `Los props de ${m[1]} están en pausa mientras se revisa el modelo: se les puso precio a ${m[2]} lados para el ${md2(m[3], m[4])} y no se apostó ninguno.`],
+    /* the Desk's one sentence for the day. v4.22.1: one sentence per lane, and every count agrees with its noun */
+    [/^Of ([\d,]+) (NBA|NFL) prop sides? priced for (\w+) (\d+), (none|\d+) passed every test at midday and the desk logged (\d+) edge plays?( counting the evening pass)?\.$/, m => `De ${cnt2(m[1], 'lado', 'lados')} de props de ${m[2]} con precio para el ${md2(m[3], m[4])}, ${pas(m[5])} todas las pruebas al mediodía y la mesa registró ${cnt2(m[6], 'jugada con ventaja', 'jugadas con ventaja')}${m[7] ? ' contando el pase de la tarde' : ''}.`],
+    [/^Of ([\d,]+) (NBA|NFL) prop sides? priced for (\w+) (\d+), (none|\d+) passed every test but none was logged as an edge play\.$/, m => `De ${cnt2(m[1], 'lado', 'lados')} de props de ${m[2]} con precio para el ${md2(m[3], m[4])}, ${pas(m[5])} todas las pruebas, pero ninguno se registró como jugada con ventaja.`],
+    [/^Of ([\d,]+) (NBA|NFL) prop sides? priced for (\w+) (\d+), none passed every test for an edge play\.$/, m => `De ${cnt2(m[1], 'lado', 'lados')} de props de ${m[2]} con precio para el ${md2(m[3], m[4])}, ninguno pasó todas las pruebas para una jugada con ventaja.`],
+    [/^Of ([\d,]+) (NBA|NFL) prop sides? priced for (\w+) (\d+), none passed every test, so the desk made no bet\.$/, m => `De ${cnt2(m[1], 'lado', 'lados')} de props de ${m[2]} con precio para el ${md2(m[3], m[4])}, ninguno pasó todas las pruebas, así que la mesa no apostó.`],
+    [/^No midday count is on file for (NBA|NFL) on (\w+) (\d+); the desk logged (\d+) edge plays?( counting the evening pass)?\.$/, m => `No hay conteo del mediodía para la ${m[1]} el ${md2(m[2], m[3])}; la mesa registró ${cnt2(m[4], 'jugada con ventaja', 'jugadas con ventaja')}${m[5] ? ' contando el pase de la tarde' : ''}.`],
+    [/^No midday count is on file for (NBA|NFL) on (\w+) (\d+)\.$/, m => `No hay conteo del mediodía para la ${m[1]} el ${md2(m[2], m[3])}.`],
+    [/^No (NBA|NFL) prop sides were priced for (\w+) (\d+), so the desk made no bet\.$/, m => `No se les puso precio a lados de props de ${m[1]} para el ${md2(m[2], m[3])}, así que la mesa no apostó.`],
+    [/^The confident lane, which runs on its own, logged (\d+) confident plays?\.$/, m => `El carril de confianza, que corre por su cuenta, registró ${cnt2(m[1], 'jugada de confianza', 'jugadas de confianza')}.`],
+    [/^(\d+) leans? (?:was|were) added as the fallback for a day short of bets\.$/, m => m[1] === '1' ? 'Se añadió 1 tendencia como respaldo para un día con pocas apuestas.' : `Se añadieron ${m[1]} tendencias como respaldo para un día con pocas apuestas.`],
+    [/^The desk made no bet\.$/, () => 'La mesa no apostó.'],
+    [/^(NBA|NFL) props are on hold while the model is rechecked: ([\d,]+) sides? (?:was|were) priced for (\w+) (\d+) and none was bet\.$/, m => `Los props de ${m[1]} están en pausa mientras se revisa el modelo: se le puso precio a ${cnt2(m[2], 'lado', 'lados')} para el ${md2(m[3], m[4])} y no se apostó ninguno.`],
     [/^(NBA|NFL) props are on hold while the model is rechecked\.$/, m => `Los props de ${m[1]} están en pausa mientras se revisa el modelo.`],
-    [/^(\w+) (\d+) in numbers: ([\d,]+) sides priced, (\d+) passed every edge test, (\d+) logged at midday(?:, (\d+) held for an edge too large to trust)?\.(?: Confident lane: ([\d,]+) prices checked(?: \(([\d,]+) on alternate lines\))?, (?:(\d+) passed, )?(\d+) logged\.)?$/, m =>
-      `El ${md2(m[1], m[2])} en números: ${m[3]} lados con precio, ${m[4]} pasaron todas las pruebas de ventaja, ${m[5]} registrados al mediodía${m[6] ? `, ${m[6]} en espera por una ventaja demasiado grande para confiar` : ''}.${m[7] ? ` Carril de confianza: ${m[7]} precios revisados${m[8] ? ` (${m[8]} en líneas alternas)` : ''}, ${m[9] != null ? m[9] + ' pasaron, ' : ''}${m[10]} registrados.` : ''}`],
+    [/^(\w+) (\d+) in numbers: ([\d,]+) sides? priced, (\d+) passed every edge test, (\d+) logged at midday(?:, (\d+) held back because the edge was too large to trust)?\.(?: Confident lane: ([\d,]+) prices? checked(?: \(([\d,]+) of them on alternate lines, not the main line\))?, (?:(\d+) passed its tests, )?(\d+) logged\.)?$/, m =>
+      `El ${md2(m[1], m[2])} en números: ${cnt2(m[3], 'lado', 'lados')} con precio, ${m[4]} ${m[4] === '1' ? 'pasó' : 'pasaron'} todas las pruebas de ventaja, ${m[5]} ${m[5] === '1' ? 'registrado' : 'registrados'} al mediodía${m[6] ? `, ${m[6]} ${m[6] === '1' ? 'retenido' : 'retenidos'} porque la ventaja era demasiado grande para confiar` : ''}.${m[7] ? ` Carril de confianza: ${cnt2(m[7], 'precio revisado', 'precios revisados')}${m[8] ? ` (${m[8]} de ellos en líneas alternas, no en la principal)` : ''}, ${m[9] != null ? `${m[9]} ${m[9] === '1' ? 'pasó' : 'pasaron'} sus pruebas, ` : ''}${m[10]} ${m[10] === '1' ? 'registrado' : 'registrados'}.` : ''}`],
     [/^(?:NBA|NFL) at \S+ [AP]M: .*$/, m => { const o = []; for (const x of m[0].split(' · ')) { const q = /^(NBA|NFL) at (\S+ [AP]M): (\d+) of (\d+) props moved, (\d+) sides cleared every test, (\d+) new tickets?$/.exec(x); if (!q) return null;
       o.push(`${q[1]} a las ${q[2]}: ${q[3]} de ${q[4]} props se movieron, ${q[5]} lados pasaron todas las pruebas, ${cnt2(q[6], 'boleto nuevo', 'boletos nuevos')}`); } return o.join(' · '); }],
-    [/^the closest calls from (\w+) (\d+) and the test each one failed$/, m => `los casos más cerrados del ${md2(m[1], m[2])} y la prueba que falló cada uno`],
+    [/^the closest calls from (\w+) (\d+) and the test each one failed$/, m => `los casos más reñidos del ${md2(m[1], m[2])} y la prueba que falló cada uno`],
     [/^Evening pass ran (\S+ [AP]M)(?:, late prices (\S+ [AP]M))?(?: · (\d+) scratched)?$/, m => `El pase de la tarde corrió a las ${m[1]}${m[2] ? `, precios tardíos ${m[2]}` : ''}${m[3] ? ` · ${cnt2(m[3], 'retirado', 'retirados')}` : ''}`],
     [new RegExp('^(Last night|Yesterday|Tonight|Today) · (' + MK + ') (\\d+)$'), m => `${{ 'Last night': 'Anoche', Yesterday: 'Ayer', Tonight: 'Esta noche', Today: 'Hoy' }[m[1]]} · ${md2(m[2], m[3])}`],
     /* Board rank words */
@@ -889,7 +906,7 @@ const I18N = (() => {
     [/^([A-Z]{2,4}) (defense|offense|first two drives)$/, m => `${{ defense: 'Defensa de', offense: 'Ataque de', 'first two drives': 'Dos primeras series de' }[m[2]]} ${m[1]}`], [/^([A-Z]{2,4}) allows ([\d.]+)$/, m => `${m[1]} permite ${m[2]}`],
     [/^(\w+) · full game$/, m => `${m[1]} · juego completo`], [/^([A-Z]{2,5}) home$/, m => `${m[1]} en casa`],
     [/^Today (\d[\d:]* [AP]M ET)$/, m => `Hoy ${m[1]}`], [/^Today · (\d[\d:]* [AP]M ET)( · Neutral site)?$/, m => `Hoy · ${m[1]}${m[2] ? ' · Sede neutral' : ''}`],
-    [/^(\w+) · ([A-Z]{1,2}) · (\d+) min projected( · sat last game)?$/, m => `${m[1]} · ${m[2]} · ${m[3]} min proyectados${m[4] ? ' · no jugó el último' : ''}`],
+    [/^(\w+) · ([A-Z]{1,2}) · (\d+) min projected(?: · (\d+) games? so far)?( · sat last game)?$/, m => `${m[1]} · ${m[2]} · ${m[3]} min proyectados${m[4] ? ` · ${m[4]} ${m[4] === '1' ? 'juego' : 'juegos'} hasta ahora` : ''}${m[5] ? ' · no jugó el último' : ''}`],
     [/^(\d+) teams · ratings through (.+)$/, m => `${m[1]} equipos · ratings hasta ${dEs(m[2])}`], [/^games through (.+)$/, m => `juegos hasta ${dEs(m[1])}`],
     [new RegExp('^(' + SK + '|Points|Rebounds|Assists) (over [\\d.]+ )?· (.+)$', 'i'), m => { const st = Stat(m[1]) || STAT[m[1].toLowerCase()]; return st ? `${st} ${m[2] ? m[2].replace('over', 'over') : ''}· ${m[3]}` : null; }]
   );
@@ -960,6 +977,102 @@ const I18N = (() => {
     [new RegExp('^(@|vs) (\\S+) · (Tonight|Today|Tomorrow) ([\\d:]+ [AP]M)$'), m => `${m[1]} ${m[2]} · ${dEs(m[3])} ${m[4]}`],
     [new RegExp('^(' + DK + '), (' + MK + ') (\\d+) · (\\d+) games · (\\d+) paper picks? · tracked, no stake$'), m => `${DAY[m[1]]}, ${m[3]} de ${MON[m[2]]} · ${m[4]} juegos · ${m[5]} ${m[5] === '1' ? 'pick' : 'picks'} en papel · seguido, sin apuesta`],
     [new RegExp('^(' + DK + '), (' + MK + ') (\\d+) · ([\\d:]+ [AP]M ET)( · Neutral site)?$'), m => `${DAY[m[1]]}, ${m[3]} de ${MON[m[2]]} · ${m[4]}${m[5] ? ' · Sede neutral' : ''}`]
+  );
+  /* v4.22.1 Spanish for what the check of 4.22.0 found still in English: the backs of the record tiles, the retest label, market
+     names in the Board's All view, the packed Parlay ticket and the Sim's parlay bar, Games lines, research labels, the Stress test
+     sentences and the college pages. */
+  Object.assign(ES, {
+    'On paper': 'En papel', '# on # bets at # a unit': '# en # apuestas a # la unidad', '# staked': '# apostados', 'no graded bets yet': 'aún no hay apuestas calificadas',
+    'units # · best bets ##': 'unidades # · mejores apuestas ##', 'none graded yet · best bets ##': 'ninguna calificada aún · mejores apuestas ##',
+    'at the average price paid': 'al precio medio pagado', 'Break even': 'Punto de equilibrio', 'Market move': 'Movimiento del mercado',
+    'points toward the bet, on average': 'puntos a favor de la apuesta, en promedio', 'tracking starts with the next card': 'el seguimiento empieza con la próxima cartelera',
+    'points': 'puntos', 'rebounds': 'rebotes', 'assists': 'asistencias', 'threes made': 'triples anotados', 'passing yards': 'yardas por pase', 'pass attempts': 'intentos de pase',
+    'completions': 'pases completos', 'passing tds': 'TD por pase', 'rushing yards': 'yardas por tierra', 'rush attempts': 'acarreos', 'receptions': 'recepciones',
+    'receiving yards': 'yardas por recepción', 'anytime touchdown': 'touchdown en cualquier momento',
+    'no move since the open': 'sin movimiento desde la apertura', 'vs books': 'vs casas', 'Its over vs books': 'Su Over vs casas', 'Its under vs books': 'Su Under vs casas',
+    'Its yes vs books': 'Su sí vs casas', 'Its no vs books': 'Su no vs casas', 'Books say': 'Las casas dicen', 'zero-heavy': 'muchos ceros',
+    'Normal week': 'Semana normal', 'Short week': 'Semana corta', 'Extra rest': 'Descanso extra', '# day rest': '# día de descanso', '#+ days rest': '#+ días de descanso',
+    'Split': 'Situación', 'Avg': 'Prom.', 'Every split': 'Todas las situaciones', 'tonight': 'esta noche', 'Scored in': 'Anotó en', 'Overs in domes': 'Overs en estadios techados',
+    'Reduce Motion is on, so they are off now.': 'Reducir movimiento está activado, así que ahora están apagados.', 'Reduce Motion is on.': 'Reducir movimiento está activado.',
+    'He takes minutes back from the men below.': 'Les quita minutos a los jugadores de abajo.', 'He takes touches back from the men below.': 'Les quita toques a los jugadores de abajo.',
+    'No one moves by more than a fraction.': 'Nadie se mueve más que una fracción.', 'Teammate': 'Compañero', 'not in the desk lineup': 'no está en la alineación de la mesa',
+    'thin sample': 'muestra corta', 'history agrees': 'la historia coincide', 'history says more': 'la historia dice más', 'history says less': 'la historia dice menos',
+    '# without · # with': '# sin él · # con él',
+    'The runs': 'Las corridas', 'Legs multiplied': 'Selecciones multiplicadas', 'Edge at the books': 'Ventaja en las casas', 'fair #': 'justo #', 'no two from one game': 'ninguna pareja del mismo juego',
+    'singles multiplied, not a same-game price': 'sencillos multiplicados, no un precio de mismo juego', 'type the price you are offered': 'escribe el precio que te ofrecen',
+    'Type the price you are offered to see the edge.': 'Escribe el precio que te ofrecen para ver la ventaja.', 'The runs make it fair at #.': 'Las corridas lo hacen justo en #.',
+    'Clear slip': 'Vaciar boleta', 'Pack it on the Parlay tab': 'Armarlo en la pestaña Parlay', 'Open the Parlay tab': 'Abrir la pestaña Parlay',
+    'Hit together': 'Salen juntas', "of the game's # runs": 'de las # corridas del juego', 'each game from its runs, games multiplied': 'cada juego desde sus corridas, juegos multiplicados',
+    'legs multiplied: #': 'selecciones multiplicadas: #', 'The single prices multiply to #, but a book prices legs from one game together and pays less.': 'Los precios sencillos multiplicados dan #, pero una casa cotiza juntas las selecciones de un mismo juego y paga menos.',
+    'The books price # of the # legs, so there is no books total to hold it against.': 'Las casas cotizan # de las # selecciones, así que no hay un total de las casas con qué compararlo.',
+    'Type the price you are offered under the slip to see the edge at it.': 'Escribe debajo de la boleta el precio que te ofrecen para ver la ventaja a ese precio.', 'It breaks even at #.': 'Sale a mano en #.',
+    'Packed': 'Armado', 'Good price': 'Buen precio', 'Short price': 'Precio corto', 'Pack again': 'Armar de nuevo', 'Pack it': 'Armarlo', 'Packing': 'Armando', 'Pack it again': 'Armarlo de nuevo',
+    'Packed. Clear to start over': 'Armado. Vacía la boleta para empezar de nuevo', 'Add legs for a new ticket': 'Agrega selecciones para un boleto nuevo', 'Up to # legs': 'Hasta # selecciones',
+    'One more leg to pack': 'Falta una selección para armar', 'Full: a new leg bumps the oldest': 'Lleno: una selección nueva saca a la más vieja', '# more fit': 'caben # más',
+    'Start over': 'Empezar de nuevo', 'The slip has changed since this was packed.': 'La boleta cambió desde que se armó.',
+    'game': 'juego', 'leg': 'selección', 'legs': 'selecciones', 'To the press': 'A la prensa', 'leg · #': 'selección · #', 'legs · #': 'selecciones · #',
+    'Projected': 'Proyectado', 'Projected · line': 'Proyectado · línea', '# off': '# de diferencia',
+    "Every Hard Rock moneyline, spread and total, ranked by estimated return against the fair price the rest of the market implies.": "Cada moneyline, spread y total de Hard Rock, ordenado por retorno estimado frente al precio justo que implica el resto del mercado.",
+    'Game prices come with the late morning run.': 'Los precios de los juegos llegan con la corrida de media mañana.', 'No Hard Rock game prices on file for this league yet.': 'Todavía no hay precios de juegos de Hard Rock para esta liga.',
+    'Nothing to check yet.': 'Todavía no hay nada que revisar.', 'Player props': 'Props de jugadores', 'College slate': 'Cartelera universitaria', 'Rankings · Matchup': 'Clasificación · Duelo', "today's ratings": 'ratings de hoy',
+    '# a carry': '# por acarreo', '#+ off': '#+ de diferencia', '#rd down %': '% en #.er down', 'Leans over': 'Se inclina al Over', 'Leans under': 'Se inclina al Under', 'Our ratings #': 'Nuestros ratings #',
+    'Red zone TD %': '% de TD en zona roja', 'Red zone TDs': 'TD en zona roja', 'Three-point %': '% de triples', 'Threes tried': 'Triples intentados', 'left': 'izquierda', 'middle': 'centro', 'right': 'derecha',
+    'Threes made per # min': 'Triples anotados por # min',
+    'book consensus': 'consenso de casas', '# apart': '# de diferencia', 'Neutral site': 'Sede neutral',
+    'Model against the book': 'El modelo contra la casa',
+  });
+  Object.assign(BL, {
+    'Legs from the same game hit together {} as often as multiplying them says.': 'Las selecciones del mismo juego salen juntas {} tan seguido como dice multiplicarlas.',
+    'Books # (implied #): {} per # on the runs.': 'Casas # (implícito #): {} por cada # según las corridas.',
+    'At your #: {} per #. It breaks even at #.': 'A tu #: {} por cada #. Sale a mano en #.',
+    '{} # legs · # · {} together': '{} # selecciones · # · {} juntas', '{} # leg · #': '{} # selección · #',
+    "He missed {} of this club's games in the ## and ## seasons. In those games, per game:": 'Se perdió {} de los juegos de este equipo en las temporadas ## y ##. En esos juegos, por juego:',
+    'He has played {} games for this club in the ## and ## seasons, and missed #. With him back, going by those games, per game:': 'Ha jugado {} juegos para este equipo en las temporadas ## y ## y se perdió #. Con él de vuelta, según esos juegos, por juego:',
+    "He missed {} of this club's games in the last two seasons. In those games, per game:": 'Se perdió {} de los juegos de este equipo en las dos últimas temporadas. En esos juegos, por juego:',
+    'He has played {} games for this club in the last two seasons, and missed #. With him back, going by those games, per game:': 'Ha jugado {} juegos para este equipo en las dos últimas temporadas y se perdió #. Con él de vuelta, según esos juegos, por juego:',
+  });
+  const legsEs = n => `${n} ${n === '1' ? 'selección' : 'selecciones'}`, gamesEs = n => `${n} ${n === '1' ? 'juego' : 'juegos'}`;
+  const seasonsEs = s => s === 'last two seasons' ? 'las dos últimas temporadas' : s.replace(/^(\S+) and (\S+) seasons$/, 'las temporadas $1 y $2');
+  const byEs2 = s => s.replace(/ · ((?:covered|missed) by [\d.]+|push)$/i, (_, b) => ' · ' + byEs(b));
+  const byEs = s => /^push$/i.test(s) ? (s[0] === 'P' ? 'Empate (push)' : 'empate (push)') : s.replace(/^Covered by ([\d.]+)$/, 'Cubrió por $1').replace(/^Missed by ([\d.]+)$/, 'Falló por $1').replace(/^covered by ([\d.]+)$/, 'cubrió por $1').replace(/^missed by ([\d.]+)$/, 'falló por $1');
+  const cbTail = { ' · neutral floor, never a paper pick': ' · cancha neutral, nunca un pick en papel', ' · paper picks start in December': ' · los picks en papel empiezan en diciembre', ' · no Hard Rock line, never a paper pick': ' · sin línea de Hard Rock, nunca un pick en papel' };
+  const dayEs = s => ({ Today: 'Hoy', Tomorrow: 'Mañana', Yesterday: 'Ayer' })[s] || null;
+  RX.unshift(
+    [/^Simulated (\d{4}-\d\d-\d\d) (.+)$/, m => `Simulado el ${m[1]} ${m[2]}`],
+    [/^(.+) sits$/, m => `${m[1]} no juega`],
+    [/^Retest · (.+)$/, m => `Nueva prueba · ${m[1]}`],
+    [/^No\. (\d+-\d+)$/, m => `N.º ${m[1]}`], [/^No\. (\d+) · (.+)$/, m => `N.º ${m[1]} · ${m[2]}`],
+    [/^([\d.]+) toward (\S+)( · our side| · away from our side)?$/, m => `${m[1]} hacia ${m[2]}${m[3] ? (m[3] === ' · our side' ? ' · nuestro lado' : ' · contra nuestro lado') : ''}`],
+    [/^(?:Total |favourite |opener: ).*$/, m => { const o = []; for (const x of m[0].split(' · ')) { let q;
+      if ((q = /^Total ([\d.]+) → ([\d.]+) \((up|down) ([\d.]+)\)$/.exec(x))) o.push(`Total ${q[1]} → ${q[2]} (${q[3] === 'up' ? 'sube' : 'baja'} ${q[4]})`);
+      else if ((q = /^Total ([\d.]+), no move$/.exec(x))) o.push(`Total ${q[1]}, sin movimiento`);
+      else if ((q = /^favourite (pushed through|pulled back to) ([\d.]+)$/.exec(x))) o.push(`el favorito ${q[1] === 'pushed through' ? 'pasó de' : 'volvió a'} ${q[2]}`);
+      else if ((q = /^opener: (.*)$/.exec(x))) o.push(`apertura: ${q[1].replace(/^first pull\b/, 'primera consulta')}`); else return null; } return o.join(' · '); }],
+    [/^Closing (\S+) (.+)$/, m => `Cierre ${m[1]} ${m[2]}`],
+    [/^(Out|Doubtful)( · .+)?$/, m => `${m[1] === 'Out' ? 'Baja' : 'Dudoso'}${m[2] || ''}`],
+    [/^([+\-−]?\d+) vs all$/, m => `${m[1]} vs todos`],
+    [/^(.+) over ([\d.]+)( · books)? · (.+ (?:@|at) .+)$/, m => { const n = core(m[1]) || m[1]; return `${n} Over ${m[2]}${m[3] ? ' · casas' : ''} · ${m[4]}`; }],
+    [/^Parlay · (\d+) legs?(?: · (\d+) games)?$/, m => `Parlay · ${legsEs(m[1])}${m[2] ? ' · ' + gamesEs(m[2]) : ''}`],
+    [/^runs ([\d.]+)x that$/, m => `las corridas, ${m[1]}x eso`],
+    [/^Pack your (\d+) legs?$/, m => `Arma ${m[1] === '1' ? 'tu' : 'tus'} ${legsEs(m[1])}`],
+    [/^(legs?) · (\d+) games$/, m => `${m[1] === 'leg' ? 'selección' : 'selecciones'} · ${gamesEs(m[2])}`],
+    [/^(.+) (over|under) ([\d.]+) ((?:rec|rush|pass) yds|rec|pts|reb|ast|3pm|pra|cmp|pass att|rush att|pass td)$/i, m => `${m[1]} ${m[2][0].toUpperCase() + m[2].slice(1).toLowerCase()} ${m[3]} ${m[4]}`],
+    [/^sat last game: (.+)$/, m => `no jugó el último: ${m[1] === 'none' ? 'ninguno' : m[1]}`],
+    [/^(?!First line|Logged )(.+?) at (.+?)((?: · \d+-\d+ · .+?)?)( · (?:closed|now) .+)$/, m => `${m[1]} en ${m[2]}${m[3] ? byEs2(m[3]) : ''}${m[4].replace(/^ · closed /, ' · cerró ').replace(/^ · now /, ' · ahora ')}`],
+    [/^(?!First line|Logged )(.+?) at (.+?) · (\d+-\d+) · ((?:covered|missed) by [\d.]+|push)$/i, m => `${m[1]} en ${m[2]} · ${m[3]} · ${byEs(m[4])}`],
+    [/^Logged (\S+) ET at (.+?)( \([+\-−]?\d+\))?( · now .+)?$/, m => `Registrado ${m[1]} ET a ${m[2]}${m[3] || ''}${m[4] ? ' · ahora ' + m[4].slice(7) : ''}`],
+    [/^Parlay ticket · No\. (\S+)$/, m => `Boleto de Parlay · N.º ${m[1]}`],
+    [/^(\d+) legs · (?:(\d+) games|one game)$/, m => `${legsEs(m[1])} · ${m[2] ? gamesEs(m[2]) : 'un juego'}`],
+    [new RegExp('^(NBA|NFL) · runs of (' + MK + ') (\\d+)(?:, (.+))?$'), m => `${m[1]} · corridas del ${md2(m[2], m[3])}${m[4] ? ', ' + m[4] : ''}`],
+    [/^No games without him for this club in the (.+), so there is nothing to check the shift against\.$/, m => `No hay juegos sin él para este equipo en ${seasonsEs(m[1])}, así que no hay con qué comparar el cambio.`],
+    [/^(Today|Tomorrow|Yesterday)( · [\d:]+ [AP]M ET)?( · Neutral site)?$/, m => `${dayEs(m[1])}${m[2] || ''}${m[3] ? ' · Sede neutral' : ''}`],
+    [/^Model (.+?) ([+\-−]?[\d.]+|PK) · ([\d.]+) apart( · .+)?$/, m => { const t = m[4] ? cbTail[m[4]] : ''; return t == null ? null : `Modelo ${m[1]} ${m[2]} · ${m[3]} de diferencia${t}`; }],
+    [/^(\d+) books?$/, m => `${m[1]} ${m[1] === '1' ? 'casa' : 'casas'}`],
+    [/^The model's side at the closing line · (.+)$/, m => `El lado del modelo en la línea de cierre · ${byEs(m[1])}`],
+    [/^Model had (.+) by ([\d.]+)$/, m => `El modelo tenía a ${m[1]} por ${m[2]}`],
+    [/^First line, (\S+) ET( at \S+)? · (Covered by [\d.]+|Missed by [\d.]+|Push)( · closed .+)?$/, m => `Primera línea, ${m[1]} ET${m[2] ? ' a ' + m[2].slice(4) : ''} · ${byEs(m[3])}${m[4] ? ' · cerró ' + m[4].slice(10) : ''}`],
+    [/^Model · final (\d+)( · closing [\d.]+)?$/, m => `Modelo · final ${m[1]}${m[2] ? ' · cierre ' + m[2].slice(11) : ''}`],
+    [/^Model ([\d.]+) · ([\d.]+%) · fair (\S+) · books ([\d.]+%)$/, m => `Modelo ${m[1]} · ${m[2]} · justo ${m[3]} · casas ${m[4]}`],
   );
   function one(x) { let v = core(x); if (v != null) return v; for (const [re, fn] of SX) { const m = re.exec(x); if (m) { v = fn(m); if (v != null) return v; } } return null; }
   function cut(s) { const out = []; let st = 0;
