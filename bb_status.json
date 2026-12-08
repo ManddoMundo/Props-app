@@ -1,115 +1,92 @@
 {
  "updated_utc": "2026-12-08 01:28",
  "et": "2026-12-07 20:28",
- "run_started_et": "2026-12-07 14:50",
- "requests": 1770,
+ "run_started_et": "2026-12-07 20:28",
+ "requests": 61,
  "every_minutes": 15.0,
  "run_minutes": 345.0,
  "leagues": {
   "NBA": {
-   "pulls": 29,
-   "files": 29,
-   "changed": 441327,
+   "pulls": 1,
+   "files": 1,
+   "changed": 313,
    "last": {
-    "et": "2026-12-07 20:28:00",
+    "et": "2026-12-07 20:28:23",
     "kind": "delta",
     "games": 2,
-    "on_board": 13859,
-    "changed": 2214,
+    "on_board": 13860,
+    "changed": 313,
     "books": {
-     "fanatics": 259,
-     "kalshi": 334,
-     "novig": 517,
-     "polymarket": 207,
-     "prophetx": 538,
-     "draftkings": 340,
-     "hardrockbet": 10
+     "kalshi": 53,
+     "novig": 107,
+     "polymarket": 93,
+     "prophetx": 60
     },
-    "file": "NBA_2026-12-07_202800.txt.gz.enc",
+    "file": "NBA_2026-12-07_202823.txt.gz.enc",
     "names": {
      "relay_known": 292,
-     "rewritten": 9,
-     "new": 2,
+     "rewritten": 0,
+     "new": 1,
      "new_list": [
-      "Jordan Hawkins",
       "Zuby Ejiofor"
      ]
     }
    }
   },
   "NFL": {
-   "pulls": 29,
-   "files": 29,
-   "changed": 109122,
+   "pulls": 1,
+   "files": 1,
+   "changed": 445,
    "last": {
-    "et": "2026-12-07 20:28:01",
+    "et": "2026-12-07 20:28:34",
     "kind": "delta",
     "games": 15,
-    "on_board": 18862,
-    "changed": 3078,
+    "on_board": 18921,
+    "changed": 445,
     "books": {
-     "fanatics": 230,
-     "kalshi": 201,
-     "novig": 560,
-     "polymarket": 703,
-     "prophetx": 645,
-     "draftkings": 306,
-     "betrivers": 68,
-     "betmgm": 114,
-     "hardrockbet": 164,
-     "fanduel": 53
+     "kalshi": 22,
+     "novig": 173,
+     "polymarket": 91,
+     "prophetx": 90,
+     "betrivers": 61,
+     "hardrockbet": 8
     },
-    "file": "NFL_2026-12-07_202801.txt.gz.enc",
+    "file": "NFL_2026-12-07_202834.txt.gz.enc",
     "names": {
-     "relay_known": 574,
-     "rewritten": 33,
-     "new": 6,
+     "relay_known": 575,
+     "rewritten": 28,
+     "new": 3,
      "new_list": [
       "Andy Dalton",
       "Jordan James",
-      "Kendre Miller",
-      "Marcus Mariota",
-      "Marquez Valdes-Scantling",
-      "Zach Charbonnett"
+      "Marcus Mariota"
      ]
     }
    }
   },
   "CBB": {
-   "pulls": 29,
-   "files": 29,
-   "changed": 63385,
+   "pulls": 1,
+   "files": 1,
+   "changed": 326,
    "last": {
-    "et": "2026-12-07 20:28:04",
+    "et": "2026-12-07 20:28:43",
     "kind": "delta",
     "games": 40,
-    "on_board": 3908,
-    "changed": 1633,
+    "on_board": 3912,
+    "changed": 326,
     "books": {
-     "betmgm": 23,
-     "draftkings": 65,
-     "fanatics": 103,
-     "fanduel": 13,
-     "kalshi": 292,
-     "novig": 387,
-     "pinnacle": 10,
-     "polymarket": 516,
-     "prophetx": 179,
-     "betrivers": 4,
+     "kalshi": 69,
+     "novig": 162,
+     "polymarket": 80,
+     "prophetx": 12,
      "hardrockbet": 3
     },
-    "file": "CBB_2026-12-07_202804.txt.gz.enc",
+    "file": "CBB_2026-12-07_202843.txt.gz.enc",
     "names": {
-     "relay_known": 244,
-     "rewritten": 15,
-     "new": 5,
-     "new_list": [
-      "King Grace",
-      "ND Okafor",
-      "Samet Yi\u011fito\u011flu",
-      "TJ Simpkins",
-      "Tajuan Simpkins"
-     ]
+     "relay_known": 246,
+     "rewritten": 3,
+     "new": 0,
+     "new_list": []
     }
    }
   }
