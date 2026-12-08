@@ -1664,7 +1664,7 @@ body.memo-open .verdict .seal.shine::after{animation:shine .9s cubic-bezier(.23,
 /* v4.6.1 the Desk's rules paragraph sits behind this one line, shut until asked for */
 .desk-how{border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);max-width:none!important;columns:auto!important}.desk-how summary{list-style:none;color:var(--mute)}.desk-how summary::-webkit-details-marker{display:none}.desk-how summary::after{content:"+";margin-left:auto;font:700 18px/1 var(--mono)}.desk-how[open] summary::after{content:"\2212"}.desk-how p{margin:0 0 14px;max-width:74ch}
 .scr{margin-top:14px}.scr summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font:600 12px var(--mono);letter-spacing:.08em;text-transform:uppercase}
-.scr-t{width:100%;border-collapse:collapse;font:12px var(--mono);font-variant-numeric:tabular-nums}.scr-t td{padding:6px 0;border-top:1px solid var(--rule)}.scr-t td:last-child{text-align:right}
+.scr-t{width:100%;border-collapse:collapse;font:12px var(--mono);font-variant-numeric:tabular-nums}.scr-t td{padding:6px 0;border-top:1px solid var(--rule)}.scr-t td:last-child{text-align:right}.scr-t{table-layout:fixed}.scr-t td{vertical-align:top;overflow-wrap:anywhere;white-space:normal}.scr-t td:first-child{width:56%}.scr-t td:first-child{padding-right:10px}
 .gl .gl-d{margin:2px 0 0;border-top:1px solid var(--rule)}
 .gl .gl-d summary{display:flex;align-items:center;min-height:44px;cursor:pointer;font:600 11px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--accent);list-style:none;-webkit-tap-highlight-color:transparent}
 .gl .gl-d summary::-webkit-details-marker{display:none}
@@ -3477,7 +3477,7 @@ function ticketHtml(b, i) {
   const cell = (l, v, c) => `<span class="cell"><small>${l}</small><span${c ? ` class="${c}"` : ''}>${v}</span></span>`;
   return `<article class="tk${op ? ' open' : ''}${S.fresh ? ' in' : ''}${b.best && b.status === 'open' ? ' beam' : ''}" style="--i:${i}">
     <button class="tk-main" data-tk="${esc(k)}" aria-expanded="${op}">
-      <span class="tk-body"><span class="lbl tk-eye">${b.lane === 'confident' ? '<b>Confident play</b> · ' : ''}${b.lean ? '<b>Lean</b> · ' : ''}${b.run === 'pm' ? '<b>Evening</b> · ' : b.run === 'late' ? '<b>Late swap</b> · ' : ''}${b.best ? '<b>Best bet</b> · ' : ''}${esc(b.lg)} · ${esc(b.gl)}${g && g.time ? ' · ' + esc(t12(g.time)) : ''} · ${esc(b.date.slice(5))}</span>
+      <span class="tk-body"><span class="lbl tk-eye">${b.lane === 'confident' ? '<b>Confident play</b> · ' : ''}${b.lean ? '<b>Lean</b> · ' : ''}${b.run === 'pm' ? '<b>Evening</b> · ' : b.run === 'late' ? '<b>Late swap</b> · ' : ''}${b.best ? '<b>Best bet</b> · ' : ''}${esc(b.lg)} · ${esc(b.gl)}${g && g.time ? ' · ' + esc(t12(g.time)) : ''} · ${esc(b.date.slice(5).replace('-', '\u2011'))}</span>
         <span class="tk-title">${esc(b.name)} <em>${esc(betLabel(b))}</em></span>
         ${w ? `<span class="tk-head">${esc(w.head)}</span>` : ''}
         <span class="tk-cells k3">${cell(b.lane === 'confident' ? "Books' chance" : "Desk's chance", pct(b.p))}${cell('Break-even', pct(be))}${cell('Edge', sgn(b.edge * 100), b.edge >= 0 ? 'pos' : 'neg')}</span>${retestStrip(b)}</span>

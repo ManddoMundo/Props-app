@@ -53,7 +53,7 @@ const I18N = (() => {
     'needs # to break even': 'necesita # para salir a mano', '# a unit staked, # bets': '# por unidad, # apuestas',
     '# of # tracked beat the later line': '# de # superaron la línea posterior', 'Hold': 'En espera', 'HOLD': 'EN ESPERA', 'On hold': 'En espera',
     'OPEN': 'ABIERTO', 'PAID': 'PAGADO', 'LOST': 'PERDIDO', 'VOID': 'ANULADO', 'PAID #': 'PAGADO #', 'LOST #': 'PERDIDO #',
-    'Edge plays': 'Jugadas con ventaja', 'Confident plays': 'Jugadas de confianza', 'Stakes': 'Montos', 'leans': 'tendencias', 'evening pass': 'pase de la tarde',
+    'Edge plays': 'Jugadas con ventaja', 'Confident plays': 'Jugadas de confianza', 'Stakes': 'Montos', 'leans': 'leans', 'evening pass': 'corrida de la tarde',
     'Also on the slate': 'También en la cartelera', 'game prices and the research rooms': 'precios de juegos y las salas de análisis',
     'Game prices at Hard Rock': 'Precios de juegos en Hard Rock', 'No game price beat the market': 'Ningún precio de juego le ganó al mercado',
     'Shadow, not staked.': 'En sombra, sin apostar.', 'Shadow, not staked': 'En sombra, sin apostar', 'See the ranked board': 'Ver el tablero por rango',
@@ -67,7 +67,7 @@ const I18N = (() => {
     'Result': 'Resultado', 'Desk number': 'Número de la mesa', 'Desk no.': 'N.º mesa', 'Desk says': 'La mesa dice', 'Needs': 'Necesita', 'Form': 'Forma', 'Math': 'Cuentas',
     'What beats it': 'Qué lo tumba', 'The pick': 'El pick', 'points': 'puntos', 'receiving yards': 'yardas por recepción', 'Other books': 'Otras casas',
     'Hard Rock, no cut': 'Hard Rock, sin comisión', 'Gambling problem? Call': '¿Problemas con el juego? Llama al', 'Model alone': 'Solo el modelo', 'Model, centred': 'Modelo, centrado', 'Lineup': 'Alineación', 
-    'Case file': 'Expediente', 'Lean over': 'Tiende al Over', 'Lean under': 'Tiende al Under', 'Lean yes': 'Tiende al sí', 'Lean no': 'Tiende al no', 'Lean': 'Tendencia',
+    'Case file': 'Expediente', 'Lean over': 'Tiende al Over', 'Lean under': 'Tiende al Under', 'Lean yes': 'Tiende al sí', 'Lean no': 'Tiende al no', 'Lean': 'Lean',
     'Line move': 'Movimiento de línea', 'Consensus': 'Consenso', 'Watch list': 'Lista de seguimiento', 'Injuries': 'Lesiones', 'Catches': 'Recepciones',
     'Yards': 'Yardas', 'Market': 'Mercado', 'Player': 'Jugador', 'Team': 'Equipo', 'no play': 'sin jugada', 'Open': 'Abrir', 'Out': 'Fuera',
     'Questionable': 'Dudoso', 'Where his runs land': 'Dónde caen sus corridas', 'Projected · line': 'Proyectado · línea', 'Picks · best price': 'Picks · mejor precio',
@@ -123,7 +123,7 @@ const I18N = (() => {
     'Typical': 'Típico', 'Middle': 'Centro', 'Outliers': 'Atípicos', 'other ways it goes': 'otras formas en que sale', 'Box score of this run, live': 'Box score de esta corrida, en vivo',
     'How one run works': 'Cómo funciona una corrida', 'Where it starts': 'Dónde empieza', 'Ten thousand finishes': 'Diez mil finales', 'Wins it': 'Lo gana',
     'Projected score': 'Marcador proyectado', 'Total from the same inputs': 'Total con los mismos datos', 'Add the game to a parlay': 'Agregar el juego a un parlay',
-    'Props, priced by the runs': 'Props, con precio según las corridas', 'Biggest lean': 'Mayor tendencia', 'Most likely over': 'Over más probable', 'Most likely under': 'Under más probable',
+    'Props, priced by the runs': 'Props, con precio según las corridas', 'Biggest lean': 'Mayor lean', 'Most likely over': 'Over más probable', 'Most likely under': 'Under más probable',
     'Build a parlay': 'Arma un parlay', 'Open the Parlay tab': 'Abrir la pestaña Parlay', 'How the script moves them': 'Cómo los mueve el guion',
     'The same runs, split by how the game went': 'Las mismas corridas, según cómo fue el juego', 'Stat': 'Estadística', 'Every run': 'Todas las corridas',
     'Did it earn its say?': '¿Se ganó su voto?', 'Tested on games it never saw': 'Probado en juegos que nunca vio', 'Pairs': 'Pares', 'Actual': 'Real',
@@ -146,7 +146,7 @@ const I18N = (() => {
     'One number.': 'Un número.', 'Every outcome': 'Cada resultado', 'at once.': 'a la vez.', '# · The tape': '# · La cinta', '# · One player': '# · Un jugador',
     '# · Three parts': '# · Tres partes', '# · Priced': '# · Con precio',
     /* v4.5.0 second pass: prices, later checks, the audit and the screen check */
-    'Price': 'Precio', 'All': 'Todos', 'All # sides': 'Los # lados', 'Lean #': 'Tendencia #', '#D+ rest': '#D+ descanso', 'PAUSED': 'EN PAUSA', 'REPLACED': 'REEMPLAZADO',
+    'Price': 'Precio', 'All': 'Todos', 'All # sides': 'Los # lados', 'Lean #': 'Lean #', '#D+ rest': '#D+ descanso', 'PAUSED': 'EN PAUSA', 'REPLACED': 'REEMPLAZADO',
     'YES': 'SÍ', 'Yes #': 'Sí #', 'Retest · evening pull, # PM': 'Nueva prueba · consulta de la tarde, # PM', 'Retest · lineups pull, # PM': 'Nueva prueba · consulta de alineaciones, # PM',
     'Any game on the slate, its lines and its props': 'Cualquier juego de la cartelera, sus líneas y sus props',
     'Follow the move, bet at the close': 'Sigue el movimiento, apuesta al cierre', 'Same side, at the opening number': 'Mismo lado, al número de apertura',
@@ -202,14 +202,14 @@ const I18N = (() => {
     'A gap that wide is usually news the model has not seen, so it is held.': 'Una diferencia así de grande suele ser una noticia que el modelo no ha visto, así que queda en espera.',
     '# is outside the prices the desk plays (# to #).': '# está fuera de los precios que juega la mesa (# a #).', 'Only # games on file.': 'Solo # juegos en archivo.',
     'The desk wants #.': 'La mesa pide #.', 'Projected for # minutes.': 'Proyectado para # minutos.', 'Edge # points.': 'Ventaja de # puntos.', 'The bar is #.': 'El mínimo es #.',
-    'A lean needs #.': 'Una tendencia necesita #.', 'The edge clears, but after the confidence haircut the expected value falls short.': 'La ventaja alcanza, pero tras el recorte por confianza el valor esperado se queda corto.',
+    'A lean needs #.': 'Un lean necesita #.', 'The edge clears, but after the confidence haircut the expected value falls short.': 'La ventaja alcanza, pero tras el recorte por confianza el valor esperado se queda corto.',
     'It cleared every test.': 'Pasó todas las pruebas.', 'The desk already had this player, two bets in this game, or three for the day.': 'La mesa ya tenía a este jugador, dos apuestas en este juego o tres en el día.',
     'ON TRIAL': 'A PRUEBA', 'NO SECOND BOOK': 'SIN SEGUNDA CASA', 'QUESTIONABLE': 'DUDOSO', 'ROLE UNKNOWN': 'ROL INCIERTO', 'HOLD: NEWS?': 'ESPERA: ¿NOTICIA?', 'PRICE': 'PRECIO',
     'THIN FILE': 'POCO HISTORIAL', 'MINUTES': 'MINUTOS', 'THIN EDGE': 'VENTAJA CORTA', 'HAIRCUT': 'RECORTE', 'CAP': 'TOPE',
     'The desk holds {}.': 'La mesa tiene {}.', 'Then # books made this a {} shot.': 'Luego # casas le dieron una probabilidad de {}.', 'Line value {}.': 'Valor de línea {}.',
     'The later line beat the desk.': 'La línea posterior le ganó a la mesa.', 'One bet proves nothing; the average over many does.': 'Una apuesta no prueba nada; el promedio de muchas sí.',
     'The desk beat the later line.': 'La mesa le ganó a la línea posterior.',
-    'This is the last pull before tip (the # PM evening pass), not the final closing number.': 'Esta es la última consulta antes del salto inicial (el pase de la tarde de las # PM), no el número final de cierre.',
+    'This is the last pull before tip (the # PM evening pass), not the final closing number.': 'Esta es la última consulta antes del salto inicial (la corrida de la tarde de las # PM), no el número final de cierre.',
     'The desk makes that a {} shot, edge {}.': 'La mesa le da una probabilidad de {}, ventaja {}.', 'A retest changes nothing on the ticket.': 'Volver a probar no cambia nada en el boleto.',
     'It says whether the bet still passes the desk\'s test at the latest prices.': 'Dice si la apuesta todavía pasa la prueba de la mesa con los precios más recientes.',
     'An alternate line: the later price is tracked on the main line only.': 'Una línea alterna: el precio posterior se sigue solo en la línea principal.',
@@ -566,11 +566,11 @@ const I18N = (() => {
     'Desk record': 'Récord de la mesa', 'Every ticket the desk has logged, graded from the box score. Paper only.': 'Cada boleto que la mesa ha registrado, calificado con el box score. Solo en papel.',
     '# ticket is still open: see the card': '# boleto sigue abierto: ver la cartelera', '# tickets are still open: see the card': '# boletos siguen abiertos: ver la cartelera',
     'Leans are the exception to the #-point bar: on a day nothing clears it, the desk logs its top one or two edges of # point or more at a quarter unit, so a lean can sit below the bar while a smaller edge here is passed.':
-      'Las tendencias son la excepción a la barra de # puntos: el día que nada la supera, la mesa registra sus una o dos mejores ventajas de # punto o más a un cuarto de unidad, así que una tendencia puede quedar bajo la barra mientras aquí se descarta una ventaja menor.',
+      'Los leans son la excepción a la barra de # puntos: el día que nada la supera, la mesa registra sus una o dos mejores ventajas de # punto o más a un cuarto de unidad, así que una tendencia puede quedar bajo la barra mientras aquí se descarta una ventaja menor.',
     'PLAY BY PLAY': 'JUGADA A JUGADA', 'ANALYST': 'ANALISTA', 'On air': 'Al aire', '. Press to flip.': '. Pulsa para voltear.', '. Open the memo.': '. Abrir el memo.',
-    'Evening pass runs about # PM': 'El pase de la tarde corre cerca de las # PM', 'Evening pass due by # PM': 'El pase de la tarde debe salir antes de las # PM', 'Evening pass did not run today': 'El pase de la tarde no corrió hoy',
+    'Evening pass runs about # PM': 'La corrida de la tarde sale cerca de las # PM', 'Evening pass due by # PM': 'La corrida de la tarde debe salir antes de las # PM', 'Evening pass did not run today': 'La corrida de la tarde no salió hoy',
     /* ticket heads and case file sentences that had no Spanish */
-    'A lean at a quarter unit, logged so the day has a bet.': 'Una tendencia a un cuarto de unidad, registrada para que el día tenga una apuesta.', 'A price play.': 'Una jugada de precio.', 'A model play.': 'Una jugada de modelo.',
+    'A lean at a quarter unit, logged so the day has a bet.': 'Un lean a un cuarto de unidad, registrado para que el día tenga una apuesta.', 'A price play.': 'Una jugada de precio.', 'A model play.': 'Una jugada de modelo.',
     'Price and model agree.': 'El precio y el modelo coinciden.', 'A thin one.': 'Una ajustada.', 'A small price gap and a small model lean add up to just enough.': 'Una pequeña diferencia de precio y una pequeña inclinación del modelo suman lo justo.',
     'The ticket is void, as a book would void it.': 'El boleto queda anulado, como lo anularía una casa.', 'He played after being listed out, so the ticket stands and is graded.': 'Jugó después de aparecer como fuera, así que el boleto sigue en pie y se califica.',
     /* the Board, v4.22.0 */
@@ -772,15 +772,15 @@ const I18N = (() => {
   const TICK = [[/\bBOOKS\b/g, 'CASAS'], [/\bMODEL\b/g, 'MODELO'], [/\bEDGE\b/g, 'VENTAJA'], [/\bTO WIN\b/g, 'DE GANAR'], [/TRACKED, NO STAKE/g, 'SEGUIDO, SIN APUESTA']];
   const RX2 = [
     /* the Desk's one sentence for the day. v4.22.1: one sentence per lane, and every count agrees with its noun */
-    [/^Of ([\d,]+) (NBA|NFL) prop sides? priced for (\w+) (\d+), (none|\d+) passed every test at midday and the desk logged (\d+) edge plays?( counting the evening pass)?\.$/, m => `De ${cnt2(m[1], 'lado', 'lados')} de props de ${m[2]} con precio para el ${md2(m[3], m[4])}, ${pas(m[5])} todas las pruebas al mediodía y la mesa registró ${cnt2(m[6], 'jugada con ventaja', 'jugadas con ventaja')}${m[7] ? ' contando el pase de la tarde' : ''}.`],
+    [/^Of ([\d,]+) (NBA|NFL) prop sides? priced for (\w+) (\d+), (none|\d+) passed every test at midday and the desk logged (\d+) edge plays?( counting the evening pass)?\.$/, m => `De ${cnt2(m[1], 'lado', 'lados')} de props de ${m[2]} con precio para el ${md2(m[3], m[4])}, ${pas(m[5])} todas las pruebas al mediodía y la mesa registró ${cnt2(m[6], 'jugada con ventaja', 'jugadas con ventaja')}${m[7] ? ' contando la corrida de la tarde' : ''}.`],
     [/^Of ([\d,]+) (NBA|NFL) prop sides? priced for (\w+) (\d+), (none|\d+) passed every test but none was logged as an edge play\.$/, m => `De ${cnt2(m[1], 'lado', 'lados')} de props de ${m[2]} con precio para el ${md2(m[3], m[4])}, ${pas(m[5])} todas las pruebas, pero ninguno se registró como jugada con ventaja.`],
     [/^Of ([\d,]+) (NBA|NFL) prop sides? priced for (\w+) (\d+), none passed every test for an edge play\.$/, m => `De ${cnt2(m[1], 'lado', 'lados')} de props de ${m[2]} con precio para el ${md2(m[3], m[4])}, ninguno pasó todas las pruebas para una jugada con ventaja.`],
     [/^Of ([\d,]+) (NBA|NFL) prop sides? priced for (\w+) (\d+), none passed every test, so the desk made no bet\.$/, m => `De ${cnt2(m[1], 'lado', 'lados')} de props de ${m[2]} con precio para el ${md2(m[3], m[4])}, ninguno pasó todas las pruebas, así que la mesa no apostó.`],
-    [/^No midday count is on file for (NBA|NFL) on (\w+) (\d+); the desk logged (\d+) edge plays?( counting the evening pass)?\.$/, m => `No hay conteo del mediodía para la ${m[1]} el ${md2(m[2], m[3])}; la mesa registró ${cnt2(m[4], 'jugada con ventaja', 'jugadas con ventaja')}${m[5] ? ' contando el pase de la tarde' : ''}.`],
+    [/^No midday count is on file for (NBA|NFL) on (\w+) (\d+); the desk logged (\d+) edge plays?( counting the evening pass)?\.$/, m => `No hay conteo del mediodía para la ${m[1]} el ${md2(m[2], m[3])}; la mesa registró ${cnt2(m[4], 'jugada con ventaja', 'jugadas con ventaja')}${m[5] ? ' contando la corrida de la tarde' : ''}.`],
     [/^No midday count is on file for (NBA|NFL) on (\w+) (\d+)\.$/, m => `No hay conteo del mediodía para la ${m[1]} el ${md2(m[2], m[3])}.`],
     [/^No (NBA|NFL) prop sides were priced for (\w+) (\d+), so the desk made no bet\.$/, m => `No se les puso precio a lados de props de ${m[1]} para el ${md2(m[2], m[3])}, así que la mesa no apostó.`],
     [/^The confident lane, which runs on its own, logged (\d+) confident plays?\.$/, m => `El carril de confianza, que corre por su cuenta, registró ${cnt2(m[1], 'jugada de confianza', 'jugadas de confianza')}.`],
-    [/^(\d+) leans? (?:was|were) added as the fallback for a day short of bets\.$/, m => m[1] === '1' ? 'Se añadió 1 tendencia como respaldo para un día con pocas apuestas.' : `Se añadieron ${m[1]} tendencias como respaldo para un día con pocas apuestas.`],
+    [/^(\d+) leans? (?:was|were) added as the fallback for a day short of bets\.$/, m => m[1] === '1' ? 'Se añadió 1 lean como respaldo para un día con pocas apuestas.' : `Se añadieron ${m[1]} leans como respaldo para un día con pocas apuestas.`],
     [/^The desk made no bet\.$/, () => 'La mesa no apostó.'],
     [/^(NBA|NFL) props are on hold while the model is rechecked: ([\d,]+) sides? (?:was|were) priced for (\w+) (\d+) and none was bet\.$/, m => `Los props de ${m[1]} están en pausa mientras se revisa el modelo: se le puso precio a ${cnt2(m[2], 'lado', 'lados')} para el ${md2(m[3], m[4])} y no se apostó ninguno.`],
     [/^(NBA|NFL) props are on hold while the model is rechecked\.$/, m => `Los props de ${m[1]} están en pausa mientras se revisa el modelo.`],
@@ -789,7 +789,7 @@ const I18N = (() => {
     [/^(?:NBA|NFL) at \S+ [AP]M: .*$/, m => { const o = []; for (const x of m[0].split(' · ')) { const q = /^(NBA|NFL) at (\S+ [AP]M): (\d+) of (\d+) props moved, (\d+) sides cleared every test, (\d+) new tickets?$/.exec(x); if (!q) return null;
       o.push(`${q[1]} a las ${q[2]}: ${q[3]} de ${q[4]} props se movieron, ${q[5]} lados pasaron todas las pruebas, ${cnt2(q[6], 'boleto nuevo', 'boletos nuevos')}`); } return o.join(' · '); }],
     [/^the closest calls from (\w+) (\d+) and the test each one failed$/, m => `los casos más reñidos del ${md2(m[1], m[2])} y la prueba que falló cada uno`],
-    [/^Evening pass ran (\S+ [AP]M)(?:, late prices (\S+ [AP]M))?(?: · (\d+) scratched)?$/, m => `El pase de la tarde corrió a las ${m[1]}${m[2] ? `, precios tardíos ${m[2]}` : ''}${m[3] ? ` · ${cnt2(m[3], 'retirado', 'retirados')}` : ''}`],
+    [/^Evening pass ran (\S+ [AP]M)(?:, late prices (\S+ [AP]M))?(?: · (\d+) scratched)?$/, m => `La corrida de la tarde salió a las ${m[1]}${m[2] ? `, precios tardíos ${m[2]}` : ''}${m[3] ? ` · ${cnt2(m[3], 'retirado', 'retirados')}` : ''}`],
     [new RegExp('^(Last night|Yesterday|Tonight|Today) · (' + MK + ') (\\d+)$'), m => `${{ 'Last night': 'Anoche', Yesterday: 'Ayer', Tonight: 'Esta noche', Today: 'Hoy' }[m[1]]} · ${md2(m[2], m[3])}`],
     /* Board rank words */
     [/^Pick (\d+)(: ?| · )(.*)$/, m => `Pick ${m[1]}${m[2]}${m[3]}`],
@@ -797,7 +797,7 @@ const I18N = (() => {
     [/^No\. (\d+) by projection(: ?| · )?(.*)$/, m => `N.º ${m[1]} por proyección${m[2] || ''}${m[3]}`],
     [/^The desk is not betting (NBA|NFL) props while its model is rechecked\.$/, m => `La mesa no está apostando props de ${m[1]} mientras se revisa su modelo.`],
     [/^Model projection ([\d.%]+) (.+?) · No book line yet · fair line (\S+) (.+)$/, m => `Proyección del modelo ${m[1]} ${m[2]} · Aún sin línea de casa · línea justa ${m[3]} ${m[4]}`],
-    [/^Model projection ([\d.%]+) (.+?) · (Over|Under|Yes|No) ?([\d.]*) ?(.+?) at ([+\-−]?\d+) · rated (\w+)$/, m => `Proyección del modelo ${m[1]} ${m[2]} · ${m[3]}${m[4] ? ' ' + m[4] : ''} ${m[5]} a ${m[6]} · ${m[7] === 'HOLD' ? 'en espera' : 'nota ' + m[7]}`],
+    [/^Model projection ([\d.%]+) (.+?) · (Over|Under|Yes|No) ?([\d.]*) ?(.+?) at ([+\-−]?\d+) · rated (\w+)$/, m => `Proyección del modelo ${m[1]} ${m[2]} · ${m[3] === 'Yes' ? 'Sí' : m[3]}${m[4] ? ' ' + m[4] : ''} ${m[5]} a ${m[6]} · ${m[7] === 'HOLD' ? 'en espera' : 'nota ' + m[7]}`],
     [/^Desk projection ([\d.]+) (.+?) \(model ([\d.]+)\) · (Over|Under) ([\d.]+) (.+?) at ([+\-−]?\d+) · rated HOLD$/, m => `Proyección de la mesa ${m[1]} ${m[2]} (modelo ${m[3]}) · ${m[4]} ${m[5]} ${m[6]} a ${m[7]} · en espera`],
     [/^at ([A-Z][\w .']*)$/, m => `en ${m[1]}`],
     /* the memo */
@@ -1089,6 +1089,68 @@ const I18N = (() => {
     for (const [re, fn] of RX) { const m = re.exec(s); if (m) { const r = fn(m); if (r != null && !/undefined/.test(r)) return r; } }
     return null;
   }
+  /* v4.22.2 Spanish for what the check of 4.22.1 found still in English: the Stress banner on the Board, the NFL memo rows, the packed
+     Parlay ticket's lead line, the college Hit and Miss chips and a few labels. Lean is kept as a betting term. */
+  Object.assign(ES, {
+    'Stress scenario on: # lineup change. Every number below reflects it.': 'Escenario de estrés activo: # cambio de alineación. Todos los números de abajo lo reflejan.',
+    'Stress scenario on: # lineup changes. Every number below reflects it.': 'Escenario de estrés activo: # cambios de alineación. Todos los números de abajo lo reflejan.',
+    'Team carries': 'Acarreos del equipo',
+    'His share of carries': 'Su parte de los acarreos',
+    'Carries': 'Acarreos',
+    'Expected touchdowns': 'Touchdowns esperados',
+    'His share of dropbacks': 'Su parte de los dropbacks',
+    'Completion rate': 'Tasa de pases completos',
+    'Yards per attempt': 'Yardas por intento',
+    'No odds (optional)': 'Precio del No (opcional)',
+    'All TDs': 'Todos los TD',
+    'Props split': 'Props con situación',
+    'Spots lean over': 'Situaciones hacia el Over',
+    'Spots lean under': 'Situaciones hacia el Under',
+    'Started': 'Titular',
+    'No props in this market.': 'No hay props en este mercado.',
+    'Hit': 'Acierto',
+    'Miss': 'Fallo',
+    'Off': 'Atq',
+    'FAIR # · # LEGS': 'JUSTO # · # SELECCIONES',
+    'FAIR # · # LEG': 'JUSTO # · # SELECCIÓN',
+    '# HIT': '# ACIERTO',
+    'FAIR #': 'JUSTO #',
+    'no move': 'sin movimiento',
+    'all years': 'todos los años',
+    'recent': 'reciente',
+  });
+  Object.assign(ES, {
+    'In': 'Juega',
+    'Hit rate controls': 'Controles de tasa de acierto',
+    'NBA hit rates': 'Tasas de acierto NBA',
+    'NFL hit rates': 'Tasas de acierto NFL',
+    'Hit rate filters': 'Filtros de tasa de acierto',
+    'Hottest first': 'Los más calientes primero',
+    'Coldest first': 'Los más fríos primero',
+    'Split controls': 'Controles de situaciones',
+    'Split filters': 'Filtros de situaciones',
+    'Play': 'Reproducir',
+    'Legs in the parlay': 'Selecciones del parlay',
+    'Hard Rock grade': 'Nota de Hard Rock',
+    'NFL game picks record': 'Récord de picks de juegos NFL',
+    'NBA game picks record': 'Récord de picks de juegos NBA',
+    'Lower line': 'Bajar la línea',
+    'Raise line': 'Subir la línea',
+    'Parlay ticket': 'Boleto de parlay',
+    'Latest tickets': 'Últimos boletos',
+    'Market grade controls': 'Controles de notas de mercado',
+    'Season replay': 'Repetición de la temporada',
+    'College picker record': 'Récord del modelo universitario',
+  });
+  RX.unshift(
+    [/^Remove (.+)$/, m => `Quitar ${m[1]}`],
+    [/^(Sat|Back in) · (.+)$/, m => `${m[1] === 'Sat' ? 'Fuera' : 'De vuelta'} · ${m[2]}`],
+    [/^(\d+-\d+) · (all years|recent)$/, m => `${m[1]} · ${m[2] === 'recent' ? 'reciente' : 'todos los años'}`],
+    [/^Total ([\d.]+), no move$/, m => `Total ${m[1]}, sin movimiento`],
+    [/^Total ([\d.]+) → ([\d.]+) \((up|down) ([\d.]+)\)$/, m => `Total ${m[1]} → ${m[2]} (${m[3] === 'up' ? 'sube' : 'baja'} ${m[4]})`],
+    [/^([A-Z]{1,3}) · (.+) · HOLD$/, m => `${m[1]} · ${m[2]} · EN ESPERA`],
+    [/^(.+) · sat last game$/, m => `${m[1]} · no jugó el último`]
+  );
   /* the Spanish for a piece of text, or null if there is none (it then stays as written) */
   function tr(raw) {
     if (!raw || raw.length > 1500 || !/[A-Za-z]{2}/.test(raw)) return null;
