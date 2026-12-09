@@ -1,31 +1,29 @@
 {
- "updated_utc": "2026-12-09 12:36",
- "et": "2026-12-09 07:36",
+ "updated_utc": "2026-12-09 12:51",
+ "et": "2026-12-09 07:51",
  "run_started_et": "2026-12-09 03:51",
- "requests": 959,
+ "requests": 1020,
  "every_minutes": 15.0,
  "run_minutes": 345.0,
  "leagues": {
   "NBA": {
-   "pulls": 16,
-   "files": 16,
-   "changed": 10230,
+   "pulls": 17,
+   "files": 17,
+   "changed": 11011,
    "last": {
-    "et": "2026-12-09 07:36:08",
+    "et": "2026-12-09 07:51:08",
     "kind": "delta",
     "games": 5,
-    "on_board": 3511,
-    "changed": 1144,
+    "on_board": 3570,
+    "changed": 781,
     "books": {
-     "hardrockbet": 47,
-     "kalshi": 429,
-     "novig": 212,
-     "polymarket": 44,
-     "prophetx": 395,
-     "draftkings": 3,
-     "fanatics": 13
+     "hardrockbet": 68,
+     "kalshi": 179,
+     "novig": 171,
+     "polymarket": 37,
+     "prophetx": 322
     },
-    "file": "NBA_2026-12-09_073608.txt.gz.enc",
+    "file": "NBA_2026-12-09_075108.txt.gz.enc",
     "names": {
      "relay_known": 293,
      "rewritten": 1,
@@ -35,62 +33,64 @@
    }
   },
   "NFL": {
-   "pulls": 16,
-   "files": 16,
-   "changed": 84383,
+   "pulls": 17,
+   "files": 17,
+   "changed": 90122,
    "last": {
-    "et": "2026-12-09 07:36:09",
+    "et": "2026-12-09 07:51:09",
     "kind": "delta",
     "games": 15,
-    "on_board": 41244,
-    "changed": 4029,
+    "on_board": 41397,
+    "changed": 5739,
     "books": {
-     "draftkings": 104,
-     "fanatics": 146,
-     "hardrockbet": 118,
-     "kalshi": 502,
-     "novig": 1353,
-     "polymarket": 1127,
-     "prophetx": 605,
-     "betmgm": 67
+     "betmgm": 151,
+     "hardrockbet": 204,
+     "kalshi": 671,
+     "novig": 1685,
+     "polymarket": 991,
+     "prophetx": 790,
+     "draftkings": 297,
+     "fanatics": 881
     },
-    "file": "NFL_2026-12-09_073609.txt.gz.enc",
+    "file": "NFL_2026-12-09_075109.txt.gz.enc",
     "names": {
      "relay_known": 575,
      "rewritten": 23,
-     "new": 4,
+     "new": 6,
      "new_list": [
       "Andy Dalton",
       "Brashard Smith",
       "Jordan James",
-      "Marcus Mariota"
+      "Josh Kelly",
+      "Marcus Mariota",
+      "Nick DeGennaro"
      ]
     }
    }
   },
   "CBB": {
-   "pulls": 16,
-   "files": 16,
-   "changed": 36870,
+   "pulls": 17,
+   "files": 17,
+   "changed": 38936,
    "last": {
-    "et": "2026-12-09 07:36:11",
+    "et": "2026-12-09 07:51:11",
     "kind": "delta",
     "games": 38,
-    "on_board": 11237,
-    "changed": 3262,
+    "on_board": 11272,
+    "changed": 2066,
     "books": {
-     "kalshi": 374,
-     "novig": 791,
-     "polymarket": 847,
-     "prophetx": 810,
-     "betmgm": 5,
-     "draftkings": 223,
-     "fanatics": 115,
-     "pinnacle": 48,
-     "betrivers": 22,
-     "hardrockbet": 20
+     "kalshi": 232,
+     "novig": 480,
+     "polymarket": 431,
+     "prophetx": 618,
+     "draftkings": 101,
+     "pinnacle": 107,
+     "betrivers": 6,
+     "hardrockbet": 3,
+     "betmgm": 6,
+     "fanatics": 68
     },
-    "file": "CBB_2026-12-09_073611.txt.gz.enc",
+    "file": "CBB_2026-12-09_075111.txt.gz.enc",
     "names": {
      "relay_known": 267,
      "rewritten": 7,
