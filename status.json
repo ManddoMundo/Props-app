@@ -1085,9 +1085,9 @@
    "lg": "CBB",
    "date": "2026-12-09",
    "kind": "midday",
-   "et": "2026-12-09 11:27",
-   "rows": 2168,
-   "games": 37
+   "et": "2026-12-09 12:36",
+   "rows": 2212,
+   "games": 43
   },
   {
    "path": "data/cprops/CBB_2026-12-09.txt.enc",
@@ -1095,8 +1095,8 @@
    "lg": "CBB",
    "date": "2026-12-09",
    "kind": "midday",
-   "et": "2026-12-09 11:27",
-   "rows": 155,
+   "et": "2026-12-09 12:36",
+   "rows": 180,
    "games": 5
   },
   {
@@ -1105,7 +1105,7 @@
    "lg": "NBA",
    "date": "2026-12-09",
    "kind": "midday",
-   "et": "2026-12-09 11:27",
+   "et": "2026-12-09 12:36",
    "rows": 326,
    "games": 6
   },
@@ -1115,20 +1115,20 @@
    "lg": "NFL",
    "date": "2026-12-09",
    "kind": "midday",
-   "et": "2026-12-09 11:27",
-   "rows": 20700,
+   "et": "2026-12-09 12:36",
+   "rows": 20891,
    "games": 15,
    "books": {
-    "draftkings": 4800,
-    "williamhill_us": 3459,
-    "kalshi": 1759,
-    "fanduel": 2638,
-    "betrivers": 1098,
-    "novig": 840,
-    "betmgm": 1024,
+    "draftkings": 4747,
+    "williamhill_us": 3437,
+    "kalshi": 1742,
+    "fanduel": 2658,
+    "betrivers": 1246,
+    "novig": 845,
+    "betmgm": 1225,
     "pinnacle": 44,
-    "fanatics": 2353,
-    "hardrockbet": 2685
+    "fanatics": 2299,
+    "hardrockbet": 2648
    },
    "markets": 13
   },
@@ -1138,7 +1138,7 @@
    "lg": "NFL",
    "date": "2026-12-09",
    "kind": "midday",
-   "et": "2026-12-09 11:27",
+   "et": "2026-12-09 12:36",
    "rows": 924,
    "games": 15
   },
@@ -1148,7 +1148,7 @@
    "lg": "NBA",
    "date": "2026-12-09",
    "kind": "midday",
-   "et": "2026-12-09 11:27",
+   "et": "2026-12-09 12:36",
    "rows": 96
   },
   {
@@ -1157,7 +1157,7 @@
    "lg": "NFL",
    "date": "2026-12-09",
    "kind": "midday",
-   "et": "2026-12-09 11:27",
+   "et": "2026-12-09 12:36",
    "rows": 800
   }
  ],
@@ -1170,11 +1170,11 @@
   "close_early": "2026-11-29"
  },
  "quota": {
-  "remaining": 63085,
-  "used": 36915
+  "remaining": 62868,
+  "used": 37132
  },
- "updated_utc": "2026-12-09 16:27",
- "et": "2026-12-09 11:27",
+ "updated_utc": "2026-12-09 17:36",
+ "et": "2026-12-09 12:36",
  "kind": "midday",
  "tier": "full",
  "spent": 217,
@@ -1183,13 +1183,13 @@
   "NBA: no lines to save (0 games in the window)"
  ],
  "main_line_check": {
-  "players": 5480,
-  "multi": 384,
-  "differ": 43,
+  "players": 5567,
+  "multi": 393,
+  "differ": 26,
   "by_book": {
-   "novig": 43
+   "novig": 26
   },
-  "et": "2026-12-09 11:27",
+  "et": "2026-12-09 12:36",
   "kind": "midday"
  },
  "main_line_log": [
@@ -1353,6 +1353,13 @@
    "players": 5480,
    "multi": 384,
    "differ": 43
+  },
+  {
+   "et": "2026-12-09 12:36",
+   "kind": "midday",
+   "players": 5567,
+   "multi": 393,
+   "differ": 26
   }
  ]
 }
