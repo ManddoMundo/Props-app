@@ -282,6 +282,14 @@ def main():
     sch["gd"] = sch.game_date.astype(str)
     last_gd = d.gd.max()
     up = sch[(sch.gd > last_gd) & (sch.status_type_name == "STATUS_SCHEDULED")].sort_values("game_date_time")
+    # v4.22.5: a game whose teams are not set yet (the NBA Cup final before the semifinals are played is "TBD @ TBD", and the
+    # play-in and playoffs do the same) is left off the slate. Before this, the roster step below asked for the last game of a
+    # team called TBD, found none and stopped the whole script, so every run kept the projections of the last run that worked.
+    # Nothing is priced differently: a game with no teams has no players to price.
+    known = set(d.team)
+    real = up.home_abbreviation.isin(known) & up.away_abbreviation.isin(known)
+    if (~real).any(): print("slate: left off %d game(s) whose teams are not set yet: %s" % ((~real).sum(), ", ".join(f"{r.away_abbreviation} @ {r.home_abbreviation} on {r.gd}" for r in up[~real].itertuples())))
+    up = up[real]
     days = sorted(up.gd.unique())[:3]
     up = up[up.gd.isin(days)]
     cur = d[d.season == 2027]

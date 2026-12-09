@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-08 v4.22.5 The NBA script no longer stops when the schedule holds a game with no teams yet. No price, projection method or pick rule changes.
+Why: from the midday run of Dec 8, every run printed "IndexError: list index out of range" in `nba.py` and carried on. The NBA Cup Championship (Dec 11) entered the three-day slate as "TBD @ TBD". The roster step asked for the last game of a team called TBD, found none, and the script stopped before writing anything. The job kept going with the projections of the last run that worked (6:49 AM), so the midday and evening NBA pricing of Dec 8 used the morning's projections, without the day's later lineup and injury news. The paper bets logged that day stand as logged.
+What changed: `nba.py` leaves a scheduled game off the slate when either team has never appeared in the box score files, and prints which games it left off. Real teams are untouched. The same thing would have happened before every play-in and playoff round.
+Checked: against the public schedule and box score files of Dec 8, the rule removes exactly one game (TBD @ TBD on Dec 11) and keeps the other 15. Then a build run on main: see the run log for "slate: left off" and no IndexError.
+
 ## 2026-12-08 v4.22.4 The books file is no longer saved to main. The repository stops growing by about 12 MB at every save. Job files only: nothing in the app, the model or the picks changes.
 Why: the books moved to their own branch in v4.20.0 (Dec 4), but main kept receiving a second copy at every save while the change was watched. That copy was the reason the repository grew from 1.05 GB to 1.43 GB in four days (Gemini's Dec 8 audit; GitHub's guidance is to stay under 1 GB, with a hard stop at 5 GB). Every run since Dec 4 opened the books from the branch and found the two copies identical, so the second copy is no longer needed.
 What changed:
