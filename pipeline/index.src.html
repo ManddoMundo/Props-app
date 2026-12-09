@@ -544,6 +544,22 @@ main.iris{animation:iris .7s cubic-bezier(.35,0,.3,1) both}
 @media(max-width:380px){#stamp:has(.sc.two) .sc{padding:3px 6px 4px} #stamp:has(.sc.two) b{font-size:11px}}
 #stamp small{font:600 8.5px/1.2 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
 #stamp b{font:700 12.5px/1.25 var(--mono);color:var(--ink)}
+#stamp .dks{display:flex;gap:3px;margin-top:1px}
+#stamp .dkk{display:grid;justify-items:center;min-width:25px;padding:1px 3px 2px;border:1px solid var(--rule);border-radius:4px;font-style:normal;line-height:1}
+#stamp .dkk em{font:600 7.5px/1.2 var(--mono);letter-spacing:.06em;text-transform:uppercase;font-style:normal;color:var(--mute)}
+#stamp .dkk b{font:700 12px/1.1 var(--mono)}
+#stamp .dkk.past{opacity:.55}
+#stamp .dkk.on{background:var(--c-desk);border-color:var(--ink);box-shadow:1.5px 1.5px 0 var(--ink)} #stamp .dkk.on em,#stamp .dkk.on b{color:#17222f}
+#stamp .sc.sk{padding-top:3px;padding-bottom:4px}
+#stamp .lv{display:inline-block;position:relative;width:7px;height:7px;margin-right:5px;border-radius:50%;background:#1f9d57;vertical-align:.5px}
+#stamp .lv.aging{background:#d9981e} #stamp .lv.stale{background:var(--bad)}
+#stamp .lv.fresh::after{content:"";position:absolute;inset:-3px;border-radius:50%;border:1.5px solid #1f9d57;opacity:0;animation:lvp 2.4s ease-out infinite}
+@keyframes lvp{0%{opacity:.8;transform:scale(.5)}70%,100%{opacity:0;transform:scale(1.5)}}
+#stamp .sc.su{display:grid;overflow:hidden;min-width:104px} #stamp .su-f{grid-area:1/1;display:flex;flex-direction:column;justify-content:center;gap:1px;animation:suA 10s infinite}
+#stamp .su-n{animation-name:suB}
+@keyframes suA{0%,44%{transform:none;opacity:1}50%,94%{transform:translateY(-110%);opacity:0}100%{transform:none;opacity:1}}
+@keyframes suB{0%,44%{transform:translateY(110%);opacity:0}50%,94%{transform:none;opacity:1}100%{transform:translateY(110%);opacity:0}}
+@media(prefers-reduced-motion:reduce){#stamp .su-f{animation:none} #stamp .su-n{display:none} #stamp .lv::after{animation:none}}
 #stamp .sc.bad{background:var(--bad-soft)} #stamp .sc.bad small,#stamp .sc.bad b{color:var(--bad)}
 #stamp.flip .sc{animation:tickin .36s var(--ease) backwards} #stamp.flip .sc:nth-child(2){animation-delay:50ms} #stamp.flip .sc:nth-child(3){animation-delay:100ms} #stamp.flip .sc:nth-child(4){animation-delay:150ms}
 @keyframes tickin{from{opacity:0;transform:translateY(6px)}}
@@ -2222,7 +2238,47 @@ button.row.pl:hover .tg{animation:numpop .44s var(--thunk) .06s}
    v4.22.0 THE DESK, SHORTER AND IN ORDER (display only)
    Phone: a slim on-air band, the card, then the record. Unfolded: card and record side by side.
    ========================================================================== */
+.m-raf{min-height:176px;padding-top:96px;color:var(--chalk);background:radial-gradient(80% 120% at 50% -30%,rgba(255,233,168,.22),transparent 60%),linear-gradient(180deg,#0b1220,#17202e 70%,#10161f)}
+.m-raf .mast-t{max-width:100%}.m-raf .mast-po{color:var(--chalk)}
+.raf-beam{position:absolute;left:-10px;right:-10px;top:0;height:13px;background:repeating-linear-gradient(90deg,#05080d 0 3px,#2c3a52 3px 22px);border-bottom:2px solid #000}
+.raf-b{position:absolute;left:14px;right:14px;top:13px;display:flex;gap:8px;justify-content:flex-end}
+.bnr{position:relative;display:grid;justify-items:center;gap:1px;width:58px;padding:7px 4px 15px;background:var(--bc,#1c3d8f);color:#f6f2e0;clip-path:polygon(0 0,100% 0,100% 100%,50% 84%,0 100%);transform-origin:50% 0}
+.bnr:nth-child(1){--bc:#b8862b;color:#17222f}.bnr:nth-child(2){--bc:#1c3d8f}.bnr:nth-child(3){--bc:#1a6a3d}.bnr:nth-child(4){--bc:#8f2a22}.bnr:nth-child(n+5){--bc:#3d4f46}
+.bnr.bl b{font-size:11.5px;line-height:17px}.tote + .rs-card{margin-top:16px}
+.bnr small{font:600 7.5px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;opacity:.8}.bnr b{font:400 17px/1 var(--display)}.bnr span{font:800 15px/1.1 var(--bignum,var(--mono))}.bnr em{font:700 9.5px/1 var(--mono);font-style:normal;color:inherit}
+.m-raf.in .bnr{animation:bnrDrop .6s var(--thunk,cubic-bezier(.34,1.56,.64,1)) backwards,bnrSway 4.2s ease-in-out .7s infinite alternate;animation-delay:calc(var(--i)*90ms + 120ms),calc(var(--i)*-.9s + .8s)}
+.m-raf:not(.in) .bnr{animation:bnrSway 4.2s ease-in-out infinite alternate;animation-delay:calc(var(--i)*-.9s)}
+@keyframes bnrDrop{from{transform:translateY(-110%)}}@keyframes bnrSway{from{transform:rotate(-1.6deg)}to{transform:rotate(1.6deg)}}
+.rs-card{margin:0 0 14px;padding:12px 14px 10px;background:var(--paper);border:2px solid var(--ink);border-radius:12px;box-shadow:var(--lift)}
+.rs-h{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:6px}.rs-h b{font:800 24px/1 var(--bignum,var(--mono))}
+.rs-line svg{display:block;width:100%;height:auto;overflow:visible}
+.rs-zero{stroke:var(--mute);stroke-width:1;stroke-dasharray:3 4;fill:none}.rs-path{fill:none;stroke:var(--ink);stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}
+.rs-area{opacity:.16}.rs-area.p{fill:var(--good)}.rs-area.n{fill:var(--bad)}.rs-end{fill:var(--c-desk);stroke:var(--ink);stroke-width:2}.rs-pk{fill:var(--paper);stroke:var(--ink);stroke-width:1.5}
+.rs-t{font:600 9.5px var(--mono);fill:var(--mute)}.rs-te{font-weight:700;fill:var(--ink);font-size:11px}
+.rs-line.in .rs-path{stroke-dasharray:1;animation:rsDraw 1.3s cubic-bezier(.3,.7,.2,1) .15s backwards}.rs-line.in .rs-end,.rs-line.in .rs-te{animation:rsPop .3s var(--thunk,ease-out) 1.35s backwards}.rs-line.in .rs-area{animation:rsFade .6s ease-out 1s backwards}
+@keyframes rsDraw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}@keyframes rsPop{from{opacity:0;transform:scale(.4)}}@keyframes rsFade{from{opacity:0}}
+.rs-end,.rs-te{transform-box:fill-box;transform-origin:50% 50%}
+.rs-k{font:600 10px var(--mono);color:var(--mute);letter-spacing:.04em}.rs-k i{display:inline-block;width:9px;height:9px;border-radius:2px;margin:0 4px 0 8px;background:var(--good);vertical-align:-1px}.rs-k i.n{background:var(--bad)}.rs-k i:first-child{margin-left:0}
+.rs-ng{display:flex;flex-wrap:wrap;gap:5px}
+.rs-n{position:relative;width:32px;height:32px;padding:0;border:1.5px solid var(--ink);border-radius:6px;background:var(--paper);overflow:hidden}
+.rs-n::before{content:"";position:absolute;inset:0;opacity:var(--a);background:var(--good)}.rs-n.n::before{background:var(--bad)}.rs-n.z::before{background:var(--mute);opacity:.2}
+.rs-n b{position:relative;font:700 11.5px/1 var(--mono);color:var(--ink)}
+.rs-n[aria-pressed="true"]{box-shadow:0 0 0 2.5px var(--c-desk),2px 2px 0 var(--ink);transform:translateY(-1px)}
+.rs-tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 18px}
+.rs-tl{padding:10px 12px;background:var(--tote);color:var(--chalk);border:2px solid var(--ink);border-radius:10px}
+.rs-tl small{display:block;font:600 9px/1.2 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--led-mute,#9aa79d)}
+.rs-tl b{display:block;margin:5px 0 3px;font:900 24px/1 var(--dot,var(--mono));color:var(--led)}.rs-tl b.pos{color:#86e39a}.rs-tl b.neg{color:#ff9d92}.rs-tl em{font:normal 600 10.5px/1.3 var(--mono);color:var(--led-mute,#9aa79d)}
+.rs-f{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 12px}
+.rs-f button{min-height:40px;padding:0 14px;border:1.5px solid var(--ink);border-radius:20px;background:var(--paper);color:var(--ink);font:700 13px var(--ui,var(--mono));letter-spacing:.08em;text-transform:uppercase}
+.rs-f button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}.rs-f .rs-day{background:var(--c-desk);color:#17222f}.rs-f .mut{font:600 10.5px var(--mono);margin-left:4px}
+@media(min-width:760px){.rs-tiles{grid-template-columns:repeat(4,minmax(0,1fr))}.bnr{width:70px}.rs-line svg{max-height:220px}}
+@media(prefers-reduced-motion:reduce){.bnr,.rs-line.in .rs-path,.rs-line.in .rs-end,.rs-line.in .rs-te,.rs-line.in .rs-area{animation:none!important}}
 .dk-top{display:grid;gap:20px;margin:0 0 8px}
+.dk-rec{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;width:100%;min-height:48px;padding:10px 14px;text-align:left;background:var(--tote);color:var(--chalk);border:2px solid var(--ink);border-radius:12px;box-shadow:var(--lift)}
+.dk-rec .lbl{color:var(--led-mute,#9aa79d);flex-basis:100%}
+.dk-rec b{font:900 30px/1 var(--dot,var(--mono));color:var(--led);letter-spacing:.02em}
+.dk-rec .pos{font:800 19px/1 var(--dot,var(--mono));color:#86e39a} .dk-rec .neg{font:800 19px/1 var(--dot,var(--mono));color:#ff9d92}
+.dk-rec em{margin-left:auto;font:italic 600 14px/1.2 var(--text);color:var(--chalk);opacity:.85}
 .dk-card{min-width:0}
 .hd.dk-hd{margin:4px 0 12px}
 .dk-say{margin:14px 0 0;max-width:68ch;font:13px/1.55 var(--mono);color:var(--mute)}
@@ -2518,7 +2574,7 @@ const secOf = t => Object.keys(SECS).find(k => SECS[k].some(x => x[0] === t)) ||
 /* ---------- state ---------- */
 const S = { lg:'NBA', tab:'board', memo:null, game:'all', mkt:'pts', q:'', sort:'rated', limit:40, stressSide:null, relMkt:null,
             scen:{NBA:{},NFL:{}}, store:{ lines:{}, book:[], settings:{ bank:500, kf:0.25, odds:-110 }, updated:0 }, feed:Object.assign({}, DATA.feed || {}), sync:'This device',
-            fresh:true, enter:true, open:new Set(), tote:{}, unf:{}, tapePaused:false, flapped:false, memoShown:null,
+            fresh:true, enter:true, open:new Set(), tote:{}, unf:{}, led:{ f:'all', day:null }, tapePaused:false, flapped:false, memoShown:null,
             rs:{ tool:'role', game:null, lens:'rec', per:'Full', side:'off', grp:'all', sort:null, hg:'all', hm:'all', hs:'over', hv:'list', gs:'best', sp:'over', sq:'', ng:'' } };
 const DESK = DATA.desk || { bets:[], days:[], unit:.5, bankroll:25 };
 S.tab = 'desk';
@@ -3597,7 +3653,8 @@ function deskParts() {
   const ledgerSay = `${settled.length} settled: ${gN} graded${otN ? `, ${otN} push or void` : ''}${rpN ? `, ${rpN} replaced by a later ticket` : ''}`;
   const splitsHtml = n ? `<div class="grid2" style="margin-bottom:14px">${split('By market', b => b.lg + '|' + b.mkt, k => k.split('|')[0] + ' ' + MK[k.split('|')[0]][k.split('|')[1]].n)}${split('By rating', b => b.rating, k => k)}</div>` : '';
   const hitNote = '<p class="prose" style="margin-top:12px">A hit rate needs a few hundred bets before it says much. Over a week or two, luck is most of the number. The closing line column will say something sooner.</p>';
-  return { open, settled, srow, cardHtml, toteHtml, howHtml, movesHtml, passesHtml, ledgerSay, splitsHtml, hitNote, n };
+  const recLine = `<button type="button" class="dk-rec" data-go="ledger" aria-label="Desk record ${tW.length} and ${tL.length}, ${sgn(tUnits, 2)} units. Open the Record."><span class="lbl">Desk record</span><b>${tW.length}-${tL.length}</b><span class="${tUnits >= 0 ? 'pos' : 'neg'}">${sgn(tUnits, 2)}u</span><em>The season is on the Record <i aria-hidden="true">→</i></em></button>`;
+  return { open, settled, srow, cardHtml, toteHtml, recLine, howHtml, movesHtml, passesHtml, ledgerSay, splitsHtml, hitNote, n };
 }
 const lgPaused = lg => { const k = lg + '|'; for (const id in S.feed) if (S.feed[id] && S.feed[id].paused && id.startsWith(k)) return true; return false; };      // the desk feed marks a league it is not betting
 /* the two small cards under the Desk: game prices and the research rooms (the same cards the old Today screen drew) */
@@ -3614,24 +3671,62 @@ const PAPER_TAG = '<span class="mast-po">Paper only</span>';
 function deskHtml() {
   const P = deskParts(), LAST = 5, last = P.settled.filter(b => !b.superseded).slice(0, LAST);
   return `${mast('desk', 'The desk', `Logged before ${S.lg === 'NFL' ? 'kickoff' : 'tip'} at the best price across seven books. Paper only.`).replace('<div class="mast-t">', PAPER_TAG + '<div class="mast-t">')}
-    <div class="dk-top">${P.cardHtml}${P.toteHtml}</div>
+    <div class="dk-top">${P.cardHtml}${P.recLine}</div>
     ${P.howHtml}
     ${P.passesHtml}
     ${P.movesHtml}
     ${slateHtml()}
-    <div class="hd"><h2>${last.length ? (last.length < LAST ? 'The ledger' : `The last ${LAST} settled`) : 'The ledger'}</h2><span>${P.ledgerSay}</span></div>
-    <div class="ledger">${last.length ? last.map(P.srow).join('') : '<div class="row"><span class="mut">Nothing settled yet. Bets settle on the next daily refresh after the game.</span></div>'}</div>
-    ${P.settled.length ? `<button type="button" class="pv-link dk-all" data-go="ledger"><b>See the full record: all ${P.settled.length} settled tickets</b><span>Record</span></button>` : ''}
     ${siteRowHtml()}`;
 }
 /* v4.22.0 Record, first page: the whole ledger, every row and every case file, with the record board and the splits that sat above it on the Desk. */
+/* v4.23: the Record is the season, the Desk is tonight. Everything here is counted from the tickets already in the ledger (both leagues,
+   like the record board): the banners by grade, the running line of units, one square a night, the run the desk is on. Display only. */
+function seasonParts() {
+  const u = b => b.status === 'won' ? (E.dec(b.odds) - 1) * b.units : b.status === 'lost' ? -b.units : 0, md = d => new Date(+d.slice(0, 4), +d.slice(5, 7) - 1, +d.slice(8, 10)).toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+  const G = DESK.bets.filter(b => !b.superseded && (b.status === 'won' || b.status === 'lost')).map((b, i) => [b, i]).sort((x, y) => x[0].date < y[0].date ? -1 : x[0].date > y[0].date ? 1 : x[1] - y[1]).map(x => x[0]);
+  if (!G.length) return null;
+  const byR = {}; G.forEach(b => { const r = byR[b.rating] || (byR[b.rating] = { w: 0, l: 0, u: 0 }); b.status === 'won' ? r.w++ : r.l++; r.u += u(b); });
+  const order = ['AAA', 'AA', 'A', 'BBB', 'BB', 'B', 'C'], grades = Object.keys(byR).sort((a, b) => (order.indexOf(a) + 99) % 99 - (order.indexOf(b) + 99) % 99);
+  let run = 0; const cum = G.map(b => (run += u(b)));
+  const nights = []; G.forEach(b => { let n = nights[nights.length - 1]; if (!n || n.d !== b.date) nights.push(n = { d: b.date, w: 0, l: 0, u: 0 }); b.status === 'won' ? n.w++ : n.l++; n.u += u(b); });
+  const lastS = G[G.length - 1].status; let streak = 0; for (let i = G.length - 1; i >= 0 && G[i].status === lastS; i--) streak++;
+  const best = nights.reduce((a, b) => b.u > a.u ? b : a), worst = nights.reduce((a, b) => b.u < a.u ? b : a), green = nights.filter(n => n.u > 0).length;
+  return { G, byR, grades, cum, nights, streak, lastS, best, worst, green, md, total: run };
+}
+function seasonHtml() {
+  const Z = seasonParts(); if (!Z) return '';
+  const W = 340, H = 132, px = 8, top = 14, bot = 22, lo = Math.min(0, ...Z.cum), hi = Math.max(0, ...Z.cum), sp = hi - lo || 1, n = Z.cum.length;
+  const X = i => px + (W - px * 2 - 34) * (n > 1 ? i / (n - 1) : 1), Y = v => top + (H - top - bot) * (1 - (v - lo) / sp);
+  const pts = Z.cum.map((v, i) => `${X(i).toFixed(1)} ${Y(v).toFixed(1)}`), line = 'M' + pts.join('L'), area = `M${X(0).toFixed(1)} ${Y(0).toFixed(1)}L${pts.join('L')}L${X(n - 1).toFixed(1)} ${Y(0).toFixed(1)}Z`;
+  const hiI = Z.cum.indexOf(hi), end = Z.cum[n - 1], up = end >= 0;
+  const chart = `<section class="rs-card rs-line${S.enter ? ' in' : ''}" aria-label="Units won and lost, ticket by ticket. Now ${sgn(end, 2)} units after ${n} graded tickets.">
+      <div class="rs-h"><span class="lbl">The season, ticket by ticket</span><b class="${up ? 'pos' : 'neg'}">${sgn(end, 2)}u</b></div>
+      <svg viewBox="0 0 ${W} ${H}" role="img" aria-hidden="true"><path class="rs-area ${up ? 'p' : 'n'}" d="${area}"/><path class="rs-zero" d="M${px} ${Y(0).toFixed(1)}H${W - px}"/><path class="rs-path" pathLength="1" d="${line}"/>
+        ${hi > 0 && hiI !== n - 1 ? `<circle class="rs-pk" cx="${X(hiI).toFixed(1)}" cy="${Y(hi).toFixed(1)}" r="3"/><text class="rs-t" x="${X(hiI).toFixed(1)}" y="${(Y(hi) - 6).toFixed(1)}" text-anchor="middle">high ${sgn(hi, 1)}</text>` : ''}
+        <circle class="rs-end" cx="${X(n - 1).toFixed(1)}" cy="${Y(end).toFixed(1)}" r="4.5"/><text class="rs-t rs-te" x="${(X(n - 1) + 8).toFixed(1)}" y="${(Y(end) + 4).toFixed(1)}">${sgn(end, 1)}</text>
+        <text class="rs-t" x="${px}" y="${H - 6}">${esc(Z.md(Z.G[0].date))}</text><text class="rs-t" x="${W - px}" y="${H - 6}" text-anchor="end">${esc(Z.md(Z.G[n - 1].date))} · ${n} graded</text></svg></section>`;
+  const mx = Math.max(...Z.nights.map(x => Math.abs(x.u))) || 1, sel = S.led.day;
+  const strip = `<section class="rs-card" aria-label="One square for each night"><div class="rs-h"><span class="lbl">Every night</span><span class="rs-k"><i class="p"></i>up<i class="n"></i>down · tap a night</span></div>
+      <div class="rs-ng">${Z.nights.map(x => `<button type="button" class="rs-n ${x.u > 0 ? 'p' : x.u < 0 ? 'n' : 'z'}" style="--a:${(.3 + .7 * Math.abs(x.u) / mx).toFixed(2)}" data-act="ledDay" data-k="${x.d}" aria-pressed="${sel === x.d}" aria-label="${esc(Z.md(x.d))}: ${x.w}-${x.l}, ${sgn(x.u, 2)} units"><b>${+x.d.slice(8, 10)}</b></button>`).join('')}</div></section>`;
+  const tile = (k, v, s, c) => `<div class="rs-tl"><small>${k}</small><b class="${c || ''}">${v}</b><em>${s}</em></div>`;
+  const tiles = `<div class="rs-tiles">${tile('Current run', `${Z.lastS === 'won' ? 'W' : 'L'}${Z.streak}`, `${Z.lastS === 'won' ? 'won' : 'lost'} the last ${Z.streak === 1 ? 'one' : Z.streak}`, Z.lastS === 'won' ? 'pos' : 'neg')}${tile('Best night', sgn(Z.best.u, 2) + 'u', `${esc(Z.md(Z.best.d))} · ${Z.best.w}-${Z.best.l}`, 'pos')}${tile('Worst night', sgn(Z.worst.u, 2) + 'u', `${esc(Z.md(Z.worst.d))} · ${Z.worst.w}-${Z.worst.l}`, Z.worst.u < 0 ? 'neg' : '')}${tile('Nights up', `${Z.green} of ${Z.nights.length}`, 'nights that ended ahead')}</div>`;
+  return chart + strip + tiles;
+}
+function raftersHtml() {
+  const Z = seasonParts(), bn = Z ? Z.grades.map((g, i) => { const r = Z.byR[g]; const nm = String(g || '').toUpperCase(), sh = /^CONF/.test(nm) ? 'CONF' : nm.slice(0, 5) || 'OTHER'; return `<div class="bnr${sh.length > 3 ? ' bl' : ''}" style="--i:${i}"><small>${/^CONF/.test(nm) ? 'Lane' : 'Grade'}</small><b>${esc(sh)}</b><span>${r.w}-${r.l}</span><em class="${r.u >= 0 ? 'pos' : 'neg'}">${sgn(r.u, 1)}u</em></div>`; }).join('') : '';
+  return `<header class="mast m-raf${S.enter ? ' in' : ''}"><div class="raf-beam" aria-hidden="true"></div><div class="raf-b" role="group" aria-label="Record by grade, NBA and NFL">${bn}</div><div class="mast-t">${PAPER_TAG}<span class="mast-k">NBA and NFL</span><h1>The record</h1><p>Every ticket the desk has logged, graded from the box score.</p></div></header>`;
+}
 function ledgerPageHtml() {
-  const P = deskParts();
-  return `${mast('desk', 'Desk record', 'Every ticket the desk has logged, graded from the box score. Paper only.').replace('class="mast m-desk', 'class="mast m-desk m-led').replace('<div class="mast-t">', PAPER_TAG + '<div class="mast-t">')}
+  const P = deskParts(), F = S.led, md = d => new Date(+d.slice(0, 4), +d.slice(5, 7) - 1, +d.slice(8, 10)).toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+  const rows = P.settled.filter(b => (F.f === 'all' || (!b.superseded && b.status === F.f)) && (!F.day || b.date === F.day));
+  const chip = (k, t) => `<button type="button" data-act="ledF" data-k="${k}" aria-pressed="${F.f === k}">${t}</button>`;
+  return `${raftersHtml()}
     ${P.toteHtml}
-    <div class="hd"><h2>The ledger</h2><span>${P.ledgerSay}</span></div>
-    ${P.splitsHtml}
-    <div class="ledger" id="deskLedger">${P.settled.length ? P.settled.map(P.srow).join('') : '<div class="row"><span class="mut">Nothing settled yet. Bets settle on the next daily refresh after the game.</span></div>'}</div>
+    ${seasonHtml()}
+    <div class="hd" id="ledHd"><h2>The ledger</h2><span>${P.ledgerSay}</span></div>
+    <div class="rs-f" role="group" aria-label="Filter the ledger">${chip('all', 'All')}${chip('won', 'Won')}${chip('lost', 'Lost')}${F.day ? `<button type="button" class="rs-day" data-act="ledDay" data-k="${F.day}" aria-label="Showing ${esc(md(F.day))}. Clear the night.">${esc(md(F.day))} <i aria-hidden="true">×</i></button>` : ''}<span class="mut">${rows.length} shown · this page follows the league switch</span></div>
+    ${F.f === 'all' && !F.day ? P.splitsHtml : ''}
+    <div class="ledger" id="deskLedger">${rows.length ? rows.map(P.srow).join('') : P.settled.length ? '<div class="row"><span class="mut">No ticket in this league matches. The banners and the line above count both leagues.</span></div>' : '<div class="row"><span class="mut">Nothing settled yet. Bets settle on the next daily refresh after the game.</span></div>'}</div>
     ${P.hitNote}
     ${P.open.length ? `<button type="button" class="pv-link dk-all" data-go="desk"><b>${P.open.length === 1 ? '1 ticket is still open' : P.open.length + ' tickets are still open'}: see the card</b><span>Desk</span></button>` : ''}`;
 }
@@ -5252,6 +5347,15 @@ function todayHtml() {
     ${card('Dig in', 'Research', `<div class="pv-q"><button data-go="research">Matchups</button><button data-go="sim">Sim</button><button data-go="stress">Stress test</button><button data-go="parlay">Parlay</button></div>`, '', '')}
     </div>`;
 }
+/* v4.23: when the next scheduled run is due, in Eastern time. These are the times the daily runs are started, read from the
+   schedule in the RUNBOOK: morning, late morning, evening, then hourly through the night. A run lands a few minutes after it starts.
+   Display only: nothing reads this but the strip. Change the list here if the schedule changes. */
+const RUN_ET = [[0, 42], [1, 42], [2, 42], [6, 45], [11, 26], [17, 55], [21, 42], [22, 42], [23, 42]];
+function nextRun() {
+  let p; try { p = new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', hour: 'numeric', minute: 'numeric', hour12: false }).formatToParts(new Date()).reduce((o, x) => (o[x.type] = x.value, o), {}); } catch (e) { return ''; }
+  const now = (+p.hour % 24) * 60 + +p.minute, mins = RUN_ET.map(([hh, mm]) => hh * 60 + mm), nxt = mins.find(m => m > now), d = (nxt == null ? mins[0] + 1440 : nxt) - now;
+  return d >= 60 ? `in ${Math.floor(d / 60)} h ${d % 60} min` : `in ${d} min`;
+}
 /* ---------- render + events ---------- */
 function render() {
   $('#lgNBA').setAttribute('aria-pressed', S.lg === 'NBA'); $('#lgNFL').setAttribute('aria-pressed', S.lg === 'NFL');
@@ -5267,8 +5371,14 @@ function render() {
   const thru = dd(L.data_through) ? dd(L.data_through).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' }) : String(L.data_through).replace(/^\d{4} /, '');
   const today = !isNaN(bt) && bt.toDateString() === new Date().toDateString(), tm = isNaN(bt) ? DATA.built : (today ? 'Today ' : md(bt) + ', ') + bt.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
   const seg = (k, v, c) => `<span class="sc${c ? ' ' + c : ''}"><small>${k}</small><b>${esc(v)}</b></span>`;
-  $('#stamp').innerHTML = (ageH > 40 ? seg('Stale', Math.floor(ageH / 24) + ' day' + (ageH >= 48 ? 's' : ''), 'bad') : '') + seg('Slate', slate, days.length > 1 && dz.getMonth() !== days[0].getMonth() ? 'two' : '') + seg('Stats through', thru) + seg('Updated', tm);
-  $('#stamp').setAttribute('aria-label', `${S.lg} slate ${slate}, stats through ${thru}, updated ${tm}${ageH > 40 ? ', stale' : ''}`);
+  // v4.23: the strip reads like a score bug. The slate is a row of day keys with today lit, Updated carries a live dot, and it flips to the next run.
+  const nowD = new Date(), sameDay = (a, b) => a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate();
+  const dayKeys = days.length > 1 && days.length <= 5 ? `<span class="sc sk"><small>Slate</small><span class="dks">${days.map(d => `<i class="dkk${sameDay(d, nowD) ? ' on' : d < nowD ? ' past' : ''}"><em>${d.toLocaleDateString('en-US', { weekday: 'short' })}</em><b>${d.getDate()}</b></i>`).join('')}</span></span>` : seg('Slate', slate, days.length > 1 && dz.getMonth() !== days[0].getMonth() ? 'two' : '');
+  const live = ageH < 3 ? 'fresh' : ageH <= 40 ? 'aging' : 'stale', nx = nextRun();
+  const upd = `<span class="sc su" id="suFlip"><span class="su-f"><small><i class="lv ${live}"></i>Updated</small><b>${esc(tm)}</b></span>${nx ? `<span class="su-f su-n" aria-hidden="true"><small><i class="lv ${live}"></i>Next run</small><b id="suNext">${esc(nx)}</b></span>` : ''}</span>`;
+  $('#stamp').innerHTML = (ageH > 40 ? seg('Stale', Math.floor(ageH / 24) + ' day' + (ageH >= 48 ? 's' : ''), 'bad') : '') + dayKeys + seg('Stats through', thru) + upd;
+  clearInterval(render.nt); render.nt = setInterval(() => { const e = $('#suNext'), v = nextRun(); if (e && v) e.textContent = v; }, 30000);
+  $('#stamp').setAttribute('aria-label', `${S.lg} slate ${slate}, stats through ${thru}, updated ${tm}${nx ? ', next run ' + nx : ''}${ageH > 40 ? ', stale' : ''}`);
   { const sc = secOf(S.tab); SLAST[sc] = S.tab; document.querySelectorAll('#tabs button').forEach(b => b.setAttribute('aria-selected', b.dataset.sec === sc));
     const sn = $('#subnav'), P = SECS[sc]; sn.hidden = P.length < 2; sn.innerHTML = P.length < 2 ? '' : P.map(([t, n]) => `<button data-go="${t}" aria-pressed="${t === S.tab}">${n}</button>`).join('');
     document.documentElement.style.setProperty('--top-h', topH() + 'px'); if (!srF) srF = requestAnimationFrame(scrollVars); }      // v4.5.4: freshly drawn shapes pick up the scroll position. v4.5.3: the page switch comes and goes with the section, so the height kept clear at the top is measured again
@@ -5364,6 +5474,9 @@ document.addEventListener('click', e => {
   else if (a === 'rsRetry') { RS.st = 'idle'; loadResearch(); rsPaint(); }
   else if (a === 'tape') { S.tapePaused = !S.tapePaused; const tp = $('#tape'); tp.classList.toggle('paused', S.tapePaused); t.textContent = S.tapePaused ? 'Run' : 'Hold'; t.setAttribute('aria-pressed', S.tapePaused); }
   else if (a === 'more') { S.built = Math.max(S.built || 0, Math.min(S.limit, BRD_LIST.length)); S.limit += 60; repaintBoard(false); }
+  else if (a === 'ledF' || a === 'ledDay') { if (a === 'ledF') S.led.f = t.dataset.k; else S.led.day = S.led.day === t.dataset.k ? null : t.dataset.k; const k = t.dataset.k, was = S.enter; S.enter = false; refreshMain(); S.enter = was;
+    const hd = $('#ledHd'); if (a === 'ledDay' && hd && S.led.day) { const r = hd.getBoundingClientRect(); window.scrollTo({ top: scrollY + r.top - topH() - 8, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); }
+    const nb = document.querySelector(`[data-act="${a}"][data-k="${k}"]`); if (nb) nb.focus({ preventScroll: true }); }
   else if (a === 'unfold') { const k = t.dataset.k, on = !S.unf[k], box = t.closest('.dk-fold'); S.unf[k] = on; if (box) box.classList.toggle('all', on); t.setAttribute('aria-expanded', on); if (t.dataset.l0 == null) t.dataset.l0 = t.textContent; t.textContent = on ? 'Show fewer' : t.dataset.l0; if (!on && box) { const r = box.getBoundingClientRect(); if (r.top < topH()) window.scrollTo(0, scrollY + r.top - topH() - 70); } }
   else if (a === 'bkOpen') { bkOpen($('#bkpPop') ? $('#bkpPop').hidden : false); }
   else if (a === 'bkSet') { bkSet(t.dataset.v); }

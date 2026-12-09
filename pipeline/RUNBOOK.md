@@ -469,3 +469,5 @@ Display only. No number, bet or grade is worked out differently.
 - A control's spoken name is its own text. Extra words for a screen reader go in a `.vh` span inside the control, not in an `aria-label` that says something different.
 - Escape: one handler (`NAV.esc`, on the capture phase) closes only what is on top: the book picker, then the newest sheet opened with `NAV.open`. The memo's own handler runs when neither is open. A new overlay should register with `NAV.open` and must not close itself on Escape when it is not on top.
 
+## Status strip run times (v4.23)
+The strip under the header counts down to the next run. It does not ask GitHub; it reads a fixed list in `index.src.html`, `RUN_ET`, in Eastern time: 12:42, 1:42 and 2:42 AM, 6:45 AM, 11:26 AM, 5:55 PM, 9:42, 10:42 and 11:42 PM. These are the times the scheduled tasks start a run. If a task is moved, added or removed, change `RUN_ET` in the same release, or the countdown will point at a run that does not happen. The dot beside "Updated" is green, amber or red by the age of the data and does not depend on this list.

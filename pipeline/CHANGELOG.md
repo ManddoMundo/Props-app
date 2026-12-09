@@ -1,5 +1,17 @@
 # Changelog
 
+## 2026-12-09 v4.23.0 A livelier status strip, and the Record becomes its own page instead of a copy of the Desk (display only)
+Why: Armanddo asked for more life in the strip under the header, and said the Desk and the Record looked like mirrors of each other. He approved the preview on Dec 9.
+What you see:
+1. The status strip. The slate dates are small day keys (THU 10, FRI 11, SAT 12). "Updated" has a dot that is green when the data is fresh, amber when it is aging and red when it is stale. The same spot flips between the time of the last update and a countdown to the next run.
+2. The Desk now shows the record as one line (45-36, +8.59u) that opens the Record. The "last five settled" list is gone from the Desk, because the Record holds all of it.
+3. The Record opens with banners for each rating (AAA, AA, A, BBB, CONF), then the season as a line, ticket by ticket, then every night as a square (green up, red down). Tap a night to see only that night's tickets. Four tiles follow: current run, best night, worst night, nights up.
+4. The ledger has All, Won and Lost buttons.
+5. All of it reads in Spanish.
+What did not change: no price, no projection, no pick rule, no stake, no past bet. The numbers on the new Record are the same settled tickets as before, counted the same way.
+One thing to keep in step: the countdown uses a list of run times written in the page (6:45 AM, 11:26 AM, 5:55 PM, then hourly from 9:42 PM to 2:42 AM Eastern). If the scheduled tasks move, that list moves with them. RUNBOOK, "Status strip run times".
+Checked: built on the Dec 9 data. Desk, Record, Props, Games, Research and Model for NBA, NFL and college at 360, 371, 392 and 1148, light and dark, English and Spanish, with and without reduced motion: no page errors, no sideways scroll. Keyboard test 32 of 32 at 392 and at 1148. Night squares and the Won and Lost buttons tapped in Spanish. This release changes `index.src.html`, `i18n.js`, `VERSION`, `CHANGELOG.md`, `RUNBOOK.md`.
+
 ## 2026-12-08 v4.22.5 The NBA script no longer stops when the schedule holds a game with no teams yet. No price, projection method or pick rule changes.
 Why: from the midday run of Dec 8, every run printed "IndexError: list index out of range" in `nba.py` and carried on. The NBA Cup Championship (Dec 11) entered the three-day slate as "TBD @ TBD". The roster step asked for the last game of a team called TBD, found none, and the script stopped before writing anything. The job kept going with the projections of the last run that worked (6:49 AM), so the midday and evening NBA pricing of Dec 8 used the morning's projections, without the day's later lineup and injury news. The paper bets logged that day stand as logged.
 What changed: `nba.py` leaves a scheduled game off the slate when either team has never appeared in the box score files, and prints which games it left off. Real teams are untouched. The same thing would have happened before every play-in and playoff round.

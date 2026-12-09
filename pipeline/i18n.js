@@ -1142,6 +1142,41 @@ const I18N = (() => {
     'Season replay': 'Repetición de la temporada',
     'College picker record': 'Récord del modelo universitario',
   });
+  /* v4.23: the strip's next run, and the season pieces on the Record */
+  Object.assign(ES, {
+    'Next run': 'Próxima corrida',
+    'Lane': 'Carril',
+    'in # min': 'en # min',
+    'in # h # min': 'en # h # min',
+    'The record': 'El récord',
+    'NBA and NFL': 'NBA y NFL',
+    'Every ticket the desk has logged, graded from the box score.': 'Cada boleto que la mesa ha registrado, calificado con el box score.',
+    'The season, ticket by ticket': 'La temporada, boleto por boleto',
+    'Every night': 'Cada noche',
+    'Current run': 'Racha actual',
+    'Best night': 'Mejor noche',
+    'Worst night': 'Peor noche',
+    'Nights up': 'Noches arriba',
+    'nights that ended ahead': 'noches que terminaron arriba',
+    'won the last #': 'ganó los últimos #',
+    'lost the last #': 'perdió los últimos #',
+    'won the last one': 'ganó el último',
+    'lost the last one': 'perdió el último',
+    'Won': 'Ganados',
+    'Lost': 'Perdidos',
+    '# shown · this page follows the league switch': '# a la vista · esta página sigue el cambio de liga',
+    'The season is on the Record {}': 'La temporada está en el Récord {}',
+    'No ticket in this league matches. The banners and the line above count both leagues.': 'Ningún boleto de esta liga coincide. Los banderines y la línea de arriba cuentan las dos ligas.',
+    'Mon': 'lun',
+    'Tue': 'mar',
+    'Wed': 'mié',
+    'Thu': 'jue',
+    'Fri': 'vie',
+    'Sat': 'sáb',
+    'Sun': 'dom',
+    'up': 'arriba',
+    'down · tap a night': 'abajo · toca una noche',
+  });
   RX.unshift(
     [/^Remove (.+)$/, m => `Quitar ${m[1]}`],
     [/^(Sat|Back in) · (.+)$/, m => `${m[1] === 'Sat' ? 'Fuera' : 'De vuelta'} · ${m[2]}`],
@@ -1149,7 +1184,10 @@ const I18N = (() => {
     [/^Total ([\d.]+), no move$/, m => `Total ${m[1]}, sin movimiento`],
     [/^Total ([\d.]+) → ([\d.]+) \((up|down) ([\d.]+)\)$/, m => `Total ${m[1]} → ${m[2]} (${m[3] === 'up' ? 'sube' : 'baja'} ${m[4]})`],
     [/^([A-Z]{1,3}) · (.+) · HOLD$/, m => `${m[1]} · ${m[2]} · EN ESPERA`],
-    [/^(.+) · sat last game$/, m => `${m[1]} · no jugó el último`]
+    [/^(.+) · sat last game$/, m => `${m[1]} · no jugó el último`],
+    [/^(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) (\d{1,2}) · (\d+) graded$/, m => `${m[2]} de ${MON[m[1]]} · ${m[3]} calificados`],
+    [/^(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) (\d{1,2}) · (\d+-\d+)$/, m => `${m[2]} de ${MON[m[1]]} · ${m[3]}`],
+    [/^high ([+\-−][\d.]+)$/, m => `máx. ${m[1]}`]
   );
   /* the Spanish for a piece of text, or null if there is none (it then stays as written) */
   function tr(raw) {
