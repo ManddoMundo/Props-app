@@ -133,7 +133,7 @@ GAME PRICE LANE (v4.2 shadow, not staked). Hard Rock's price against the sharp-w
     value -100% to -4%: 362 sides, hit 48.3% (avg EV -6.1%), return +1.0%
     value -4% to +0%: 224 sides, hit 52.2% (avg EV -2.8%), return -10.2%
     value +0% to +2%: 2 sides, hit 100.0% (avg EV +0.1%), return +90.9%
-  FL EXCHANGES (shadow): novig 9-11 (-4.17u, 4 open, CLV -1.2%/21); kalshi 7-9 (-3.74u, 2 open, CLV -3.1%/16)
+  FL EXCHANGES (shadow): novig 9-11 (-4.17u, 4 open, CLV -0.7%/22); kalshi 7-9 (-3.74u, 2 open, CLV -2.7%/17)
   does the fair chance come true (1 canonical side/market): said 51% hit 50% [43-56%] (209); said 58% hit 54% [29-77%] (13); said 66% hit 53% [36-70%] (30); said 78% hit 76% [61-87%] (42)
   PROMOTION TEST: not met
     -- graded sides: 0 (needs >= 200)
@@ -143,7 +143,7 @@ GAME PRICE LANE (v4.2 shadow, not staked). Hard Rock's price against the sharp-w
     -- share that beat the close: None (needs >= 0.5)
     -- ROI z-score guard: None (needs >= -2.0)
 POLYMARKET WALLET BOARD (v4.2 tracking only). 1195 wallets seen, 0 with 60+ directional NFL/NBA games.
-  last pull: 2026-12-09 12:38 ET, tracked list: 150 wallets from Polymarket sports leaderboard; errors: none
+  last pull: 2026-12-09 17:59 ET, tracked list: 150 wallets from Polymarket sports leaderboard; errors: none
   no wallet has enough directional scored games yet. The board fills as games are played.
 
 COMBINED FAIR PRICE, SHADOW BOOK (tracking only; settings fixed from 2025-26; judge at 200 graded sides under the full price)
