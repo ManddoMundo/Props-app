@@ -1,32 +1,28 @@
 {
  "updated_utc": "2026-12-09 14:21",
  "et": "2026-12-09 09:21",
- "run_started_et": "2026-12-09 03:51",
- "requests": 1395,
+ "run_started_et": "2026-12-09 09:21",
+ "requests": 66,
  "every_minutes": 15.0,
  "run_minutes": 345.0,
  "leagues": {
   "NBA": {
-   "pulls": 23,
-   "files": 23,
-   "changed": 15381,
+   "pulls": 1,
+   "files": 1,
+   "changed": 145,
    "last": {
-    "et": "2026-12-09 09:21:08",
+    "et": "2026-12-09 09:21:34",
     "kind": "delta",
     "games": 5,
-    "on_board": 3585,
-    "changed": 1005,
+    "on_board": 3584,
+    "changed": 145,
     "books": {
-     "hardrockbet": 59,
-     "kalshi": 154,
-     "novig": 214,
-     "polymarket": 51,
-     "prophetx": 383,
-     "betmgm": 1,
-     "draftkings": 1,
-     "fanatics": 7
+     "kalshi": 52,
+     "novig": 78,
+     "polymarket": 7,
+     "prophetx": 7
     },
-    "file": "NBA_2026-12-09_092108.txt.gz.enc",
+    "file": "NBA_2026-12-09_092134.txt.gz.enc",
     "names": {
      "relay_known": 293,
      "rewritten": 1,
@@ -36,29 +32,22 @@
    }
   },
   "NFL": {
-   "pulls": 23,
-   "files": 23,
-   "changed": 124899,
+   "pulls": 1,
+   "files": 1,
+   "changed": 892,
    "last": {
-    "et": "2026-12-09 09:21:09",
+    "et": "2026-12-09 09:21:42",
     "kind": "delta",
     "games": 15,
-    "on_board": 45354,
-    "changed": 11621,
+    "on_board": 45353,
+    "changed": 892,
     "books": {
-     "betmgm": 121,
-     "fanatics": 339,
-     "kalshi": 420,
-     "novig": 2321,
-     "polymarket": 847,
-     "prophetx": 5887,
-     "hardrockbet": 75,
-     "betrivers": 522,
-     "pinnacle": 14,
-     "draftkings": 570,
-     "fanduel": 106
+     "kalshi": 93,
+     "novig": 609,
+     "polymarket": 178,
+     "prophetx": 11
     },
-    "file": "NFL_2026-12-09_092109.txt.gz.enc",
+    "file": "NFL_2026-12-09_092142.txt.gz.enc",
     "names": {
      "relay_known": 575,
      "rewritten": 39,
@@ -75,33 +64,31 @@
    }
   },
   "CBB": {
-   "pulls": 23,
-   "files": 23,
-   "changed": 62399,
+   "pulls": 1,
+   "files": 1,
+   "changed": 452,
    "last": {
-    "et": "2026-12-09 09:21:12",
+    "et": "2026-12-09 09:21:51",
     "kind": "delta",
     "games": 42,
-    "on_board": 13307,
-    "changed": 5759,
+    "on_board": 13310,
+    "changed": 452,
     "books": {
-     "betrivers": 236,
-     "fanatics": 322,
-     "fanduel": 106,
-     "hardrockbet": 229,
-     "kalshi": 412,
-     "novig": 872,
-     "pinnacle": 346,
-     "polymarket": 866,
-     "prophetx": 1666,
-     "betmgm": 53,
-     "draftkings": 514
+     "betrivers": 12,
+     "hardrockbet": 10,
+     "kalshi": 38,
+     "novig": 151,
+     "polymarket": 72,
+     "prophetx": 148,
+     "betmgm": 2,
+     "fanatics": 1,
+     "fanduel": 9
     },
-    "file": "CBB_2026-12-09_092112.txt.gz.enc",
+    "file": "CBB_2026-12-09_092151.txt.gz.enc",
     "names": {
      "relay_known": 267,
      "rewritten": 7,
-     "new": 14,
+     "new": 13,
      "new_list": [
       "A'lahn Sumler",
       "Baye Ndongo",
@@ -114,7 +101,6 @@
       "Karson Templin",
       "Martin Somerville",
       "Naithan George",
-      "Robert O. Wright III",
       "Robert Wright III",
       "Tyler Betsey"
      ]
