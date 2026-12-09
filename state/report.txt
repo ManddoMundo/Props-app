@@ -133,7 +133,7 @@ GAME PRICE LANE (v4.2 shadow, not staked). Hard Rock's price against the sharp-w
     value -100% to -4%: 362 sides, hit 48.3% (avg EV -6.1%), return +1.0%
     value -4% to +0%: 224 sides, hit 52.2% (avg EV -2.8%), return -10.2%
     value +0% to +2%: 2 sides, hit 100.0% (avg EV +0.1%), return +90.9%
-  FL EXCHANGES (shadow): novig 9-11 (-4.17u, 1 open, CLV -1.6%/19); kalshi 7-9 (-3.74u, 1 open, CLV -3.2%/16)
+  FL EXCHANGES (shadow): novig 9-11 (-4.17u, 3 open, CLV -1.6%/19); kalshi 7-9 (-3.74u, 1 open, CLV -3.1%/16)
   does the fair chance come true (1 canonical side/market): said 51% hit 50% [43-56%] (209); said 58% hit 54% [29-77%] (13); said 66% hit 53% [36-70%] (30); said 78% hit 76% [61-87%] (42)
   PROMOTION TEST: not met
     -- graded sides: 0 (needs >= 200)
@@ -143,7 +143,7 @@ GAME PRICE LANE (v4.2 shadow, not staked). Hard Rock's price against the sharp-w
     -- share that beat the close: None (needs >= 0.5)
     -- ROI z-score guard: None (needs >= -2.0)
 POLYMARKET WALLET BOARD (v4.2 tracking only). 1195 wallets seen, 0 with 60+ directional NFL/NBA games.
-  last pull: 2026-12-08 21:10 ET, tracked list: 150 wallets from Polymarket sports leaderboard; errors: none
+  last pull: 2026-12-09 11:30 ET, tracked list: 150 wallets from Polymarket sports leaderboard; errors: none
   no wallet has enough directional scored games yet. The board fills as games are played.
 
 COMBINED FAIR PRICE, SHADOW BOOK (tracking only; settings fixed from 2025-26; judge at 200 graded sides under the full price)
@@ -160,5 +160,5 @@ Hard Rock only
   + all three          logged    4 (4 unders)  graded    4  won 50.0%  return +6.2% a unit (+0.2 units)  | against the later price on 3: -0.33%, beat it 33%
   where the full-price sides were: betrivers 45, betmgm 45, draftkings 30, fanduel 8, williamhill_us 7, hardrockbet 4
   with Pinnacle on the line: 83 of 139
-College paper test (tracking only) since 2026-12-01: first line 30-31-0, -4.25 units, line moved toward the pick 13 of 19 | closing line 33-33-0, -3.43 units | open 0
-College props shadow book (tracking only) since 2026-12-01: 752 graded of 500 needed, model side 423-329 +15.60 units, average miss 3.08 against the line's 3.09, 0 open
+College paper test (tracking only) since 2026-12-01: first line 30-31-0, -4.25 units, line moved toward the pick 13 of 19 | closing line 33-33-0, -3.43 units | open 9
+College props shadow book (tracking only) since 2026-12-01: 752 graded of 500 needed, model side 423-329 +15.60 units, average miss 3.08 against the line's 3.09, 41 open
