@@ -18,6 +18,7 @@ if [ "$1" = open ]; then
   [ -n "$SKIP_PIP" ] || python3 -m pip install -q numpy scipy pandas pyarrow
   # v4.20.0: the books open from their own branch (`books`), or from main's copy while the branch does not exist yet.
   # books_open.sh stops the run if the record cannot be opened whole. A run never starts from an empty record.
+  rm -f /tmp/books_dirty
   P=$P bash "$R/pipeline/books_open.sh"
   exit 0
 fi
@@ -121,4 +122,5 @@ find $P/out/cprops -name '*.txt' -mtime +14 -delete 2>/dev/null || true
 find $P/out/sharps -maxdepth 1 -name '20*.json' -mtime +14 -delete 2>/dev/null || true
 # v4.2: atomic encrypted state write (never truncates $ENC in-place)
 tar -C $P --exclude='out/index.html' -czf - out | $OSSL -salt -out "$ENC.tmp" && mv "$ENC.tmp" "$ENC"
+: > /tmp/books_dirty      # v4.22.3: tells books_save.sh this run locked a new books file (see that script)
 echo "built $KIND for $D:"; cat "$R/state/summary.json"

@@ -315,9 +315,9 @@ FX.reg(() => {
       <div class="fxs-cap"><span class="lbl">On the spike</span><b>${w} paid · ${l} lost${o ? ' · ' + o + ' void' : ''}</b><small>last ${L.length} settled, ${S.lg}, ${net >= 0 ? '+' : '-'}$${Math.abs(net).toFixed(2)}</small><button class="btn ghost sm" data-fxa2="riffle">Riffle</button></div></section>`;
   }
   FX.reg(() => {
-    const m = $('#main'); if (!m || S.tab !== 'desk') return; const old = $('#fxSpike');
+    const m = $('#main'); if (!m || S.tab !== 'ledger') return; const old = $('#fxSpike');      // v4.22.0: the spike follows the full ledger to Record
     if (!FX.on('paper')) { if (old) old.remove(); return; }
-    const led = m.querySelector(':scope > .ledger'); if (!led || old) return;
+    const led = m.querySelector(':scope > #deskLedger'); if (!led || old) return;
     const L = DESK.bets.filter(b => b.lg === S.lg && !b.superseded && b.status !== 'open').slice(-12); if (L.length < 2) return;
     led.insertAdjacentHTML('beforebegin', spikeHtml(L)); const sp = $('#fxSpike');
     FX.watch(sp, vis => { if (vis) { sp.classList.add('in'); FX.unwatch(sp); } });
@@ -391,8 +391,8 @@ FX.reg(() => {
   // the dragons add .lit by class, which the page observer does not report: look again shortly after one lands
   FX.atBoot(() => { new MutationObserver(ms => { for (const m of ms) if (m.target.classList && m.target.classList.contains('drg-t')) { FX.queue(); return; } }).observe($('#main'), { attributes: true, attributeFilter: ['class'], subtree: true }); });
   const wipeAt = (x, y, target) => { const box = target && target.closest && target.closest('[data-fxfr]'); if (!box || !box._fxFrost) return; const r = box.getBoundingClientRect(); box._fxFrost.wipe(x - r.left, y - r.top); };
-  document.addEventListener('pointermove', e => { if (e.pointerType === 'mouse') wipeAt(e.clientX, e.clientY, e.target); }, { passive: true });
-  document.addEventListener('touchmove', e => { const t = e.touches[0]; if (t) wipeAt(t.clientX, t.clientY, document.elementFromPoint(t.clientX, t.clientY)); }, { passive: true });
+  document.addEventListener('pointermove', e => { if (frosts.size && e.pointerType === 'mouse') wipeAt(e.clientX, e.clientY, e.target); }, { passive: true });
+  document.addEventListener('touchmove', e => { if (!frosts.size) return; const t = e.touches[0]; if (t) wipeAt(t.clientX, t.clientY, document.elementFromPoint(t.clientX, t.clientY)); }, { passive: true });
   document.addEventListener('touchstart', e => { const t = e.touches[0]; if (t) wipeAt(t.clientX, t.clientY, e.target); }, { passive: true });
 })();
 /* ---- 7. Press lever: a brass lever on the side of the parlay press. Pull it down past the stop and it packs (the same thing the
@@ -482,7 +482,7 @@ FX.reg(() => {
   let live = null;
   FX.revealPlay = manual => {
     if (RM() || (!manual && !FX.on('reveal'))) return false; const N = night(); if (!N) return false; if (live) live.close();
-    const L = N.list, n = L.length, d = new Date(N.date + 'T12:00:00'), day = isNaN(d) ? N.date : d.toLocaleDateString([], { weekday: 'long', month: 'short', day: 'numeric' });
+    const L = N.list, n = L.length, d = new Date(N.date + 'T12:00:00'), day = isNaN(d) ? N.date : d.toLocaleDateString('en-US', { weekday: 'long', month: 'short', day: 'numeric' });
     const el = document.createElement('div'); el.className = 'fx-rv'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', 'Last night at the desk');
     el.innerHTML = `<div class="fx-rv-in"><div class="fx-rv-h"><small>The morning grade</small><b>${esc(day)}</b></div>
       <div class="fx-rv-led"><span><small>Units</small><b id="fxRvU">+0.00</b></span><span><small>Record</small><b id="fxRvR">0-0</b></span><span><small>Paper</small><b id="fxRvD">$0.00</b></span></div>
@@ -498,12 +498,12 @@ FX.reg(() => {
       stage.querySelectorAll('.fx-rv-tk').forEach(t => t.remove()); const o = n - w - l;
       stage.insertAdjacentHTML('beforeend', `<div class="fx-rv-sum"><b class="${units >= 0 ? 'gd' : 'bd'}">${units >= 0 ? 'A winning night' : units === 0 ? 'Flat' : 'A losing night'}</b><span>${w} paid, ${l} lost${o ? ', ' + o + ' void or push' : ''}. ${sgnU(units)} units on paper.</span></div>`);
       cap.textContent = `${n} ticket${n === 1 ? '' : 's'} graded`; el.querySelector('[data-fxrv]').textContent = 'Close'; el.querySelector('[data-fxrv]').dataset.fxrv = 'close'; el.classList.add('done'); };
-    const close = () => { if (dead && !el.isConnected) return; dead = true; document.removeEventListener('keydown', onKey); timers.forEach(clearTimeout); cancelAnimationFrame(raf); live = null; document.documentElement.classList.remove('fx-rv-on');
+    const close = () => { if (dead && !el.isConnected) return; dead = true; NAV.closed('reveal'); document.removeEventListener('keydown', onKey); timers.forEach(clearTimeout); cancelAnimationFrame(raf); live = null; document.documentElement.classList.remove('fx-rv-on');
       const a = el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 200, fill: 'forwards' }); a.onfinish = () => el.remove(); setTimeout(() => el.remove(), 260); };
     let skipped = false; const skip = () => { if (skipped) return; skipped = true; timers.forEach(clearTimeout); finish(); };
     el.addEventListener('click', e => { const b = e.target.closest('[data-fxrv]'); if (b) { b.dataset.fxrv === 'close' ? close() : skip(); return; } if (el.classList.contains('done') && !e.target.closest('.fx-rv-in')) close(); });
     const onKey = e => { if (e.key === 'Escape') { close(); document.removeEventListener('keydown', onKey); } }; document.addEventListener('keydown', onKey);
-    live = { close };
+    live = { close }; NAV.open('reveal', close);      // v4.21.0: Back closes the reveal
     el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 240, fill: 'backwards' });
     const pace = n > 9 ? .62 : n > 5 ? .8 : 1;
     (async () => {
@@ -534,7 +534,7 @@ FX.reg(() => {
   };
   FX.atBoot(() => { if (!FX.on('reveal') || S.tab !== 'desk') return; const N = night(); if (!N) return; let seen = ''; try { seen = localStorage.getItem(SEEN) || ''; } catch (e) { return; }
     if (seen >= N.date) return; try { localStorage.setItem(SEEN, N.date); } catch (e) { return; }
-    setTimeout(() => { if (S.tab === 'desk' && !S.memo && !document.hidden) FX.revealPlay(false); }, 900); });
+    setTimeout(() => { if (S.tab === 'desk' && !S.memo && !document.hidden && !NAV.state.sheets.length) FX.revealPlay(false); }, 900); });      // v4.22.0: not on top of a sheet that is already open (the #install link opens its steps first)
 })();
 
 /* ---- 11. Desk marks (v4.6.0). Four pieces from the Signature Motion Suite (Gemini's design, brought in by Armanddo), rebuilt

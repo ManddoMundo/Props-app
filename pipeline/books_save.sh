@@ -9,12 +9,18 @@
 #   3. The copy being replaced is kept first: on `books-prev` (always), and on `books-yesterday` when the day has changed.
 #      Once a day it is also attached to the release `books-backup` as books-<day>.tar.gz.enc; the newest 14 are kept.
 #   4. After the push the branch is read back and must be the commit just made.
+#   5. (v4.22.3) Only a run that wrote a new books file saves one, and only over the copy that run opened.
 # If any of 1, 2 or 4 fails this exits 1 and the workflow saves nothing to main either, so the app and the books cannot
 # drift apart. Nothing readable is written: the file is the same encrypted file the job has always saved.
 set -eo pipefail
 R=$(pwd); P=${P:-/home/claude/props}; ENC="$R/state/state.tar.gz.enc"
 OSSL="openssl enc -aes-256-cbc -pbkdf2 -iter 200000 -md sha256 -pass env:RELAY_PASS"
 [ -f "$ENC" ] || { echo "books: no books file in this run, nothing to save"; exit 0; }
+# v4.22.3: only a run that locked a new books file may save. site_job.sh leaves /tmp/books_dirty right after it writes the file.
+# Without this, a run that ended early (a night check with nothing to grade, nothing to build) or failed before the books were
+# locked still had main's checked-out copy at this path. If that copy was older than the books branch and held the same number
+# of bets, it passed check 2 and replaced the newer books.
+[ -f /tmp/books_dirty ] || { echo "books: this run did not lock a new books file (it ended early or stopped before the books were written), nothing to save"; exit 0; }
 [ -n "$RELAY_PASS" ] || { echo "BOOKS SAVE FAILED: RELAY_PASS is not set"; exit 1; }
 NEW=$(sha256sum "$ENC" | cut -d' ' -f1); OPENED=$(cat /tmp/books_open.sha 2>/dev/null || true); OLDC=$(cat /tmp/books_open.commit 2>/dev/null || true)
 if [ -n "$OPENED" ] && [ "$NEW" = "$OPENED" ] && [ -n "$OLDC" ]; then echo "books: unchanged since they were opened, nothing to save"; exit 0; fi
@@ -54,7 +60,10 @@ ST=$(printf '100644 blob %s\tstate.tar.gz.enc\n' "$B1" | git mktree)
 TR=$(printf '100644 blob %s\tBOOKS.json\n040000 tree %s\tstate\n' "$B2" "$ST" | git mktree)
 C=$(git commit-tree "$TR" -m "books $NOW ($BETS bets)")
 OKP=""
-for TRY in 1 2 3; do if git push -q -f origin "$C:refs/heads/books"; then OKP=1; break; fi; sleep 4; done
+# v4.22.3: replace the books only if the branch still holds the commit this run opened. If something else saved in between,
+# the push is refused and this run saves nothing, instead of overwriting books it never read.
+if [ -n "$OLDC" ]; then LEASE="--force-with-lease=refs/heads/books:$OLDC"; else LEASE="-f"; fi
+for TRY in 1 2 3; do if git push -q $LEASE origin "$C:refs/heads/books"; then OKP=1; break; fi; sleep 4; done
 [ -n "$OKP" ] || { echo "BOOKS SAVE FAILED: the books branch could not be updated. Nothing is saved to main either."; exit 1; }
 # 4. read it back
 GOT=$(git ls-remote --heads origin books | cut -f1)

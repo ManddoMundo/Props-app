@@ -26,9 +26,9 @@ const cbPc = x => Math.round(x * 100) + '%';
 const cbPcA = wp => (100 - Math.round(wp * 100)) + '%', cbPcF = wp => wp >= .5 ? cbPc(wp) : cbPcA(wp);      // the two sides always add to 100
 const cbPhi = x => { const t = 1 / (1 + .3275911 * Math.abs(x) / Math.SQRT2), y = 1 - (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t - .284496736) * t + .254829592) * t * Math.exp(-x * x / 2); return x >= 0 ? .5 + y / 2 : .5 - y / 2; };
 const cbToday = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());      // the slate runs on Eastern time, wherever the phone is
-const cbMD = (x, o) => x ? new Date(x + 'T12:00:00').toLocaleDateString([], o || { month: 'short', day: 'numeric' }) : '';
+const cbMD = (x, o) => x ? new Date(x + 'T12:00:00').toLocaleDateString('en-US', o || { month: 'short', day: 'numeric' }) : '';
 const cbDay = d => { const t = new Date(d + 'T12:00:00'), n = new Date(cbToday() + 'T12:00:00'); const k = Math.round((t - n) / 864e5);
-  return k === 0 ? 'Today' : k === 1 ? 'Tomorrow' : k === -1 ? 'Yesterday' : t.toLocaleDateString([], { weekday: 'short', month: 'short', day: 'numeric' }); };
+  return k === 0 ? 'Today' : k === 1 ? 'Tomorrow' : k === -1 ? 'Yesterday' : t.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' }); };
 const cbTime = s => { if (!s) return ''; const [h, m] = s.slice(11).split(':').map(Number); return `${(h + 11) % 12 + 1}:${String(m).padStart(2, '0')} ${h < 12 ? 'AM' : 'PM'} ET`; };
 const cbSp = (g, side, line) => `${esc(cbT(side === 'h' ? g.h : g.a).n)} ${lineTxt(side === 'h' ? line : -line)}`;      // the spread as that side takes it
 const cbRule = g => !g.nu && g.day.slice(5, 7) !== '11';      // the paper rule covers home-court games from December on
@@ -63,7 +63,7 @@ function cbMast(d, sub) {
   if (g) { const a = cbT(g.a), h = cbT(g.h), sc = g.done && g.fs ? g.fs : [g.sa, g.sh], fa = sc[0] > sc[1], n = v => S.enter && !RM() ? '00' : String(Math.round(v)).padStart(2, '0');
     const tk = [g.bs != null ? `BOOK ${g.bs <= 0 ? h.ab : a.ab} ${lineTxt(-Math.abs(g.bs))}` : '', `MODEL ${g.p >= 0 ? h.ab : a.ab} -${Math.abs(g.p).toFixed(1)}`, `TOTAL ${g.pt.toFixed(1)}`, `${g.wp >= .5 ? h.ab : a.ab} ${cbPcF(g.wp)} TO WIN`, 'TRACKED, NO STAKE'].filter(Boolean).join('  ·  ');
     const row = (t, v, k) => `<div class="jb-t${(k === 0) === fa ? ' fav' : ''}" style="${cbTc(t)};--j:${k}">${cbBadge(t, 'sb')}<b>${esc(t.ab)}${t.rk <= 25 ? `<small>#${t.rk}</small>` : ''}</b><span class="jb-n" data-to="${Math.round(v)}">${n(v)}</span></div>`;
-    art = `<i class="gm-beam b1"></i><i class="gm-beam b2"></i><div class="gm-scene cb-scene"><div class="jb"><div class="jb-hd"><span>${g.gotd ? 'GAME OF THE DAY' : new Date(g.day + 'T12:00:00').toLocaleDateString([], { weekday: 'short' }).toUpperCase()}</span><span class="jb-clk">${g.done ? 'FINAL' : 'PROJ. FINAL'}</span></div>
+    art = `<i class="gm-beam b1"></i><i class="gm-beam b2"></i><div class="gm-scene cb-scene"><div class="jb"><div class="jb-hd"><span>${g.gotd ? 'GAME OF THE DAY' : new Date(g.day + 'T12:00:00').toLocaleDateString('en-US', { weekday: 'short' }).toUpperCase()}</span><span class="jb-clk">${g.done ? 'FINAL' : 'PROJ. FINAL'}</span></div>
       ${row(a, sc[0], 0)}${row(h, sc[1], 1)}<div class="jb-tk"><span>${esc(tk)}  ·  ${esc(tk)}</span></div></div></div>`; cheer = cbCheer(h); }
   return `<header class="mast m-games lg-nba m-cbb${S.enter ? ' in' : ''}"><div class="mast-art" aria-hidden="true">${art}</div>${cheer}<div class="mast-t"><span class="mast-k">College basketball</span><h1>${({ desk: "The college desk", props: "College props", slate: "College hoops", rank: "Power rankings", mu: "Matchup", paper: "Paper test" })[cbView()]}</h1><p>${sub}</p></div></header>`;
 }
@@ -76,11 +76,12 @@ const cbSeg = (key, lab, opts, cur) => `<div class="hrk-r"><small>${lab}</small>
 /* v4.12.0: college is a league on the switch. The five sections stay; each one opens the college page that belongs there. */
 const CB_SECS = { today: [['desk', 'The desk']], props: [['board', 'Props']], games: [['games', 'Games']], research: [['research', 'Rankings'], ['sim', 'Matchup']], record: [['grec', 'Paper test']] };
 const CB_SUB = { today: "Today's paper picks", props: 'Player props', games: 'College slate', research: 'Rankings · Matchup', record: 'Paper test' };
-const cbTab = t => ({ parlay: 'board', stress: 'research', book: 'grec', model: 'grec' })[t] || t;
+const CB_FIRST = 4;      // v4.22.0: the college Desk shows the game of the day and the first four paper picks; one key shows the rest (a Saturday made the page 15,000 pixels long)
+const cbTab = t => ({ parlay: 'board', stress: 'research', ledger: 'grec', book: 'grec', model: 'grec' })[t] || t;
 const cbView = () => ({ desk: 'desk', board: 'props', games: 'slate', research: 'rank', sim: 'mu', grec: 'paper' })[S.tab] || 'slate';
 function cbRender() {
   S.tab = cbTab(S.tab); S.memo = null; $('#main').dataset.tab = S.tab; cbLoad();
-  const d = CBB.d, sg = (k, v) => `<span class="sc"><small>${k}</small><b>${esc(v)}</b></span>`, md = x => new Date(x + 'T12:00:00').toLocaleDateString([], { month: 'short', day: 'numeric' });
+  const d = CBB.d, sg = (k, v) => `<span class="sc"><small>${k}</small><b>${esc(v)}</b></span>`, md = x => new Date(x + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
   if (d) { const days = [...new Set(d.games.filter(g => !g.done).map(g => g.day))].sort(), today = String(d.built).slice(0, 10) === cbToday();
     const slate = !days.length ? 'No games' : days.length > 1 ? `${md(days[0])} to ${md(days[days.length - 1]).replace(/^\D+ /, m => days[0].slice(5, 7) === days[days.length - 1].slice(5, 7) ? '' : m)}` : md(days[0]);
     const tm = (today ? 'Today ' : md(String(d.built).slice(0, 10)) + ', ') + cbTime(String(d.built).replace(' ', 'T'));
@@ -122,8 +123,9 @@ function cbbHtml() {
       <div class="wr-head cb-dh"><b>${picks.length ? "Today's paper picks" : 'No paper picks yet'}</b><span>first line of the day, one unit, no stake</span></div>
       <p class="wr-src">${picks.length ? `Home-court games where the model is ${d.k.gap} or more points off Hard Rock\u2019s spread, logged once at the first line of the day.` : nl ? `No home-court game is ${d.k.gap} or more points off Hard Rock\u2019s spread right now.` : 'Hard Rock\u2019s college lines come with the late morning pull. Picks are logged then, once, and never changed.'}</p>`;
     return `${cbMast(d, `${cbDay(live)} · ${T.length} games · ${picks.length} paper pick${picks.length === 1 ? '' : 's'} · tracked, no stake`)}${tv(chips)}
-      <div class="gpl">${lead}${rest.map((g, i) => g.done && g.fs ? cbFinal(g, i + 1) : cbCard(g, i + 1)).join('')}</div>
+      <div class="dk-fold${S.unf.cb ? ' all' : ''}" data-fold="cb"><div class="gpl">${lead}${rest.map((g, i) => (g.done && g.fs ? cbFinal(g, i + 1) : cbCard(g, i + 1)).replace('<article class="', i >= CB_FIRST ? '<article class="xr ' : '<article class="')).join('')}</div>${rest.length > CB_FIRST ? `<button type="button" class="more dk-unf" data-act="unfold" data-k="cb" aria-expanded="${!!S.unf.cb}">${S.unf.cb ? 'Show fewer' : `Show all ${rest.length + (lead ? 1 : 0)} paper picks`}</button>` : ''}</div>
       <button class="pv-link" data-go="games"><b>All ${T.length} games on the slate</b><span>Games</span></button>
+      ${siteRowHtml()}
       ${cbNote(`Paper picks are home-court games where the model is ${d.k.gap} or more points off Hard Rock\u2019s first spread of the day. Each is logged once at that line, one unit, and never changed. The college model is still in testing and nothing here is staked.`, 'grec', 'The record and the method')}`; }
   if (view === 'rank') return `${cbMast(d, `${d.teams.length} teams · ratings through ${esc(cbMD(d.through))}`)}${cbRank(d, H)}`;
   if (view === 'mu') return `${cbMast(d, 'Any two teams, on either floor')}${cbMatch(d, H)}`;
@@ -149,13 +151,23 @@ function cbLineRead(rows) {
   const p = side === 'o' ? base.po : 1 - base.po, nv = side === 'o' ? base.nv : 1 - base.nv, e = side === 'o' ? best.eo : best.eu;
   return { base, side, best, p, nv, e, gap: p - nv, hr: !!hr };
 }
+/* v4.22.1 the same gloss as the pro Board, for the rare college card that reads wrong: the side shown disagrees with the projection
+   as printed against the line, by half a point or more. The chance on the card comes from a count model whose average is that
+   projection (cbb_pl.py p_over), with pushes left out; on a half-point line there is no push, so it is the true share of outcomes.
+   A whole-number line gets no gloss: the push share is not in the page. Display only; no number changes. */
+function cbGloss(R, mu) {
+  const L = +R.base.l, P = +(+mu).toFixed(1), under = R.side === 'u', pc = cbPc(R.p);
+  if (!isFinite(L) || !isFinite(P) || Number.isInteger(L) || !(under ? P > L : P < L) || Math.abs(P - L) < .5 || parseInt(pc, 10) <= 50) return '';
+  return `Average ${P.toFixed(1)}, but ${under ? 'a few big games lift it' : 'a few short games pull it down'}: he lands ${under ? 'under' : 'over'} ${L} in ${pc} of outcomes.`;
+}
 function cbPropCard(g, t, pl, H, i) {
   const mks = Object.keys(CB_MK).filter(k => H.pmk === 'all' || H.pmk === k), lined = mks.filter(k => pl.ln && pl.ln[k]);
   const row = k => { const R = pl.ln && pl.ln[k] ? cbLineRead(pl.ln[k]) : null, M = CB_MK[k];
     if (!R) return `<div class="cbp-r nl"><small>${M[1]}</small><span class="cbp-m"><b>${pl.pr[k].toFixed(1)}</b><em>season ${pl.avg[k].toFixed(1)} · last five ${pl.l5[k].toFixed(1)}</em></span><span class="cbp-x"><small>no line</small></span></div>`;
     const px = R.side === 'o' ? R.best.o : R.best.u, tag = R.gap >= .05 ? `<span class="gp-tg t-lean">${Math.round(R.gap * 100)}% apart</span>` : '';
     const bks = pl.ln[k].map(r => `<span class="cbp-b${r.b === 'hardrockbet' ? ' hr' : ''}"><i>${esc(cbBk(r.b))}</i>${r.l} <b>${odds(r.o)}</b>/<b>${odds(r.u)}</b></span>`).join('');
-    return `<div class="cbp-r"><small>${M[1]}</small><span class="cbp-m"><b>${R.side === 'o' ? 'Over' : 'Under'} ${R.base.l}${tag}</b><em>Model ${pl.pr[k].toFixed(1)} · ${cbPc(R.p)} · fair ${cbFair(R.p)} · books ${cbPc(R.nv)}</em><span class="cbp-bs">${bks}</span></span>
+    const gl = cbGloss(R, pl.pr[k]);
+    return `<div class="cbp-r"><small>${M[1]}</small><span class="cbp-m"><b>${R.side === 'o' ? 'Over' : 'Under'} ${R.base.l}${tag}</b><em>Model ${pl.pr[k].toFixed(1)} · ${cbPc(R.p)} · fair ${cbFair(R.p)} · books ${cbPc(R.nv)}</em>${gl ? `<span class="cbp-why">${esc(gl)}</span>` : ''}<span class="cbp-bs">${bks}</span></span>
       <span class="cbp-x"><b>${odds(px)}</b><small>${esc(cbBk(R.best.b))}</small></span></div>`; };
   const few = pl.n < 5 ? ` · ${pl.n} game${pl.n === 1 ? '' : 's'} so far` : '';
   return `<article class="cbp${lined.length ? '' : ' nl'}${S.fresh && i < 14 ? ' in' : ''}" style="${cbTc(t)};--i:${i}"><header class="cbp-h">${cbJersey(t, pl)}<span class="cbp-n"><b>${esc(pl.name)}</b><em>${esc(t.ab)} · ${pl.pos} · ${pl.mn.toFixed(0)} min projected${few}${pl.sat ? ' · sat last game' : ''}</em></span></header>
@@ -292,9 +304,9 @@ function cbPaper(d) {
   const res = e => e.st !== 'done' ? '<span class="gp-tg">Open</span>' : e.pick ? (e.won == null ? '<span class="gp-tg">Push</span>' : `<span class="gp-tg ${e.won ? 'hit' : 'miss'}">${e.won ? 'Hit' : 'Miss'}</span>`) : '';
   const lineOf = (e, side, line) => `${esc(side === 'h' ? e.hn : e.an)} ${lineTxt(side === 'h' ? line : -line)}`;
   const by = e => { if (!e.fs || !e.pick) return ''; const m = e.fs[1] - e.fs[0], r = e.pick === 'h' ? m + e.line : -(m + e.line); return r === 0 ? 'push' : r > 0 ? `covered by ${Math.abs(r)}` : `missed by ${Math.abs(r)}`; };
-  const rows = (d.picks || []).filter(e => e.pick).map(e => `<div class="cb-pr"><span class="cb-pd">${new Date(e.d + 'T12:00:00').toLocaleDateString([], { month: 'short', day: 'numeric' })}</span>
+  const rows = (d.picks || []).filter(e => e.pick).map(e => `<div class="cb-pr"><span class="cb-pd">${new Date(e.d + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}</span>
       <span class="cb-pb"><b>${lineOf(e, e.pick, e.line)}${e.price ? ` <small>${odds(e.price)}</small>` : ''}</b><em>${esc(e.an)} at ${esc(e.hn)}${e.fs ? ` · ${e.fs[0]}-${e.fs[1]} · ${by(e)}` : ''}${e.last !== e.line ? ` · ${e.st === 'done' ? 'closed' : 'now'} ${lineOf(e, e.pick, e.last)}` : ''}</em></span>${res(e)}</div>`).join('');
-  return `<section class="wr cb-pp" aria-label="Paper test"><div class="wr-head"><b>The paper test</b><span>tracking only, since ${P.since ? new Date(P.since + 'T12:00:00').toLocaleDateString([], { month: 'short', day: 'numeric' }) : 'today'}</span></div>
+  return `<section class="wr cb-pp" aria-label="Paper test"><div class="wr-head"><b>The paper test</b><span>tracking only, since ${P.since ? new Date(P.since + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) : 'today'}</span></div>
     <div class="cb-pts">${tile('First line of the day', am.w + am.l ? `${am.w}-${am.l}${am.p ? '-' + am.p : ''}` : 'New', am.w + am.l ? `${pctOf(am.w, am.l)} · ${am.units >= 0 ? '+' : ''}${am.units.toFixed(2)} units at the prices logged` : `${P.open || 0} open pick${P.open === 1 ? '' : 's'} · graded each morning`, 'k')}
       ${tile('Line moved our way', am.moved ? `${am.toward} of ${am.moved}` : 'New', am.move != null ? `${am.move >= 0 ? '+' : ''}${am.move.toFixed(2)} points on average after the pick` : 'counted on picks whose line moved')}
       ${tile('Same rule at the last line', cl.w + cl.l ? `${cl.w}-${cl.l}${cl.p ? '-' + cl.p : ''}` : 'New', cl.w + cl.l ? `${pctOf(cl.w, cl.l)} · ${cl.units >= 0 ? '+' : ''}${cl.units.toFixed(2)} units` : 'the closing number, for comparison')}
