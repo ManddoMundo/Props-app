@@ -1,5 +1,17 @@
 # Changelog
 
+## 2026-12-08 v4.22.3 Six fixes from Gemini's Dec 8 audit, each confirmed in the code first: the parlay tray's check, the focus watcher, the Sim scoreboard on phones, a duplicated block of bet slip styles, a touch check that ran on every finger move, and the search hint in Spanish. Display only.
+Why: Gemini audited the branch at v4.22.1 and listed display and smoothness defects. These six were checked against the source and are real.
+What you see:
+1. Scrolling the Board or Research with the watch tray showing is lighter. The tray decides whether to duck out of the way of a button. That check measured the tray half its own width too far to the right (it was drawn from 30 to 330 px on a 360 px phone and checked from 180 to 480), so buttons under its left half stayed covered and buttons to its right made it duck for nothing. It also ran on every scroll frame. It now measures where the tray is drawn, and runs at most every 100 ms plus once when the scroll settles.
+2. Opening a page from a key no longer leaves a 1.5 second watcher running each time. One watcher runs at a time and it stops once focus has stayed put for half a second. The keyboard test still passes 33 of 33 at 392 and 1148.
+3. The Sim scoreboard's team names on phones are laid out as designed. Old rules for a parlay tray that no longer exists used the same class name and turned each name into a four column grid with columns under 10 px wide.
+4. An older copy of the bet slip styles sat right under the current one and overrode its phone fixes. The older copy is removed. Parlay slips look the same at 360 on today's data.
+5. The frost effect checked what was under your finger on every touch move, on every page, even with no frost on screen. It now does nothing unless a frost is showing.
+6. In Spanish the search box no longer retypes its hint letter by letter. Each letter made the Spanish layer look the text up again, about 20 to 35 times a second, and "Scout:" showed in English.
+Not done from that audit, and why: the pricing and grading items (no-vig prices in the Sim file, zero and not-a-number odds guards, the 16 minute grading floor) are pipeline changes and need their own test first. The repo size and the books save script are fixed on `main`, outside this release. The other medium and low items are not yet checked.
+Checked: before and after builds on the same Dec 8 data. Every main page in English and Spanish at 360, 392 and 1148, light and dark: no page errors, no sideways scroll. This release changes `index.src.html`, `simtab.css`, `fx.js`, `VERSION`, `CHANGELOG.md`.
+
 ## 2026-12-08 v4.22.2 Fixes from the independent check of v4.22.1: the Spanish gaps it found are closed and the claim is corrected, the screen check table fits a phone in Spanish, and a ticket's date no longer splits across two lines. Display only.
 Why: the independent check of v4.22.1 (Dec 8) found one thing that stops a merge. The notes said no English was left in Spanish mode. The checker's own walk found about 20 English texts still showing.
 What v4.22.1 got wrong:

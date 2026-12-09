@@ -318,7 +318,6 @@ body.sm-has-tray main{padding-bottom:230px}
 @media(max-width:380px){
   .sm-tiles{grid-template-columns:1fr}
   .sm-tray{left:6px;right:max(6px,var(--sar));padding:8px 9px}
-  .sm-tn{gap:10px}
 }
 html,body{overflow-x:clip}
 
@@ -339,26 +338,19 @@ html,body{overflow-x:clip}
   .sm-bt th[scope="row"]{max-width:112px}
   .sm-bt table{font-size:12px}
   .sm-tray{padding:8px 10px}
-  .sm-tn{gap:8px 12px;width:100%}
-  .sm-tn>div{flex:1 1 0;min-width:0}
-  .sm-tn small{font-size:9px;letter-spacing:.06em;white-space:nowrap}
-  .sm-tn b{font-size:20px}
-  .sm-tn span{font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .sm-clr{flex:0 0 auto}
   body.sm-has-tray main{padding-bottom:230px}
 }
 
 @media(max-width:560px){
   .sm-rsp td::before{font-size:8.5px;letter-spacing:.02em}
-  .sm-tn{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto;align-items:end}
-  .sm-tn small{white-space:normal;line-height:1.15}
   .sm-hist .sm-ht,.sm-hist .sm-hn{font-size:19px}.sm-hist .sm-hl{font-size:18px}
   .sm-hist svg{overflow:visible}
 }
 
 .sm-dn{grid-column:2;grid-row:2;text-align:center;font:10px var(--mono);letter-spacing:.04em;color:var(--led-mute);white-space:nowrap;margin-top:-2px}
 .sm-dn:empty{display:none}
-@media(max-width:560px){.sm-dn{grid-column:1/-1;margin-top:2px}.sm-sb.a .sm-tn{padding-left:5px}.sm-sb.h .sm-tn{padding-right:5px}.sm-pts{font-size:30px}}
+@media(max-width:560px){.sm-dn{grid-column:1/-1;margin-top:2px}.sm-sb.a .sm-tn{padding-left:5px}.sm-sb.h .sm-tn{padding-right:5px}.sm-pts{font-size:30px}.sm-sb .sm-tn{font-size:17px}}
 @media(max-width:560px){
   .sm-bt table{font-size:11.5px}
   .sm-bt th,.sm-bt td{padding:4px 2px}
@@ -633,41 +625,6 @@ html,body{overflow-x:clip}
 .sm-bgl:has(em){grid-template-columns:repeat(auto-fit,minmax(min(100%,192px),1fr))}.sm-glr:has(em),.sm-pl:has(em){grid-template-columns:repeat(auto-fit,minmax(min(100%,208px),1fr))}.sm-bpr .sm-pl:has(em){grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr))}
 .sm-leg.mini{min-height:40px}
   .sm-box summary{min-height:40px}
-/* ===== v3.42 legs are bet slips =====
-   Every leg you can add (Parlay and Sim) is a paper stub, the same paper the press prints its ticket on: cream stock with
-   faint rules, a colour strip down the left, and a tear-off end past a perforation with a notch punched top and bottom.
-   Tap one and it is validated: an "IN" stamp slams onto the tear-off end, the strip turns stamp green, and the slip lifts
-   and sits a little crooked, like paper put down by hand. In the Parlay tab a copy of the slip flies up to the belt.
-   The button carries the lift and the shadow; the span inside (.slp) is the paper, so the notches can be real holes. */
-.sm-leg{--tilt:-1.2deg;display:inline-flex;min-height:44px;padding:0;border:0;border-radius:0;background:none;color:#1c2530;filter:drop-shadow(0 2px 0 rgba(0,0,0,.32));transition:transform .26s cubic-bezier(.2,1.5,.4,1)}
-.sm-leg:nth-child(even){--tilt:1deg}.sm-leg:nth-child(3n){--tilt:-.6deg}
-.sm-leg .slp{--nx:calc(100% - 37px);flex:1 1 auto;display:flex;align-items:center;gap:8px;min-width:0;padding-left:10px;border-left:5px solid #cdc3a2;border-radius:5px;
-  background:repeating-linear-gradient(0deg,rgba(28,47,107,.055) 0 1px,rgba(28,47,107,0) 1px 5px),linear-gradient(180deg,#fffbea,#f4ecd3);
-  -webkit-mask:radial-gradient(circle 5px at var(--nx) 0,rgba(0,0,0,0) 4.5px,#000 5px) top/100% 51% no-repeat,radial-gradient(circle 5px at var(--nx) 100%,rgba(0,0,0,0) 4.5px,#000 5px) bottom/100% 51% no-repeat;
-  mask:radial-gradient(circle 5px at var(--nx) 0,rgba(0,0,0,0) 4.5px,#000 5px) top/100% 51% no-repeat,radial-gradient(circle 5px at var(--nx) 100%,rgba(0,0,0,0) 4.5px,#000 5px) bottom/100% 51% no-repeat;
-  transition:border-color .2s ease-out}
-.sm-leg .slp>span{font:700 13.5px/1.15 var(--text)}
-.sm-leg b{font:600 12px/1 var(--mono);color:#5d6672;transition:color .2s ease-out}
-.sm-leg em{font:600 11.5px/1 var(--mono);font-style:normal;color:#1c2530;border-left:1px solid rgba(28,37,48,.28);padding-left:7px}
-/* the tear-off end: a plus to add, an IN stamp once it is in */
-.sm-leg i{position:relative;flex:0 0 38px;align-self:stretch;margin-left:auto;border-left:2px dashed rgba(28,37,48,.32);background:rgba(26,106,61,0);transition:background-color .2s ease-out}
-.sm-leg i::before{content:"";position:absolute;inset:0;background:linear-gradient(#1c2530,#1c2530) center/12px 2px no-repeat,linear-gradient(#1c2530,#1c2530) center/2px 12px no-repeat;transition:transform .2s cubic-bezier(.23,1,.32,1),opacity .14s ease-out}
-.sm-leg i::after{content:"IN";position:absolute;left:50%;top:50%;width:26px;height:26px;margin:-13px 0 0 -13px;box-sizing:border-box;display:grid;place-items:center;border:2px solid #1a6a3d;border-radius:50%;font:800 11px/1 var(--fx-ui);letter-spacing:.05em;color:#1a6a3d;opacity:0;transform:scale(1.9) rotate(-30deg);transition:transform .24s cubic-bezier(.2,1.5,.4,1),opacity .1s ease-out}
-.sm-leg:active{transform:scale(.96)}
-.sm-leg.on{transform:translateY(-2px) rotate(var(--tilt))}.sm-leg.on:active{transform:translateY(0) rotate(var(--tilt)) scale(.97)}
-.sm-leg.on .slp{border-left-color:#1a6a3d}.sm-leg.on b{color:#1a6a3d}.sm-leg.on i{background:rgba(26,106,61,.1)}
-.sm-leg.on i::before{opacity:0;transform:rotate(45deg) scale(.4)}
-.sm-leg.on i::after{opacity:.92;transform:scale(1) rotate(-12deg)}
-.sm-leg:focus-visible{outline:2px solid var(--c-sim);outline-offset:3px}
-.sm-leg.mini{min-height:40px}.sm-leg.mini .slp{gap:6px;padding-left:7px;--nx:calc(100% - 31px)}.sm-leg.mini .slp>span{font-size:12.5px}.sm-leg.mini b{font-size:11.5px}.sm-leg.mini i{flex-basis:32px}
-/* slips line up in even columns sized by the card, so pairs (the two moneylines, the two sides of a spread) sit side by side */
-.sm-glr,.sm-pl,.sm-bgl{gap:9px 8px}
-.sm-bgl{display:grid;grid-template-columns:repeat(auto-fit,minmax(136px,1fr))}
-.sm-glr{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
-.sm-bpr .sm-pl{flex:1 1 290px;display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr))}
-.sm-bgl .sm-leg,.sm-glr .sm-leg,.sm-bpr .sm-pl .sm-leg{min-width:0}
-/* a slip that also carries a book price needs more room */
-.sm-bgl:has(em){grid-template-columns:repeat(auto-fit,minmax(192px,1fr))}.sm-glr:has(em){grid-template-columns:repeat(auto-fit,minmax(208px,1fr))}.sm-bpr .sm-pl:has(em){grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
 .tk-fly{will-change:transform,opacity}
 @media (hover:hover) and (pointer:fine){.sm-leg:not(.on):hover{transform:translateY(-1px)}}
 @media (prefers-reduced-motion:reduce){.sm-leg,.sm-leg .slp,.sm-leg b,.sm-leg i,.sm-leg i::before,.sm-leg i::after{transition:none}.sm-leg.on{transform:none}}

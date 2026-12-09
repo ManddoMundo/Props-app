@@ -391,8 +391,8 @@ FX.reg(() => {
   // the dragons add .lit by class, which the page observer does not report: look again shortly after one lands
   FX.atBoot(() => { new MutationObserver(ms => { for (const m of ms) if (m.target.classList && m.target.classList.contains('drg-t')) { FX.queue(); return; } }).observe($('#main'), { attributes: true, attributeFilter: ['class'], subtree: true }); });
   const wipeAt = (x, y, target) => { const box = target && target.closest && target.closest('[data-fxfr]'); if (!box || !box._fxFrost) return; const r = box.getBoundingClientRect(); box._fxFrost.wipe(x - r.left, y - r.top); };
-  document.addEventListener('pointermove', e => { if (e.pointerType === 'mouse') wipeAt(e.clientX, e.clientY, e.target); }, { passive: true });
-  document.addEventListener('touchmove', e => { const t = e.touches[0]; if (t) wipeAt(t.clientX, t.clientY, document.elementFromPoint(t.clientX, t.clientY)); }, { passive: true });
+  document.addEventListener('pointermove', e => { if (frosts.size && e.pointerType === 'mouse') wipeAt(e.clientX, e.clientY, e.target); }, { passive: true });
+  document.addEventListener('touchmove', e => { if (!frosts.size) return; const t = e.touches[0]; if (t) wipeAt(t.clientX, t.clientY, document.elementFromPoint(t.clientX, t.clientY)); }, { passive: true });
   document.addEventListener('touchstart', e => { const t = e.touches[0]; if (t) wipeAt(t.clientX, t.clientY, e.target); }, { passive: true });
 })();
 /* ---- 7. Press lever: a brass lever on the side of the parlay press. Pull it down past the stop and it packs (the same thing the

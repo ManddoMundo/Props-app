@@ -4853,7 +4853,7 @@ function repaintBoard(rows) {
 // the search box types its own suggestions until you tap it, like a scout calling out names
 let typeT = null;
 function typeHints() {
-  clearTimeout(typeT); const q = $('#fQ'); if (!q || RM()) return;
+  clearTimeout(typeT); const q = $('#fQ'); if (!q || RM() || document.documentElement.dataset.flLang === 'es') return;      // v4.22.3: no typed hint in Spanish
   const names = (BOARD_TOP || []).slice(0, 6).map(pr => pr.e.p.name).concat(Object.keys(TC[S.lg]).slice(0, 2)); if (!names.length) return;
   let i = 0, c = 0, del = false;
   (function step() { const el = $('#fQ'); if (!el || !el.isConnected) return; if (document.activeElement === el || el.value) { el.placeholder = 'Scout a name or a club'; typeT = setTimeout(step, 1200); return; }
@@ -5321,7 +5321,8 @@ const FOCUS_RET = [];
 const pageHead = () => { const m = $('#main'); return m && (m.querySelector('h1') || m.querySelector('h2,h3') || m); };      // a page with no heading of its own (Sim, Parlay) takes focus on the page itself
 function focusEl(el) { if (!el || !el.isConnected) return false; if (!el.matches('button,a[href],input,select,textarea,summary,[tabindex]')) el.setAttribute('tabindex', '-1');
   try { el.focus({ preventScroll: true }); } catch (e) { el.focus(); } return document.activeElement === el; }
-function focusSoon(find) { let n = 0, got = 0; const t = () => { const a = document.activeElement; if (!got || !a || a === document.body) { const el = find(); if (el && focusEl(el)) got = 1; } if (++n < 90) requestAnimationFrame(t); }; requestAnimationFrame(t); }      // keeps watching for a moment: a page that draws in two steps must not drop it again
+let focusTok = 0;      // v4.22.3: a new call ends the one before it, and the watch ends once focus has held for 30 frames
+function focusSoon(find) { const my = ++focusTok; let n = 0, got = 0, held = 0; const t = () => { if (my !== focusTok) return; const a = document.activeElement; if (!got || !a || a === document.body) { held = 0; const el = find(); if (el && focusEl(el)) got = 1; } else if (++held >= 30) return; if (++n < 90) requestAnimationFrame(t); }; requestAnimationFrame(t); }      // keeps watching for a moment: a page that draws in two steps must not drop it again
 document.addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (!b) return; e.preventDefault();
   const from = { lg: S.lg, tab: S.tab, go: b.dataset.go }, sub = !!b.closest('#subnav'), inMain = !!b.closest('#main'), moved = () => S.tab !== from.tab || S.lg !== from.lg;
   goTab(b.dataset.go);
@@ -5517,13 +5518,18 @@ document.addEventListener('click', e => {
 let duckF = 0;
 function trayDuck() {
   duckF = 0; const t = $('#tray'); if (!t) return; if (t.hidden) { t.classList.remove('duck'); return; }
-  const w = t.offsetWidth, h = t.offsetHeight, L = t.offsetLeft, T = t.offsetTop, R = L + w, B = T + h; let hit = false;      // its own laid-out box (untouched by the parking move), so the folded Duo's cover column is counted
+  // v4.22.3: left and right come from where the tray is drawn. offsetLeft ignores the tray's own centring move (left 50%, shifted back half
+  // its width), so the box checked was half a tray too far right. Top and bottom still use the laid-out box, which the parking move (down only) does not touch.
+  const rb = t.getBoundingClientRect(), h = t.offsetHeight, L = rb.left, T = t.offsetTop, R = rb.right, B = T + h; let hit = false;
   // v4.22.0: every small control that overlaps the tray's resting place is checked (4.21.0 sampled six points and could miss one)
   for (const c of document.querySelectorAll('#main button,#main a,#main input,#main select,#main summary')) { const r = c.getBoundingClientRect();
     if (r.width > 0 && r.height > 0 && r.height < 90 && r.left < R - 2 && r.right > L + 2 && r.top < B - 2 && r.bottom > T + 2 && !c.closest('[inert]')) { hit = true; break; } }
   t.classList.toggle('duck', hit);
 }
-addEventListener('scroll', () => { if (!duckF) duckF = requestAnimationFrame(trayDuck); }, { passive: true });
+// v4.22.3: while scrolling, the check runs at most every 100 ms and once more when the scroll settles, not on every frame
+let duckAt = 0, duckT = 0;
+addEventListener('scroll', () => { const t = $('#tray'); if (!t || t.hidden) return; clearTimeout(duckT); duckT = setTimeout(() => { if (!duckF) duckF = requestAnimationFrame(trayDuck); }, 120);
+  const now = performance.now(); if (now - duckAt < 100) return; duckAt = now; if (!duckF) duckF = requestAnimationFrame(trayDuck); }, { passive: true });
 addEventListener('resize', () => { if (!duckF) duckF = requestAnimationFrame(trayDuck); });
 
 /* v4.21.0 a table that scrolls sideways can be reached and scrolled from the keyboard */
