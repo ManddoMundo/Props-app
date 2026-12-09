@@ -10,3 +10,7 @@ __pycache__/
 *.pyc
 # the price trail's working copy of its own branch
 /trail/
+# v4.22.4: the books live on the `books` branch only. The job still writes the file here during a run (books_save.sh reads it
+# from this path), but it is never saved to main again: that was 12 MB added to the repository at every save.
+/state/state.tar.gz.enc
+/state/state.tar.gz.enc.tmp

@@ -2,7 +2,8 @@
 # Fair Line books, opening (v4.20.0). Called by site_job.sh open, from the repo root, with RELAY_PASS set.
 # The books (bets, audit, priced lines) are one encrypted file. From v4.20.0 the live copy is on its own branch, `books`,
 # which holds only the newest copy and is replaced at each save, so the repository stops growing by 12 MB a save.
-# While main still carries state/state.tar.gz.enc too (the changeover), the two are compared and the result is logged.
+# v4.22.4: main no longer carries a copy (the file is ignored there). The comparison below only runs if a copy is on disk,
+# which now happens only in a checkout of an old commit.
 #
 # Order: the books branch if it exists, else main's copy. A run NEVER starts from an empty record: if the branch exists
 # but cannot be fetched, or no copy can be opened, or what opens has no bet history, the run stops here.

@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-08 v4.22.4 The books file is no longer saved to main. The repository stops growing by about 12 MB at every save. Job files only: nothing in the app, the model or the picks changes.
+Why: the books moved to their own branch in v4.20.0 (Dec 4), but main kept receiving a second copy at every save while the change was watched. That copy was the reason the repository grew from 1.05 GB to 1.43 GB in four days (Gemini's Dec 8 audit; GitHub's guidance is to stay under 1 GB, with a hard stop at 5 GB). Every run since Dec 4 opened the books from the branch and found the two copies identical, so the second copy is no longer needed.
+What changed:
+1. `state/state.tar.gz.enc` is ignored on main and removed from main's newest commit. The job still writes it on the runner and `books_save.sh` still puts it on the `books` branch, with the same checks as before.
+2. Nothing else reads main's copy. `books_open.sh` and `daily.py mirror` have used the branch first since v4.20.0.
+Not done yet: the old copies are still in main's history, so the repository does not get smaller until that history is rewritten. That step replaces main's history and needs a quiet window, so it is separate.
+Checked: a build run on main after this change. The books saved to the branch, the save to main did not include the books file, and the app built as before.
+
 ## 2026-12-08 v4.22.3 Six fixes from Gemini's Dec 8 audit, each confirmed in the code first: the parlay tray's check, the focus watcher, the Sim scoreboard on phones, a duplicated block of bet slip styles, a touch check that ran on every finger move, and the search hint in Spanish. Display only.
 Why: Gemini audited the branch at v4.22.1 and listed display and smoothness defects. These six were checked against the source and are real.
 What you see:
