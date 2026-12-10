@@ -2943,13 +2943,12 @@
    "hr": 87
   }
  },
- "updated_utc": "2026-11-28 21:24",
- "last_spent": 21369,
- "remaining": 10102,
+ "updated_utc": "2026-12-10 16:53",
+ "last_spent": 18704,
+ "remaining": 43811,
  "errors": [],
  "notes": [
-  "morning props: every day in the seasons asked for is saved.",
-  "game lines: every day in the seasons asked for is saved."
+  "early props (72h): every day in the seasons asked for is saved."
  ],
  "am": {
   "NBA_2026-11-27": {
@@ -3918,6 +3917,1111 @@
    "credits": 120,
    "listed": 3,
    "hr": 18
+  }
+ },
+ "early72": {
+  "NFL_2026-12-07": {
+   "games": 1,
+   "rows": 186,
+   "credits": 40,
+   "listed": 1,
+   "hr": 23
+  },
+  "NFL_2026-12-06": {
+   "games": 12,
+   "rows": 2006,
+   "credits": 480,
+   "listed": 12,
+   "hr": 263
+  },
+  "NFL_2026-12-05": {
+   "games": 0,
+   "rows": 0,
+   "credits": 0
+  },
+  "NFL_2026-12-04": {
+   "games": 0,
+   "rows": 0,
+   "credits": 0
+  },
+  "NFL_2026-12-03": {
+   "games": 1,
+   "rows": 328,
+   "credits": 40,
+   "listed": 1,
+   "hr": 42
+  },
+  "NFL_2026-11-30": {
+   "games": 1,
+   "rows": 240,
+   "credits": 40,
+   "listed": 1,
+   "hr": 35
+  },
+  "NFL_2026-11-29": {
+   "games": 10,
+   "rows": 1727,
+   "credits": 400,
+   "listed": 10,
+   "hr": 284
+  },
+  "NFL_2026-11-28": {
+   "games": 0,
+   "rows": 0,
+   "credits": 0
+  },
+  "NFL_2026-11-27": {
+   "games": 1,
+   "rows": 271,
+   "credits": 40,
+   "listed": 1,
+   "hr": 39
+  },
+  "NFL_2026-11-26": {
+   "games": 3,
+   "rows": 713,
+   "credits": 120,
+   "listed": 3,
+   "hr": 107
+  },
+  "NFL_2026-11-23": {
+   "games": 1,
+   "rows": 173,
+   "credits": 40,
+   "listed": 1,
+   "hr": 26
+  },
+  "NFL_2026-11-22": {
+   "games": 11,
+   "rows": 1700,
+   "credits": 440,
+   "listed": 11,
+   "hr": 260
+  },
+  "NFL_2026-11-21": {
+   "games": 0,
+   "rows": 0,
+   "credits": 0
+  },
+  "NFL_2026-11-20": {
+   "games": 0,
+   "rows": 0,
+   "credits": 0
+  },
+  "NFL_2026-11-19": {
+   "games": 1,
+   "rows": 217,
+   "credits": 40,
+   "listed": 1,
+   "hr": 32
+  },
+  "NFL_2026-11-16": {
+   "games": 1,
+   "rows": 185,
+   "credits": 40,
+   "listed": 1,
+   "hr": 30
+  },
+  "NFL_2026-11-15": {
+   "games": 12,
+   "rows": 2038,
+   "credits": 480,
+   "listed": 12,
+   "hr": 306
+  },
+  "NFL_2026-11-14": {
+   "games": 0,
+   "rows": 0,
+   "credits": 0
+  },
+  "NFL_2026-11-13": {
+   "games": 0,
+   "rows": 0,
+   "credits": 0
+  },
+  "NFL_2026-11-12": {
+   "games": 1,
+   "rows": 246,
+   "credits": 40,
+   "listed": 1,
+   "hr": 36
+  },
+  "NFL_2026-11-09": {
+   "games": 1,
+   "rows": 234,
+   "credits": 40,
+   "listed": 1,
+   "hr": 35
+  },
+  "NFL_2026-11-08": {
+   "games": 13,
+   "rows": 1967,
+   "credits": 520,
+   "listed": 13,
+   "hr": 306
+  },
+  "NFL_2026-11-07": {
+   "games": 0,
+   "rows": 0,
+   "credits": 0
+  },
+  "NFL_2026-11-06": {
+   "games": 0,
+   "rows": 0,
+   "credits": 0
+  },
+  "NFL_2026-11-05": {
+   "games": 1,
+   "rows": 222,
+   "credits": 40,
+   "listed": 1,
+   "hr": 33
+  },
+  "NFL_2026-11-02": {
+   "games": 1,
+   "rows": 118,
+   "credits": 40,
+   "listed": 1,
+   "hr": 18
+  },
+  "NFL_2026-11-01": {
+   "games": 12,
+   "rows": 1871,
+   "credits": 480,
+   "listed": 12,
+   "hr": 283
+  },
+  "NFL_2026-10-31": {
+   "games": 0,
+   "rows": 0,
+   "credits": 0
+  },
+  "NFL_2026-10-30": {
+   "games": 0,
+   "rows": 0,
+   "credits": 0
+  },
+  "NFL_2026-10-29": {
+   "games": 1,
+   "rows": 209,
+   "credits": 40,
+   "listed": 1,
+   "hr": 29
+  },
+  "NFL_2026-10-26": {
+   "games": 1,
+   "rows": 115,
+   "credits": 40,
+   "listed": 1,
+   "hr": 16
+  },
+  "NFL_2026-10-25": {
+   "games": 12,
+   "rows": 1948,
+   "credits": 480,
+   "listed": 12,
+   "hr": 289
+  },
+  "NFL_2026-10-24": {
+   "games": 0,
+   "rows": 0,
+   "credits": 0
+  },
+  "NFL_2026-10-23": {
+   "games": 0,
+   "rows": 0,
+   "credits": 0
+  },
+  "NFL_2026-10-22": {
+   "games": 1,
+   "rows": 243,
+   "credits": 40,
+   "listed": 1,
+   "hr": 33
+  },
+  "NFL_2026-10-19": {
+   "games": 1,
+   "rows": 91,
+   "credits": 40,
+   "listed": 1,
+   "hr": 12
+  },
+  "NFL_2026-10-18": {
+   "games": 12,
+   "rows": 1822,
+   "credits": 480,
+   "listed": 12,
+   "hr": 266
+  },
+  "NFL_2026-10-17": {
+   "games": 0,
+   "rows": 0,
+   "credits": 0
+  },
+  "NFL_2026-10-16": {
+   "games": 0,
+   "rows": 0,
+   "credits": 0
+  },
+  "NFL_2026-10-15": {
+   "games": 1,
+   "rows": 237,
+   "credits": 40,
+   "listed": 1,
+   "hr": 34
+  },
+  "NFL_2026-10-12": {
+   "games": 1,
+   "rows": 229,
+   "credits": 40,
+   "listed": 1,
+   "hr": 35
+  },
+  "NFL_2026-10-11": {
+   "games": 13,
+   "rows": 1933,
+   "credits": 520,
+   "listed": 13,
+   "hr": 283
+  },
+  "NFL_2026-10-10": {
+   "games": 0,
+   "rows": 0,
+   "credits": 0
+  },
+  "NFL_2026-10-09": {
+   "games": 0,
+   "rows": 0,
+   "credits": 0
+  },
+  "NFL_2026-10-08": {
+   "games": 1,
+   "rows": 222,
+   "credits": 40,
+   "listed": 1,
+   "hr": 32
+  },
+  "NFL_2026-10-05": {
+   "games": 1,
+   "rows": 207,
+   "credits": 40,
+   "listed": 1,
+   "hr": 30
+  },
+  "NFL_2026-10-04": {
+   "games": 14,
+   "rows": 2560,
+   "credits": 560,
+   "listed": 14,
+   "hr": 381
+  },
+  "NFL_2026-10-03": {
+   "games": 0,
+   "rows": 0,
+   "credits": 0
+  },
+  "NFL_2026-10-02": {
+   "games": 0,
+   "rows": 0,
+   "credits": 0
+  },
+  "NFL_2026-10-01": {
+   "games": 1,
+   "rows": 217,
+   "credits": 40,
+   "listed": 1,
+   "hr": 31
+  },
+  "NFL_2026-09-28": {
+   "games": 1,
+   "rows": 133,
+   "credits": 40,
+   "listed": 1,
+   "hr": 23
+  },
+  "NFL_2026-09-27": {
+   "games": 14,
+   "rows": 1888,
+   "credits": 560,
+   "listed": 14,
+   "hr": 304
+  },
+  "NFL_2026-09-26": {
+   "games": 0,
+   "rows": 0,
+   "credits": 0
+  },
+  "NFL_2026-09-25": {
+   "games": 0,
+   "rows": 0,
+   "credits": 0
+  },
+  "NFL_2026-09-24": {
+   "games": 1,
+   "rows": 226,
+   "credits": 40,
+   "listed": 1,
+   "hr": 33
+  },
+  "NFL_2026-09-21": {
+   "games": 1,
+   "rows": 102,
+   "credits": 40,
+   "listed": 1,
+   "hr": 20
+  },
+  "NFL_2026-09-20": {
+   "games": 14,
+   "rows": 1685,
+   "credits": 560,
+   "listed": 14,
+   "hr": 304
+  },
+  "NFL_2026-09-19": {
+   "games": 0,
+   "rows": 0,
+   "credits": 0
+  },
+  "NFL_2026-09-18": {
+   "games": 0,
+   "rows": 0,
+   "credits": 0
+  },
+  "NFL_2026-09-17": {
+   "games": 1,
+   "rows": 175,
+   "credits": 40,
+   "listed": 1,
+   "hr": 30
+  },
+  "NFL_2026-09-14": {
+   "games": 1,
+   "rows": 192,
+   "credits": 40,
+   "listed": 1,
+   "hr": 32
+  },
+  "NFL_2026-09-13": {
+   "games": 13,
+   "rows": 2272,
+   "credits": 520,
+   "listed": 13,
+   "hr": 334
+  },
+  "NFL_2026-09-12": {
+   "games": 0,
+   "rows": 0,
+   "credits": 0
+  },
+  "NFL_2026-09-11": {
+   "games": 0,
+   "rows": 0,
+   "credits": 0
+  },
+  "NFL_2026-09-10": {
+   "games": 1,
+   "rows": 234,
+   "credits": 40,
+   "listed": 1,
+   "hr": 32
+  },
+  "NFL_2026-02-08": {
+   "games": 1,
+   "rows": 251,
+   "credits": 40,
+   "listed": 1,
+   "hr": 41
+  },
+  "NFL_2026-02-07": {
+   "games": 0,
+   "rows": 0,
+   "credits": 0
+  },
+  "NFL_2026-02-06": {
+   "games": 0,
+   "rows": 0,
+   "credits": 0
+  },
+  "NFL_2026-02-05": {
+   "games": 0,
+   "rows": 0,
+   "credits": 0
+  },
+  "NFL_2026-02-02": {
+   "games": 0,
+   "rows": 0,
+   "credits": 0
+  },
+  "NFL_2026-02-01": {
+   "games": 0,
+   "rows": 0,
+   "credits": 0
+  },
+  "NFL_2026-01-31": {
+   "games": 0,
+   "rows": 0,
+   "credits": 0
+  },
+  "NFL_2026-01-30": {
+   "games": 0,
+   "rows": 0,
+   "credits": 0
+  },
+  "NFL_2026-01-29": {
+   "games": 0,
+   "rows": 0,
+   "credits": 0
+  },
+  "NFL_2026-01-26": {
+   "games": 0,
+   "rows": 0,
+   "credits": 0
+  },
+  "NFL_2026-01-25": {
+   "games": 2,
+   "rows": 418,
+   "credits": 80,
+   "listed": 2,
+   "hr": 32
+  },
+  "NFL_2026-01-24": {
+   "games": 0,
+   "rows": 0,
+   "credits": 0
+  },
+  "NFL_2026-01-23": {
+   "games": 0,
+   "rows": 0,
+   "credits": 0
+  },
+  "NFL_2026-01-22": {
+   "games": 0,
+   "rows": 0,
+   "credits": 0
+  },
+  "NFL_2026-01-19": {
+   "games": 0,
+   "rows": 0,
+   "credits": 0
+  },
+  "NFL_2026-01-18": {
+   "games": 2,
+   "rows": 537,
+   "credits": 80,
+   "listed": 2,
+   "hr": 67
+  },
+  "NFL_2026-01-17": {
+   "games": 2,
+   "rows": 456,
+   "credits": 80,
+   "listed": 2,
+   "hr": 52
+  },
+  "NFL_2026-01-16": {
+   "games": 0,
+   "rows": 0,
+   "credits": 0
+  },
+  "NFL_2026-01-15": {
+   "games": 0,
+   "rows": 0,
+   "credits": 0
+  },
+  "NFL_2026-01-12": {
+   "games": 1,
+   "rows": 265,
+   "credits": 40,
+   "listed": 1,
+   "hr": 34
+  },
+  "NFL_2026-01-11": {
+   "games": 3,
+   "rows": 696,
+   "credits": 120,
+   "listed": 3,
+   "hr": 82
+  },
+  "NFL_2026-01-10": {
+   "games": 2,
+   "rows": 508,
+   "credits": 80,
+   "listed": 2,
+   "hr": 60
+  },
+  "NFL_2026-01-09": {
+   "games": 0,
+   "rows": 0,
+   "credits": 0
+  },
+  "NFL_2026-01-08": {
+   "games": 0,
+   "rows": 0,
+   "credits": 0
+  },
+  "NFL_2026-01-05": {
+   "games": 0,
+   "rows": 0,
+   "credits": 0
+  },
+  "NFL_2026-01-04": {
+   "games": 10,
+   "rows": 402,
+   "credits": 290,
+   "listed": 14,
+   "hr": 49
+  },
+  "NFL_2026-01-03": {
+   "games": 2,
+   "rows": 447,
+   "credits": 80,
+   "listed": 2,
+   "hr": 55
+  },
+  "NFL_2026-01-02": {
+   "games": 0,
+   "rows": 0,
+   "credits": 0
+  },
+  "NFL_2026-01-01": {
+   "games": 0,
+   "rows": 0,
+   "credits": 0
+  },
+  "NFL_2025-12-29": {
+   "games": 1,
+   "rows": 110,
+   "credits": 40,
+   "listed": 1,
+   "hr": 14
+  },
+  "NFL_2025-12-28": {
+   "games": 10,
+   "rows": 730,
+   "credits": 390,
+   "listed": 10,
+   "hr": 97
+  },
+  "NFL_2025-12-27": {
+   "games": 2,
+   "rows": 158,
+   "credits": 60,
+   "listed": 2,
+   "hr": 21
+  },
+  "NFL_2025-12-26": {
+   "games": 0,
+   "rows": 0,
+   "credits": 0
+  },
+  "NFL_2025-12-25": {
+   "games": 3,
+   "rows": 408,
+   "credits": 120,
+   "listed": 3,
+   "hr": 53
+  },
+  "NFL_2025-12-22": {
+   "games": 1,
+   "rows": 131,
+   "credits": 40,
+   "listed": 1,
+   "hr": 19
+  },
+  "NFL_2025-12-21": {
+   "games": 12,
+   "rows": 1051,
+   "credits": 470,
+   "listed": 12,
+   "hr": 127
+  },
+  "NFL_2025-12-20": {
+   "games": 2,
+   "rows": 189,
+   "credits": 80,
+   "listed": 2,
+   "hr": 23
+  },
+  "NFL_2025-12-19": {
+   "games": 0,
+   "rows": 0,
+   "credits": 0
+  },
+  "NFL_2025-12-18": {
+   "games": 1,
+   "rows": 180,
+   "credits": 40,
+   "listed": 1,
+   "hr": 22
+  },
+  "NFL_2025-12-15": {
+   "games": 1,
+   "rows": 207,
+   "credits": 40,
+   "listed": 1,
+   "hr": 24
+  },
+  "NFL_2025-12-14": {
+   "games": 14,
+   "rows": 2053,
+   "credits": 560,
+   "listed": 14,
+   "hr": 252
+  },
+  "NFL_2025-12-13": {
+   "games": 0,
+   "rows": 0,
+   "credits": 0
+  },
+  "NFL_2025-12-12": {
+   "games": 0,
+   "rows": 0,
+   "credits": 0
+  },
+  "NFL_2025-12-11": {
+   "games": 1,
+   "rows": 193,
+   "credits": 40,
+   "listed": 1,
+   "hr": 22
+  },
+  "NFL_2025-12-08": {
+   "games": 1,
+   "rows": 209,
+   "credits": 40,
+   "listed": 1,
+   "hr": 28
+  },
+  "NFL_2025-12-07": {
+   "games": 12,
+   "rows": 1480,
+   "credits": 480,
+   "listed": 12,
+   "hr": 195
+  },
+  "NFL_2025-12-06": {
+   "games": 0,
+   "rows": 0,
+   "credits": 0
+  },
+  "NFL_2025-12-05": {
+   "games": 0,
+   "rows": 0,
+   "credits": 0
+  },
+  "NFL_2025-12-04": {
+   "games": 1,
+   "rows": 271,
+   "credits": 40,
+   "listed": 1,
+   "hr": 33
+  },
+  "NFL_2025-12-01": {
+   "games": 1,
+   "rows": 274,
+   "credits": 40,
+   "listed": 1,
+   "hr": 33
+  },
+  "NFL_2025-11-30": {
+   "games": 11,
+   "rows": 1250,
+   "credits": 420,
+   "listed": 11,
+   "hr": 210
+  },
+  "NFL_2025-11-29": {
+   "games": 0,
+   "rows": 0,
+   "credits": 0
+  },
+  "NFL_2025-11-28": {
+   "games": 1,
+   "rows": 236,
+   "credits": 40,
+   "listed": 1,
+   "hr": 29
+  },
+  "NFL_2025-11-27": {
+   "games": 3,
+   "rows": 594,
+   "credits": 120,
+   "listed": 3,
+   "hr": 81
+  },
+  "NFL_2025-11-24": {
+   "games": 1,
+   "rows": 210,
+   "credits": 40,
+   "listed": 1,
+   "hr": 25
+  },
+  "NFL_2025-11-23": {
+   "games": 12,
+   "rows": 1515,
+   "credits": 480,
+   "listed": 12,
+   "hr": 224
+  },
+  "NFL_2025-11-22": {
+   "games": 0,
+   "rows": 0,
+   "credits": 0
+  },
+  "NFL_2025-11-21": {
+   "games": 0,
+   "rows": 0,
+   "credits": 0
+  },
+  "NFL_2025-11-20": {
+   "games": 1,
+   "rows": 223,
+   "credits": 40,
+   "listed": 1,
+   "hr": 0
+  },
+  "NFL_2025-11-17": {
+   "games": 1,
+   "rows": 171,
+   "credits": 40,
+   "listed": 1,
+   "hr": 24
+  },
+  "NFL_2025-11-16": {
+   "games": 13,
+   "rows": 1382,
+   "credits": 510,
+   "listed": 13,
+   "hr": 290
+  },
+  "NFL_2025-11-15": {
+   "games": 0,
+   "rows": 0,
+   "credits": 0
+  },
+  "NFL_2025-11-14": {
+   "games": 0,
+   "rows": 0,
+   "credits": 0
+  },
+  "NFL_2025-11-13": {
+   "games": 1,
+   "rows": 141,
+   "credits": 40,
+   "listed": 1,
+   "hr": 16
+  },
+  "NFL_2025-11-10": {
+   "games": 1,
+   "rows": 184,
+   "credits": 40,
+   "listed": 1,
+   "hr": 26
+  },
+  "NFL_2025-11-09": {
+   "games": 12,
+   "rows": 1550,
+   "credits": 480,
+   "listed": 12,
+   "hr": 274
+  },
+  "NFL_2025-11-08": {
+   "games": 0,
+   "rows": 0,
+   "credits": 0
+  },
+  "NFL_2025-11-07": {
+   "games": 0,
+   "rows": 0,
+   "credits": 0
+  },
+  "NFL_2025-11-06": {
+   "games": 1,
+   "rows": 195,
+   "credits": 40,
+   "listed": 1,
+   "hr": 22
+  },
+  "NFL_2025-11-03": {
+   "games": 1,
+   "rows": 146,
+   "credits": 40,
+   "listed": 1,
+   "hr": 32
+  },
+  "NFL_2025-11-02": {
+   "games": 12,
+   "rows": 1761,
+   "credits": 470,
+   "listed": 12,
+   "hr": 308
+  },
+  "NFL_2025-11-01": {
+   "games": 0,
+   "rows": 0,
+   "credits": 0
+  },
+  "NFL_2025-10-31": {
+   "games": 0,
+   "rows": 0,
+   "credits": 0
+  },
+  "NFL_2025-10-30": {
+   "games": 1,
+   "rows": 252,
+   "credits": 40,
+   "listed": 1,
+   "hr": 30
+  },
+  "NFL_2025-10-27": {
+   "games": 1,
+   "rows": 186,
+   "credits": 40,
+   "listed": 1,
+   "hr": 26
+  },
+  "NFL_2025-10-26": {
+   "games": 11,
+   "rows": 1469,
+   "credits": 440,
+   "listed": 11,
+   "hr": 240
+  },
+  "NFL_2025-10-25": {
+   "games": 0,
+   "rows": 0,
+   "credits": 0
+  },
+  "NFL_2025-10-24": {
+   "games": 0,
+   "rows": 0,
+   "credits": 0
+  },
+  "NFL_2025-10-23": {
+   "games": 1,
+   "rows": 172,
+   "credits": 40,
+   "listed": 1,
+   "hr": 21
+  },
+  "NFL_2025-10-20": {
+   "games": 2,
+   "rows": 428,
+   "credits": 80,
+   "listed": 2,
+   "hr": 64
+  },
+  "NFL_2025-10-19": {
+   "games": 12,
+   "rows": 797,
+   "credits": 450,
+   "listed": 12,
+   "hr": 166
+  },
+  "NFL_2025-10-18": {
+   "games": 0,
+   "rows": 0,
+   "credits": 0
+  },
+  "NFL_2025-10-17": {
+   "games": 0,
+   "rows": 0,
+   "credits": 0
+  },
+  "NFL_2025-10-16": {
+   "games": 1,
+   "rows": 171,
+   "credits": 40,
+   "listed": 1,
+   "hr": 29
+  },
+  "NFL_2025-10-13": {
+   "games": 2,
+   "rows": 374,
+   "credits": 80,
+   "listed": 2,
+   "hr": 37
+  },
+  "NFL_2025-10-12": {
+   "games": 12,
+   "rows": 1683,
+   "credits": 480,
+   "listed": 12,
+   "hr": 284
+  },
+  "NFL_2025-10-11": {
+   "games": 0,
+   "rows": 0,
+   "credits": 0
+  },
+  "NFL_2025-10-10": {
+   "games": 0,
+   "rows": 0,
+   "credits": 0
+  },
+  "NFL_2025-10-09": {
+   "games": 1,
+   "rows": 203,
+   "credits": 40,
+   "listed": 1,
+   "hr": 28
+  },
+  "NFL_2025-10-06": {
+   "games": 1,
+   "rows": 251,
+   "credits": 40,
+   "listed": 1,
+   "hr": 28
+  },
+  "NFL_2025-10-05": {
+   "games": 12,
+   "rows": 1333,
+   "credits": 460,
+   "listed": 12,
+   "hr": 235
+  },
+  "NFL_2025-10-04": {
+   "games": 0,
+   "rows": 0,
+   "credits": 0
+  },
+  "NFL_2025-10-03": {
+   "games": 0,
+   "rows": 0,
+   "credits": 0
+  },
+  "NFL_2025-10-02": {
+   "games": 1,
+   "rows": 147,
+   "credits": 40,
+   "listed": 1,
+   "hr": 18
+  },
+  "NFL_2025-09-29": {
+   "games": 2,
+   "rows": 369,
+   "credits": 80,
+   "listed": 2,
+   "hr": 50
+  },
+  "NFL_2025-09-28": {
+   "games": 13,
+   "rows": 1423,
+   "credits": 490,
+   "listed": 13,
+   "hr": 235
+  },
+  "NFL_2025-09-27": {
+   "games": 0,
+   "rows": 0,
+   "credits": 0
+  },
+  "NFL_2025-09-26": {
+   "games": 0,
+   "rows": 0,
+   "credits": 0
+  },
+  "NFL_2025-09-25": {
+   "games": 1,
+   "rows": 178,
+   "credits": 40,
+   "listed": 1,
+   "hr": 21
+  },
+  "NFL_2025-09-22": {
+   "games": 1,
+   "rows": 176,
+   "credits": 40,
+   "listed": 1,
+   "hr": 27
+  },
+  "NFL_2025-09-21": {
+   "games": 14,
+   "rows": 1785,
+   "credits": 550,
+   "listed": 14,
+   "hr": 292
+  },
+  "NFL_2025-09-20": {
+   "games": 0,
+   "rows": 0,
+   "credits": 0
+  },
+  "NFL_2025-09-19": {
+   "games": 0,
+   "rows": 0,
+   "credits": 0
+  },
+  "NFL_2025-09-18": {
+   "games": 1,
+   "rows": 225,
+   "credits": 40,
+   "listed": 1,
+   "hr": 28
+  },
+  "NFL_2025-09-15": {
+   "games": 2,
+   "rows": 255,
+   "credits": 80,
+   "listed": 2,
+   "hr": 39
+  },
+  "NFL_2025-09-14": {
+   "games": 13,
+   "rows": 1338,
+   "credits": 520,
+   "listed": 13,
+   "hr": 312
+  },
+  "NFL_2025-09-13": {
+   "games": 0,
+   "rows": 0,
+   "credits": 0
+  },
+  "NFL_2025-09-12": {
+   "games": 0,
+   "rows": 0,
+   "credits": 0
+  },
+  "NFL_2025-09-11": {
+   "games": 1,
+   "rows": 254,
+   "credits": 40,
+   "listed": 1,
+   "hr": 30
+  },
+  "NFL_2025-09-08": {
+   "games": 1,
+   "rows": 208,
+   "credits": 40,
+   "listed": 1,
+   "hr": 28
+  },
+  "NFL_2025-09-07": {
+   "games": 13,
+   "rows": 2593,
+   "credits": 520,
+   "listed": 13,
+   "hr": 347
+  },
+  "NFL_2025-09-06": {
+   "games": 0,
+   "rows": 0,
+   "credits": 0
+  },
+  "NFL_2025-09-05": {
+   "games": 1,
+   "rows": 283,
+   "credits": 40,
+   "listed": 1,
+   "hr": 35
+  },
+  "NFL_2025-09-04": {
+   "games": 1,
+   "rows": 215,
+   "credits": 40,
+   "listed": 1,
+   "hr": 28
   }
  }
 }
