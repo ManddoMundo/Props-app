@@ -1,108 +1,112 @@
 {
- "updated_utc": "2026-12-10 04:48",
- "et": "2026-12-09 23:48",
+ "updated_utc": "2026-12-10 05:03",
+ "et": "2026-12-10 00:03",
  "run_started_et": "2026-12-09 20:48",
- "requests": 743,
+ "requests": 790,
  "every_minutes": 15.0,
  "run_minutes": 345.0,
  "leagues": {
   "NBA": {
-   "pulls": 15,
-   "files": 15,
-   "changed": 194074,
+   "pulls": 16,
+   "files": 16,
+   "changed": 261939,
    "last": {
-    "et": "2026-12-09 23:48:00",
-    "kind": "delta",
+    "et": "2026-12-10 00:03:00",
+    "kind": "full",
     "games": 13,
-    "on_board": 66422,
-    "changed": 23963,
+    "on_board": 67865,
+    "changed": 67865,
     "books": {
-     "betmgm": 199,
-     "betrivers": 194,
-     "draftkings": 1000,
-     "fanatics": 7845,
-     "fanduel": 4231,
-     "hardrockbet": 830,
-     "kalshi": 1504,
-     "novig": 3167,
-     "pinnacle": 112,
-     "polymarket": 1594,
-     "prophetx": 3023
+     "betmgm": 1764,
+     "betrivers": 2208,
+     "draftkings": 8158,
+     "fanatics": 15129,
+     "fanduel": 8176,
+     "hardrockbet": 7409,
+     "kalshi": 6432,
+     "novig": 6098,
+     "pinnacle": 705,
+     "polymarket": 3333,
+     "prophetx": 8453
     },
-    "file": "NBA_2026-12-09_234800.txt.gz.enc",
+    "file": "NBA_2026-12-10_000300.txt.gz.enc",
     "names": {
-     "relay_known": 293,
+     "relay_known": 288,
      "rewritten": 14,
-     "new": 3,
+     "new": 4,
      "new_list": [
       "Dejounte Murray",
       "Dennis Schr\u00f6der",
-      "Evan Mobley"
+      "Evan Mobley",
+      "Lauri Markkanen"
      ]
     }
    }
   },
   "NFL": {
-   "pulls": 15,
-   "files": 15,
-   "changed": 85974,
+   "pulls": 16,
+   "files": 16,
+   "changed": 144802,
    "last": {
-    "et": "2026-12-09 23:48:04",
-    "kind": "delta",
+    "et": "2026-12-10 00:03:09",
+    "kind": "full",
     "games": 16,
-    "on_board": 58755,
-    "changed": 8287,
+    "on_board": 58828,
+    "changed": 58828,
     "books": {
-     "draftkings": 532,
-     "fanatics": 939,
-     "fanduel": 212,
-     "hardrockbet": 88,
-     "kalshi": 264,
-     "novig": 1607,
-     "pinnacle": 1,
-     "polymarket": 851,
-     "prophetx": 3205,
-     "betmgm": 27,
-     "betrivers": 429
+     "betmgm": 4075,
+     "betrivers": 3773,
+     "draftkings": 7989,
+     "fanatics": 7006,
+     "fanduel": 6170,
+     "hardrockbet": 6131,
+     "kalshi": 3793,
+     "novig": 6215,
+     "pinnacle": 478,
+     "polymarket": 3712,
+     "prophetx": 9486
     },
-    "file": "NFL_2026-12-09_234804.txt.gz.enc",
+    "file": "NFL_2026-12-10_000309.txt.gz.enc",
     "names": {
-     "relay_known": 580,
+     "relay_known": 577,
      "rewritten": 54,
-     "new": 1,
+     "new": 2,
      "new_list": [
+      "Brandin Cooks",
       "Jordan James"
      ]
     }
    }
   },
   "CBB": {
-   "pulls": 15,
-   "files": 15,
-   "changed": 21378,
+   "pulls": 16,
+   "files": 16,
+   "changed": 25008,
    "last": {
-    "et": "2026-12-09 23:48:07",
-    "kind": "delta",
+    "et": "2026-12-10 00:03:16",
+    "kind": "full",
     "games": 15,
-    "on_board": 3626,
-    "changed": 1017,
+    "on_board": 3630,
+    "changed": 3630,
     "books": {
-     "kalshi": 99,
-     "novig": 300,
-     "polymarket": 240,
-     "prophetx": 311,
-     "betmgm": 3,
-     "draftkings": 46,
-     "pinnacle": 11
+     "betmgm": 44,
+     "betrivers": 44,
+     "draftkings": 724,
+     "fanatics": 45,
+     "fanduel": 41,
+     "hardrockbet": 30,
+     "kalshi": 441,
+     "novig": 570,
+     "polymarket": 776,
+     "prophetx": 820,
+     "pinnacle": 95
     },
-    "file": "CBB_2026-12-09_234807.txt.gz.enc",
+    "file": "CBB_2026-12-10_000316.txt.gz.enc",
     "names": {
      "relay_known": 280,
-     "rewritten": 4,
-     "new": 1,
-     "new_list": [
-      "Robert O. Wright III"
-     ]
+     "rewritten": 0,
+     "new": 0,
+     "new_list": []
     }
    }
   }
