@@ -1,35 +1,35 @@
 {
- "updated_utc": "2026-12-10 19:07",
- "et": "2026-12-10 14:07",
+ "updated_utc": "2026-12-10 19:22",
+ "et": "2026-12-10 14:22",
  "run_started_et": "2026-12-10 09:21",
- "requests": 1028,
+ "requests": 1085,
  "every_minutes": 15.0,
  "run_minutes": 345.0,
  "leagues": {
   "NBA": {
-   "pulls": 20,
-   "files": 20,
-   "changed": 501899,
+   "pulls": 21,
+   "files": 21,
+   "changed": 522261,
    "last": {
-    "et": "2026-12-10 14:06:44",
+    "et": "2026-12-10 14:21:44",
     "kind": "delta",
     "games": 14,
-    "on_board": 84503,
-    "changed": 19890,
+    "on_board": 99250,
+    "changed": 20362,
     "books": {
-     "betmgm": 98,
-     "fanduel": 3345,
-     "kalshi": 1371,
-     "novig": 3836,
-     "pinnacle": 37,
-     "polymarket": 1856,
-     "prophetx": 4785,
-     "betrivers": 636,
-     "hardrockbet": 145,
-     "draftkings": 807,
-     "fanatics": 2834
+     "betmgm": 490,
+     "betrivers": 395,
+     "fanatics": 4812,
+     "hardrockbet": 181,
+     "kalshi": 1044,
+     "novig": 3497,
+     "pinnacle": 166,
+     "polymarket": 1657,
+     "prophetx": 4472,
+     "draftkings": 1027,
+     "fanduel": 2405
     },
-    "file": "NBA_2026-12-10_140644.txt.gz.enc",
+    "file": "NBA_2026-12-10_142144.txt.gz.enc",
     "names": {
      "relay_known": 288,
      "rewritten": 17,
@@ -44,29 +44,29 @@
    }
   },
   "NFL": {
-   "pulls": 20,
-   "files": 20,
-   "changed": 182648,
+   "pulls": 21,
+   "files": 21,
+   "changed": 192356,
    "last": {
-    "et": "2026-12-10 14:06:58",
+    "et": "2026-12-10 14:22:00",
     "kind": "delta",
     "games": 16,
-    "on_board": 63015,
-    "changed": 10982,
+    "on_board": 63062,
+    "changed": 9708,
     "books": {
-     "betmgm": 216,
-     "betrivers": 460,
-     "draftkings": 1348,
-     "fanatics": 1321,
-     "hardrockbet": 50,
-     "kalshi": 1262,
-     "novig": 2347,
-     "pinnacle": 38,
-     "polymarket": 1398,
-     "prophetx": 2350,
-     "fanduel": 51
+     "draftkings": 513,
+     "fanatics": 1046,
+     "hardrockbet": 58,
+     "kalshi": 1155,
+     "novig": 2692,
+     "pinnacle": 8,
+     "polymarket": 1272,
+     "prophetx": 2686,
+     "betrivers": 26,
+     "betmgm": 89,
+     "fanduel": 62
     },
-    "file": "NFL_2026-12-10_140658.txt.gz.enc",
+    "file": "NFL_2026-12-10_142200.txt.gz.enc",
     "names": {
      "relay_known": 577,
      "rewritten": 54,
@@ -79,37 +79,36 @@
    }
   },
   "CBB": {
-   "pulls": 20,
-   "files": 20,
-   "changed": 30715,
+   "pulls": 21,
+   "files": 21,
+   "changed": 31889,
    "last": {
-    "et": "2026-12-10 14:07:12",
+    "et": "2026-12-10 14:22:14",
     "kind": "delta",
     "games": 24,
-    "on_board": 6398,
-    "changed": 1871,
+    "on_board": 6414,
+    "changed": 1174,
     "books": {
-     "betrivers": 72,
-     "draftkings": 80,
-     "fanatics": 161,
-     "hardrockbet": 69,
-     "kalshi": 216,
-     "novig": 457,
-     "polymarket": 284,
-     "prophetx": 455,
-     "pinnacle": 30,
-     "betmgm": 24,
-     "fanduel": 9
+     "betmgm": 20,
+     "draftkings": 31,
+     "fanduel": 36,
+     "kalshi": 141,
+     "novig": 302,
+     "polymarket": 195,
+     "prophetx": 377,
+     "pinnacle": 29,
+     "betrivers": 16
     },
-    "file": "CBB_2026-12-10_140712.txt.gz.enc",
+    "file": "CBB_2026-12-10_142214.txt.gz.enc",
     "names": {
      "relay_known": 280,
-     "rewritten": 4,
-     "new": 6,
+     "rewritten": 5,
+     "new": 7,
      "new_list": [
       "Caleb Walker",
       "Ethan Greenberg",
       "Grant Best",
+      "Jalen Haralson",
       "Josh Gatete",
       "Kam Sanders",
       "Lucas Hobin"
@@ -118,10 +117,7 @@
    }
   }
  },
- "errors": [
-  "NBA IND @ WSH: HTTP 409 {\"type\":\"https://developers.cloudflare.com/support/troubleshooting/http-status-codes/cloudflare-1xxx-errors/error-1001/\",\"title\":\"Error 1001: DNS resolution error\",\"status\":409,\"detail\":\"Cloudflare is",
-  "NBA DEN @ GS: HTTP 409 {\"type\":\"https://developers.cloudflare.com/support/troubleshooting/http-status-codes/cloudflare-1xxx-errors/error-1001/\",\"title\":\"Error 1001: DNS resolution error\",\"status\":409,\"detail\":\"Cloudflare is"
- ],
+ "errors": [],
  "notes": [],
  "save_failures": []
 }
