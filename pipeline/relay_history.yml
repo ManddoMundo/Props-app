@@ -8,6 +8,8 @@
 # spreads and totals, morning and close). The form opens set for morning,games on this season.
 # v4.2.8: fixes from Gemini's review before the first run (Pinnacle for this season, games matched by id, a failed
 # snapshot retried on the next run, the main line chosen on implied chance).
+# v4.24.2: "early" pulls NFL props as they stood earlier in the week (72 hours before kickoff; 30 hours for games played
+# Tuesday to Friday). It never takes the account below 30,000 credits. To run it: what = early, seasons = this,last.
 name: Fair Line history
 on:
   workflow_dispatch:
@@ -21,7 +23,7 @@ on:
         required: false
         default: "5000"
       what:
-        description: "close, morning, games, or several with commas. Done in the order written"
+        description: "close, morning, games, early, or several with commas. Done in the order written"
         required: false
         default: "morning,games"
       seasons:
@@ -36,6 +38,10 @@ on:
         description: "NFL,NBA or one of them. The first listed is pulled first"
         required: false
         default: "NFL,NBA"
+      early_hours:
+        description: "Only for what = early: hours before kickoff for the snapshot"
+        required: false
+        default: "72"
 permissions:
   contents: write
 concurrency:
@@ -59,9 +65,10 @@ jobs:
           SEASONS: ${{ github.event.inputs.seasons || 'this' }}
           MINUTES: ${{ github.event.inputs.minutes || '40' }}
           LEAGUES: ${{ github.event.inputs.leagues || 'NFL,NBA' }}
+          EARLY_HOURS: ${{ github.event.inputs.early_hours || '72' }}
         run: |
           python3 - <<'PY'
-          # Fair Line history pull (v4.2.8). Runs inside GitHub Actions, by hand only (Actions, "Fair Line history", Run workflow).
+          # Fair Line history pull (v4.24.2). Runs inside GitHub Actions, by hand only (Actions, "Fair Line history", Run workflow).
           # Pulls the closing player prop lines for games already played from The Odds API's historical endpoint, one snapshot
           # per game taken ten minutes before the start, and saves one encrypted file per league and day in data/history.
           # It keeps to a credit cap and leaves a reserve for the daily job, and it picks up where it stopped: a day already
@@ -72,6 +79,10 @@ jobs:
           # v4.2.7: WHAT chooses the job. "close" is the closing props above. "morning" is the same props as they stood at 11:30 AM
           # Eastern on game day, the time the desk bets (files end _am). "games" is moneylines, spreads and totals, at 11:30 AM and
           # again ten minutes before each start time (files under data/history/games). Each job keeps its own list of finished days.
+          # v4.24.2: "early" is NFL props as they stood earlier in the week: EARLY_HOURS before kickoff (72 by default) for games
+          # played Saturday to Monday, 30 hours before for games played Tuesday to Friday, when props go up later. Files end _e72
+          # (or _e<hours>). The closes are already on file, so the pair shows how far each line moved and which way. This job never
+          # takes the account below EARLY_FLOOR credits (30,000), whatever reserve is typed in: the daily job needs them to the reset.
           import os, sys, json, time, shutil, tempfile, datetime, subprocess, threading, urllib.request, urllib.parse, urllib.error
           from concurrent.futures import ThreadPoolExecutor
           from zoneinfo import ZoneInfo
@@ -82,8 +93,12 @@ jobs:
           RESERVE = int(float(os.environ.get("RESERVE") or 5000))     # stop when the account has this many left (the daily job needs them)
           LEAGUES = [x for x in (os.environ.get("LEAGUES") or "NFL,NBA").upper().replace(" ", "").split(",") if x in ("NFL", "NBA")]
           SEASONS = [x for x in (os.environ.get("SEASONS") or "this,last").lower().replace(" ", "").split(",") if x in ("this", "last")] or ["this"]
-          WHAT = [x for x in (os.environ.get("WHAT") or "close").lower().replace(" ", "").split(",") if x in ("close", "morning", "games")] or ["close"]
+          WHAT = [x for x in (os.environ.get("WHAT") or "close").lower().replace(" ", "").split(",") if x in ("close", "morning", "games", "early")] or ["close"]
           AM_LEAGUES = [x for x in (os.environ.get("AM_LEAGUES") or "NBA").upper().replace(" ", "").split(",") if x in ("NFL", "NBA")]      # morning props: the NFL desk is paused
+          EARLY_H = max(12, min(168, int(float(os.environ.get("EARLY_HOURS") or 72))))      # hours before kickoff for the early snapshot
+          EARLY_FLOOR = 30000                                         # the early job stops when the account is down to this
+          EARLY_BOOK = f"early{EARLY_H}"
+          JOB = "close"                                               # the job running now; budget_left() reads it
           GBOOKS = ["hardrockbet", "draftkings", "fanduel", "betmgm", "williamhill_us", "betrivers", "fanatics", "pinnacle", "novig", "kalshi"]      # the daily job's ten, same cost as one
           MINUTES = float(os.environ.get("MINUTES") or 40)            # stop cleanly after this long; run it again to carry on
           WORKERS = 4                                                 # games of one day pulled at the same time
@@ -128,6 +143,7 @@ jobs:
           ST.setdefault("days", {})          # "NFL_2026-11-15": {games, rows, credits}; a day with no games is recorded with games 0
           ST.setdefault("am", {})            # the same, for the morning props
           ST.setdefault("games", {})         # the same, for game lines
+          ST.setdefault(EARLY_BOOK, {})      # the same, for the early-week NFL props (one list per number of hours)
           errors, notes, spent = [], [], 0
           remaining = None
 
@@ -138,6 +154,8 @@ jobs:
               done = [k for k, v in ST["days"].items() if v.get("games")]
               print(f"history: credits spent {spent}, remaining {remaining}, days with lines saved so far {len(done)}, games {sum(ST['days'][k]['games'] for k in done)}, errors {len(errors)}")
               print(f"history: morning props days {sum(1 for v in ST['am'].values() if v.get('games'))}, game line days {sum(1 for v in ST['games'].values() if v.get('games'))}")
+              ee = [v for v in ST[EARLY_BOOK].values() if v.get("games")]
+              print(f"history: early props ({EARLY_H}h) days {len(ee)}, games {sum(v['games'] for v in ee)}, rows {sum(v.get('rows', 0) for v in ee)}, Hard Rock rows {sum(v.get('hr', 0) for v in ee)}")
               for x in errors[-20:] + notes[-20:]:
                   print(" -", x)
               sys.exit(code)
@@ -218,8 +236,9 @@ jobs:
           def save(lg, day, body, kind="close"):
               sub = "data/history/games" if kind.startswith("g") else "data/history"
               os.makedirs(sub, exist_ok=True)
-              p = f"{sub}/{lg}_{day}{'_am' if kind in ('am', 'gam') else ''}.txt"
+              p = f"{sub}/{lg}_{day}{'_am' if kind in ('am', 'gam') else f'_e{EARLY_H}' if kind == 'early' else ''}.txt"
               what = {"close": "closing snapshot ten minutes before the start", "am": "morning snapshot, 11:30 AM Eastern on game day (90 minutes before an early start)",
+                      "early": f"early snapshot, {EARLY_H} hours before the start (30 hours for games played Tuesday to Friday)",
                       "g": "game odds, closing snapshot ten minutes before each start", "gam": "game odds, morning snapshot, 11:30 AM Eastern on game day"}[kind]
               head = "bookmaker_key|market_key|team|point|price" if kind.startswith("g") else "bookmaker_key|market_key|player|line|over_price|under_price"
               # v4.17.0: the readable copy is written in a temporary folder outside the repository and only the finished encrypted
@@ -244,7 +263,15 @@ jobs:
 
 
           def budget_left():
-              return min(CAP - spent, (remaining - RESERVE) if remaining is not None else CAP - spent)
+              res = max(RESERVE, EARLY_FLOOR) if JOB == "early" else RESERVE
+              return min(CAP - spent, (remaining - res) if remaining is not None else CAP - spent)
+
+
+          def early_when(t):
+              """The early snapshot for a game starting at t: EARLY_H hours before for Saturday to Monday games, 30 hours before for
+              Tuesday to Friday games (Thursday night, Thanksgiving, Black Friday), whose props are not up three days ahead."""
+              wd = t.astimezone(ET).weekday()            # Monday is 0
+              return t - datetime.timedelta(hours=EARLY_H if wd in (5, 6, 0) else min(EARLY_H, 30))
 
 
           def morning(day, first_tip):
@@ -257,14 +284,14 @@ jobs:
               return "HTTP 401" in str(x) or "HTTP 429" in str(x) or "quota" in str(x).lower()
 
 
-          def fetch_game(lg, day, e, am=False):
-              """One game's props, at the close or (am) in the morning. Returns (event, tip, label, rows, fatal, snapshot time):
+          def fetch_game(lg, day, e, am=False, early=False):
+              """One game's props, at the close, (am) in the morning, or (early) earlier in the week. Returns (event, tip, label, rows, fatal, snapshot time):
               fatal means stop the run (bad key or out of credits)."""
               global SEVEN_ONLY
               t = datetime.datetime.fromisoformat(e["commence_time"].replace("Z", "+00:00"))
               label = f"{code(lg, e.get('away_team'))} @ {code(lg, e.get('home_team'))}"
               ev, fatal, snap = None, False, ""
-              when = morning(day, t) if am else t - datetime.timedelta(minutes=10)
+              when = early_when(t) if early else morning(day, t) if am else t - datetime.timedelta(minutes=10)
               for attempt in (1, 2):
                   bk = books_for(day)
                   try:
@@ -378,10 +405,10 @@ jobs:
               return True
 
 
-          def pull_day(lg, day, am=False):
+          def pull_day(lg, day, am=False, early=False):
               """True if the day was finished (saved, or no games), False if the run should stop."""
-              book = ST["am" if am else "days"]
-              if am and ST["days"].get(f"{lg}_{day}", {"games": 1}).get("games") == 0 and ST["days"][f"{lg}_{day}"].get("listed", 0) == 0:
+              book = ST[EARLY_BOOK if early else "am" if am else "days"]
+              if (am or early) and ST["days"].get(f"{lg}_{day}", {"games": 1}).get("games") == 0 and ST["days"][f"{lg}_{day}"].get("listed", 0) == 0:
                   book[f"{lg}_{day}"] = dict(games=0, rows=0, credits=0)      # the closing job already found no games that day
                   return True
               d0 = datetime.datetime.fromisoformat(day + "T10:00:00+00:00")       # 5 or 6 AM Eastern: before any game of that day
@@ -403,11 +430,11 @@ jobs:
                   return False
               body, rows_n, hr_n, before, fatal = [], 0, 0, spent, False
               with ThreadPoolExecutor(max_workers=WORKERS) as ex:
-                  got = list(ex.map(lambda e: fetch_game(lg, day, e, am), evs))       # results come back in tip order
+                  got = list(ex.map(lambda e: fetch_game(lg, day, e, am, early), evs))       # results come back in tip order
               for e, t, label, rows, bad, snap in got:
                   fatal = fatal or bad
                   if rows:
-                      body += [f"# game: {label}", f"# tip: {t.astimezone(ET):%Y-%m-%d %H:%M} ET"] + ([f"# snap: {snap}"] if am and snap else []) + rows
+                      body += [f"# game: {label}", f"# tip: {t.astimezone(ET):%Y-%m-%d %H:%M} ET"] + ([f"# snap: {snap}"] if (am or early) and snap else []) + rows
                       rows_n += len(rows)
                       hr_n += sum(1 for r in rows if r.startswith("hardrockbet|"))
               games = sum(1 for b in body if b.startswith("# game:"))
@@ -415,7 +442,7 @@ jobs:
                   # a bad key or no credits part way through a day: save nothing for it, so the day is pulled whole next time
                   return False
               if body:
-                  save(lg, day, body, "am" if am else "close")
+                  save(lg, day, body, "early" if early else "am" if am else "close")
               book[f"{lg}_{day}"] = dict(games=games, rows=rows_n, credits=spent - before, listed=len(evs), hr=hr_n)
               return True
 
@@ -428,9 +455,11 @@ jobs:
           stop = False
           JOBS = {"close": ("days", lambda lg, day: pull_day(lg, day), LEAGUES, "closing props"),
                   "morning": ("am", lambda lg, day: pull_day(lg, day, True), [x for x in LEAGUES if x in AM_LEAGUES], "morning props"),
-                  "games": ("games", pull_games_day, LEAGUES, "game lines")}
+                  "games": ("games", pull_games_day, LEAGUES, "game lines"),
+                  "early": (EARLY_BOOK, lambda lg, day: pull_day(lg, day, early=True), [x for x in LEAGUES if x == "NFL"], f"early props ({EARLY_H}h)")}
           for what in WHAT:                                # each job in the order asked for
               book, fn, leagues, name = JOBS[what]
+              JOB = what
               for season in SEASONS:                       # this season first, then last season, newest day first
                   for lg in leagues:
                       first, last = WINDOWS[season][lg]
@@ -445,7 +474,7 @@ jobs:
                                   stop = True
                                   break
                               if budget_left() < 50:
-                                  notes.append(f"{lg} {name}: stopped at {d}, the cap of {CAP} or the reserve of {RESERVE} was reached")
+                                  notes.append(f"{lg} {name}: stopped at {d}, the cap of {CAP} or the reserve of {max(RESERVE, EARLY_FLOOR) if JOB == 'early' else RESERVE} was reached")
                                   stop = True
                                   break
                               if not fn(lg, d.isoformat()):
