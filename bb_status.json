@@ -1,35 +1,35 @@
 {
- "updated_utc": "2026-12-10 18:52",
- "et": "2026-12-10 13:52",
+ "updated_utc": "2026-12-10 19:07",
+ "et": "2026-12-10 14:07",
  "run_started_et": "2026-12-10 09:21",
- "requests": 971,
+ "requests": 1028,
  "every_minutes": 15.0,
  "run_minutes": 345.0,
  "leagues": {
   "NBA": {
-   "pulls": 19,
-   "files": 19,
-   "changed": 482009,
+   "pulls": 20,
+   "files": 20,
+   "changed": 501899,
    "last": {
-    "et": "2026-12-10 13:51:44",
+    "et": "2026-12-10 14:06:44",
     "kind": "delta",
     "games": 14,
-    "on_board": 98424,
-    "changed": 23533,
+    "on_board": 84503,
+    "changed": 19890,
     "books": {
-     "betmgm": 194,
-     "betrivers": 1265,
-     "draftkings": 2300,
-     "fanatics": 4033,
-     "hardrockbet": 206,
-     "kalshi": 1106,
-     "novig": 3808,
-     "polymarket": 1578,
-     "prophetx": 5688,
-     "fanduel": 3136,
-     "pinnacle": 95
+     "betmgm": 98,
+     "fanduel": 3345,
+     "kalshi": 1371,
+     "novig": 3836,
+     "pinnacle": 37,
+     "polymarket": 1856,
+     "prophetx": 4785,
+     "betrivers": 636,
+     "hardrockbet": 145,
+     "draftkings": 807,
+     "fanatics": 2834
     },
-    "file": "NBA_2026-12-10_135144.txt.gz.enc",
+    "file": "NBA_2026-12-10_140644.txt.gz.enc",
     "names": {
      "relay_known": 288,
      "rewritten": 17,
@@ -44,29 +44,29 @@
    }
   },
   "NFL": {
-   "pulls": 19,
-   "files": 19,
-   "changed": 171666,
+   "pulls": 20,
+   "files": 20,
+   "changed": 182648,
    "last": {
-    "et": "2026-12-10 13:51:51",
+    "et": "2026-12-10 14:06:58",
     "kind": "delta",
     "games": 16,
-    "on_board": 62924,
-    "changed": 10595,
+    "on_board": 63015,
+    "changed": 10982,
     "books": {
-     "draftkings": 1167,
-     "fanatics": 1395,
-     "fanduel": 407,
-     "hardrockbet": 159,
-     "kalshi": 1108,
-     "novig": 2229,
-     "pinnacle": 25,
-     "polymarket": 1089,
-     "prophetx": 2403,
-     "betmgm": 220,
-     "betrivers": 264
+     "betmgm": 216,
+     "betrivers": 460,
+     "draftkings": 1348,
+     "fanatics": 1321,
+     "hardrockbet": 50,
+     "kalshi": 1262,
+     "novig": 2347,
+     "pinnacle": 38,
+     "polymarket": 1398,
+     "prophetx": 2350,
+     "fanduel": 51
     },
-    "file": "NFL_2026-12-10_135151.txt.gz.enc",
+    "file": "NFL_2026-12-10_140658.txt.gz.enc",
     "names": {
      "relay_known": 577,
      "rewritten": 54,
@@ -79,30 +79,32 @@
    }
   },
   "CBB": {
-   "pulls": 19,
-   "files": 19,
-   "changed": 28844,
+   "pulls": 20,
+   "files": 20,
+   "changed": 30715,
    "last": {
-    "et": "2026-12-10 13:51:57",
+    "et": "2026-12-10 14:07:12",
     "kind": "delta",
-    "games": 21,
-    "on_board": 5965,
-    "changed": 1130,
+    "games": 24,
+    "on_board": 6398,
+    "changed": 1871,
     "books": {
-     "draftkings": 60,
-     "kalshi": 86,
-     "novig": 276,
-     "pinnacle": 20,
-     "polymarket": 188,
-     "prophetx": 343,
-     "fanatics": 51,
-     "betmgm": 26,
-     "fanduel": 16
+     "betrivers": 72,
+     "draftkings": 80,
+     "fanatics": 161,
+     "hardrockbet": 69,
+     "kalshi": 216,
+     "novig": 457,
+     "polymarket": 284,
+     "prophetx": 455,
+     "pinnacle": 30,
+     "betmgm": 24,
+     "fanduel": 9
     },
-    "file": "CBB_2026-12-10_135157.txt.gz.enc",
+    "file": "CBB_2026-12-10_140712.txt.gz.enc",
     "names": {
      "relay_known": 280,
-     "rewritten": 0,
+     "rewritten": 4,
      "new": 6,
      "new_list": [
       "Caleb Walker",
@@ -116,7 +118,10 @@
    }
   }
  },
- "errors": [],
+ "errors": [
+  "NBA IND @ WSH: HTTP 409 {\"type\":\"https://developers.cloudflare.com/support/troubleshooting/http-status-codes/cloudflare-1xxx-errors/error-1001/\",\"title\":\"Error 1001: DNS resolution error\",\"status\":409,\"detail\":\"Cloudflare is",
+  "NBA DEN @ GS: HTTP 409 {\"type\":\"https://developers.cloudflare.com/support/troubleshooting/http-status-codes/cloudflare-1xxx-errors/error-1001/\",\"title\":\"Error 1001: DNS resolution error\",\"status\":409,\"detail\":\"Cloudflare is"
+ ],
  "notes": [],
  "save_failures": []
 }
