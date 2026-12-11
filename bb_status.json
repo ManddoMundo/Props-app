@@ -1,28 +1,33 @@
 {
- "updated_utc": "2026-12-11 14:21",
- "et": "2026-12-11 09:21",
+ "updated_utc": "2026-12-11 14:36",
+ "et": "2026-12-11 09:36",
  "run_started_et": "2026-12-11 09:21",
- "requests": 34,
+ "requests": 68,
  "every_minutes": 15.0,
  "run_minutes": 345.0,
  "leagues": {
   "NBA": {
-   "pulls": 1,
-   "files": 1,
-   "changed": 154,
+   "pulls": 2,
+   "files": 2,
+   "changed": 1517,
    "last": {
-    "et": "2026-12-11 09:21:29",
+    "et": "2026-12-11 09:36:29",
     "kind": "delta",
     "games": 1,
-    "on_board": 7445,
-    "changed": 154,
+    "on_board": 7441,
+    "changed": 1363,
     "books": {
-     "kalshi": 1,
-     "novig": 98,
-     "polymarket": 27,
-     "prophetx": 28
+     "betmgm": 21,
+     "draftkings": 227,
+     "fanduel": 215,
+     "hardrockbet": 9,
+     "kalshi": 21,
+     "novig": 295,
+     "pinnacle": 15,
+     "polymarket": 143,
+     "prophetx": 404
     },
-    "file": "NBA_2026-12-11_092129.txt.gz.enc",
+    "file": "NBA_2026-12-11_093629.txt.gz.enc",
     "names": {
      "relay_known": 288,
      "rewritten": 0,
@@ -32,25 +37,29 @@
    }
   },
   "NFL": {
-   "pulls": 1,
-   "files": 1,
-   "changed": 1325,
+   "pulls": 2,
+   "files": 2,
+   "changed": 9021,
    "last": {
-    "et": "2026-12-11 09:21:38",
+    "et": "2026-12-11 09:36:30",
     "kind": "delta",
     "games": 15,
-    "on_board": 71290,
-    "changed": 1325,
+    "on_board": 71275,
+    "changed": 7696,
     "books": {
-     "kalshi": 227,
-     "novig": 530,
-     "polymarket": 159,
-     "prophetx": 151,
-     "betrivers": 19,
-     "hardrockbet": 1,
-     "fanatics": 228
+     "draftkings": 450,
+     "fanatics": 803,
+     "fanduel": 101,
+     "hardrockbet": 66,
+     "kalshi": 1090,
+     "novig": 2337,
+     "polymarket": 848,
+     "prophetx": 1020,
+     "betrivers": 777,
+     "pinnacle": 5,
+     "betmgm": 57
     },
-    "file": "NFL_2026-12-11_092138.txt.gz.enc",
+    "file": "NFL_2026-12-11_093630.txt.gz.enc",
     "names": {
      "relay_known": 574,
      "rewritten": 58,
@@ -66,31 +75,41 @@
    }
   },
   "CBB": {
-   "pulls": 1,
-   "files": 1,
-   "changed": 106,
+   "pulls": 2,
+   "files": 2,
+   "changed": 2263,
    "last": {
-    "et": "2026-12-11 09:21:51",
+    "et": "2026-12-11 09:36:37",
     "kind": "delta",
-    "games": 14,
-    "on_board": 5746,
-    "changed": 106,
+    "games": 15,
+    "on_board": 6041,
+    "changed": 2157,
     "books": {
-     "kalshi": 7,
-     "novig": 46,
-     "polymarket": 28,
-     "prophetx": 25
+     "betmgm": 55,
+     "fanatics": 274,
+     "kalshi": 196,
+     "novig": 362,
+     "pinnacle": 80,
+     "polymarket": 267,
+     "prophetx": 526,
+     "draftkings": 302,
+     "betrivers": 27,
+     "fanduel": 17,
+     "hardrockbet": 22
     },
-    "file": "CBB_2026-12-11_092151.txt.gz.enc",
+    "file": "CBB_2026-12-11_093637.txt.gz.enc",
     "names": {
      "relay_known": 280,
      "rewritten": 7,
-     "new": 4,
+     "new": 7,
      "new_list": [
+      "Amarion Dickerson",
       "Jalen Haralson",
       "Jaylen Alexander",
+      "Miles Rubin",
       "Montana Wheeler",
-      "Timotej Malovec"
+      "Timotej Malovec",
+      "Tre Holloman"
      ]
     }
    }
