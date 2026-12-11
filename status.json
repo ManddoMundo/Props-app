@@ -1,38 +1,6 @@
 {
  "files": [
   {
-   "path": "data/lines/NBA_2026-12-05_late.txt.enc",
-   "what": "lines",
-   "lg": "NBA",
-   "date": "2026-12-05",
-   "kind": "lineups",
-   "et": "2026-12-05 21:50",
-   "rows": 677,
-   "games": 1,
-   "books": {
-    "draftkings": 97,
-    "fanduel": 92,
-    "fanatics": 5,
-    "betrivers": 97,
-    "williamhill_us": 53,
-    "betmgm": 94,
-    "novig": 99,
-    "hardrockbet": 98,
-    "pinnacle": 42
-   },
-   "markets": 8
-  },
-  {
-   "path": "data/games/NBA_2026-12-05_late.txt.enc",
-   "what": "games",
-   "lg": "NBA",
-   "date": "2026-12-05",
-   "kind": "lineups",
-   "et": "2026-12-05 21:50",
-   "rows": 496,
-   "games": 8
-  },
-  {
    "path": "data/games/NFL_2026-12-05_late.txt.enc",
    "what": "games",
    "lg": "NFL",
@@ -1159,6 +1127,24 @@
    "et": "2026-12-10 17:57",
    "rows": 130,
    "confirmed": 0
+  },
+  {
+   "path": "data/news/NBA_2026-12-11.txt.enc",
+   "what": "news",
+   "lg": "NBA",
+   "date": "2026-12-11",
+   "kind": "early",
+   "et": "2026-12-11 06:36",
+   "rows": 87
+  },
+  {
+   "path": "data/news/NFL_2026-12-11.txt.enc",
+   "what": "news",
+   "lg": "NFL",
+   "date": "2026-12-11",
+   "kind": "early",
+   "et": "2026-12-11 06:36",
+   "rows": 800
   }
  ],
  "done": {
@@ -1166,20 +1152,22 @@
   "evening": "2026-12-10",
   "lineups_a": "2026-12-07",
   "lineups_b": "2026-12-08",
-  "early": "2026-12-10",
+  "early": "2026-12-11",
   "close_early": "2026-11-29"
  },
  "quota": {
   "remaining": 43685,
   "used": 56315
  },
- "updated_utc": "2026-12-10 22:57",
- "et": "2026-12-10 17:57",
- "kind": "evening",
+ "updated_utc": "2026-12-11 11:36",
+ "et": "2026-12-11 06:36",
+ "kind": "early",
  "tier": "full",
- "spent": 126,
+ "spent": 0,
  "errors": [],
- "notes": [],
+ "notes": [
+  "Morning refresh: no lines pulled, they post later in the morning"
+ ],
  "main_line_check": {
   "players": 8918,
   "multi": 1310,
