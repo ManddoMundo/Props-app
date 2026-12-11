@@ -1,54 +1,6 @@
 {
  "files": [
   {
-   "path": "data/games/NFL_2026-12-05_late.txt.enc",
-   "what": "games",
-   "lg": "NFL",
-   "date": "2026-12-05",
-   "kind": "lineups",
-   "et": "2026-12-05 21:50",
-   "rows": 1238,
-   "games": 26
-  },
-  {
-   "path": "data/news/NBA_2026-12-05.txt.enc",
-   "what": "news",
-   "lg": "NBA",
-   "date": "2026-12-05",
-   "kind": "lineups",
-   "et": "2026-12-05 21:50",
-   "rows": 93
-  },
-  {
-   "path": "data/news/NFL_2026-12-05.txt.enc",
-   "what": "news",
-   "lg": "NFL",
-   "date": "2026-12-05",
-   "kind": "lineups",
-   "et": "2026-12-05 21:50",
-   "rows": 800
-  },
-  {
-   "path": "data/lineups/NBA_2026-12-05.txt.enc",
-   "what": "lineups",
-   "lg": "NBA",
-   "date": "2026-12-05",
-   "kind": "lineups",
-   "et": "2026-12-05 21:50",
-   "rows": 71,
-   "confirmed": 71
-  },
-  {
-   "path": "data/games/CBB_2026-12-06.txt.enc",
-   "what": "games",
-   "lg": "CBB",
-   "date": "2026-12-06",
-   "kind": "midday",
-   "et": "2026-12-06 11:51",
-   "rows": 2028,
-   "games": 35
-  },
-  {
    "path": "data/cprops/CBB_2026-12-06.txt.enc",
    "what": "cprops",
    "lg": "CBB",
@@ -1129,12 +1081,75 @@
    "confirmed": 0
   },
   {
+   "path": "data/games/CBB_2026-12-11.txt.enc",
+   "what": "games",
+   "lg": "CBB",
+   "date": "2026-12-11",
+   "kind": "midday",
+   "et": "2026-12-11 11:20",
+   "rows": 1098,
+   "games": 21
+  },
+  {
+   "path": "data/cprops/CBB_2026-12-11.txt.enc",
+   "what": "cprops",
+   "lg": "CBB",
+   "date": "2026-12-11",
+   "kind": "midday",
+   "et": "2026-12-11 11:20",
+   "rows": 99,
+   "games": 4
+  },
+  {
+   "path": "data/lines/NBA_2026-12-11.txt.enc",
+   "what": "lines",
+   "lg": "NBA",
+   "date": "2026-12-11",
+   "kind": "midday",
+   "et": "2026-12-11 11:20",
+   "rows": 4181,
+   "games": 1,
+   "books": {
+    "fanduel": 620,
+    "draftkings": 538,
+    "betrivers": 402,
+    "fanatics": 509,
+    "hardrockbet": 538,
+    "novig": 91,
+    "williamhill_us": 876,
+    "betmgm": 372,
+    "kalshi": 189,
+    "pinnacle": 46
+   },
+   "markets": 13
+  },
+  {
+   "path": "data/games/NBA_2026-12-11.txt.enc",
+   "what": "games",
+   "lg": "NBA",
+   "date": "2026-12-11",
+   "kind": "midday",
+   "et": "2026-12-11 11:20",
+   "rows": 62,
+   "games": 1
+  },
+  {
+   "path": "data/games/NFL_2026-12-11.txt.enc",
+   "what": "games",
+   "lg": "NFL",
+   "date": "2026-12-11",
+   "kind": "midday",
+   "et": "2026-12-11 11:20",
+   "rows": 894,
+   "games": 15
+  },
+  {
    "path": "data/news/NBA_2026-12-11.txt.enc",
    "what": "news",
    "lg": "NBA",
    "date": "2026-12-11",
-   "kind": "early",
-   "et": "2026-12-11 06:36",
+   "kind": "midday",
+   "et": "2026-12-11 11:20",
    "rows": 87
   },
   {
@@ -1142,13 +1157,13 @@
    "what": "news",
    "lg": "NFL",
    "date": "2026-12-11",
-   "kind": "early",
-   "et": "2026-12-11 06:36",
+   "kind": "midday",
+   "et": "2026-12-11 11:20",
    "rows": 800
   }
  ],
  "done": {
-  "midday": "2026-12-10",
+  "midday": "2026-12-11",
   "evening": "2026-12-10",
   "lineups_a": "2026-12-07",
   "lineups_b": "2026-12-08",
@@ -1156,27 +1171,27 @@
   "close_early": "2026-11-29"
  },
  "quota": {
-  "remaining": 43685,
-  "used": 56315
+  "remaining": 43647,
+  "used": 56353
  },
- "updated_utc": "2026-12-11 11:36",
- "et": "2026-12-11 06:36",
- "kind": "early",
+ "updated_utc": "2026-12-11 16:20",
+ "et": "2026-12-11 11:20",
+ "kind": "midday",
  "tier": "full",
- "spent": 0,
+ "spent": 38,
  "errors": [],
  "notes": [
-  "Morning refresh: no lines pulled, they post later in the morning"
+  "NFL: no lines to save (0 games in the window)"
  ],
  "main_line_check": {
-  "players": 8918,
-  "multi": 1310,
-  "differ": 85,
+  "players": 712,
+  "multi": 88,
+  "differ": 7,
   "by_book": {
-   "novig": 85
+   "novig": 7
   },
-  "et": "2026-12-10 17:57",
-  "kind": "evening"
+  "et": "2026-12-11 11:20",
+  "kind": "midday"
  },
  "main_line_log": [
   {
@@ -1367,6 +1382,13 @@
    "players": 8918,
    "multi": 1310,
    "differ": 85
+  },
+  {
+   "et": "2026-12-11 11:20",
+   "kind": "midday",
+   "players": 712,
+   "multi": 88,
+   "differ": 7
   }
  ]
 }
