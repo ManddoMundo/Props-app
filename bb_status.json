@@ -1,71 +1,62 @@
 {
- "updated_utc": "2026-12-11 01:28",
- "et": "2026-12-10 20:28",
- "run_started_et": "2026-12-10 14:52",
- "requests": 1654,
+ "updated_utc": "2026-12-11 01:29",
+ "et": "2026-12-10 20:29",
+ "run_started_et": "2026-12-10 20:28",
+ "requests": 38,
  "every_minutes": 15.0,
  "run_minutes": 345.0,
  "leagues": {
   "NBA": {
-   "pulls": 31,
-   "files": 31,
-   "changed": 756593,
+   "pulls": 1,
+   "files": 1,
+   "changed": 2232,
    "last": {
-    "et": "2026-12-10 20:28:00",
+    "et": "2026-12-10 20:28:30",
     "kind": "delta",
     "games": 6,
-    "on_board": 46615,
-    "changed": 13456,
+    "on_board": 46623,
+    "changed": 2232,
     "books": {
-     "betmgm": 626,
-     "draftkings": 1383,
-     "fanatics": 2062,
-     "fanduel": 3160,
-     "hardrockbet": 170,
-     "kalshi": 397,
-     "novig": 1683,
-     "pinnacle": 33,
-     "polymarket": 925,
-     "prophetx": 2679,
-     "betrivers": 224
+     "hardrockbet": 1,
+     "kalshi": 61,
+     "novig": 288,
+     "polymarket": 166,
+     "prophetx": 264,
+     "fanatics": 532,
+     "fanduel": 729,
+     "betmgm": 11,
+     "betrivers": 173
     },
-    "file": "NBA_2026-12-10_202800.txt.gz.enc",
+    "file": "NBA_2026-12-10_202830.txt.gz.enc",
     "names": {
      "relay_known": 292,
-     "rewritten": 26,
-     "new": 1,
-     "new_list": [
-      "Will Riley"
-     ]
+     "rewritten": 8,
+     "new": 0,
+     "new_list": []
     }
    }
   },
   "NFL": {
-   "pulls": 31,
-   "files": 31,
-   "changed": 329257,
+   "pulls": 1,
+   "files": 1,
+   "changed": 1870,
    "last": {
-    "et": "2026-12-10 20:28:04",
+    "et": "2026-12-10 20:28:48",
     "kind": "delta",
     "games": 15,
-    "on_board": 67620,
-    "changed": 9955,
+    "on_board": 67611,
+    "changed": 1870,
     "books": {
-     "hardrockbet": 35,
-     "kalshi": 745,
-     "novig": 2159,
-     "polymarket": 1915,
-     "prophetx": 3359,
-     "draftkings": 423,
-     "fanatics": 1051,
-     "betmgm": 97,
-     "pinnacle": 6,
-     "betrivers": 78
+     "kalshi": 383,
+     "novig": 596,
+     "polymarket": 731,
+     "prophetx": 132,
+     "hardrockbet": 17
     },
-    "file": "NFL_2026-12-10_202804.txt.gz.enc",
+    "file": "NFL_2026-12-10_202848.txt.gz.enc",
     "names": {
      "relay_known": 577,
-     "rewritten": 64,
+     "rewritten": 57,
      "new": 5,
      "new_list": [
       "Brandin Cooks",
@@ -78,40 +69,28 @@
    }
   },
   "CBB": {
-   "pulls": 31,
-   "files": 31,
-   "changed": 49109,
+   "pulls": 1,
+   "files": 1,
+   "changed": 209,
    "last": {
-    "et": "2026-12-10 20:28:10",
+    "et": "2026-12-10 20:29:04",
     "kind": "delta",
     "games": 13,
-    "on_board": 2401,
-    "changed": 1169,
+    "on_board": 2402,
+    "changed": 209,
     "books": {
-     "betmgm": 23,
-     "betrivers": 4,
-     "draftkings": 171,
-     "hardrockbet": 3,
-     "kalshi": 178,
-     "novig": 233,
-     "pinnacle": 29,
-     "polymarket": 287,
-     "prophetx": 173,
-     "fanatics": 52
+     "novig": 76,
+     "polymarket": 79,
+     "prophetx": 23,
+     "kalshi": 31
     },
-    "file": "CBB_2026-12-10_202810.txt.gz.enc",
+    "file": "CBB_2026-12-10_202904.txt.gz.enc",
     "names": {
      "relay_known": 280,
-     "rewritten": 6,
-     "new": 7,
+     "rewritten": 1,
+     "new": 1,
      "new_list": [
-      "Caleb Walker",
-      "Ethan Greenberg",
-      "Grant Best",
-      "Jalen Haralson",
-      "Josh Gatete",
-      "Kam Sanders",
-      "Lucas Hobin"
+      "Jalen Haralson"
      ]
     }
    }
