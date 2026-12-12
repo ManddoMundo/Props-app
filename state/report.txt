@@ -1,11 +1,11 @@
-bets 95, open 1
-  all            46-38  hit 54.8%  units +6.10  dollars +149.37  avg model prob 57.5%
+bets 95, open 0
+  all            47-38  hit 55.3%  units +6.38  dollars +156.50  avg model prob 57.4%
   best bets      13-12  hit 52.0%  units +1.25  dollars +40.72  avg model prob 56.9%
-  edge lane      43-37  hit 53.8%  units +5.91  dollars +144.75  avg model prob 56.3%
+  edge lane      44-37  hit 54.3%  units +6.20  dollars +151.87  avg model prob 56.2%
   confident      3-1  hit 75.0%  units +0.19  dollars +4.63  avg model prob 82.0%
-  NBA            41-34  hit 54.7%  units +6.27  dollars +168.71  avg model prob 56.7%
+  NBA            42-34  hit 55.3%  units +6.56  dollars +175.83  avg model prob 56.6%
   NFL            5-4  hit 55.6%  units -0.18  dollars -19.33  avg model prob 64.5%
-  ast            27-24  hit 52.9%  units +3.19  dollars +153.29  avg model prob 53.8%
+  ast            28-24  hit 53.8%  units +3.48  dollars +160.41  avg model prob 53.7%
   pass_yds       1-1  hit 50.0%  units -0.47  dollars +12.83  avg model prob 72.7%
   pts            7-5  hit 58.3%  units +2.63  dollars +72.29  avg model prob 63.5%
   reb            7-5  hit 58.3%  units +0.45  dollars -56.86  avg model prob 61.8%
@@ -14,30 +14,30 @@ bets 95, open 1
   AAA            23-22  hit 51.1%  units +1.82  dollars +33.27  avg model prob 57.7%
   AA             11-8  hit 57.9%  units +3.80  dollars +119.48  avg model prob 54.7%
   A              7-4  hit 63.6%  units +0.57  dollars -1.17  avg model prob 55.3%
-  BBB            2-3  hit 40.0%  units -0.27  dollars -6.83  avg model prob 52.0%
+  BBB            3-3  hit 50.0%  units +0.01  dollars +0.29  avg model prob 51.3%
   closing line value: 44 bets tracked, average +0.0%, beat the close on 27
   retest, still cleared      2-0  units +0.54  later line -17.8% on 2
-  retest, no longer cleared  9-5  units +4.86  later line +2.3% on 14
+  retest, no longer cleared  10-5  units +5.14  later line +2.7% on 15
   retest, no line to retest  10-8  units +0.90  later line +4.5% on 8
 calibration (every graded side; said -> happened):
-  all days: 32268 sides, Brier 0.2481 (desk 0.2484 against the books' 0.2478 on the 22738 with both prices), average gap 0.7 points
+  all days: 32462 sides, Brier 0.2481 (desk 0.2484 against the books' 0.2478 on the 22884 with both prices), average gap 0.7 points
     said 30% (193): happened 42%, +12.2
-    said 39% (1230): happened 39%, -0.4
-    said 44% (2375): happened 46%, +2.0
-    said 48% (8014): happened 49%, +0.1
-    said 52% (13682): happened 52%, +0.2
-    said 56% (4365): happened 54%, -1.8
-    said 61% (2095): happened 61%, +0.4
+    said 39% (1236): happened 39%, -0.5
+    said 44% (2389): happened 46%, +2.0
+    said 48% (8067): happened 48%, +0.1
+    said 52% (13768): happened 52%, +0.2
+    said 56% (4389): happened 54%, -1.7
+    said 61% (2106): happened 61%, +0.3
     said 69% (314): happened 62%, -6.6
-  last 14 days: 18228 sides, Brier 0.2474 (desk 0.2476 against the books' 0.2477 on the 12592 with both prices), average gap 0.3 points
-    said 30% (67): happened 31%, +0.9
-    said 39% (613): happened 38%, -1.5
-    said 44% (1257): happened 44%, +0.2
-    said 48% (4434): happened 49%, +0.3
-    said 52% (8261): happened 52%, -0.1
-    said 56% (2360): happened 55%, -0.2
-    said 61% (1100): happened 62%, +1.4
-    said 68% (136): happened 70%, +1.5
+  last 14 days: 16166 sides, Brier 0.2474 (desk 0.2475 against the books' 0.2476 on the 11164 with both prices), average gap 0.2 points
+    said 31% (59): happened 34%, +3.3
+    said 40% (543): happened 37%, -2.5
+    said 44% (1112): happened 44%, -0.1
+    said 48% (3937): happened 49%, +0.1
+    said 52% (7364): happened 52%, +0.0
+    said 56% (2077): happened 56%, +0.0
+    said 61% (960): happened 62%, +1.4
+    said 68% (114): happened 68%, -0.9
   edge inside the playable window (3 to 12 points): 401 sides, Brier 0.2504 (desk 0.2537 against the books' 0.2501 on the 336 with both prices), average gap 7.2 points
     said 45% (6): happened 67%, +21.8
     said 48% (33): happened 36%, -12.0
@@ -150,9 +150,9 @@ COMBINED FAIR PRICE, SHADOW BOOK (tracking only; settings fixed from 2025-26; ju
 days logged: 12, first 2026-11-29, last 2026-12-11
 Best price at any of the seven books
   US books only        logged   39 (16 unders)  graded   38  won 50.0%  return +2.3% a unit (+0.9 units)  | against the later price on 29: +2.50%, beat it 83%
-  + over shift         logged  120 (119 unders)  graded  113  won 47.8%  return -4.2% a unit (-4.8 units)  | against the later price on 95: -0.10%, beat it 49%
+  + over shift         logged  120 (119 unders)  graded  114  won 47.4%  return -5.0% a unit (-5.8 units)  | against the later price on 95: -0.10%, beat it 49%
   + Pinnacle + model   logged   51 (20 unders)  graded   50  won 44.0%  return -10.5% a unit (-5.2 units)  | against the later price on 37: +2.04%, beat it 65%
-  + all three          logged  171 (163 unders)  graded  161  won 48.4%  return -3.3% a unit (-5.3 units)  | against the later price on 128: -0.66%, beat it 46%
+  + all three          logged  171 (163 unders)  graded  164  won 48.2%  return -3.9% a unit (-6.3 units)  | against the later price on 128: -0.66%, beat it 46%
 Hard Rock only
   US books only        no sides yet
   + over shift         logged    3 (3 unders)  graded    3  won 0.0%  return -100.0% a unit (-3.0 units)  | against the later price on 3: -0.33%, beat it 67%
