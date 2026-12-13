@@ -1,43 +1,43 @@
-bets 99, open 2
-  all            47-39  hit 54.7%  units +4.38  dollars +106.50  avg model prob 57.4%
+bets 99, open 1
+  all            48-39  hit 55.2%  units +5.25  dollars +128.24  avg model prob 57.4%
   best bets      13-13  hit 50.0%  units -0.75  dollars -9.28  avg model prob 56.7%
-  edge lane      44-38  hit 53.7%  units +4.20  dollars +101.87  avg model prob 56.2%
+  edge lane      45-38  hit 54.2%  units +5.07  dollars +123.61  avg model prob 56.2%
   confident      3-1  hit 75.0%  units +0.19  dollars +4.63  avg model prob 82.0%
-  NBA            42-35  hit 54.5%  units +4.56  dollars +125.83  avg model prob 56.5%
+  NBA            43-35  hit 55.1%  units +5.43  dollars +147.57  avg model prob 56.5%
   NFL            5-4  hit 55.6%  units -0.18  dollars -19.33  avg model prob 64.5%
-  ast            28-25  hit 52.8%  units +1.48  dollars +110.41  avg model prob 53.7%
+  ast            29-25  hit 53.7%  units +2.35  dollars +132.15  avg model prob 53.8%
   pass_yds       1-1  hit 50.0%  units -0.47  dollars +12.83  avg model prob 72.7%
   pts            7-5  hit 58.3%  units +2.63  dollars +72.29  avg model prob 63.5%
   reb            7-5  hit 58.3%  units +0.45  dollars -56.86  avg model prob 61.8%
   rec_yds        3-2  hit 60.0%  units +0.42  dollars -32.10  avg model prob 62.2%
   rush_yds       1-1  hit 50.0%  units -0.13  dollars -0.07  avg model prob 62.1%
   AAA            23-23  hit 50.0%  units -0.18  dollars -16.73  avg model prob 57.6%
-  AA             11-8  hit 57.9%  units +3.80  dollars +119.48  avg model prob 54.7%
+  AA             12-8  hit 60.0%  units +4.67  dollars +141.22  avg model prob 54.8%
   A              7-4  hit 63.6%  units +0.57  dollars -1.17  avg model prob 55.3%
   BBB            3-3  hit 50.0%  units +0.01  dollars +0.29  avg model prob 51.3%
   closing line value: 47 bets tracked, average +0.6%, beat the close on 30
   retest, still cleared      2-1  units -1.46  later line -10.9% on 3
   retest, no longer cleared  10-5  units +5.14  later line +2.7% on 15
-  retest, no line to retest  10-8  units +0.90  later line +4.5% on 8
+  retest, no line to retest  11-8  units +1.77  later line +4.5% on 8
 calibration (every graded side; said -> happened):
-  all days: 33220 sides, Brier 0.2480 (desk 0.2483 against the books' 0.2477 on the 23424 with both prices), average gap 0.7 points
+  all days: 33608 sides, Brier 0.2481 (desk 0.2483 against the books' 0.2477 on the 23686 with both prices), average gap 0.7 points
     said 30% (197): happened 42%, +11.3
-    said 39% (1257): happened 39%, -0.6
-    said 44% (2429): happened 46%, +2.1
-    said 48% (8282): happened 48%, -0.1
-    said 52% (14106): happened 52%, +0.3
-    said 56% (4479): happened 54%, -1.8
-    said 61% (2148): happened 61%, +0.5
-    said 69% (322): happened 62%, -6.3
-  last 14 days: 16090 sides, Brier 0.2473 (desk 0.2474 against the books' 0.2475 on the 11106 with both prices), average gap 0.4 points
+    said 39% (1271): happened 39%, -0.4
+    said 44% (2456): happened 46%, +2.1
+    said 48% (8374): happened 48%, -0.1
+    said 52% (14272): happened 52%, +0.3
+    said 56% (4539): happened 54%, -1.8
+    said 61% (2175): happened 61%, +0.2
+    said 69% (324): happened 63%, -6.0
+  last 14 days: 16478 sides, Brier 0.2474 (desk 0.2474 against the books' 0.2475 on the 11368 with both prices), average gap 0.4 points
     said 31% (60): happened 33%, +2.5
-    said 40% (537): happened 37%, -2.7
-    said 44% (1086): happened 45%, +0.5
-    said 48% (3952): happened 48%, -0.3
-    said 52% (7332): happened 52%, +0.2
-    said 56% (2041): happened 55%, -0.3
-    said 61% (967): happened 62%, +1.9
-    said 68% (115): happened 68%, -0.5
+    said 40% (551): happened 37%, -2.2
+    said 44% (1113): happened 45%, +0.4
+    said 48% (4044): happened 48%, -0.3
+    said 52% (7498): happened 52%, +0.3
+    said 56% (2101): happened 55%, -0.4
+    said 61% (994): happened 62%, +1.2
+    said 68% (117): happened 68%, +0.1
   edge inside the playable window (3 to 12 points): 402 sides, Brier 0.2505 (desk 0.2538 against the books' 0.2500 on the 337 with both prices), average gap 7.1 points
     said 45% (6): happened 67%, +21.8
     said 48% (33): happened 36%, -12.0
@@ -150,7 +150,7 @@ COMBINED FAIR PRICE, SHADOW BOOK (tracking only; settings fixed from 2025-26; ju
 days logged: 13, first 2026-11-29, last 2026-12-12
 Best price at any of the seven books
   US books only        logged   43 (17 unders)  graded   40  won 52.5%  return +6.8% a unit (+2.7 units)  | against the later price on 32: +2.38%, beat it 81%
-  + over shift         logged  133 (132 unders)  graded  125  won 48.8%  return -2.2% a unit (-2.8 units)  | against the later price on 104: -0.09%, beat it 49%
+  + over shift         logged  133 (132 unders)  graded  126  won 48.4%  return -3.0% a unit (-3.8 units)  | against the later price on 104: -0.09%, beat it 49%
   + Pinnacle + model   logged   55 (22 unders)  graded   52  won 44.2%  return -10.2% a unit (-5.3 units)  | against the later price on 40: +1.91%, beat it 62%
   + all three          logged  190 (182 unders)  graded  176  won 50.0%  return -0.3% a unit (-0.6 units)  | against the later price on 144: -0.65%, beat it 45%
 Hard Rock only
@@ -160,5 +160,5 @@ Hard Rock only
   + all three          logged    6 (6 unders)  graded    5  won 40.0%  return -15.0% a unit (-0.8 units)  | against the later price on 5: +0.35%, beat it 40%
   where the full-price sides were: betmgm 66, betrivers 54, draftkings 40, fanduel 15, williamhill_us 10, hardrockbet 5
   with Pinnacle on the line: 117 of 190
-College paper test (tracking only) since 2026-12-01: first line 40-48-0, -12.25 units, line moved toward the pick 21 of 29 | closing line 42-47-0, -9.33 units | open 2
+College paper test (tracking only) since 2026-12-01: first line 40-49-0, -13.25 units, line moved toward the pick 21 of 29 | closing line 42-48-0, -10.33 units | open 1
 College props shadow book (tracking only) since 2026-12-01: 827 graded of 500 needed, model side 464-363 +14.63 units, average miss 3.09 against the line's 3.11, 130 open
