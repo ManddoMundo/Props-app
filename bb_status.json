@@ -1,117 +1,103 @@
 {
- "updated_utc": "2026-12-14 19:58",
- "et": "2026-12-14 14:58",
- "run_started_et": "2026-12-14 09:21",
- "requests": 1067,
+ "updated_utc": "2026-12-14 19:59",
+ "et": "2026-12-14 14:59",
+ "run_started_et": "2026-12-14 14:58",
+ "requests": 74,
  "every_minutes": 15.0,
  "run_minutes": 345.0,
  "leagues": {
   "NBA": {
-   "pulls": 24,
-   "files": 24,
-   "changed": 546228,
+   "pulls": 1,
+   "files": 1,
+   "changed": 5361,
    "last": {
-    "et": "2026-12-14 14:58:00",
+    "et": "2026-12-14 14:58:38",
     "kind": "delta",
     "games": 11,
-    "on_board": 75864,
-    "changed": 22368,
+    "on_board": 75856,
+    "changed": 5361,
     "books": {
-     "betmgm": 486,
-     "betrivers": 733,
-     "draftkings": 2307,
-     "fanatics": 4731,
-     "fanduel": 2600,
-     "hardrockbet": 280,
-     "kalshi": 1100,
-     "novig": 3643,
-     "pinnacle": 127,
-     "polymarket": 1002,
-     "prophetx": 5196
+     "kalshi": 244,
+     "novig": 916,
+     "polymarket": 225,
+     "prophetx": 977,
+     "fanduel": 255,
+     "hardrockbet": 71,
+     "fanatics": 1122,
+     "betmgm": 68,
+     "draftkings": 935,
+     "betrivers": 35,
+     "pinnacle": 2
     },
-    "file": "NBA_2026-12-14_145800.txt.gz.enc",
+    "file": "NBA_2026-12-14_145838.txt.gz.enc",
     "names": {
-     "relay_known": 287,
+     "relay_known": 289,
      "rewritten": 13,
-     "new": 3,
+     "new": 1,
      "new_list": [
-      "Jaren Jackson Jr.",
-      "Jarred Vanderbilt",
-      "Kevin Porter Jr."
+      "Jarred Vanderbilt"
      ]
     }
    }
   },
   "NFL": {
-   "pulls": 24,
-   "files": 24,
-   "changed": 98113,
+   "pulls": 1,
+   "files": 1,
+   "changed": 380,
    "last": {
-    "et": "2026-12-14 14:58:04",
+    "et": "2026-12-14 14:58:52",
     "kind": "delta",
     "games": 17,
-    "on_board": 23744,
-    "changed": 4463,
+    "on_board": 23745,
+    "changed": 380,
     "books": {
-     "betmgm": 242,
-     "betrivers": 76,
-     "draftkings": 915,
-     "fanatics": 838,
-     "fanduel": 129,
-     "hardrockbet": 149,
-     "kalshi": 472,
-     "novig": 676,
-     "pinnacle": 113,
-     "polymarket": 476,
-     "prophetx": 313
+     "betmgm": 28,
+     "hardrockbet": 3,
+     "kalshi": 57,
+     "novig": 146,
+     "polymarket": 84,
+     "prophetx": 61,
+     "draftkings": 1
     },
-    "file": "NFL_2026-12-14_145804.txt.gz.enc",
+    "file": "NFL_2026-12-14_145852.txt.gz.enc",
     "names": {
      "relay_known": 573,
-     "rewritten": 36,
-     "new": 6,
+     "rewritten": 34,
+     "new": 5,
      "new_list": [
       "Alec Ingold",
       "Jake Tonges",
       "Jordan James",
       "Ke'Shawn Williams",
-      "Luke Grimm",
-      "No Td Scorer"
+      "Luke Grimm"
      ]
     }
    }
   },
   "CBB": {
-   "pulls": 24,
-   "files": 24,
-   "changed": 21384,
+   "pulls": 1,
+   "files": 1,
+   "changed": 234,
    "last": {
-    "et": "2026-12-14 14:58:10",
+    "et": "2026-12-14 14:59:04",
     "kind": "delta",
     "games": 42,
     "on_board": 4332,
-    "changed": 922,
+    "changed": 234,
     "books": {
-     "kalshi": 73,
-     "novig": 207,
-     "polymarket": 254,
-     "prophetx": 191,
-     "betmgm": 2,
-     "pinnacle": 70,
-     "draftkings": 34,
-     "fanduel": 59,
-     "fanatics": 28
+     "kalshi": 18,
+     "novig": 73,
+     "polymarket": 68,
+     "prophetx": 75
     },
-    "file": "CBB_2026-12-14_145810.txt.gz.enc",
+    "file": "CBB_2026-12-14_145904.txt.gz.enc",
     "names": {
-     "relay_known": 310,
+     "relay_known": 312,
      "rewritten": 4,
-     "new": 5,
+     "new": 3,
      "new_list": [
-      "Ben Defty",
       "Daniel Freitag",
       "DeShawn Gory",
-      "Joel Foxwell",
       "Josiah Lake II"
      ]
     }
