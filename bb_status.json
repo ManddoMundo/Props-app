@@ -1,37 +1,33 @@
 {
  "updated_utc": "2026-12-14 14:21",
  "et": "2026-12-14 09:21",
- "run_started_et": "2026-12-14 03:51",
- "requests": 970,
+ "run_started_et": "2026-12-14 09:21",
+ "requests": 44,
  "every_minutes": 15.0,
  "run_minutes": 345.0,
  "leagues": {
   "NBA": {
-   "pulls": 23,
-   "files": 23,
-   "changed": 397292,
+   "pulls": 1,
+   "files": 1,
+   "changed": 1882,
    "last": {
-    "et": "2026-12-14 09:21:02",
+    "et": "2026-12-14 09:21:32",
     "kind": "delta",
     "games": 11,
-    "on_board": 72103,
-    "changed": 22123,
+    "on_board": 72113,
+    "changed": 1882,
     "books": {
-     "betmgm": 203,
-     "draftkings": 3456,
-     "fanatics": 4803,
-     "hardrockbet": 231,
-     "kalshi": 1115,
-     "novig": 3250,
-     "polymarket": 1160,
-     "prophetx": 5830,
-     "betrivers": 856,
-     "fanduel": 1046
+     "fanatics": 2,
+     "kalshi": 181,
+     "novig": 1020,
+     "polymarket": 343,
+     "prophetx": 333,
+     "hardrockbet": 2
     },
-    "file": "NBA_2026-12-14_092102.txt.gz.enc",
+    "file": "NBA_2026-12-14_092132.txt.gz.enc",
     "names": {
      "relay_known": 287,
-     "rewritten": 14,
+     "rewritten": 12,
      "new": 2,
      "new_list": [
       "Jaren Jackson Jr.",
@@ -41,31 +37,26 @@
    }
   },
   "NFL": {
-   "pulls": 23,
-   "files": 23,
-   "changed": 75371,
+   "pulls": 1,
+   "files": 1,
+   "changed": 545,
    "last": {
-    "et": "2026-12-14 09:21:08",
+    "et": "2026-12-14 09:21:42",
     "kind": "delta",
     "games": 17,
-    "on_board": 19813,
-    "changed": 3076,
+    "on_board": 19812,
+    "changed": 545,
     "books": {
-     "betmgm": 134,
-     "betrivers": 222,
-     "draftkings": 139,
-     "fanatics": 325,
-     "fanduel": 4,
-     "hardrockbet": 69,
-     "kalshi": 481,
-     "novig": 1051,
-     "polymarket": 303,
-     "prophetx": 322
+     "kalshi": 248,
+     "novig": 151,
+     "polymarket": 110,
+     "prophetx": 34,
+     "hardrockbet": 1
     },
-    "file": "NFL_2026-12-14_092108.txt.gz.enc",
+    "file": "NFL_2026-12-14_092142.txt.gz.enc",
     "names": {
      "relay_known": 573,
-     "rewritten": 28,
+     "rewritten": 27,
      "new": 5,
      "new_list": [
       "Alec Ingold",
@@ -78,27 +69,23 @@
    }
   },
   "CBB": {
-   "pulls": 23,
-   "files": 23,
-   "changed": 14053,
+   "pulls": 1,
+   "files": 1,
+   "changed": 185,
    "last": {
-    "et": "2026-12-14 09:21:13",
+    "et": "2026-12-14 09:21:50",
     "kind": "delta",
     "games": 12,
-    "on_board": 3791,
-    "changed": 1259,
+    "on_board": 3792,
+    "changed": 185,
     "books": {
-     "betmgm": 30,
-     "draftkings": 78,
-     "fanatics": 40,
-     "kalshi": 130,
-     "novig": 220,
-     "polymarket": 176,
-     "prophetx": 538,
-     "betrivers": 23,
-     "hardrockbet": 21
+     "kalshi": 9,
+     "novig": 72,
+     "polymarket": 39,
+     "prophetx": 53,
+     "draftkings": 9
     },
-    "file": "CBB_2026-12-14_092113.txt.gz.enc",
+    "file": "CBB_2026-12-14_092150.txt.gz.enc",
     "names": {
      "relay_known": 310,
      "rewritten": 3,
