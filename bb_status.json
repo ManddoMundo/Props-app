@@ -1,113 +1,92 @@
 {
- "updated_utc": "2026-12-14 01:48",
- "et": "2026-12-13 20:48",
- "run_started_et": "2026-12-13 15:03",
- "requests": 969,
+ "updated_utc": "2026-12-14 01:49",
+ "et": "2026-12-13 20:49",
+ "run_started_et": "2026-12-13 20:48",
+ "requests": 35,
  "every_minutes": 15.0,
  "run_minutes": 345.0,
  "leagues": {
   "NBA": {
-   "pulls": 32,
-   "files": 32,
-   "changed": 269169,
+   "pulls": 1,
+   "files": 1,
+   "changed": 751,
    "last": {
-    "et": "2026-12-13 20:48:00",
+    "et": "2026-12-13 20:48:34",
     "kind": "delta",
     "games": 3,
-    "on_board": 13191,
-    "changed": 7629,
+    "on_board": 13196,
+    "changed": 751,
     "books": {
-     "betmgm": 373,
-     "betrivers": 295,
-     "draftkings": 741,
-     "fanatics": 968,
-     "fanduel": 858,
-     "hardrockbet": 255,
-     "kalshi": 385,
-     "novig": 836,
-     "pinnacle": 47,
-     "polymarket": 346,
-     "prophetx": 1495
+     "betrivers": 71,
+     "fanatics": 5,
+     "hardrockbet": 29,
+     "kalshi": 91,
+     "novig": 261,
+     "polymarket": 84,
+     "prophetx": 206
     },
-    "file": "NBA_2026-12-13_204800.txt.gz.enc",
+    "file": "NBA_2026-12-13_204834.txt.gz.enc",
     "names": {
      "relay_known": 290,
-     "rewritten": 10,
-     "new": 3,
+     "rewritten": 3,
+     "new": 1,
      "new_list": [
-      "Hugo Gonzalez Pena",
-      "Kevin Porter Jr.",
-      "Ron Harper Jr."
+      "Kevin Porter Jr."
      ]
     }
    }
   },
   "NFL": {
-   "pulls": 32,
-   "files": 32,
-   "changed": 129471,
+   "pulls": 1,
+   "files": 1,
+   "changed": 516,
    "last": {
-    "et": "2026-12-13 20:48:02",
+    "et": "2026-12-13 20:48:45",
     "kind": "delta",
     "games": 17,
-    "on_board": 11340,
-    "changed": 2295,
+    "on_board": 11339,
+    "changed": 516,
     "books": {
-     "draftkings": 35,
-     "fanatics": 119,
-     "fanduel": 32,
-     "hardrockbet": 62,
-     "kalshi": 539,
-     "novig": 665,
-     "pinnacle": 49,
-     "polymarket": 509,
-     "prophetx": 262,
-     "betmgm": 2,
-     "betrivers": 2
+     "hardrockbet": 3,
+     "kalshi": 47,
+     "novig": 212,
+     "polymarket": 126,
+     "prophetx": 101,
+     "fanduel": 2
     },
-    "file": "NFL_2026-12-13_204802.txt.gz.enc",
+    "file": "NFL_2026-12-13_204845.txt.gz.enc",
     "names": {
      "relay_known": 584,
-     "rewritten": 25,
-     "new": 3,
-     "new_list": [
-      "J.Michael Sturdivant",
-      "Jordan James",
-      "Luke Grimm"
-     ]
+     "rewritten": 5,
+     "new": 0,
+     "new_list": []
     }
    }
   },
   "CBB": {
-   "pulls": 32,
-   "files": 32,
-   "changed": 26801,
+   "pulls": 1,
+   "files": 1,
+   "changed": 105,
    "last": {
-    "et": "2026-12-13 20:48:05",
+    "et": "2026-12-13 20:48:55",
     "kind": "delta",
     "games": 11,
-    "on_board": 2157,
-    "changed": 527,
+    "on_board": 2158,
+    "changed": 105,
     "books": {
-     "kalshi": 77,
-     "novig": 192,
-     "polymarket": 98,
-     "prophetx": 110,
-     "draftkings": 28,
-     "pinnacle": 11,
-     "fanatics": 3,
-     "betmgm": 2,
-     "fanduel": 1
+     "kalshi": 16,
+     "novig": 58,
+     "polymarket": 15,
+     "prophetx": 16
     },
-    "file": "CBB_2026-12-13_204805.txt.gz.enc",
+    "file": "CBB_2026-12-13_204855.txt.gz.enc",
     "names": {
      "relay_known": 310,
-     "rewritten": 10,
-     "new": 3,
+     "rewritten": 0,
+     "new": 2,
      "new_list": [
       "Ben Defty",
-      "Joel Foxwell",
-      "Mouhamed Dioubate"
+      "Joel Foxwell"
      ]
     }
    }
