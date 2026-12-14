@@ -20,24 +20,24 @@ bets 101, open 0
   retest, no longer cleared  10-5  units +5.14  later line +2.7% on 15
   retest, no line to retest  11-8  units +1.77  later line +4.5% on 8
 calibration (every graded side; said -> happened):
-  all days: 35882 sides, Brier 0.2480 (desk 0.2482 against the books' 0.2477 on the 25090 with both prices), average gap 0.7 points
-    said 30% (205): happened 42%, +11.6
-    said 39% (1367): happened 39%, -0.8
-    said 44% (2628): happened 46%, +1.8
-    said 48% (8845): happened 48%, -0.1
-    said 52% (15372): happened 52%, +0.3
-    said 56% (4819): happened 54%, -1.5
-    said 61% (2306): happened 61%, +0.2
-    said 69% (340): happened 63%, -5.7
-  last 14 days: 16054 sides, Brier 0.2478 (desk 0.2480 against the books' 0.2482 on the 11024 with both prices), average gap 0.5 points
-    said 31% (57): happened 37%, +6.0
-    said 40% (554): happened 38%, -1.5
-    said 44% (1098): happened 46%, +1.7
-    said 48% (3913): happened 48%, -0.3
-    said 52% (7314): happened 52%, +0.2
-    said 56% (2035): happened 55%, -0.6
-    said 61% (968): happened 61%, +0.4
-    said 68% (115): happened 68%, -0.4
+  all days: 36016 sides, Brier 0.2480 (desk 0.2482 against the books' 0.2477 on the 25200 with both prices), average gap 0.7 points
+    said 30% (207): happened 42%, +11.7
+    said 39% (1370): happened 39%, -0.6
+    said 44% (2636): happened 46%, +1.8
+    said 48% (8888): happened 48%, -0.2
+    said 52% (15428): happened 52%, +0.3
+    said 56% (4834): happened 54%, -1.5
+    said 61% (2311): happened 61%, +0.1
+    said 69% (342): happened 63%, -5.8
+  last 14 days: 16188 sides, Brier 0.2478 (desk 0.2480 against the books' 0.2483 on the 11134 with both prices), average gap 0.5 points
+    said 31% (59): happened 37%, +6.5
+    said 40% (557): happened 38%, -1.1
+    said 44% (1106): happened 46%, +1.7
+    said 48% (3956): happened 48%, -0.4
+    said 52% (7370): happened 52%, +0.3
+    said 56% (2050): happened 55%, -0.6
+    said 61% (973): happened 61%, +0.2
+    said 68% (117): happened 68%, -0.8
   edge inside the playable window (3 to 12 points): 405 sides, Brier 0.2505 (desk 0.2538 against the books' 0.2500 on the 337 with both prices), average gap 7.0 points
     said 45% (7): happened 57%, +12.4
     said 48% (33): happened 36%, -12.0
