@@ -1,49 +1,6 @@
 {
  "files": [
   {
-   "path": "data/cprops/CBB_2026-12-08.txt.enc",
-   "what": "cprops",
-   "lg": "CBB",
-   "date": "2026-12-08",
-   "kind": "midday",
-   "et": "2026-12-08 11:27",
-   "rows": 264,
-   "games": 10
-  },
-  {
-   "path": "data/lines/NBA_2026-12-08.txt.enc",
-   "what": "lines",
-   "lg": "NBA",
-   "date": "2026-12-08",
-   "kind": "midday",
-   "et": "2026-12-08 11:27",
-   "rows": 9707,
-   "games": 2,
-   "books": {
-    "draftkings": 1374,
-    "betrivers": 931,
-    "fanduel": 1483,
-    "novig": 255,
-    "kalshi": 472,
-    "hardrockbet": 1302,
-    "betmgm": 741,
-    "fanatics": 1128,
-    "williamhill_us": 1925,
-    "pinnacle": 96
-   },
-   "markets": 13
-  },
-  {
-   "path": "data/games/NBA_2026-12-08.txt.enc",
-   "what": "games",
-   "lg": "NBA",
-   "date": "2026-12-08",
-   "kind": "midday",
-   "et": "2026-12-08 11:27",
-   "rows": 122,
-   "games": 2
-  },
-  {
    "path": "data/games/NFL_2026-12-08.txt.enc",
    "what": "games",
    "lg": "NFL",
@@ -1110,21 +1067,51 @@
    "games": 17
   },
   {
+   "path": "data/games/CBB_2026-12-13_late.txt.enc",
+   "what": "games",
+   "lg": "CBB",
+   "date": "2026-12-13",
+   "kind": "lineups",
+   "et": "2026-12-13 21:27",
+   "rows": 612,
+   "games": 11
+  },
+  {
+   "path": "data/games/NBA_2026-12-13_late.txt.enc",
+   "what": "games",
+   "lg": "NBA",
+   "date": "2026-12-13",
+   "kind": "lineups",
+   "et": "2026-12-13 21:27",
+   "rows": 136,
+   "games": 3
+  },
+  {
+   "path": "data/games/NFL_2026-12-13_late.txt.enc",
+   "what": "games",
+   "lg": "NFL",
+   "date": "2026-12-13",
+   "kind": "lineups",
+   "et": "2026-12-13 21:27",
+   "rows": 902,
+   "games": 15
+  },
+  {
    "path": "data/news/NBA_2026-12-13.txt.enc",
    "what": "news",
    "lg": "NBA",
    "date": "2026-12-13",
-   "kind": "evening",
-   "et": "2026-12-13 17:57",
-   "rows": 97
+   "kind": "lineups",
+   "et": "2026-12-13 21:27",
+   "rows": 95
   },
   {
    "path": "data/news/NFL_2026-12-13.txt.enc",
    "what": "news",
    "lg": "NFL",
    "date": "2026-12-13",
-   "kind": "evening",
-   "et": "2026-12-13 17:57",
+   "kind": "lineups",
+   "et": "2026-12-13 21:27",
    "rows": 800
   },
   {
@@ -1132,31 +1119,34 @@
    "what": "lineups",
    "lg": "NBA",
    "date": "2026-12-13",
-   "kind": "evening",
-   "et": "2026-12-13 17:57",
-   "rows": 160,
-   "confirmed": 140
+   "kind": "lineups",
+   "et": "2026-12-13 21:27",
+   "rows": 210,
+   "confirmed": 210
   }
  ],
  "done": {
   "midday": "2026-12-13",
   "evening": "2026-12-13",
   "lineups_a": "2026-12-07",
-  "lineups_b": "2026-12-12",
+  "lineups_b": "2026-12-13",
   "early": "2026-12-13",
   "close_early": "2026-11-29"
  },
  "quota": {
-  "remaining": 42732,
-  "used": 57268
+  "remaining": 42723,
+  "used": 57277
  },
- "updated_utc": "2026-12-13 22:57",
- "et": "2026-12-13 17:57",
- "kind": "evening",
+ "updated_utc": "2026-12-14 02:27",
+ "et": "2026-12-13 21:27",
+ "kind": "lineups",
  "tier": "full",
- "spent": 55,
+ "spent": 9,
  "errors": [],
- "notes": [],
+ "notes": [
+  "NBA: no lines to save (0 games in the window)",
+  "NFL: no lines to save (0 games in the window)"
+ ],
  "main_line_check": {
   "players": 3025,
   "multi": 364,
