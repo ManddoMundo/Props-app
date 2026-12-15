@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fair Line widget feed (v4.24.0). Display only: reads the books, changes nothing in them.
+"""Fair Line widget feed (v4.24.3). Display only: reads the books, changes nothing in them.
 
   python3 widget_feed.py <out widget.json> [<summary.json>]
 

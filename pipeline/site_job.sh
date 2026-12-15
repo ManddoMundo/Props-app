@@ -110,7 +110,7 @@ timeout 120 python3 fairshadow.py grade || echo "FAIR SHADOW GRADE FAILED"
 timeout 60 python3 fairshadow.py report >> "$R/state/report.txt" || echo "FAIR SHADOW REPORT FAILED"
 timeout 60 python3 cbb.py report >> "$R/state/report.txt" || echo "COLLEGE REPORT FAILED"      # v4.11.0
 timeout 60 python3 gline.py summary "$R/state/summary.json" || echo "GAME PRICE SUMMARY FAILED"
-# v4.24.0: a small public file for the iPhone Home Screen widget (record, last results, latest tickets). Display only, reads the books and never changes them, never fatal.
+# v4.24.3: a small public file for the iPhone Home Screen widget (record, last results, latest tickets). Display only, reads the books and never changes them, never fatal.
 timeout 60 python3 widget_feed.py "$R/docs/widget.json" "$R/state/summary.json" || echo "WIDGET FEED FAILED"
 # v4.2: prune all daily state files including out/poly and out/sharps/<date>.json so encrypted state stays bounded
 find $P/out/priced -name '*.json' -mtime +21 -delete 2>/dev/null || true

@@ -472,7 +472,7 @@ Display only. No number, bet or grade is worked out differently.
 ## Status strip run times (v4.23)
 The strip under the header counts down to the next run. It does not ask GitHub; it reads a fixed list in `index.src.html`, `RUN_ET`, in Eastern time: 12:42, 1:42 and 2:42 AM, 6:45 AM, 11:26 AM, 5:55 PM, 9:42, 10:42 and 11:42 PM. These are the times the scheduled tasks start a run. If a task is moved, added or removed, change `RUN_ET` in the same release, or the countdown will point at a run that does not happen. The dot beside "Updated" is green, amber or red by the age of the data and does not depend on this list.
 
-## Widget feed (v4.24.0)
+## Widget feed (v4.24.3)
 - What it is: `docs/widget.json`, a small public summary for the iPhone Home Screen widget (a Claude artifact titled "Fair Line", made in the Fair Line project). The widget cannot read the full app page, so it reads this file about every 30 minutes.
 - Who writes it: `site_job.sh run`, right after `state/summary.json`, by calling `widget_feed.py`. Every run kind that rebuilds the app refreshes it. A night check that settles nothing saves nothing, so the file stays as it was.
 - What it holds: record (w, l, units, roi), `form` (last 10 settled, W or L), `nights` (last 14 nights, units), `open`, `day` and `picks` (the latest day with tickets, at most 12). Counted the same way as `daily.py report`, line "all".
