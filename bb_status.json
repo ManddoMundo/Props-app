@@ -1,34 +1,30 @@
 {
- "updated_utc": "2026-12-15 19:51",
- "et": "2026-12-15 14:51",
- "run_started_et": "2026-12-15 09:21",
- "requests": 1434,
+ "updated_utc": "2026-12-15 19:52",
+ "et": "2026-12-15 14:52",
+ "run_started_et": "2026-12-15 14:52",
+ "requests": 80,
  "every_minutes": 15.0,
  "run_minutes": 345.0,
  "leagues": {
   "NBA": {
-   "pulls": 23,
-   "files": 23,
-   "changed": 116100,
+   "pulls": 1,
+   "files": 1,
+   "changed": 364,
    "last": {
-    "et": "2026-12-15 14:51:25",
+    "et": "2026-12-15 14:52:03",
     "kind": "delta",
     "games": 2,
     "on_board": 15318,
-    "changed": 3425,
+    "changed": 364,
     "books": {
-     "fanatics": 376,
-     "fanduel": 406,
-     "hardrockbet": 36,
-     "kalshi": 296,
-     "novig": 642,
-     "pinnacle": 21,
-     "polymarket": 214,
-     "prophetx": 797,
-     "betmgm": 37,
-     "draftkings": 588
+     "hardrockbet": 1,
+     "kalshi": 21,
+     "novig": 205,
+     "polymarket": 27,
+     "prophetx": 109,
+     "fanduel": 1
     },
-    "file": "NBA_2026-12-15_145125.txt.gz.enc",
+    "file": "NBA_2026-12-15_145203.txt.gz.enc",
     "names": {
      "relay_known": 287,
      "rewritten": 1,
@@ -38,31 +34,27 @@
    }
   },
   "NFL": {
-   "pulls": 23,
-   "files": 23,
-   "changed": 71793,
+   "pulls": 1,
+   "files": 1,
+   "changed": 447,
    "last": {
-    "et": "2026-12-15 14:51:26",
+    "et": "2026-12-15 14:52:11",
     "kind": "delta",
     "games": 16,
     "on_board": 29037,
-    "changed": 3808,
+    "changed": 447,
     "books": {
-     "betmgm": 231,
-     "draftkings": 607,
-     "fanatics": 803,
-     "hardrockbet": 101,
-     "kalshi": 204,
-     "novig": 916,
-     "polymarket": 369,
-     "betrivers": 261,
-     "pinnacle": 15,
-     "fanduel": 226
+     "hardrockbet": 4,
+     "kalshi": 57,
+     "novig": 191,
+     "polymarket": 147,
+     "draftkings": 14,
+     "fanatics": 34
     },
-    "file": "NFL_2026-12-15_145126.txt.gz.enc",
+    "file": "NFL_2026-12-15_145211.txt.gz.enc",
     "names": {
      "relay_known": 573,
-     "rewritten": 42,
+     "rewritten": 39,
      "new": 5,
      "new_list": [
       "Alec Ingold",
@@ -75,48 +67,37 @@
    }
   },
   "CBB": {
-   "pulls": 23,
-   "files": 23,
-   "changed": 61919,
+   "pulls": 1,
+   "files": 1,
+   "changed": 685,
    "last": {
-    "et": "2026-12-15 14:51:31",
+    "et": "2026-12-15 14:52:22",
     "kind": "delta",
     "games": 58,
-    "on_board": 15064,
-    "changed": 2755,
+    "on_board": 15063,
+    "changed": 685,
     "books": {
-     "kalshi": 337,
-     "novig": 641,
-     "polymarket": 481,
-     "prophetx": 665,
-     "pinnacle": 79,
-     "draftkings": 79,
-     "fanatics": 260,
-     "betrivers": 70,
-     "hardrockbet": 65,
-     "betmgm": 4,
-     "fanduel": 44
+     "kalshi": 112,
+     "novig": 186,
+     "polymarket": 60,
+     "prophetx": 135,
+     "fanatics": 83,
+     "draftkings": 63,
+     "betmgm": 11
     },
-    "file": "CBB_2026-12-15_145131.txt.gz.enc",
+    "file": "CBB_2026-12-15_145222.txt.gz.enc",
     "names": {
-     "relay_known": 312,
-     "rewritten": 19,
-     "new": 14,
+     "relay_known": 319,
+     "rewritten": 20,
+     "new": 7,
      "new_list": [
       "A'lahn Sumler",
-      "Ace Buckner",
-      "Cole Certa",
       "Dylan Faulkner",
-      "Jakub Ne\u010das",
-      "King Grace",
-      "Liutauras Lelevicius",
       "Marcus Johnson (S Carolina)",
       "Maximo Adams",
       "Na'jai Hines",
       "Najai Hines",
-      "Sayon Keita",
-      "TJ Simpkins",
-      "Tajuan Simpkins"
+      "TJ Simpkins"
      ]
     }
    }
