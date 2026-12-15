@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-15 v4.24.0 A small data file for the iPhone Home Screen widget (display only)
+Why: Armanddo asked for a Fair Line widget on his iPhone. A widget can only read a small file, and the app page is about 3 MB, so the daily build now also writes a tiny summary beside it.
+What you see: nothing changes in the app. Each run that rebuilds the app also writes `docs/widget.json` (about 1 to 3 KB), served at https://manddomundo.github.io/Props-app/widget.json. It holds the settled record (wins, losses, units, return), the last 10 results, the last 14 nights in units, the count of open tickets, and the tickets of the latest day with picks (player, team, bet, price, desk chance, result). The widget reads that file about every 30 minutes.
+What did not change: no price, no projection, no pick rule, no stake, no past bet. The new script only reads `history.json`. Wins, losses and units are counted the same way as the "all" line of `daily.py report`. If the step fails, the run prints "WIDGET FEED FAILED" and carries on.
+Checked: `widget_feed.py` run on the Dec 14 books copy (50-40, +4.75u, 3 open, 3 tickets, 1,283 bytes); `bash -n site_job.sh`. This release adds `widget_feed.py` and changes `site_job.sh`, `VERSION`, `CHANGELOG.md`, `RUNBOOK.md`.
+
 ## 2026-12-09 v4.23.0 A livelier status strip, and the Record becomes its own page instead of a copy of the Desk (display only)
 Why: Armanddo asked for more life in the strip under the header, and said the Desk and the Record looked like mirrors of each other. He approved the preview on Dec 9.
 What you see:
