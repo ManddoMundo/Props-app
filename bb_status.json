@@ -1,41 +1,35 @@
 {
- "updated_utc": "2026-12-16 01:28",
- "et": "2026-12-15 20:28",
- "run_started_et": "2026-12-15 14:52",
- "requests": 2679,
+ "updated_utc": "2026-12-16 01:29",
+ "et": "2026-12-15 20:29",
+ "run_started_et": "2026-12-15 20:28",
+ "requests": 84,
  "every_minutes": 15.0,
  "run_minutes": 345.0,
  "leagues": {
   "NBA": {
-   "pulls": 28,
-   "files": 28,
-   "changed": 182719,
+   "pulls": 1,
+   "files": 1,
+   "changed": 835,
    "last": {
-    "et": "2026-12-15 20:28:00",
+    "et": "2026-12-15 20:28:36",
     "kind": "delta",
     "games": 10,
-    "on_board": 21378,
-    "changed": 8125,
+    "on_board": 21506,
+    "changed": 835,
     "books": {
-     "betmgm": 26,
-     "draftkings": 649,
-     "fanatics": 2146,
-     "fanduel": 1373,
-     "hardrockbet": 863,
-     "kalshi": 1127,
-     "novig": 814,
-     "pinnacle": 27,
-     "polymarket": 418,
-     "prophetx": 635,
-     "betrivers": 1
+     "hardrockbet": 81,
+     "kalshi": 181,
+     "novig": 213,
+     "polymarket": 174,
+     "prophetx": 183,
+     "fanatics": 1
     },
-    "file": "NBA_2026-12-15_202800.txt.gz.enc",
+    "file": "NBA_2026-12-15_202836.txt.gz.enc",
     "names": {
      "relay_known": 287,
      "rewritten": 4,
-     "new": 3,
+     "new": 2,
      "new_list": [
-      "Carter Bryant",
       "Jalen Duren",
       "Jerami Grant"
      ]
@@ -43,27 +37,22 @@
    }
   },
   "NFL": {
-   "pulls": 28,
-   "files": 28,
-   "changed": 107409,
+   "pulls": 1,
+   "files": 1,
+   "changed": 624,
    "last": {
-    "et": "2026-12-15 20:28:03",
+    "et": "2026-12-15 20:28:50",
     "kind": "delta",
     "games": 16,
-    "on_board": 36052,
-    "changed": 4532,
+    "on_board": 36051,
+    "changed": 624,
     "books": {
-     "kalshi": 717,
-     "novig": 1409,
-     "pinnacle": 15,
-     "polymarket": 667,
-     "fanatics": 648,
-     "betmgm": 110,
-     "draftkings": 472,
-     "hardrockbet": 262,
-     "fanduel": 195
+     "kalshi": 94,
+     "novig": 372,
+     "polymarket": 144,
+     "hardrockbet": 13
     },
-    "file": "NFL_2026-12-15_202803.txt.gz.enc",
+    "file": "NFL_2026-12-15_202850.txt.gz.enc",
     "names": {
      "relay_known": 573,
      "rewritten": 48,
@@ -80,44 +69,37 @@
    }
   },
   "CBB": {
-   "pulls": 28,
-   "files": 28,
-   "changed": 106231,
+   "pulls": 1,
+   "files": 1,
+   "changed": 963,
    "last": {
-    "et": "2026-12-15 20:28:09",
+    "et": "2026-12-15 20:29:03",
     "kind": "delta",
     "games": 54,
-    "on_board": 10323,
-    "changed": 2997,
+    "on_board": 10348,
+    "changed": 963,
     "books": {
-     "pinnacle": 38,
-     "kalshi": 472,
-     "novig": 945,
-     "polymarket": 795,
-     "prophetx": 303,
-     "betmgm": 27,
-     "draftkings": 175,
-     "fanatics": 80,
-     "fanduel": 26,
-     "hardrockbet": 9,
-     "betrivers": 8
+     "pinnacle": 34,
+     "betrivers": 16,
+     "hardrockbet": 40,
+     "kalshi": 205,
+     "novig": 396,
+     "polymarket": 177,
+     "prophetx": 58,
+     "betmgm": 2,
+     "fanduel": 10,
+     "draftkings": 14
     },
-    "file": "CBB_2026-12-15_202809.txt.gz.enc",
+    "file": "CBB_2026-12-15_202903.txt.gz.enc",
     "names": {
-     "relay_known": 319,
-     "rewritten": 21,
-     "new": 11,
+     "relay_known": 320,
+     "rewritten": 8,
+     "new": 5,
      "new_list": [
-      "A'lahn Sumler",
       "Chris Davis Jr",
       "Darren Buchanan Jr.",
-      "Dylan Faulkner",
       "Marcus Johnson (S Carolina)",
-      "Maximo Adams",
-      "Na'jai Hines",
-      "Najai Hines",
       "Sonny Wilson",
-      "TJ Simpkins",
       "Zayden High"
      ]
     }
