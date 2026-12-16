@@ -1,127 +1,102 @@
 {
- "updated_utc": "2026-12-16 19:52",
- "et": "2026-12-16 14:52",
- "run_started_et": "2026-12-16 09:21",
- "requests": 1778,
+ "updated_utc": "2026-12-16 19:53",
+ "et": "2026-12-16 14:53",
+ "run_started_et": "2026-12-16 14:52",
+ "requests": 82,
  "every_minutes": 15.0,
  "run_minutes": 345.0,
  "leagues": {
   "NBA": {
-   "pulls": 23,
-   "files": 23,
-   "changed": 630796,
+   "pulls": 1,
+   "files": 1,
+   "changed": 2909,
    "last": {
-    "et": "2026-12-16 14:51:59",
+    "et": "2026-12-16 14:52:42",
     "kind": "delta",
     "games": 13,
-    "on_board": 91829,
-    "changed": 25424,
+    "on_board": 91837,
+    "changed": 2909,
     "books": {
-     "betrivers": 264,
-     "fanatics": 4839,
-     "fanduel": 4203,
-     "hardrockbet": 389,
-     "kalshi": 1098,
-     "novig": 3794,
-     "pinnacle": 146,
-     "polymarket": 1300,
-     "prophetx": 4950,
-     "betmgm": 594,
-     "draftkings": 3521
+     "fanatics": 2,
+     "fanduel": 317,
+     "kalshi": 215,
+     "novig": 1229,
+     "polymarket": 191,
+     "prophetx": 767,
+     "hardrockbet": 37,
+     "betmgm": 142
     },
-    "file": "NBA_2026-12-16_145159.txt.gz.enc",
+    "file": "NBA_2026-12-16_145242.txt.gz.enc",
     "names": {
-     "relay_known": 287,
+     "relay_known": 289,
      "rewritten": 15,
-     "new": 2,
-     "new_list": [
-      "Jalen Duren",
-      "Jerami Grant"
-     ]
+     "new": 0,
+     "new_list": []
     }
    }
   },
   "NFL": {
-   "pulls": 23,
-   "files": 23,
-   "changed": 170668,
+   "pulls": 1,
+   "files": 1,
+   "changed": 1146,
    "last": {
-    "et": "2026-12-16 14:52:05",
+    "et": "2026-12-16 14:52:59",
     "kind": "delta",
     "games": 16,
-    "on_board": 56253,
-    "changed": 7819,
+    "on_board": 56251,
+    "changed": 1146,
     "books": {
-     "draftkings": 680,
-     "fanatics": 1560,
-     "kalshi": 928,
-     "novig": 1860,
-     "polymarket": 1017,
-     "prophetx": 1031,
-     "betmgm": 76,
-     "fanduel": 125,
-     "hardrockbet": 157,
-     "betrivers": 279
+     "draftkings": 42,
+     "hardrockbet": 1,
+     "kalshi": 162,
+     "novig": 593,
+     "polymarket": 197,
+     "prophetx": 143,
+     "fanatics": 2
     },
-    "file": "NFL_2026-12-16_145205.txt.gz.enc",
+    "file": "NFL_2026-12-16_145259.txt.gz.enc",
     "names": {
-     "relay_known": 573,
+     "relay_known": 578,
      "rewritten": 58,
-     "new": 7,
+     "new": 2,
      "new_list": [
-      "Alec Ingold",
-      "Jake Tonges",
-      "Jeremiyah Love",
       "Jordan James",
-      "Ke'Shawn Williams",
-      "Luke Grimm",
-      "Quinn Ewers"
+      "Ke'Shawn Williams"
      ]
     }
    }
   },
   "CBB": {
-   "pulls": 23,
-   "files": 23,
-   "changed": 86296,
+   "pulls": 1,
+   "files": 1,
+   "changed": 786,
    "last": {
-    "et": "2026-12-16 14:52:11",
+    "et": "2026-12-16 14:53:13",
     "kind": "delta",
     "games": 49,
     "on_board": 16651,
-    "changed": 4605,
+    "changed": 786,
     "books": {
-     "kalshi": 467,
-     "novig": 729,
-     "prophetx": 1199,
-     "betrivers": 98,
-     "fanatics": 431,
-     "hardrockbet": 95,
-     "pinnacle": 257,
-     "polymarket": 521,
-     "betmgm": 26,
-     "fanduel": 87,
-     "draftkings": 627
+     "kalshi": 189,
+     "novig": 205,
+     "polymarket": 105,
+     "prophetx": 212,
+     "draftkings": 39,
+     "fanduel": 2,
+     "betmgm": 2,
+     "betrivers": 15,
+     "hardrockbet": 14
     },
-    "file": "CBB_2026-12-16_145211.txt.gz.enc",
+    "file": "CBB_2026-12-16_145313.txt.gz.enc",
     "names": {
-     "relay_known": 320,
+     "relay_known": 329,
      "rewritten": 7,
-     "new": 13,
+     "new": 4,
      "new_list": [
       "Angelino Mark",
-      "Chris Davis Jr.",
       "Darren Buchanan Jr.",
-      "Dwayne Aristode",
-      "Jayden Reid",
       "LA Pratt",
-      "Luke Almodovar",
-      "Rihards Vavers",
-      "Sadiq White Jr.",
-      "Sonny Wilson",
-      "Tajh Ariza",
-      "Tylik Weeks",
-      "Zayden High"
+      "Sadiq White Jr."
      ]
     }
    }
