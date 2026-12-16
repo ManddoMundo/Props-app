@@ -1,99 +1,108 @@
 {
- "updated_utc": "2026-12-16 01:13",
- "et": "2026-12-15 20:13",
+ "updated_utc": "2026-12-16 01:28",
+ "et": "2026-12-15 20:28",
  "run_started_et": "2026-12-15 14:52",
- "requests": 2596,
+ "requests": 2679,
  "every_minutes": 15.0,
  "run_minutes": 345.0,
  "leagues": {
   "NBA": {
-   "pulls": 27,
-   "files": 27,
-   "changed": 174594,
+   "pulls": 28,
+   "files": 28,
+   "changed": 182719,
    "last": {
-    "et": "2026-12-15 20:13:00",
+    "et": "2026-12-15 20:28:00",
     "kind": "delta",
     "games": 10,
-    "on_board": 24951,
-    "changed": 9104,
+    "on_board": 21378,
+    "changed": 8125,
     "books": {
-     "betmgm": 49,
-     "draftkings": 105,
-     "fanatics": 2444,
-     "fanduel": 1715,
-     "hardrockbet": 148,
-     "kalshi": 786,
-     "novig": 890,
-     "polymarket": 448,
-     "prophetx": 684
+     "betmgm": 26,
+     "draftkings": 649,
+     "fanatics": 2146,
+     "fanduel": 1373,
+     "hardrockbet": 863,
+     "kalshi": 1127,
+     "novig": 814,
+     "pinnacle": 27,
+     "polymarket": 418,
+     "prophetx": 635,
+     "betrivers": 1
     },
-    "file": "NBA_2026-12-15_201300.txt.gz.enc",
+    "file": "NBA_2026-12-15_202800.txt.gz.enc",
     "names": {
      "relay_known": 287,
-     "rewritten": 2,
-     "new": 2,
+     "rewritten": 4,
+     "new": 3,
      "new_list": [
       "Carter Bryant",
-      "Jalen Duren"
+      "Jalen Duren",
+      "Jerami Grant"
      ]
     }
    }
   },
   "NFL": {
-   "pulls": 27,
-   "files": 27,
-   "changed": 102877,
+   "pulls": 28,
+   "files": 28,
+   "changed": 107409,
    "last": {
-    "et": "2026-12-15 20:13:03",
+    "et": "2026-12-15 20:28:03",
     "kind": "delta",
     "games": 16,
-    "on_board": 35578,
-    "changed": 2935,
+    "on_board": 36052,
+    "changed": 4532,
     "books": {
-     "kalshi": 391,
-     "novig": 881,
-     "polymarket": 535,
-     "betmgm": 58,
-     "draftkings": 546,
-     "fanatics": 249,
-     "hardrockbet": 45,
-     "fanduel": 200
+     "kalshi": 717,
+     "novig": 1409,
+     "pinnacle": 15,
+     "polymarket": 667,
+     "fanatics": 648,
+     "betmgm": 110,
+     "draftkings": 472,
+     "hardrockbet": 262,
+     "fanduel": 195
     },
-    "file": "NFL_2026-12-15_201303.txt.gz.enc",
+    "file": "NFL_2026-12-15_202803.txt.gz.enc",
     "names": {
      "relay_known": 573,
-     "rewritten": 46,
-     "new": 5,
+     "rewritten": 48,
+     "new": 6,
      "new_list": [
       "Alec Ingold",
       "Jake Tonges",
       "Jordan James",
       "Ke'Shawn Williams",
-      "Luke Grimm"
+      "Luke Grimm",
+      "Quinn Ewers"
      ]
     }
    }
   },
   "CBB": {
-   "pulls": 27,
-   "files": 27,
-   "changed": 103234,
+   "pulls": 28,
+   "files": 28,
+   "changed": 106231,
    "last": {
-    "et": "2026-12-15 20:13:08",
+    "et": "2026-12-15 20:28:09",
     "kind": "delta",
-    "games": 53,
-    "on_board": 10335,
-    "changed": 1401,
+    "games": 54,
+    "on_board": 10323,
+    "changed": 2997,
     "books": {
-     "kalshi": 217,
-     "novig": 508,
-     "polymarket": 322,
-     "prophetx": 182,
-     "draftkings": 99,
-     "fanatics": 63,
-     "betmgm": 3
+     "pinnacle": 38,
+     "kalshi": 472,
+     "novig": 945,
+     "polymarket": 795,
+     "prophetx": 303,
+     "betmgm": 27,
+     "draftkings": 175,
+     "fanatics": 80,
+     "fanduel": 26,
+     "hardrockbet": 9,
+     "betrivers": 8
     },
-    "file": "CBB_2026-12-15_201308.txt.gz.enc",
+    "file": "CBB_2026-12-15_202809.txt.gz.enc",
     "names": {
      "relay_known": 319,
      "rewritten": 21,
