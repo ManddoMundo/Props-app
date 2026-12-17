@@ -1,17 +1,17 @@
 {
- "updated_utc": "2026-12-17 01:28",
- "et": "2026-12-16 20:28",
- "run_started_et": "2026-12-16 14:52",
- "requests": 2425,
+ "updated_utc": "2026-12-17 01:29",
+ "et": "2026-12-16 20:29",
+ "run_started_et": "2026-12-16 20:28",
+ "requests": 45,
  "every_minutes": 15.0,
  "run_minutes": 345.0,
  "leagues": {
   "NBA": {
-   "pulls": 32,
-   "files": 28,
-   "changed": 822235,
+   "pulls": 1,
+   "files": 0,
+   "changed": 0,
    "last": {
-    "et": "2026-12-16 20:28:00",
+    "et": "2026-12-16 20:28:32",
     "kind": "delta",
     "games": 3,
     "on_board": 14839,
@@ -19,23 +19,21 @@
     "books": {},
     "file": null,
     "names": {
-     "relay_known": 289,
-     "rewritten": 37,
-     "new": 3,
+     "relay_known": 290,
+     "rewritten": 5,
+     "new": 1,
      "new_list": [
-      "Caris LeVert",
-      "Carter Bryant",
-      "Tarris Reed Jr."
+      "Caris LeVert"
      ]
     }
    }
   },
   "NFL": {
-   "pulls": 32,
-   "files": 28,
-   "changed": 217774,
+   "pulls": 1,
+   "files": 0,
+   "changed": 0,
    "last": {
-    "et": "2026-12-16 20:28:02",
+    "et": "2026-12-16 20:28:44",
     "kind": "delta",
     "games": 16,
     "on_board": 60603,
@@ -44,24 +42,22 @@
     "file": null,
     "names": {
      "relay_known": 578,
-     "rewritten": 84,
-     "new": 5,
+     "rewritten": 80,
+     "new": 3,
      "new_list": [
       "Harrison Bryant",
       "JORDAN JAMES",
-      "Jordan James",
-      "Ke'Shawn Williams",
       "ke'shawn williams"
      ]
     }
    }
   },
   "CBB": {
-   "pulls": 32,
-   "files": 28,
-   "changed": 99861,
+   "pulls": 1,
+   "files": 0,
+   "changed": 0,
    "last": {
-    "et": "2026-12-16 20:28:06",
+    "et": "2026-12-16 20:28:56",
     "kind": "delta",
     "games": 22,
     "on_board": 6127,
@@ -69,17 +65,10 @@
     "books": {},
     "file": null,
     "names": {
-     "relay_known": 329,
-     "rewritten": 7,
-     "new": 6,
-     "new_list": [
-      "Angelino Mark",
-      "Angelo Ciaravino",
-      "Darren Buchanan Jr.",
-      "Jake West",
-      "LA Pratt",
-      "Sadiq White Jr."
-     ]
+     "relay_known": 330,
+     "rewritten": 3,
+     "new": 0,
+     "new_list": []
     }
    }
   }
