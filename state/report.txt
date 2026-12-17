@@ -20,25 +20,26 @@ bets 111, open 0
   retest, no longer cleared  11-6  units +5.97  later line +2.1% on 17
   retest, no line to retest  15-8  units +4.13  later line +4.6% on 11
 calibration (every graded side; said -> happened):
-  all days: 40844 sides, Brier 0.2480 (desk 0.2483 against the books' 0.2479 on the 28558 with both prices), average gap 0.6 points
+  all days: 41040 sides, Brier 0.2480 (desk 0.2483 against the books' 0.2479 on the 28698 with both prices), average gap 0.6 points
     said 30% (222): happened 42%, +12.0
-    said 39% (1536): happened 39%, -0.5
-    said 44% (2941): happened 46%, +1.6
-    said 48% (10155): happened 48%, -0.1
-    said 52% (17499): happened 52%, +0.3
-    said 56% (5494): happened 54%, -1.3
-    said 61% (2631): happened 61%, +0.1
+    said 39% (1542): happened 39%, -0.5
+    said 44% (2959): happened 46%, +1.6
+    said 48% (10206): happened 48%, -0.2
+    said 52% (17579): happened 52%, +0.3
+    said 56% (5523): happened 54%, -1.3
+    said 61% (2643): happened 61%, +0.1
     said 69% (366): happened 62%, -6.4
-  last 14 days: 16152 sides, Brier 0.2477 (desk 0.2479 against the books' 0.2481 on the 10896 with both prices), average gap 0.7 points
+  last 14 days: 16348 sides, Brier 0.2477 (desk 0.2479 against the books' 0.2481 on the 11036 with both prices), average gap 0.7 points
     said 31% (62): happened 40%, +9.3
-    said 40% (566): happened 37%, -2.9
-    said 44% (1087): happened 46%, +1.8
-    said 48% (3951): happened 48%, -0.7
-    said 52% (7282): happened 52%, +0.3
-    said 56% (2100): happened 55%, -0.3
-    said 61% (995): happened 62%, +0.9
+    said 40% (572): happened 37%, -2.8
+    said 44% (1105): happened 46%, +1.7
+    said 48% (4002): happened 48%, -0.7
+    said 52% (7362): happened 52%, +0.3
+    said 56% (2129): happened 55%, -0.3
+    said 61% (1007): happened 61%, +0.9
     said 68% (109): happened 64%, -4.1
-  edge inside the playable window (3 to 12 points): 416 sides, Brier 0.2510 (desk 0.2538 against the books' 0.2499 on the 344 with both prices), average gap 7.5 points
+  edge inside the playable window (3 to 12 points): 417 sides, Brier 0.2513 (desk 0.2541 against the books' 0.2504 on the 345 with both prices), average gap 7.6 points
+    said 39% (1): happened 100%, +61.3
     said 45% (9): happened 56%, +10.8
     said 48% (34): happened 35%, -13.1
     said 52% (52): happened 58%, +5.4
@@ -151,9 +152,9 @@ COMBINED FAIR PRICE, SHADOW BOOK (tracking only; settings fixed from 2025-26; ju
 days logged: 17, first 2026-11-29, last 2026-12-16
 Best price at any of the seven books
   US books only        logged   65 (23 unders)  graded   61  won 47.5%  return -2.6% a unit (-1.6 units)  | against the later price on 48: +1.44%, beat it 73%
-  + over shift         logged  171 (167 unders)  graded  161  won 45.3%  return -8.6% a unit (-13.9 units)  | against the later price on 135: -0.21%, beat it 47%
+  + over shift         logged  171 (167 unders)  graded  163  won 44.8%  return -9.7% a unit (-15.9 units)  | against the later price on 135: -0.21%, beat it 47%
   + Pinnacle + model   logged   90 (34 unders)  graded   87  won 47.1%  return -4.1% a unit (-3.6 units)  | against the later price on 68: +1.61%, beat it 68%
-  + all three          logged  255 (245 unders)  graded  240  won 51.2%  return +1.8% a unit (+4.3 units)  | against the later price on 194: -0.58%, beat it 43%
+  + all three          logged  255 (245 unders)  graded  242  won 50.8%  return +1.0% a unit (+2.3 units)  | against the later price on 194: -0.58%, beat it 43%
 Hard Rock only
   US books only        no sides yet
   + over shift         logged    6 (6 unders)  graded    6  won 16.7%  return -64.2% a unit (-3.9 units)  | against the later price on 5: -1.32%, beat it 40%
@@ -161,5 +162,5 @@ Hard Rock only
   + all three          logged    8 (8 unders)  graded    8  won 62.5%  return +29.4% a unit (+2.4 units)  | against the later price on 7: +1.29%, beat it 57%
   where the full-price sides were: betmgm 82, betrivers 71, draftkings 52, fanduel 32, williamhill_us 12, hardrockbet 5, fanatics 1
   with Pinnacle on the line: 142 of 255
-College paper test (tracking only) since 2026-12-01: first line 47-64-0, -22.10 units, line moved toward the pick 25 of 35 | closing line 49-61-0, -17.19 units | open 1
+College paper test (tracking only) since 2026-12-01: first line 48-64-0, -21.19 units, line moved toward the pick 26 of 36 | closing line 49-61-0, -17.19 units | open 0
 College props shadow book (tracking only) since 2026-12-01: 1028 graded of 500 needed, model side 579-449 +23.56 units, average miss 3.34 against the line's 3.38, 15 open
