@@ -1,99 +1,106 @@
 {
- "updated_utc": "2026-12-17 04:48",
- "et": "2026-12-16 23:48",
+ "updated_utc": "2026-12-17 05:03",
+ "et": "2026-12-17 00:03",
  "run_started_et": "2026-12-16 20:28",
- "requests": 704,
+ "requests": 741,
  "every_minutes": 15.0,
  "run_minutes": 345.0,
  "leagues": {
   "NBA": {
-   "pulls": 17,
-   "files": 16,
-   "changed": 50257,
+   "pulls": 18,
+   "files": 17,
+   "changed": 57660,
    "last": {
-    "et": "2026-12-16 23:48:00",
-    "kind": "delta",
+    "et": "2026-12-17 00:03:00",
+    "kind": "full",
     "games": 3,
-    "on_board": 6727,
-    "changed": 3719,
+    "on_board": 7403,
+    "changed": 7403,
     "books": {
-     "kalshi": 317,
-     "novig": 542,
-     "prophetx": 631,
-     "draftkings": 689,
-     "fanatics": 982,
-     "hardrockbet": 511,
-     "betmgm": 17,
-     "betrivers": 1,
-     "fanduel": 3
+     "betmgm": 50,
+     "betrivers": 6,
+     "draftkings": 880,
+     "fanatics": 1713,
+     "fanduel": 471,
+     "hardrockbet": 956,
+     "kalshi": 1067,
+     "novig": 605,
+     "polymarket": 325,
+     "prophetx": 1307,
+     "pinnacle": 23
     },
-    "file": "NBA_2026-12-16_234800.txt.gz.enc",
+    "file": "NBA_2026-12-17_000300.txt.gz.enc",
     "names": {
-     "relay_known": 290,
-     "rewritten": 7,
-     "new": 2,
-     "new_list": [
-      "Caris LeVert",
-      "Caris Levert"
-     ]
+     "relay_known": 286,
+     "rewritten": 2,
+     "new": 0,
+     "new_list": []
     }
    }
   },
   "NFL": {
-   "pulls": 17,
-   "files": 16,
-   "changed": 91262,
+   "pulls": 18,
+   "files": 17,
+   "changed": 153383,
    "last": {
-    "et": "2026-12-16 23:48:00",
-    "kind": "delta",
+    "et": "2026-12-17 00:03:04",
+    "kind": "full",
     "games": 17,
-    "on_board": 62089,
-    "changed": 3545,
+    "on_board": 62121,
+    "changed": 62121,
     "books": {
-     "hardrockbet": 57,
-     "kalshi": 517,
-     "novig": 1657,
-     "prophetx": 758,
-     "draftkings": 141,
-     "fanatics": 341,
-     "betmgm": 47
+     "betmgm": 4129,
+     "betrivers": 4250,
+     "draftkings": 8344,
+     "fanatics": 7153,
+     "fanduel": 6432,
+     "hardrockbet": 6304,
+     "kalshi": 4448,
+     "novig": 6444,
+     "pinnacle": 584,
+     "polymarket": 4039,
+     "prophetx": 9994
     },
-    "file": "NFL_2026-12-16_234800.txt.gz.enc",
+    "file": "NFL_2026-12-17_000304.txt.gz.enc",
     "names": {
-     "relay_known": 578,
-     "rewritten": 80,
-     "new": 4,
+     "relay_known": 573,
+     "rewritten": 67,
+     "new": 3,
      "new_list": [
       "Harrison Bryant",
       "JORDAN JAMES",
-      "Ke'Shawn Williams",
-      "ke'shawn williams"
+      "Ke'Shawn Williams"
      ]
     }
    }
   },
   "CBB": {
-   "pulls": 17,
-   "files": 16,
-   "changed": 15328,
+   "pulls": 18,
+   "files": 17,
+   "changed": 18713,
    "last": {
-    "et": "2026-12-16 23:48:03",
-    "kind": "delta",
-    "games": 17,
-    "on_board": 3540,
-    "changed": 691,
+    "et": "2026-12-17 00:03:11",
+    "kind": "full",
+    "games": 14,
+    "on_board": 3385,
+    "changed": 3385,
     "books": {
-     "kalshi": 113,
-     "novig": 223,
-     "prophetx": 276,
-     "fanatics": 2,
-     "betmgm": 1,
-     "draftkings": 73
+     "betmgm": 34,
+     "betrivers": 38,
+     "fanatics": 42,
+     "hardrockbet": 38,
+     "kalshi": 380,
+     "novig": 480,
+     "pinnacle": 67,
+     "polymarket": 738,
+     "prophetx": 780,
+     "draftkings": 731,
+     "fanduel": 57
     },
-    "file": "CBB_2026-12-16_234803.txt.gz.enc",
+    "file": "CBB_2026-12-17_000311.txt.gz.enc",
     "names": {
      "relay_known": 330,
-     "rewritten": 3,
+     "rewritten": 0,
      "new": 0,
      "new_list": []
     }
