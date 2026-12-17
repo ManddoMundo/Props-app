@@ -1,34 +1,23 @@
 {
- "updated_utc": "2026-12-17 00:38",
- "et": "2026-12-16 19:38",
+ "updated_utc": "2026-12-17 00:53",
+ "et": "2026-12-16 19:53",
  "run_started_et": "2026-12-16 14:52",
- "requests": 2128,
+ "requests": 2183,
  "every_minutes": 15.0,
  "run_minutes": 345.0,
  "leagues": {
   "NBA": {
-   "pulls": 26,
+   "pulls": 27,
    "files": 26,
    "changed": 782676,
    "last": {
-    "et": "2026-12-16 19:38:00",
+    "et": "2026-12-16 19:53:00",
     "kind": "delta",
-    "games": 9,
-    "on_board": 60460,
-    "changed": 12023,
-    "books": {
-     "fanatics": 2336,
-     "hardrockbet": 344,
-     "kalshi": 1455,
-     "novig": 1906,
-     "polymarket": 918,
-     "prophetx": 2671,
-     "draftkings": 624,
-     "fanduel": 779,
-     "betmgm": 237,
-     "betrivers": 371
-    },
-    "file": "NBA_2026-12-16_193800.txt.gz.enc",
+    "games": 7,
+    "on_board": 43900,
+    "changed": 0,
+    "books": {},
+    "file": null,
     "names": {
      "relay_known": 289,
      "rewritten": 18,
@@ -41,22 +30,17 @@
    }
   },
   "NFL": {
-   "pulls": 26,
+   "pulls": 27,
    "files": 26,
    "changed": 200362,
    "last": {
-    "et": "2026-12-16 19:38:04",
+    "et": "2026-12-16 19:53:03",
     "kind": "delta",
     "games": 16,
     "on_board": 59657,
-    "changed": 1486,
-    "books": {
-     "kalshi": 81,
-     "novig": 715,
-     "polymarket": 535,
-     "prophetx": 155
-    },
-    "file": "NFL_2026-12-16_193804.txt.gz.enc",
+    "changed": 0,
+    "books": {},
+    "file": null,
     "names": {
      "relay_known": 578,
      "rewritten": 60,
@@ -70,24 +54,17 @@
    }
   },
   "CBB": {
-   "pulls": 26,
+   "pulls": 27,
    "files": 26,
    "changed": 96514,
    "last": {
-    "et": "2026-12-16 19:38:10",
+    "et": "2026-12-16 19:53:08",
     "kind": "delta",
     "games": 29,
     "on_board": 8347,
-    "changed": 601,
-    "books": {
-     "kalshi": 150,
-     "novig": 197,
-     "polymarket": 126,
-     "prophetx": 90,
-     "draftkings": 24,
-     "hardrockbet": 13
-    },
-    "file": "CBB_2026-12-16_193810.txt.gz.enc",
+    "changed": 0,
+    "books": {},
+    "file": null,
     "names": {
      "relay_known": 329,
      "rewritten": 7,
