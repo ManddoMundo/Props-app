@@ -143,7 +143,7 @@ GAME PRICE LANE (v4.2 shadow, not staked). Hard Rock's price against the sharp-w
     -- share that beat the close: None (needs >= 0.5)
     -- ROI z-score guard: None (needs >= -2.0)
 POLYMARKET WALLET BOARD (v4.2 tracking only). 1542 wallets seen, 4 with 60+ directional NFL/NBA games.
-  last pull: 2026-12-17 20:06 ET, tracked list: 150 wallets from Polymarket sports leaderboard; errors: none
+  last pull: 2026-12-17 21:27 ET, tracked list: 150 wallets from Polymarket sports leaderboard; errors: none
   0x73c8..e1b1  games 66 (Neff 53, NBA 66, NFL 0)  dollars 119,994  CLV +2.00% (t=+2.10, post +1.28%)  result +7.34%
   0x5268..135d  games 70 (Neff 38, NBA 54, NFL 16)  dollars 209,115  CLV +0.84% (t=+1.01, post +0.52%)  result -31.24%
   0xdc41..dd7e  games 60 (Neff 40, NBA 57, NFL 3)  dollars 394,122  CLV -0.17% (t=-0.12, post -0.25%)  result -4.66%
@@ -163,5 +163,5 @@ Hard Rock only
   + all three          logged    8 (8 unders)  graded    8  won 62.5%  return +29.4% a unit (+2.4 units)  | against the later price on 7: +1.29%, beat it 57%
   where the full-price sides were: betmgm 86, betrivers 73, draftkings 53, fanduel 32, williamhill_us 12, hardrockbet 5, fanatics 1
   with Pinnacle on the line: 144 of 262
-College paper test (tracking only) since 2026-12-01: first line 48-64-0, -21.19 units, line moved toward the pick 26 of 36 | closing line 49-61-0, -17.19 units | open 3
+College paper test (tracking only) since 2026-12-01: first line 50-64-0, -19.49 units, line moved toward the pick 27 of 37 | closing line 51-61-0, -15.40 units | open 1
 College props shadow book (tracking only) since 2026-12-01: 1043 graded of 500 needed, model side 586-457 +21.48 units, average miss 3.37 against the line's 3.41, 7 open
