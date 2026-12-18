@@ -20,23 +20,23 @@ bets 113, open 0
   retest, no longer cleared  13-6  units +6.40  later line +2.2% on 19
   retest, no line to retest  15-8  units +4.13  later line +4.6% on 11
 calibration (every graded side; said -> happened):
-  all days: 41628 sides, Brier 0.2480 (desk 0.2482 against the books' 0.2478 on the 29106 with both prices), average gap 0.5 points
+  all days: 41712 sides, Brier 0.2480 (desk 0.2482 against the books' 0.2478 on the 29152 with both prices), average gap 0.5 points
     said 30% (225): happened 42%, +11.4
-    said 39% (1562): happened 39%, -0.6
-    said 44% (3006): happened 46%, +1.4
-    said 48% (10366): happened 48%, -0.0
-    said 52% (17799): happened 52%, +0.2
-    said 56% (5620): happened 54%, -1.2
-    said 61% (2680): happened 61%, +0.2
+    said 39% (1566): happened 39%, -0.5
+    said 44% (3013): happened 46%, +1.3
+    said 48% (10380): happened 48%, -0.1
+    said 52% (17846): happened 52%, +0.2
+    said 56% (5626): happened 54%, -1.1
+    said 61% (2686): happened 61%, +0.1
     said 69% (370): happened 63%, -6.0
-  last 14 days: 16236 sides, Brier 0.2477 (desk 0.2478 against the books' 0.2480 on the 10998 with both prices), average gap 0.5 points
+  last 14 days: 16320 sides, Brier 0.2476 (desk 0.2477 against the books' 0.2480 on the 11044 with both prices), average gap 0.5 points
     said 31% (63): happened 38%, +7.1
-    said 40% (564): happened 36%, -3.2
-    said 44% (1112): happened 46%, +1.5
-    said 48% (4000): happened 48%, -0.5
-    said 52% (7252): happened 52%, +0.1
-    said 56% (2141): happened 55%, -0.3
-    said 61% (998): happened 62%, +1.2
+    said 40% (568): happened 37%, -2.9
+    said 44% (1119): happened 45%, +1.2
+    said 48% (4014): happened 48%, -0.5
+    said 52% (7299): happened 52%, +0.2
+    said 56% (2147): happened 55%, -0.1
+    said 61% (1004): happened 62%, +1.0
     said 68% (106): happened 66%, -2.4
   edge inside the playable window (3 to 12 points): 421 sides, Brier 0.2512 (desk 0.2541 against the books' 0.2501 on the 347 with both prices), average gap 7.6 points
     said 39% (1): happened 100%, +61.3
@@ -61,7 +61,7 @@ shadow book (flat 1 unit a side, 11-16 to 12-17):
   near miss: minutes         4-4  hit 50.0%  model said 62.4%  break-even 58.0%  flat units -1.18  per bet -14.7%  vs close +3.7%, beat it 1 of 1  vs Pinnacle +1.8%, beat it 1 of 1
   near miss: no second book  5-0  hit 100.0%  model said 58.9%  break-even 54.0%  flat units +4.42  per bet +88.4%
   near miss: on trial        33-74  hit 30.8%  model said 38.6%  break-even 33.7%  flat units -22.91  per bet -21.4%  vs close +4.3%, beat it 6 of 8  vs Pinnacle +0.8%, beat it 2 of 3
-  near miss: paused          34-156  hit 17.9%  model said 22.1%  break-even 16.7%  flat units -9.77  per bet -5.1%  vs close +7.2%, beat it 4 of 4  vs Pinnacle +6.2%, beat it 3 of 4
+  near miss: paused          36-162  hit 18.2%  model said 22.0%  break-even 16.6%  flat units -3.27  per bet -1.6%  vs close +7.2%, beat it 4 of 4  vs Pinnacle +6.2%, beat it 3 of 4
   near miss: questionable    5-4  hit 55.6%  model said 57.5%  break-even 52.3%  flat units +0.70  per bet +7.8%  vs close +5.1%, beat it 1 of 1  vs Pinnacle +4.3%, beat it 1 of 1
   cleared: price plays       10-7  hit 58.8%  model said 57.6%  break-even 53.6%  flat units +1.35  per bet +7.9%  vs close +4.5%, beat it 9 of 11  vs Pinnacle +3.4%, beat it 7 of 7
   cleared: model plays       39-45  hit 46.4%  model said 55.2%  break-even 50.8%  flat units -7.74  per bet -9.2%  vs close +0.2%, beat it 19 of 41  vs Pinnacle +0.4%, beat it 15 of 25
