@@ -23,6 +23,13 @@ D = "/home/claude/props/data/"
 # Pick policy. The weekly review may tune these, one change at a time, and must log why in CHANGELOG.md.
 CFG = dict(bankroll=500.0, unit=25.0,    # v3.7: $500 a lane (edge plays and confident plays each), one unit $25. Bets before v3.7 used $0.50 units and keep them.
            max_units=2.0, day_units=10.0,  # most on one bet, and on one day across both lanes and leagues
+           # v4.26.0 (Dec 18, project files 58 and 59): no edge play above one unit, and no extra half unit for the day's best
+           # bet. The larger stakes had not earned their size: tickets staked 1.5 units or more returned +4.1% flat against
+           # +9.2% for the rest (ahead in 39% of day resamples), hit rate did not rise with the desk's edge inside the betting
+           # window (60% of resamples), and the 1 in 20 worst run on the edge lane was $548 on a $500 lane, $331 with the cap.
+           # Leans (a quarter unit) and the confident lane are unchanged. To undo: edge_units AAA 1.5 and best_bonus 0.5.
+           # Reread at 100 more graded edge plays (see RUNBOOK, Stakes).
+           edge_units={"AAA": 1.0, "AA": 1.0, "A": 0.75, "BBB": 0.5}, best_bonus=0.0,
            min_daily=2, lean_edge=0.01, lean_units=0.25,   # at least two bets a day when anything is positive: leans fill the gap at a quarter unit
            max_picks=3, max_per_game=2, min_edge=0.03, max_edge=0.12, min_adj_ev=0.025,
            min_odds=-160, max_odds=150, min_games=8, nba_min_minutes=20.0, book="hardrockbet",
@@ -59,6 +66,17 @@ CFG = dict(bankroll=500.0, unit=25.0,    # v3.7: $500 a lane (edge plays and con
            # market has 200 graded sides and the weekly review adds it here. The confident lane follows the books, not the model.
            pick_markets={"NBA": ["pts", "reb", "ast"], "NFL": ["rec_yds", "rush_yds", "pass_yds"]},
            cal_w0=0.25, cal_w_n0=150,        # prior weight on the model vs the market, and how many graded lines that prior is worth
+           # v4.25.0 (weekly review, Dec 15): a learned lean correction. In these markets the books' own prices carry a steady
+           # over/under lean (NBA assists: the books' no-vig over chance averaged 49.6% on 1,479 graded props, overs hit 52.9%).
+           # calib() fits a shift to the desk number from graded overs (log loss at the posted line, the desk number before any
+           # earlier shift), pulled toward 0 by a prior worth side_n0 lines and capped at side_max. Walk-forward Nov 17 to Dec 14:
+           # assists log loss better in 88% of day resamples; points, rebounds and the combos were not, so they are not listed.
+           # To undo: side_shift={}.
+           # v4.26.0 (Dec 18): OFF before it ever ran on GitHub. Rechecked under project file 58: its own rule asked for 80% of
+           # resamples at every prior tried and the Dec 14 run had 75% at one of them; with two more graded days (to Dec 16) it
+           # read 68%, 74% and 81%, and on those two days the shift made assists worse. The code stays. To switch it back on
+           # after a retest on new days only: side_shift={"NBA": ["ast"]}.
+           side_shift={}, side_n0=1000, side_max=0.30,
            # v3.52: cal_w_max 0.70 -> 0.45 (asked for by Armanddo). The most the desk may ever lean on the model in any market.
            # On Nov 19 the assists weight had run up to 0.67 on four days of graded lines and every cleared side was an assist.
            # No weight is above the new cap today (assists 0.34), so this is a guard rail, not a change to today's prices.
@@ -74,7 +92,7 @@ CFG = dict(bankroll=500.0, unit=25.0,    # v3.7: $500 a lane (edge plays and con
            conf_fair=0.72, conf_model=0.68, conf_edge=0.01, conf_min_odds=-500, conf_max_odds=-140, conf_books=3,
            conf_max=3, conf_nba_min=24.0,
            conf_exit=0.02, conf_cap=0.93)    # conf_cap: the curve is checked against history up to about 90%; past 93% it is not trusted                   # an over can die to an early exit the box-score curve does not see: take 2 points off its chance
-VER = "1.7"
+VER = "1.8"      # v4.26.0: edge plays capped at one unit (1.7 sized AAA at 1.5 and added half a unit to the best bet)
 BOOKN = {"hardrockbet": "Hard Rock", "draftkings": "DraftKings", "fanduel": "FanDuel", "betmgm": "BetMGM", "williamhill_us": "Caesars",
          "espnbet": "ESPN Bet", "pinnacle": "Pinnacle", "betrivers": "BetRivers", "fanatics": "Fanatics", "bovada": "Bovada",
          "polymarket": "Polymarket", "novig": "Novig", "kalshi": "Kalshi", "polymarket_us": "Polymarket US"}
@@ -127,19 +145,19 @@ def history():
     return h
 
 
-EDGE_U = {"AAA": 1.5, "AA": 1.0, "A": 0.75, "BBB": 0.5}
+EDGE_U = CFG["edge_units"]      # v4.26.0: the table lives in CFG (it was AAA 1.5, AA 1.0, A 0.75, BBB 0.5 until then)
 
 
 def stake_units(b):
-    """How much the desk puts on a bet, in units of CFG unit. Edge plays by rating (best bet of the day +0.5),
-    confident plays by how far the price beats the books' fair chance and how likely the books rate it, leans a quarter."""
+    """How much the desk puts on a bet, in units of CFG unit. Edge plays by rating (plus CFG best_bonus on the day's best bet:
+    0.5 until v4.26.0, 0 since), confident plays by how far the price beats the books' fair chance and how likely the books rate it, leans a quarter."""
     if b.get("lean"):
         u = CFG["lean_units"]
     elif b.get("lane") == "confident":
         e, f = b["edge"], b["p"]
         u = 2.0 if (e >= .03 and f >= .80) else 1.5 if e >= .025 else 1.0 if e >= .015 else 0.5
     else:
-        u = EDGE_U.get(b.get("rating"), 0.25) + (0.5 if b.get("best") else 0.0)
+        u = EDGE_U.get(b.get("rating"), 0.25) + (CFG["best_bonus"] if b.get("best") else 0.0)
     return min(u, CFG["max_units"])
 
 
@@ -233,8 +251,44 @@ def calib(D):
             wh = float((d * e).sum() / (d * d).sum()) if n >= 5 and (d * d).sum() > 0 else CFG["cal_w0"]
             w = float(np.clip((n * wh + CFG["cal_w_n0"] * CFG["cal_w0"]) / (n + CFG["cal_w_n0"]), 0, CFG["cal_w_max"]))
             _CAL[lg + "|" + mkt] = dict(w=0.0, n=n, w_fit=round(w, 4), paused=True) if lg in CFG.get("model_pause", ()) else dict(w=round(w, 4), n=n)
+    for lg, mkts in CFG.get("side_shift", {}).items():      # v4.25.0 the learned lean correction (see CFG side_shift)
+        if lg in CFG.get("model_pause", ()):
+            continue
+        for mkt in mkts:
+            if lg + "|" + mkt in _CAL and mkt in D[lg]["model"]["disp"]:
+                _CAL[lg + "|" + mkt].update(side_fit(D[lg], mkt, [r for r in A.values() if r["lg"] == lg and r["mkt"] == mkt]))
     json.dump(_CAL, open(O + "calib.json", "w"))
     return _CAL
+
+
+def over_chance(L, mkt, mu, line):
+    """v4.25.0 probs() over arrays: the over's chance of winning given the bet is settled (pushes left out)."""
+    a, b = L["model"]["disp"][mkt]
+    mu = np.maximum(np.asarray(mu, float), 0.05); line = np.asarray(line, float)
+    k = nb_k(mu, a, b); pr = k / (k + mu)
+    under = stats.nbinom.cdf(np.ceil(line) - 1, k, pr)
+    push = np.where(line == np.floor(line), stats.nbinom.pmf(np.floor(line), k, pr), 0.0)
+    over = 1 - under - push
+    return over / np.maximum(over + under, 1e-12)
+
+
+def side_fit(L, mkt, rows):
+    """v4.25.0 the shift to the desk number that best fits graded overs at their posted lines. Each row is scored at the
+    desk number it was priced with, less any shift it already carried, so the fit does not chase its own earlier answers.
+    Returns {"sh": shift, "sh_n": rows used, "sh_raw": the best shift before the prior}."""
+    z = [r for r in rows if r.get("side") == "Over" and r.get("muf") is not None and r.get("mm") is not None and r.get("win") in (0, 1)
+         and r.get("nb", 0) >= CFG["min_books"] and r.get("line") is not None]
+    n = len(z)
+    if n < 30:
+        return dict(sh=0.0, sh_n=n, sh_raw=0.0)
+    base = np.array([r["muf"] - r.get("sh", 0.0) for r in z]); line = np.array([float(r["line"]) for r in z]); win = np.array([r["win"] for r in z], float)
+    grid = np.linspace(-2 * CFG["side_max"], 2 * CFG["side_max"], 61)
+    def loss(s):
+        p = np.clip(over_chance(L, mkt, base + s, line), 1e-4, 1 - 1e-4)
+        return float(-(win * np.log(p) + (1 - win) * np.log(1 - p)).sum())
+    raw = float(grid[int(np.argmin([loss(s) for s in grid]))])
+    sh = float(np.clip(raw * n / (n + CFG["side_n0"]), -CFG["side_max"], CFG["side_max"]))
+    return dict(sh=round(sh, 3), sh_n=n, sh_raw=round(raw, 3))
 
 
 def cv5(a):
@@ -467,7 +521,9 @@ def price_all(date, lg, files):
     for x in rows:
         mkt, p, s, g, m, mu, mm, nb = (x[k] for k in ("mkt", "p", "s", "g", "m", "mu", "mm", "nb"))
         w = 0.0 if lg in CFG.get("model_pause", ()) else CAL.get(lg + "|" + mkt, {}).get("w", CFG["cal_w0"]); c0 = cen[mkt]      # v3.54: a paused league prices off the books alone
-        muf = mu if mm is None else mm + w * (c0 * mu - mm)
+        # v4.25.0: the learned lean correction (0 outside CFG side_shift, and when there is no market number to correct)
+        sh = 0.0 if (mm is None or lg in CFG.get("model_pause", ())) else float(CAL.get(lg + "|" + mkt, {}).get("sh", 0.0))
+        muf = mu if mm is None else mm + w * (c0 * mu - mm) + sh
         hold_at = CFG["hold_edge"].get(lg, CFG["max_edge"])
         best, hr_rec = {}, {}      # side -> the book where the desk's value is highest, with everything priced at that book's own line and price
         for bk, r in x["bet"].items():
@@ -493,7 +549,8 @@ def price_all(date, lg, files):
                            conf=round(c, 3), adj=round(adj, 4), rating=next(t[1] for t in TIERS if adj >= t[0]), flags=flags,
                            n=p["n"], mn=m.get("mn"), tag=(date[5:] if lg == "NBA" else "26W" + re.sub(r"\D", "", L["label"])),
                            ver=VER, nb=nb, nbet=len(x["bet"]), muf=round(muf, 2), mm=(None if mm is None else round(mm, 2)), cen=round(c0, 3),
-                           p0=round(pw0 / (pw0 + pl0), 4), edge0=round(pw0 / (pw0 + pl0) - be, 4), edgec=round(edgec, 4))
+                           p0=round(pw0 / (pw0 + pl0), 4), edge0=round(pw0 / (pw0 + pl0) - be, 4), edgec=round(edgec, 4),
+                           **({"sh": round(sh, 3)} if sh else {}))
                 # v3.52: the same side at Hard Rock's own line and price, whichever book the desk would use. Tracking only
                 # (the Hard Rock lane of the shadow book): Hard Rock is the one book that can actually be bet in Florida.
                 if bk == CFG["book"]:
@@ -957,9 +1014,12 @@ def explain(b, D, quotes, news, mn=None):
         if abs(cen - 1) >= .01:
             t += (f" Across tonight's slate the model ran {abs(cen - 1) * 100:.0f}% {'under' if cen > 1 else 'over'} the books, so its number is "
                   f"{'lifted' if cen > 1 else 'trimmed'} to {cen * mu:.1f} before the two are compared.")
-        den = cen * mu - mm
-        w = (muf - mm) / den if abs(den) > 1e-6 else 0
-        t += f" The other books imply {mm:.1f}. The desk number is {muf:.1f}: the market, moved {max(0, min(1, w)) * 100:.0f}% of the way toward the model."
+        den = cen * mu - mm; sh = b.get("sh") or 0.0      # v4.25.0: the learned lean correction is reported on its own
+        w = (muf - sh - mm) / den if abs(den) > 1e-6 else 0
+        t += f" The other books imply {mm:.1f}. The desk number is {muf - sh:.1f}: the market, moved {max(0, min(1, w)) * 100:.0f}% of the way toward the model."
+        if abs(sh) >= 0.005:
+            t += (f" Then {abs(sh):.2f} is {'added' if sh > 0 else 'taken off'} for a lean the books show on graded lines, where their overs in this market "
+                  f"hit {'more' if sh > 0 else 'less'} often than their prices say: {muf:.1f} in all.")
     pts.append(["Model", t])
     # --- form
     l10 = None
@@ -1343,12 +1403,71 @@ def cmd_report(h=None):
     cl = [b["close"]["clv"] for b in h["bets"] if b.get("close") and not b.get("superseded")]
     if cl:
         print(f"  closing line value: {len(cl)} bets tracked, average {np.mean(cl) * 100:+.1f}%, beat the close on {sum(c > 0 for c in cl)}")
+    try: proof_report(h)      # v4.26.0: how far the record is from proving anything, and what a normal bad run looks like
+    except Exception as e: print("  proof block not readable:", e)
     try: retest_note(h)       # v3.51: did tickets that failed the later retest do worse
     except Exception as e: print("  retest note not readable:", e)
     try: calib_report()       # v3.47: are the desk's chances honest, on every graded side
     except Exception as e: print("  calibration not readable:", e)
     try: shadow_report()      # v3.44: picked against cleared-but-passed, when the shadow book is on file
     except Exception as e: print("  shadow book not readable:", e)
+
+
+PROOF = dict(t=3.0, n=200, stop_n=300)      # v4.26.0 the standing test (project file 58): proven at t >= 3 on 200+ tracked bets
+
+
+def t_stat(x):
+    """Mean, standard deviation and t (mean over its standard error) of a list. None for t when it cannot be worked out."""
+    x = np.asarray(x, float); n = len(x)
+    if n < 2: return (float(x.mean()) if n else 0.0), 0.0, None
+    m, s = float(x.mean()), float(x.std(ddof=1))
+    return m, s, (m / (s / math.sqrt(n)) if s > 0 else None)
+
+
+def bets_needed(z, sd, edge):
+    """The guide's count: how many bets before an average edge this size stands z standard errors clear of zero."""
+    return None if edge <= 0 or sd <= 0 else int(math.ceil((z * sd / edge) ** 2))
+
+
+def drawdown_run(day_pl, n=4000, seed=58):
+    """Replay the record's own days in random order with repeats, n times. day_pl: profit of each day. Returns the 5th
+    percentile and median of the final result, the median worst drop from a high, and the 1 in 20 worst drop."""
+    dv = np.asarray(day_pl, float); k = len(dv)
+    if k < 5: return None
+    rng = np.random.default_rng(seed)
+    P = dv[rng.integers(0, k, (n, k))]; C = np.concatenate([np.zeros((n, 1)), np.cumsum(P, 1)], 1)
+    dd = (np.maximum.accumulate(C, 1) - C).max(1)
+    return dict(p5=float(np.percentile(C[:, -1], 5)), med=float(np.median(C[:, -1])), dd_med=float(np.median(dd)), dd_95=float(np.percentile(dd, 95)))
+
+
+def proof_report(h):
+    """v4.26.0 reporting only: reads history.json, changes nothing. Three lines for the weekly review.
+    1. Closing line value with its t statistic, against the standing test in PROOF.
+    2. Flat return a bet with its t statistic, and how many graded bets an edge that size needs to show (z 2.33).
+    3. What a normal bad run looks like on the edge lane at the stakes actually placed, from the record's own days."""
+    B = [b for b in h["bets"] if not b.get("superseded")]
+    cl = [b["close"]["clv"] for b in B if b.get("close") and b["close"].get("clv") is not None]
+    G = [b for b in B if b["status"] in ("won", "lost")]
+    print("proof (reporting only; the standing test is in the RUNBOOK):")
+    if len(cl) >= 2:
+        m, s, t = t_stat(cl); need = bets_needed(PROOF["t"], s, m)
+        state = ("PROVEN, if the flat return below is not negative" if (t is not None and t >= PROOF["t"] and len(cl) >= PROOF["n"])
+                 else "NOT PROVEN: reopen the model's role" if (len(cl) >= PROOF["stop_n"] and (t is None or t <= 0)) else "in progress")
+        print(f"  closing line value: {len(cl)} tracked, average {m * 100:+.2f}%, spread {s * 100:.1f}%, t {t if t is None else round(t, 2)}"
+              f" (needs {PROOF['t']:.0f} on {PROOF['n']}+ bets). " + (f"At this average it takes about {need} tracked bets. " if need else "At or below zero, no count gets there. ") + "Status: " + state)
+    if len(G) >= 2:
+        fl = [(dec(b["odds"]) - 1) if b["status"] == "won" else -1.0 for b in G]; m, s, t = t_stat(fl)
+        n3, n5 = bets_needed(2.33, s, .03), bets_needed(2.33, s, .05)
+        print(f"  flat return a bet: {len(G)} graded, average {m * 100:+.1f}%, spread {s * 100:.0f}%, t {t if t is None else round(t, 2)}."
+              f" Results alone need about {n3} bets to show a 3% edge and {n5} for 5%, which is why the closing line is the test")
+    E = [b for b in G if b.get("lane") != "confident"]; days = sorted({b["date"] for b in E})
+    pl = lambda b: (b["units"] * (b.get("unit") or h.get("legacy_unit", 0.5))) * ((dec(b["odds"]) - 1) if b["status"] == "won" else -1.0)
+    r = drawdown_run([sum(pl(b) for b in E if b["date"] == d) for d in days])
+    if r:
+        bank = CFG["bankroll"]
+        print(f"  a normal bad run, edge lane, {len(days)} days replayed 4,000 times at the stakes placed: half the time the worst drop from a high is"
+              f" ${r['dd_med']:.0f} or more, 1 time in 20 it is ${r['dd_95']:.0f} or more ({r['dd_95'] / bank:.0%} of the ${bank:.0f} lane);"
+              f" ending result 5th percentile {r['p5']:+.0f}, median {r['med']:+.0f} dollars")
 
 
 def calib_report():
@@ -1404,7 +1523,7 @@ def cmd_audit():
             elif v == b["line"]: continue
             else: win = (v > b["line"]) == (b["side"] == "Over")
             A[k] = dict(lg=b["lg"], mkt=b["mkt"], side=b["side"], date=b["date"], odds=b["odds"], p=b["p"], edge=b["edge"], mu=b["mu"], line=b["line"], result=v, win=int(win),
-                        **{f: b[f] for f in ("ver", "nb", "mm", "muf", "cen", "p0", "edge0", "edgec") if b.get(f) is not None})
+                        **{f: b[f] for f in ("ver", "nb", "mm", "muf", "cen", "p0", "edge0", "edgec", "sh") if b.get(f) is not None})
     json.dump(A, open(ap, "w"))
     rows = list(A.values()); print("audited sides:", len(rows))
     def tab(title, keyf):

@@ -54,6 +54,58 @@ class Desk(unittest.TestCase):
     def test_calibration_cap(self):
         self.assertLessEqual(daily.CFG["cal_w_max"], 0.45)
 
+    def test_side_shift_fit(self):
+        # v4.25.0: overs that hit more often than the desk number says give a positive shift, a fair book gives about 0,
+        # and refitting on rows that already carry the shift lands on the same answer (it does not chase itself)
+        import numpy as np
+        def rows(true_add, sh=0.0, n=3000):
+            rng = np.random.default_rng(3); out = []      # the same draws every call, so the refit compares like with like
+            for _ in range(n):
+                muf = float(rng.uniform(2, 7)); line = float(np.floor(muf) + 0.5)
+                y = rng.negative_binomial(*(lambda mu: (float(common.nb_k(mu, 1.2, 0.0)), float(common.nb_k(mu, 1.2, 0.0)) / (float(common.nb_k(mu, 1.2, 0.0)) + mu)))(muf + true_add))
+                out.append(dict(side="Over", muf=round(muf + sh, 2), mm=muf, win=int(y > line), nb=3, line=line, **({"sh": sh} if sh else {})))
+            return out
+        up = daily.side_fit(L, "ast", rows(0.3))["sh"]
+        self.assertGreater(up, 0.08)
+        self.assertLessEqual(up, daily.CFG["side_max"])
+        self.assertLess(abs(daily.side_fit(L, "ast", rows(0.0))["sh"]), 0.06)
+        self.assertLess(abs(daily.side_fit(L, "ast", rows(0.3, sh=0.12))["sh"] - up), 0.02)
+        self.assertEqual(daily.side_fit(L, "ast", rows(0.3, n=20))["sh"], 0.0)      # too few graded lines: no shift
+        # the array chance matches probs() on half and whole lines
+        for mu, line in ((3.4, 2.5), (3.4, 3.0), (6.1, 5.5)):
+            ov, un, _ = daily.probs(L, "NBA", "ast", mu, line)
+            self.assertAlmostEqual(float(daily.over_chance(L, "ast", mu, line)), ov / (ov + un), places=6)
+
+    def test_stakes_v426(self):
+        # v4.26.0: no edge play above one unit and no extra for the day's best bet; leans and the confident lane as before
+        for rating, u in (("AAA", 1.0), ("AA", 1.0), ("A", 0.75), ("BBB", 0.5)):
+            self.assertEqual(daily.stake_units(dict(rating=rating, lane="edge")), u)
+            self.assertEqual(daily.stake_units(dict(rating=rating, lane="edge", best=True)), u)
+        self.assertEqual(daily.stake_units(dict(rating="AAA", lean=True)), 0.25)
+        self.assertEqual(daily.stake_units(dict(lane="confident", edge=0.03, p=0.82, rating="AAA")), 2.0)
+        self.assertEqual(daily.stake_units(dict(lane="confident", edge=0.016, p=0.75, rating="AAA")), 1.0)
+        self.assertEqual(daily.CFG["max_units"], 2.0)      # the page still says no bet over 2 units: true for the confident lane
+
+    def test_side_shift_is_off(self):
+        # v4.26.0: the assists shift failed its recheck (project file 59). Off means no market is listed.
+        self.assertEqual(daily.CFG["side_shift"], {})
+
+    def test_proof_sums(self):
+        # the t statistic by hand: values 1, 2, 3, 4 have mean 2.5, sd 1.2910, t = 2.5 / (1.2910 / 2) = 3.873
+        m, s, t = daily.t_stat([1, 2, 3, 4])
+        self.assertAlmostEqual(m, 2.5); self.assertAlmostEqual(s, 1.29099, places=4); self.assertAlmostEqual(t, 3.87298, places=4)
+        self.assertIsNone(daily.t_stat([0.01])[2]); self.assertIsNone(daily.t_stat([2, 2, 2])[2])
+        # the guide's table (z 2.33, spread 0.45): 3 cents about 1,200 trades, 5 cents about 440, 10 cents about 110
+        self.assertEqual(daily.bets_needed(2.33, 0.45, 0.03), 1222)
+        self.assertEqual(daily.bets_needed(2.33, 0.45, 0.05), 440)
+        self.assertEqual(daily.bets_needed(2.33, 0.45, 0.10), 110)
+        self.assertIsNone(daily.bets_needed(3.0, 0.09, -0.01))
+        # the drawdown run: days that never lose have no drop; one losing day in ten gives one; the same seed gives the same answer
+        self.assertEqual(daily.drawdown_run([5.0] * 10)["dd_95"], 0.0)
+        r = daily.drawdown_run([10.0] * 9 + [-50.0]); self.assertGreaterEqual(r["dd_95"], 50.0); self.assertGreater(r["med"], 0)
+        self.assertEqual(r, daily.drawdown_run([10.0] * 9 + [-50.0]))
+        self.assertIsNone(daily.drawdown_run([1.0, -1.0]))
+
     def test_nba_box_lookup(self):
         box = dict(ok=True, games={"401"}, rows={("401", "77.0"): dict(pts=20, reb=5, ast=7, fg3=2, pra=32, pr=25, pa=27, ra=12)})
         t = dict(game="401", pid="77.0", mkt="pra", tag="11-20")
