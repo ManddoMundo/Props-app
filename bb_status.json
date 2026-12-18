@@ -1,77 +1,69 @@
 {
- "updated_utc": "2026-12-18 01:33",
- "et": "2026-12-17 20:33",
- "run_started_et": "2026-12-17 14:52",
- "requests": 1879,
+ "updated_utc": "2026-12-18 01:34",
+ "et": "2026-12-17 20:34",
+ "run_started_et": "2026-12-17 20:33",
+ "requests": 65,
  "every_minutes": 15.0,
  "run_minutes": 345.0,
  "leagues": {
   "NBA": {
-   "pulls": 27,
-   "files": 27,
-   "changed": 269561,
+   "pulls": 1,
+   "files": 1,
+   "changed": 1772,
    "last": {
-    "et": "2026-12-17 20:33:00",
+    "et": "2026-12-17 20:33:33",
     "kind": "delta",
     "games": 13,
-    "on_board": 37026,
-    "changed": 7310,
+    "on_board": 37053,
+    "changed": 1772,
     "books": {
-     "betrivers": 423,
-     "draftkings": 76,
-     "fanatics": 1752,
-     "hardrockbet": 507,
-     "kalshi": 618,
-     "novig": 1339,
-     "pinnacle": 73,
-     "polymarket": 727,
-     "prophetx": 1196,
-     "betmgm": 32,
-     "fanduel": 511
+     "fanduel": 451,
+     "kalshi": 194,
+     "novig": 512,
+     "polymarket": 327,
+     "prophetx": 119,
+     "hardrockbet": 156,
+     "betrivers": 2,
+     "fanatics": 3,
+     "betmgm": 2
     },
-    "file": "NBA_2026-12-17_203300.txt.gz.enc",
+    "file": "NBA_2026-12-17_203333.txt.gz.enc",
     "names": {
-     "relay_known": 287,
-     "rewritten": 13,
-     "new": 4,
+     "relay_known": 288,
+     "rewritten": 12,
+     "new": 1,
      "new_list": [
-      "G. Antetokounmpo",
-      "T. Shannon Jr.",
-      "Thomas Bryant",
-      "Walter Clayton Jr."
+      "Thomas Bryant"
      ]
     }
    }
   },
   "NFL": {
-   "pulls": 27,
-   "files": 27,
-   "changed": 323282,
+   "pulls": 1,
+   "files": 1,
+   "changed": 1168,
    "last": {
-    "et": "2026-12-17 20:33:03",
+    "et": "2026-12-17 20:33:46",
     "kind": "delta",
     "games": 19,
-    "on_board": 80757,
-    "changed": 3398,
+    "on_board": 80760,
+    "changed": 1168,
     "books": {
-     "betrivers": 203,
-     "kalshi": 828,
-     "novig": 989,
-     "polymarket": 616,
-     "prophetx": 619,
-     "fanatics": 59,
-     "hardrockbet": 12,
-     "pinnacle": 18,
-     "betmgm": 49
+     "kalshi": 209,
+     "novig": 467,
+     "polymarket": 248,
+     "prophetx": 202,
+     "hardrockbet": 5,
+     "betrivers": 29,
+     "fanatics": 6
     },
-    "file": "NFL_2026-12-17_203303.txt.gz.enc",
+    "file": "NFL_2026-12-17_203346.txt.gz.enc",
     "names": {
      "relay_known": 573,
-     "rewritten": 67,
-     "new": 4,
+     "rewritten": 56,
+     "new": 3,
      "new_list": [
       "Harrison Bryant",
-      "JORDAN JAMES",
       "Ke'Shawn Williams",
       "Tanner Arkin"
      ]
@@ -79,40 +71,28 @@
    }
   },
   "CBB": {
-   "pulls": 27,
-   "files": 27,
-   "changed": 56862,
+   "pulls": 1,
+   "files": 1,
+   "changed": 465,
    "last": {
-    "et": "2026-12-17 20:33:08",
+    "et": "2026-12-17 20:34:00",
     "kind": "delta",
     "games": 29,
-    "on_board": 6763,
-    "changed": 1307,
+    "on_board": 6755,
+    "changed": 465,
     "books": {
-     "betmgm": 11,
-     "betrivers": 10,
-     "draftkings": 54,
-     "fanduel": 17,
-     "hardrockbet": 10,
-     "kalshi": 120,
-     "novig": 293,
-     "polymarket": 266,
-     "prophetx": 239,
-     "fanatics": 41,
-     "pinnacle": 133
+     "kalshi": 77,
+     "novig": 138,
+     "polymarket": 124,
+     "prophetx": 112,
+     "betmgm": 5
     },
-    "file": "CBB_2026-12-17_203308.txt.gz.enc",
+    "file": "CBB_2026-12-17_203400.txt.gz.enc",
     "names": {
      "relay_known": 330,
-     "rewritten": 4,
-     "new": 5,
-     "new_list": [
-      "Deuce Jones II",
-      "Elhadji Dame Sarr",
-      "Jahvin Carter",
-      "Marcus Whitlock Jr.",
-      "Salim London"
-     ]
+     "rewritten": 0,
+     "new": 0,
+     "new_list": []
     }
    }
   }
