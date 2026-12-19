@@ -1,0 +1,64 @@
+# Fair Line lab: the college read (v4.27.0). Run by hand only. READ ONLY.
+# It opens the books and, for the replay, the BestBook trail, counts, and prints the report in the run summary.
+# It saves nothing, logs no pick, prices nothing for the desk and spends no credits. Only counts and averages are printed.
+name: CBB lab read
+on:
+  workflow_dispatch:
+    inputs:
+      what:
+        description: "props (the shadow book read), first (the game model against the first line the trail saw) or all"
+        required: false
+        default: "all"
+      from:
+        description: "First trail day for the replay (YYYY-MM-DD)"
+        required: false
+        default: "2026-12-02"
+permissions:
+  contents: read
+concurrency:
+  group: cbb-lab-read
+  cancel-in-progress: false
+jobs:
+  read:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Open the books (read only)
+        env:
+          RELAY_PASS: ${{ secrets.RELAY_PASS }}
+        run: bash pipeline/site_job.sh open
+      - name: This season's college files
+        run: |
+          set -e
+          M=https://raw.githubusercontent.com/sportsdataverse/hoopR-mbb-data/main/mbb
+          cd /home/claude/props/data
+          curl -sSfL --retry 3 -o cbb_sched_2027.parquet $M/schedules/parquet/mbb_schedule_2027.parquet
+          curl -sSfL --retry 3 -o cbb_box_2027.parquet $M/team_box/parquet/team_box_2027.parquet
+          curl -sSfL --retry 3 -o cbb_pbox_2027.parquet $M/player_box/parquet/player_box_2027.parquet
+      - name: Open the trail branch
+        if: ${{ github.event.inputs.what != 'props' }}
+        run: |
+          set -e
+          for TRY in 1 2 3; do
+            if git fetch -q --depth 1 origin bb-trail; then break; fi
+            if [ "$TRY" = "3" ]; then echo "could not fetch the bb-trail branch"; exit 1; fi
+            sleep 10
+          done
+          git worktree add -q --detach trail FETCH_HEAD
+          echo "trail files: $(ls trail/data/trail | grep -c '^CBB_')"
+      - name: Read
+        env:
+          RELAY_PASS: ${{ secrets.RELAY_PASS }}
+          FL_TRAIL: ${{ github.workspace }}/trail
+          FL_FROM: ${{ github.event.inputs.from || '2026-12-02' }}
+          WHAT: ${{ github.event.inputs.what || 'all' }}
+        run: |
+          cd /home/claude/props/src
+          python3 cbb_lab_read.py "$WHAT" | tee /tmp/read.md
+          cat /tmp/read.md >> "$GITHUB_STEP_SUMMARY"

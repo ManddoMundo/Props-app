@@ -1,4 +1,4 @@
-# Fair Line: college player props (v4.14.0). TRACKING ONLY: nothing here is staked, nothing reaches the desk, daily.py or history.json.
+# Fair Line: college player props (v4.14.0; v4.27.0 adds the pick rule, its record and the read of the shadow book). TRACKING ONLY: nothing here is staked, nothing reaches the desk, daily.py or history.json.
 #
 # What it does, each time cbb.py runs:
 #   1. projects minutes, points, rebounds, assists and made threes for every rotation player in the games still to come
@@ -21,6 +21,9 @@ MKT = {"player_points": "pts", "player_rebounds": "reb", "player_assists": "ast"
 BET_BOOK = "hardrockbet"
 SKIP = {"pinnacle", "novig", "kalshi", "polymarket"}      # exchanges and the reference book are shown but never the "best price"
 READ_AT = 500                                             # graded lines before the shadow book is read
+PICK_GAP = 0.10                                           # v4.27.0: a logged line is a college prop pick when the model rates its own side this much above the books' no-vig chance.
+                                                          # The 10% bar is the one written into the test plan on Dec 1 (project doc 35). Tracking only: nothing is staked.
+PICK_DAYS = 2                                             # the page gets the picks of the latest two days that have any
 
 
 def load_state():
@@ -159,7 +162,7 @@ def _wj(p, o):
     json.dump(o, open(p + ".tmp", "w"), separators=(",", ":")); os.replace(p + ".tmp", p)
 
 
-def shadow_log(CB, date, pulled, lab, G, info):
+def shadow_log(CB, date, pulled, lab, G, info, tids=None):
     """Log each (game, player, market) once, at the first line seen: Hard Rock's if it has one, else the most common line."""
     S = _rj(CB + "pshadow.json", {"since": None, "rows": {}}); n = 0
     for gid, gm in G.items():
@@ -175,7 +178,7 @@ def shadow_log(CB, date, pulled, lab, G, info):
                     same = [r for r in rows if r["l"] == base["l"] and r["b"] not in SKIP]
                     sd = "o" if base["po"] >= 0.5 else "u"
                     bestp = max((r["o"] if sd == "o" else r["u"]) for r in same)
-                    S["rows"][k] = dict(d=date, g=int(gid), pid=pl["pid"], nm=pl["name"], tm=info.get(gid, ""), mk=mk, l=base["l"], bk=base["b"], hr=bool(hr), mu=pl["pr"][mk],
+                    S["rows"][k] = dict(d=date, g=int(gid), pid=pl["pid"], nm=pl["name"], tm=info.get(gid, ""), t=(tids or {}).get(gid, {}).get(side), mk=mk, l=base["l"], bk=base["b"], hr=bool(hr), mu=pl["pr"][mk],
                                         po=base["po"], nv=float(np.median([r["nv"] for r in same])), sd=sd, px=int(base["o"] if sd == "o" else base["u"]), best=int(bestp),
                                         at=f"{date} {pulled}", run=lab, st="open"); n += 1
     if n and not S["since"]: S["since"] = date
@@ -200,6 +203,39 @@ def shadow_grade(CB, pb):
     return S, n
 
 
+def sgap(e):
+    """How far the model rates its own side above the books' no-vig chance for that side (it can be negative)."""
+    return (e["po"] - e["nv"]) if e["sd"] == "o" else (e["nv"] - e["po"])
+
+
+def is_pick(e): return sgap(e) >= PICK_GAP - 1e-9
+
+
+def _rec(R):
+    w = sum(1 for e in R if e["won"]); return dict(w=int(w), l=int(len(R) - w), units=round(float(sum(e["u"] for e in R)), 2))
+
+
+def pick_summary(S, R):
+    """v4.27.0: the record of the lines shown as picks (PICK_GAP), counted on every graded line since the book opened."""
+    P = [e for e in R if is_pick(e)]
+    o = dict(_rec(P), gap=PICK_GAP, open=sum(1 for e in S["rows"].values() if e["st"] == "open" and is_pick(e)))
+    o["hr"] = _rec([e for e in P if e["hr"]]); o["o"] = _rec([e for e in P if e["sd"] == "o"]); o["u"] = _rec([e for e in P if e["sd"] == "u"])
+    o["by"] = {mk: _rec([e for e in P if e["mk"] == mk]) for mk in sorted({e["mk"] for e in P})}
+    days = sorted({e["d"] for e in P})[-14:]
+    o["days"] = [[d] + [x[k] for k in ("w", "l", "units")] for d in days for x in [_rec([e for e in P if e["d"] == d])]]
+    return o
+
+
+def read_summary(R):
+    """v4.27.0: the planned read of the shadow book (project docs 33 and 61). Counts only; no row leaves the books."""
+    cut = lambda Z, f, B: [[lo, hi] + [x[k] for k in ("w", "l", "units")] for lo, hi in B for x in [_rec([e for e in Z if lo <= f(e) < hi])]]
+    GB = ((-1, 0), (0, .05), (.05, .10), (.10, .15), (.15, .20), (.20, 1.01)); PB = ((-100000, -150), (-150, -120), (-120, -100), (-100, 100000))
+    H = [e for e in R if e["hr"]]
+    return dict(gap=cut(R, sgap, GB), hr_gap=cut(H, sgap, GB), px=cut(R, lambda e: e["px"] if e["px"] < 0 else e["px"] - 200.0 if e["px"] < 100 else e["px"], PB),
+                side={k: _rec([e for e in R if e["sd"] == k]) for k in ("o", "u")}, mk={mk: _rec([e for e in R if e["mk"] == mk]) for mk in sorted({e["mk"] for e in R})},
+                side_gap={k: cut([e for e in R if e["sd"] == k], sgap, GB) for k in ("o", "u")})
+
+
 def shadow_summary(S):
     R = [e for e in S["rows"].values() if e["st"] == "done"]; o = dict(since=S.get("since"), n=len(R), open=sum(1 for e in S["rows"].values() if e["st"] == "open"), need=READ_AT)
     if R:
@@ -215,7 +251,23 @@ def shadow_summary(S):
         by = {}
         for e in R: b = by.setdefault(e["mk"], [0, 0]); b[0 if e["won"] else 1] += 1
         o["by"] = by
+        o["read"] = read_summary(R)
+    o["pk"] = pick_summary(S, R)
     return o
+
+
+def pick_rows(S, tmap):
+    """The picks of the latest PICK_DAYS days that have any, biggest gap first. For the college Desk and the Record."""
+    P = [(k, e) for k, e in S["rows"].items() if is_pick(e)]; days = sorted({e["d"] for _, e in P})[-PICK_DAYS:]
+    out = []
+    for k, e in P:
+        if e["d"] not in days: continue
+        who = tmap.get(e["pid"]) or {}
+        out.append(dict(k=k, d=e["d"], g=e["g"], pid=e["pid"], nm=e["nm"], t=e.get("t") or who.get("t"), num=who.get("num", ""), pos=who.get("pos", ""), tm=e.get("tm", ""), mk=e["mk"], l=e["l"], sd=e["sd"], px=e["px"], bk=e["bk"],
+                        hr=bool(e["hr"]), po=round(float(e["po"]), 4), nv=round(float(e["nv"]), 4), mu=round(float(e["mu"]), 2), gap=round(float(sgap(e)), 4), st=e["st"],
+                        y=e.get("y"), won=e.get("won"), u=e.get("u"), at=e.get("at", "")))
+    out.sort(key=lambda r: (r["d"], r["gap"]), reverse=True)
+    return out
 
 
 def run(M, out, O, CB, today):
@@ -242,7 +294,8 @@ def run(M, out, O, CB, today):
         tn = {t["id"]: t["ab"] for t in out["teams"]}
         info = {int(r.game_id): f"{tn.get(int(r.a), '')} @ {tn.get(int(r.h), '')}" for r in cand.itertuples()}
         tipped = {int(r.game_id) for r in cand.itertuples() if r.tip == r.tip and (r.tip.tz_convert(cbb.ET) - cbb.now_et()).total_seconds() < 5 * 60}
-        S, logged = shadow_log(CB, date, pulled, lab, {g: v for g, v in G.items() if g in lined and g not in tipped}, info)
+        tids = {int(r.game_id): {"h": int(r.h), "a": int(r.a)} for r in cand.itertuples()}
+        S, logged = shadow_log(CB, date, pulled, lab, {g: v for g, v in G.items() if g in lined and g not in tipped}, info, tids)
     else: logged = 0
     # the page's file: games with a prop line first, then today's other games with projections only for the top of the rotation
     games_out = []
@@ -254,7 +307,8 @@ def run(M, out, O, CB, today):
         cut = lambda L: [p for p in L if has or p["mn"] >= 18][:9]
         games_out.append(dict(id=e["id"], day=e["day"], tip=e.get("tip"), h=e["h"], a=e["a"], nu=e["nu"], p=e["p"], pt=e["pt"], sh=e["sh"], sa=e["sa"], lined=has,
                               hp=cut(gm["h"]), ap=cut(gm["a"])))
-    res = dict(built=out["built"], season=st["season"], lines_at=f"{date} {pulled}" if pulled else None, games=games_out, shadow=shadow_summary(S), test=st["test"], test_first=st["test_first"],
+    tmap = {int(r.pid): dict(t=int(r.team), num=r.num, pos=r.pos) for r in T.itertuples()}
+    res = dict(built=out["built"], season=st["season"], lines_at=f"{date} {pulled}" if pulled else None, games=games_out, shadow=shadow_summary(S), picks=pick_rows(S, tmap), test=st["test"], test_first=st["test_first"],
                n_lines=sum(len(p.get("ln") or {}) for g in games_out for p in g["hp"] + g["ap"]), unmatched=sorted(set(miss_names))[:40])
     os.makedirs(O + "research", exist_ok=True); _wj(O + "research/cbb_props.json", res)
     print(f"college props: {len(T)} players rated, {len(games_out)} games on the page, {matched} of {len(games)} book games matched, {res['n_lines']} lines priced, "
@@ -271,4 +325,7 @@ def report(CB):
     s = shadow_summary(_rj(CB + "pshadow.json", {"since": None, "rows": {}}))
     if not s["n"] and not s["open"]: return ""
     return (f"College props shadow book (tracking only) since {s['since']}: {s['n']} graded of {READ_AT} needed"
-            + (f", model side {s['w']}-{s['l']} {s['units']:+.2f} units, average miss {s['miss']} against the line's {s['miss_line']}" if s["n"] else "") + f", {s['open']} open")
+            + (f", model side {s['w']}-{s['l']} {s['units']:+.2f} units, average miss {s['miss']} against the line's {s['miss_line']}" if s["n"] else "") + f", {s['open']} open"
+            + (f"\nCollege prop picks (tracking only; model {int(round(100 * PICK_GAP))}% or more above the books on its side): {s['pk']['w']}-{s['pk']['l']} {s['pk']['units']:+.2f} units"
+               f" | overs {s['pk']['o']['w']}-{s['pk']['o']['l']} {s['pk']['o']['units']:+.2f} | unders {s['pk']['u']['w']}-{s['pk']['u']['l']} {s['pk']['u']['units']:+.2f}"
+               f" | at Hard Rock {s['pk']['hr']['w']}-{s['pk']['hr']['l']} {s['pk']['hr']['units']:+.2f} | {s['pk']['open']} open" if s["n"] else ""))
