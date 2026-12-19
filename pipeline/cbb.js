@@ -36,7 +36,10 @@ const cbRule = g => !g.nu && g.day.slice(5, 7) !== '11';      // the paper rule 
 function cbCalc(a, b, site) {
   const k = CBB.d.k; let H = b, A = a, s = site; if (site < 0) { H = a; A = b; s = 1; }
   const eh = k.mu + H.O + A.D + (k.h + H.H) * s, ea = k.mu + A.O + H.D - (k.h + H.H) * s, pp = k.muT + H.T + A.T, rm = (eh - ea) * pp / 100, rt = (eh + ea) * pp / 100;
-  const p = k.mc[0] + k.mc[1] * rm + k.mc[2] * rm / (1 + Math.min(H.gp, A.gp) / 4) + k.mc[3] * (H.xm - A.xm) + k.mc[4] * (H.xv - A.xv) + k.mc[5] * (H.mm - A.mm);
+  const p0 = k.mc[0] + k.mc[1] * rm + k.mc[2] * rm / (1 + Math.min(H.gp, A.gp) / 4) + k.mc[3] * (H.xm - A.xm) + k.mc[4] * (H.xv - A.xv) + k.mc[5] * (H.mm - A.mm);
+  /* v4.28.0 the favourite-size curve, the same one cbb.py applies (fav_curve). A file from before it has no k.fc and is read as it was. */
+  const fc = k.fc, ab = Math.abs(p0), cl = (v, lo, hi) => Math.min(Math.max(v, lo), hi);
+  const p = !fc ? p0 : fc.c[0] + fc.c[1] * s + Math.sign(p0) * (fc.c[2] * Math.min(ab, fc.k[0]) + fc.c[3] * cl(ab - fc.k[0], 0, fc.k[1] - fc.k[0]) + fc.c[4] * cl(ab - fc.k[1], 0, fc.k[2] - fc.k[1]) + fc.c[5] * Math.max(ab - fc.k[2], 0));
   const pt = k.tc[0] + k.tc[1] * rt + k.tc[2] * (H.mt + A.mt), wpH = cbPhi(p / k.sd);
   const r = { ph: (pt + p) / 2, pa: (pt - p) / 2, p, pt, wpH };
   return site < 0 ? { sa: r.ph, sb: r.pa, mb: -p, pt, wb: 1 - wpH } : { sa: r.pa, sb: r.ph, mb: p, pt, wb: wpH };      // from b's side: margin and chance to win

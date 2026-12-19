@@ -75,6 +75,14 @@ def props_read():
         Z = [e for e in R if e["mk"] == mk]
         if Z: print(f"| {mk} | {len(Z)} | {np.mean([abs(e['y'] - e['mu']) for e in Z]):.3f} | {np.mean([abs(e['y'] - e['l']) for e in Z]):.3f} | {np.mean([e['y'] - e['mu'] for e in Z]):+.3f} | {np.mean([e['y'] - e['l'] for e in Z]):+.3f} |")
     days = sorted({e["d"] for e in PK}); print(f"\nPick days: {len(days)}. Picks a day: median {int(np.median([sum(1 for e in PK if e['d'] == d) for d in days])) if days else 0}, most {max([sum(1 for e in PK if e['d'] == d) for d in days]) if days else 0}. Open picks now: {sum(1 for e in A if e['st'] == 'open' and cbb_pl.is_pick(e))}.")
+    # candidate P2 (project doc 61): pull the stated over chance toward the books' with one factor. The factor is fitted on rows logged
+    # through Dec 18, 2026 and never refitted; rows logged from Dec 20 on are the forward test. Pass: 500 or more new rows and a lower log loss.
+    ll = lambda Z, f: float(np.mean([-(math.log(min(max(e["nv"] + f * (e["po"] - e["nv"]), 1e-4), 1 - 1e-4)) if e["over"] else math.log(min(max(1 - e["nv"] - f * (e["po"] - e["nv"]), 1e-4), 1 - 1e-4))) for e in Z])) if Z else float("nan")
+    FIT = [e for e in R if e["d"] <= "2026-12-18"]; NEW = [e for e in R if e["d"] >= "2026-12-20"]
+    grid = [i / 20 for i in range(0, 31)]; fbest = min(grid, key=lambda f: ll(FIT, f)) if FIT else 1.0
+    print(f"\n### Candidate P2: honest chances\n\nFactor fitted on the {len(FIT)} rows through Dec 18: {fbest:.2f} (1.00 is the model as it is, 0.00 is the books' own chance). Log loss on those rows: model {ll(FIT, 1.0):.4f}, with the factor {ll(FIT, fbest):.4f}, books alone {ll(FIT, 0.0):.4f}.")
+    print(f"Forward test, rows logged from Dec 20: {len(NEW)} graded. " + (f"Log loss: model {ll(NEW, 1.0):.4f}, with the factor {ll(NEW, fbest):.4f}, books alone {ll(NEW, 0.0):.4f}. " + ("Enough rows to read: " + ("PASS" if ll(NEW, fbest) < ll(NEW, 1.0) else "FAIL") if len(NEW) >= 500 else "Not enough rows yet (500 needed).") if NEW else "None yet."))
+    OUT["p2"] = dict(f=fbest, fit_n=len(FIT), new_n=len(NEW), ll_fit=[ll(FIT, 1.0), ll(FIT, fbest), ll(FIT, 0.0)], ll_new=[ll(NEW, 1.0), ll(NEW, fbest), ll(NEW, 0.0)] if NEW else None)
     OUT["props"] = dict(all=rec(R), picks=rec(PK), picks_o=rec([e for e in PK if e["sd"] == "o"]), picks_u=rec([e for e in PK if e["sd"] == "u"]), picks_hr=rec([e for e in PK if e["hr"]]))
 
 

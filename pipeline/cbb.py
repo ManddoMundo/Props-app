@@ -27,6 +27,20 @@ K3O, K3D, KFT = 539.0, 1089.0, 244.0  # shrink constants for shooting skill (pub
 RULE_GAP = 2.0                        # paper rule: model this many points or more off the spread
 SKIP_BOOKS = {"kalshi", "novig", "polymarket"}          # exchanges are not part of the consensus
 BET_BOOK = "hardrockbet"
+# v4.28.0 the favourite-size curve (college game model 3.1; project docs 61 and 63, candidate S2). The frozen model ran a little
+# high on mid-size favourites and low on the biggest. One curve on the finished margin: a shift, a home-court term and a slope for
+# each band of the model's own margin (0 to 6, 6 to 12, 12 to 20, 20 and up). Fitted once on 2021-22 and 2022-23 and frozen; it
+# lowered the average miss in each of 2023-24, 2024-25 and 2025-26 and in this season's games through Dec 18 (pooled t 3.05).
+# The change to a game is about a fifth of a point on average and under one point at most. Market memory still reads the number from before the curve.
+FAV_K = (6.0, 12.0, 20.0)
+FAV_C = (0.35415923329350174, -0.3813843093837277, 0.9859225183065113, 0.9381067896643541, 1.062092159629029, 1.021294366629167)
+MODEL_VER = "3.1"
+
+
+def fav_curve(p, site):
+    p = np.asarray(p, float); a = np.abs(p); s = np.sign(p); c = FAV_C
+    return (c[0] + c[1] * np.asarray(site, float) + s * (c[2] * np.minimum(a, FAV_K[0]) + c[3] * np.clip(a - FAV_K[0], 0, FAV_K[1] - FAV_K[0])
+            + c[4] * np.clip(a - FAV_K[1], 0, FAV_K[2] - FAV_K[1]) + c[5] * np.clip(a - FAV_K[2], 0, None)))
 
 
 def now_et():
@@ -308,7 +322,8 @@ def second_stage(g, R, st, lines, played, nxt):
     # today's market memory for every team, for the matchup simulator
     dl, dtt = snap if snap is not None else at_today()
     mc = st["mcoef"]; tc = st["tcoef"]
-    X["p"] = mc[0] + mc[1] * X.raw_m + mc[2] * X.early + mc[3] * X.miss_min + mc[4] * X.miss_val + mc[5] * X.mmd
+    X["p0"] = mc[0] + mc[1] * X.raw_m + mc[2] * X.early + mc[3] * X.miss_min + mc[4] * X.miss_val + mc[5] * X.mmd
+    X["p"] = fav_curve(X.p0.values, np.where(X.neutral.values, 0.0, 1.0))      # v4.28.0
     X["pt"] = tc[0] + tc[1] * X.raw_t + tc[2] * X.mmt
     return X, {int(t): (float(dl[i]), float(dtt[i])) for t, i in ix.items()}, out_names
 
@@ -491,7 +506,7 @@ def paper_log(date, M, kind="picks"):
             gap = float(r.p + line); pick = None
             rule = (not r.neutral) and date[5:7] != "11" and book == BET_BOOK and abs(gap) >= RULE_GAP
             if rule: pick = "h" if gap > 0 else "a"
-            e = dict(date=date, h=int(r.h), a=int(r.a), hn=r.hname, an=r.aname, neutral=bool(r.neutral), p=round(float(r.p), 2), first=snap, last=snap,
+            e = dict(date=date, h=int(r.h), a=int(r.a), hn=r.hname, an=r.aname, neutral=bool(r.neutral), p=round(float(r.p), 2), mv=MODEL_VER, first=snap, last=snap,
                      pick=pick, price=_side_price(hr, pick) if pick else None, status="open")
             pap["games"][k] = e; n_new += 1; n_pick += bool(pick)
         elif e.get("status") == "open":
@@ -652,7 +667,7 @@ def build_output(M, pap):
                      for k, e in pap["games"].items() if e.get("pick") or e.get("cpick")], key=lambda x: (x["d"], x["id"]), reverse=True)[:60]
     out = dict(v=1, season=SEASON, built=ne.strftime("%Y-%m-%d %H:%M"), through=str(X[X.done].date.max().date()) if X.done.any() else None, lines_at=pulled,
                teams=T, games=G, rec=rec, paper=paper_summary(pap), picks=recent,
-               k=dict(mu=round(now["mu"], 3), muT=round(now["muT"], 3), h=round(now["h"], 3), m_b=st["m_b"], t_b=st["t_b"], mc=st["mcoef"], tc=st["tcoef"], sd=round(st["sd"], 2), sdt=round(st["sdt"], 2), gap=RULE_GAP),
+               k=dict(mu=round(now["mu"], 3), muT=round(now["muT"], 3), h=round(now["h"], 3), m_b=st["m_b"], t_b=st["t_b"], mc=st["mcoef"], tc=st["tcoef"], sd=round(st["sd"], 2), sdt=round(st["sdt"], 2), gap=RULE_GAP, fc=dict(k=list(FAV_K), c=list(FAV_C)), ver=MODEL_VER),
                test=dict(clean="295-273", clean_pct=51.9, dev="2413-2104", dev_pct=53.4, open3="1087-941", open3_pct=53.6, need=1000))
     os.makedirs(O + "research", exist_ok=True)
     with open(O + "research/cbb.json", "w") as f: json.dump(out, f, separators=(",", ":"))
