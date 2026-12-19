@@ -225,3 +225,16 @@
 /* the hardwood under the header: plank seams, a grain, and the painted baseline */
 .m-cbb.m-games.lg-nba::after{height:18px;background:linear-gradient(180deg,rgba(255,255,255,.92) 0 2px,rgba(0,0,0,.18) 2px 3px,transparent 3px),repeating-linear-gradient(90deg,rgba(0,0,0,.16) 0 1.5px,transparent 1.5px 38px),repeating-linear-gradient(90deg,rgba(255,255,255,.07) 0 1px,transparent 1px 7px),linear-gradient(180deg,#d39a5c,#a66f3a)}
 @media(max-width:420px){.cb-cheer{width:86px;height:62px;right:12px}.m-cbb .mast-t p{padding-right:90px}}
+
+/* v4.27.0 college prop picks on the Desk and the Record (display only) */
+.cb-pkl{margin-top:10px}
+.cb-pk .cbp-m>b{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}
+.cb-pk .cbp-m>b .gp-tg{margin-left:0}
+.cb-pk.fin{box-shadow:0 2px 0 var(--ink)}
+.cb-pts+.cb-pts{margin-top:8px}
+.cb-rd .cb-pr{grid-template-columns:minmax(0,1fr) auto}
+.cb-rn{font:700 17px/1 var(--cond);letter-spacing:.02em;font-variant-numeric:tabular-nums;color:var(--ink)}
+.cb-spt>section{margin-top:12px}.cb-spt>.wr-head{margin-top:10px}
+.cb-pp .cb-dh{margin:14px 0 8px}
+.cb-pb em.cb-pbk{color:var(--ink);font-weight:600}
+.cb-gdl{margin-top:14px}
