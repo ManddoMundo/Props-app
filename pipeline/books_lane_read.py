@@ -49,8 +49,9 @@ def line(rows, label):
 
 def main():
     S = json.load(open(sys.argv[1]))
-    mk = [r for r in S.get("market", {}).values() if r.get("win") in (0, 1) and not r.get("est") and r.get("edge", -1) >= MIN_EDGE]
-    print("# Books-only lane: the standing proof test\n")
+    LG = sys.argv[2].upper() if len(sys.argv) > 2 and sys.argv[2].strip() else None      # one league only, when asked
+    mk = [r for r in S.get("market", {}).values() if r.get("win") in (0, 1) and not r.get("est") and r.get("edge", -1) >= MIN_EDGE and (LG is None or r["lg"] == LG)]
+    print("# Books-only lane: the standing proof test" + (f", {LG} only" if LG else "") + "\n")
     if len(mk) < 20:
         print("Too few rows to read:", len(mk)); return
     ds = sorted({r["date"] for r in mk})
@@ -63,6 +64,12 @@ def main():
         line([r for r in mk if r["lg"] == lg], lg)
     line([r for r in mk if r["side"] == "Under"], "Unders"); line([r for r in mk if r["side"] != "Under"], "Overs")
     line([r for r in mk if not r.get("q")], "Not questionable"); line([r for r in mk if r.get("q")], "Questionable")
+    for m in sorted({r["mkt"] for r in mk}):
+        line([r for r in mk if r["mkt"] == m and r["side"] == "Under"], m + " unders"); line([r for r in mk if r["mkt"] == m and r["side"] != "Under"], m + " overs")
+    if LG:
+        for d in ds:
+            z = [r for r in mk if r["date"] == d]; w = sum(r["win"] for r in z); u = sum(r["side"] == "Under" for r in z)
+            print(f"  - {d}: {w}-{len(z) - w}, {u} unders and {len(z) - u} overs, {sum(ret(r) for r in z):+.2f} units")
     for b in sorted({r.get("book") or "?" for r in mk}, key=lambda b: -sum(1 for r in mk if (r.get("book") or "?") == b)):
         line([r for r in mk if (r.get("book") or "?") == b], "at " + b)
     for lo, hi in ((.01, .02), (.02, .03), (.03, 1)):

@@ -4,6 +4,11 @@
 name: Books lab read
 on:
   workflow_dispatch:
+    inputs:
+      league:
+        description: "NFL or NBA for one league only. Blank for both"
+        required: false
+        default: ""
 permissions:
   contents: read
 concurrency:
@@ -25,7 +30,9 @@ jobs:
           RELAY_PASS: ${{ secrets.RELAY_PASS }}
         run: bash pipeline/site_job.sh open
       - name: Read
+        env:
+          LEAGUE: ${{ github.event.inputs.league }}
         run: |
           cd /home/claude/props/src
-          python3 books_lane_read.py /home/claude/props/out/shadow.json | tee "$RUNNER_TEMP/read.md"
+          python3 books_lane_read.py /home/claude/props/out/shadow.json "$LEAGUE" | tee "$RUNNER_TEMP/read.md"
           cat "$RUNNER_TEMP/read.md" >> "$GITHUB_STEP_SUMMARY"
