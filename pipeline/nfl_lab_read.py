@@ -23,6 +23,8 @@ MK = {"player_receptions": "rec", "player_reception_yds": "rec_yds"}
 STAT = {"rec": "receptions", "rec_yds": "receiving_yards"}
 POS = ("WR", "TE", "RB")
 N_BOOT = 1000
+TEST_END = "2026-11-26"      # the last game day in the Dec 19 test (project file 67)
+FWD_FROM = "2026-12-20"      # the first game day after the rule was adopted here
 
 
 def norm(s):
@@ -104,13 +106,14 @@ def main():
                 if e and r.player_id in e["ids"]:
                     continue
                 act = float(getattr(r, STAT[mk]) or 0)
-                rows.append(dict(season=S, week=wk, team=r.team, cg=f"{S}_{wk}_{r.team}", mk=mk, line=p["line"], act=act, fair_over=p["fair_over"], best_under=p["best_under"],
+                rows.append(dict(season=S, week=wk, day=str(day), team=r.team, cg=f"{S}_{wk}_{r.team}", mk=mk, line=p["line"], act=act, fair_over=p["fair_over"], best_under=p["best_under"],
                                  hr_line=None if p["hr"] is None else p["hr"][0], hr_under=None if p["hr"] is None else p["hr"][1], novig=p["novig"],
                                  trig10=bool(e and max(e["share"].values()) >= 0.10), trig15=bool(e and max(e["share"].values()) >= 0.15), wk1=bool(e and e["wk1"])))
     d = pd.DataFrame(rows)
     if d.empty:
         print("no rows: no closing file matched a game day"); return
     d = d[d.act != d.line].copy(); d["over"] = (d.act > d.line).astype(int); d["ret"] = np.where(d.over == 0, d.best_under - 1, -1.0)
+    every = d; d = every[every.day <= TEST_END]      # the Dec 19 test is frozen on its own games; later games are counted apart, below
     print("# NFL lab read: test P1, surprise scratches and teammates' receiving unders\n")
     print(f"Closing files read for {d.groupby('season').week.nunique().to_dict()} weeks by season. Book rows seen {seen}, not matched to one player {unmatched} ({100 * unmatched / max(seen, 1):.1f}%). Pushes left out.\n")
 
@@ -155,6 +158,25 @@ def main():
         ok = p[0] >= 60 and p[2] >= 0.90 and all(seas[S] is not None and seas[S][1] > 0 for S in seas)
         print(f"{'PASS' if ok else 'FAIL'}: club-games {p[0]} (needs 60), above zero in {100 * p[2]:.0f}% of resamples (needs 90%), by season "
               + ", ".join(f"{S} {'none' if seas[S] is None else '%+.1f%%' % (100 * seas[S][1])}" for S in seas) + " (each needs to be above zero).")
+    print(f"\n## New games: the shadow count (games after {TEST_END}, none of them in the test above)")
+    nw = every[every.day > TEST_END]
+    if nw.empty:
+        print("- No closing file after the test window yet.")
+    else:
+        print(f"- Game days on file after the test window: {nw.day.nunique()}, last {nw.day.max()}")
+        block("No trigger, both markets", nw[~nw.trig10])
+        r = block("Triggered club-games (10% of targets), both markets", nw[nw.trig10])
+        block("  of those, games from " + FWD_FROM + " on (after the rule was adopted here)", nw[nw.trig10 & (nw.day >= FWD_FROM)])
+        block("Reported only: 15% of targets", nw[nw.trig15])
+        x = nw[nw.trig10]
+        if r is not None:
+            gap = 100 * (x.fair_over.mean() - x.over.mean())
+            if r[0] < 40:
+                print(f"- Read point: 40 new club-games. So far {r[0]}. No verdict yet.")
+            else:
+                print(f"- Read point reached ({r[0]} club-games). Rule from file 67: above zero in 80% of resamples and overs at least 2 points under fair. "
+                      f"Now: {100 * r[2]:.0f}% of resamples, overs {gap:+.1f} points under fair, return {100 * r[1]:+.1f}%. "
+                      + ("CANDIDATE for the paper record: take it to Armanddo." if r[2] >= 0.80 and gap >= 2 else "DROPPED." if r[1] <= 0 else "NOT MET: keep counting to 80 club-games, then read once more."))
     print("\nA teammate who dressed and has no stat line is left out, not graded as zero, which works against the under. The rule's authors back tested 2023 to 2026, so these are the same games with our prices.")
 
 
