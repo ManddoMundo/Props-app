@@ -1,0 +1,31 @@
+# Fair Line lab: the books-only lane against the standing proof test (project file 68). Run by hand only. READ ONLY.
+# It opens the books, reads the shadow book's market rows, and prints counts and averages in the run summary.
+# It saves nothing, logs no pick, prices nothing for the desk and spends no credits.
+name: Books lab read
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: books-lab-read
+  cancel-in-progress: false
+jobs:
+  read:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Open the books (read only)
+        env:
+          RELAY_PASS: ${{ secrets.RELAY_PASS }}
+        run: bash pipeline/site_job.sh open
+      - name: Read
+        run: |
+          cd /home/claude/props/src
+          python3 books_lane_read.py /home/claude/props/out/shadow.json | tee "$RUNNER_TEMP/read.md"
+          cat "$RUNNER_TEMP/read.md" >> "$GITHUB_STEP_SUMMARY"
