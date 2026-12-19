@@ -36,3 +36,24 @@ jobs:
           cd /home/claude/props/src
           python3 books_lane_read.py /home/claude/props/out/shadow.json "$LEAGUE" | tee "$RUNNER_TEMP/read.md"
           cat "$RUNNER_TEMP/read.md" >> "$GITHUB_STEP_SUMMARY"
+      - name: Open the NFL closing files (temporary folder, never the repository)
+        if: ${{ github.event.inputs.league == 'NFL' }}
+        env:
+          RELAY_PASS: ${{ secrets.RELAY_PASS }}
+        run: |
+          set -e
+          mkdir -p "$RUNNER_TEMP/hist"
+          for f in data/history/NFL_*.txt.enc; do
+            b=$(basename "${f%.enc}")
+            case "$b" in *_am.txt|*_e[0-9]*.txt) continue;; esac
+            openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -md sha256 -pass env:RELAY_PASS -in "$f" -out "$RUNNER_TEMP/hist/$b"
+          done
+      - name: The NFL lane against the closing files
+        if: ${{ github.event.inputs.league == 'NFL' }}
+        run: |
+          cd /home/claude/props/src
+          python3 nfl_lane_close.py /home/claude/props/out/shadow.json "$RUNNER_TEMP/hist" | tee "$RUNNER_TEMP/close.md"
+          cat "$RUNNER_TEMP/close.md" >> "$GITHUB_STEP_SUMMARY"
+      - name: Remove the readable files
+        if: always()
+        run: rm -rf "$RUNNER_TEMP/hist"
