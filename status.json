@@ -1078,16 +1078,6 @@
    "games": 20
   },
   {
-   "path": "data/games/CBB_2026-12-18_late.txt.enc",
-   "what": "games",
-   "lg": "CBB",
-   "date": "2026-12-18",
-   "kind": "lineups",
-   "et": "2026-12-18 19:55",
-   "rows": 3446,
-   "games": 92
-  },
-  {
    "path": "data/lines/NBA_2026-12-18_late.txt.enc",
    "what": "lines",
    "lg": "NBA",
@@ -1110,14 +1100,24 @@
    "markets": 8
   },
   {
+   "path": "data/games/CBB_2026-12-18_late.txt.enc",
+   "what": "games",
+   "lg": "CBB",
+   "date": "2026-12-18",
+   "kind": "lineups",
+   "et": "2026-12-18 21:16",
+   "rows": 3996,
+   "games": 88
+  },
+  {
    "path": "data/games/NBA_2026-12-18_late.txt.enc",
    "what": "games",
    "lg": "NBA",
    "date": "2026-12-18",
    "kind": "lineups",
-   "et": "2026-12-18 19:55",
-   "rows": 372,
-   "games": 6
+   "et": "2026-12-18 21:16",
+   "rows": 76,
+   "games": 2
   },
   {
    "path": "data/games/NFL_2026-12-18_late.txt.enc",
@@ -1125,9 +1125,9 @@
    "lg": "NFL",
    "date": "2026-12-18",
    "kind": "lineups",
-   "et": "2026-12-18 19:55",
-   "rows": 1160,
-   "games": 20
+   "et": "2026-12-18 21:16",
+   "rows": 1198,
+   "games": 21
   },
   {
    "path": "data/news/NBA_2026-12-18.txt.enc",
@@ -1135,8 +1135,8 @@
    "lg": "NBA",
    "date": "2026-12-18",
    "kind": "lineups",
-   "et": "2026-12-18 19:55",
-   "rows": 108
+   "et": "2026-12-18 21:16",
+   "rows": 119
   },
   {
    "path": "data/news/NFL_2026-12-18.txt.enc",
@@ -1144,7 +1144,7 @@
    "lg": "NFL",
    "date": "2026-12-18",
    "kind": "lineups",
-   "et": "2026-12-18 19:55",
+   "et": "2026-12-18 21:16",
    "rows": 800
   },
   {
@@ -1153,7 +1153,7 @@
    "lg": "NBA",
    "date": "2026-12-18",
    "kind": "lineups",
-   "et": "2026-12-18 19:55",
+   "et": "2026-12-18 21:16",
    "rows": 421,
    "confirmed": 421
   }
@@ -1162,21 +1162,22 @@
   "midday": "2026-12-18",
   "evening": "2026-12-18",
   "lineups_a": "2026-12-18",
-  "lineups_b": "2026-12-17",
+  "lineups_b": "2026-12-18",
   "early": "2026-12-18",
   "close_early": "2026-11-29"
  },
  "quota": {
-  "remaining": 41064,
-  "used": 58936
+  "remaining": 41055,
+  "used": 58945
  },
- "updated_utc": "2026-12-19 00:55",
- "et": "2026-12-18 19:55",
+ "updated_utc": "2026-12-19 02:16",
+ "et": "2026-12-18 21:16",
  "kind": "lineups",
  "tier": "full",
- "spent": 57,
+ "spent": 9,
  "errors": [],
  "notes": [
+  "NBA: no lines to save (0 games in the window)",
   "NFL: no lines to save (0 games in the window)"
  ],
  "main_line_check": {
