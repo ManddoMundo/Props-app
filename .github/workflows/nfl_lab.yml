@@ -1,0 +1,74 @@
+# Fair Line lab: the NFL reads (project file 65, tests P1 and G2b). Run by hand only. READ ONLY.
+# p1:   opens the NFL closing price files in a temporary folder outside the repository, downloads the public roster,
+#       injury report and box score files, and counts how teammates' receiving props did after a surprise scratch.
+# wind: reads the public forecast archive for each outdoor stadium and counts unders in forecast wind. No secret is used.
+# Both print their report in the run summary. Nothing is saved, no pick is logged, nothing is priced for the desk and
+# no credits are spent. Only counts and averages are printed.
+name: NFL lab read
+on:
+  workflow_dispatch:
+    inputs:
+      what:
+        description: "p1 (surprise scratches), wind (forecast wind and totals) or all"
+        required: false
+        default: "all"
+permissions:
+  contents: read
+concurrency:
+  group: nfl-lab-read
+  cancel-in-progress: false
+jobs:
+  read:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Tools
+        run: pip install -q pandas numpy pyarrow
+      - name: Public files
+        run: |
+          set -e
+          B=https://github.com/nflverse/nflverse-data/releases/download
+          mkdir -p "$RUNNER_TEMP/nfl" && cd "$RUNNER_TEMP/nfl"
+          curl -sSfL --retry 3 -o games.csv https://raw.githubusercontent.com/nflverse/nfldata/master/data/games.csv
+          for y in 2024 2025 2026; do
+            curl -sSfL --retry 3 -o pw_$y.csv $B/stats_player/stats_player_week_$y.csv
+            curl -sSfL --retry 3 -o roster_$y.parquet $B/weekly_rosters/roster_weekly_$y.parquet
+            curl -sSfL --retry 3 -o inj_$y.parquet $B/injuries/injuries_$y.parquet
+          done
+      - name: Open the NFL closing files (temporary folder, never the repository)
+        if: ${{ github.event.inputs.what != 'wind' }}
+        env:
+          RELAY_PASS: ${{ secrets.RELAY_PASS }}
+        run: |
+          set -e
+          [ -n "$RELAY_PASS" ] || { echo "RELAY_PASS is not set"; exit 1; }
+          mkdir -p "$RUNNER_TEMP/hist"
+          n=0
+          for f in data/history/NFL_*.txt.enc; do
+            b=$(basename "${f%.enc}")
+            case "$b" in *_am.txt|*_e[0-9]*.txt) continue;; esac
+            openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -md sha256 -pass env:RELAY_PASS -in "$f" -out "$RUNNER_TEMP/hist/$b"
+            n=$((n+1))
+          done
+          echo "closing files opened: $n"
+      - name: Read the surprise scratches (P1)
+        if: ${{ github.event.inputs.what != 'wind' }}
+        run: |
+          cd pipeline
+          python3 nfl_lab_read.py "$RUNNER_TEMP/nfl" "$RUNNER_TEMP/hist" | tee "$RUNNER_TEMP/p1.md"
+          cat "$RUNNER_TEMP/p1.md" >> "$GITHUB_STEP_SUMMARY"
+      - name: Remove the readable files
+        if: always()
+        run: rm -rf "$RUNNER_TEMP/hist" "$RUNNER_TEMP/p1.md"
+      - name: Read the forecast wind (G2b)
+        if: ${{ github.event.inputs.what != 'p1' }}
+        run: |
+          cd pipeline
+          python3 nfl_wind_read.py "$RUNNER_TEMP/nfl" | tee "$RUNNER_TEMP/wind.md"
+          cat "$RUNNER_TEMP/wind.md" >> "$GITHUB_STEP_SUMMARY"

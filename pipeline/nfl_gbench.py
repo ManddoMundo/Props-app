@@ -1,0 +1,188 @@
+"""NFL game bench (project file 65, steps G0a and G0b). Lab only: nothing here prices, picks or writes to the books.
+
+Rebuilds two pickers, every game priced only from what was known before it:
+  ratings  the shipped Elo and points model, walked with games.py's own classes (gate: the record in the CHANGELOG)
+  v2r      a rebuild of game model v2 from project file 21: the ratings, pass and rush EPA per play for each offense and
+           defense (opponent adjusted, a fast and a slow speed), the starting quarterback, rest, division, home field and
+           market memory (club ratings walked from earlier games' closing spreads; never this game's line).
+           Ridge, refitted for each season on earlier seasons only. Two numbers per game: with the quarterbacks who
+           started (known at kickoff), and with the quarterbacks who started each club's previous game (known early).
+
+Every speed below was set before anything was scored and is not tuned.
+
+Set-up:  data/games.csv        raw.githubusercontent.com/nflverse/nfldata/master/data/games.csv
+         data/nfelo_games.csv  raw.githubusercontent.com/greerreNFL/nfelo/main/output_data/nfelo_games.csv
+         data/pbp_<y>.parquet  github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_<y>.parquet (2006 on)
+         python3 -I nfl_gbench_prep.py data      (writes team_game.csv and qb_game.csv)
+Run:     python3 nfl_gbench.py <data dir> <pipeline dir> <out csv> [scramble_from_season]
+"""
+import sys, math, datetime
+import numpy as np, pandas as pd
+
+D = sys.argv[1].rstrip("/") + "/"
+sys.path.insert(0, sys.argv[2])
+OUT = sys.argv[3]
+SCR = int(sys.argv[4]) if len(sys.argv) > 4 else None
+import games as G      # the shipped classes: Elo, Pts, CFG, PTS, score
+
+NORM = {"OAK": "LV", "SD": "LAC", "STL": "LA"}
+K_FAST, K_SLOW, REV_EPA, K_MU = 0.12, 0.04, 0.35, 0.005        # EPA rating speeds and the pull to average each new season
+QB_PRIOR_N, QB_PRIOR, QB_DECAY, QB_OFF = 200.0, -0.05, 0.985, 0.80   # a new passer starts 0.05 EPA a dropback under average, worth 200 dropbacks
+TQ_A = 0.15                                                   # how fast a club's "usual quarterback" level follows its starters
+K_MM, REV_MM, K_H = 0.30, 0.25, 0.01                          # market memory speed, season pull, home edge speed
+ALPHAS = (1.0, 10.0, 30.0, 100.0, 300.0)
+FEATS = ["elo", "pts", "pf", "ps", "rf", "rs", "qb", "qgap", "rest", "div", "hm", "mm"]
+FIRST_TRAIN, FIRST_TEST = 2007, 2015
+
+
+def load():
+    g = pd.read_csv(D + "games.csv", low_memory=False)
+    g = g[g.season >= 2005].sort_values(["season", "week", "gameday", "gametime"]).reset_index(drop=True)
+    t = pd.read_csv(D + "team_game.csv"); q = pd.read_csv(D + "qb_game.csv")
+    if SCR:      # leakage check: scramble every result and every box from SCR on; nothing before SCR may move
+        rng = np.random.default_rng(7); m = g.season >= SCR; idx = g.index[m & g.result.notna()].to_numpy(); p = rng.permutation(idx)
+        for c in ("home_score", "away_score", "result", "total"):
+            g.loc[idx, c] = g.loc[p, c].to_numpy()
+        for df, cols in ((t, ["db", "epa_db", "ru", "epa_ru"]), (q, ["db", "epa"])):
+            i2 = df.index[df.season >= SCR].to_numpy(); p2 = rng.permutation(i2)
+            df.loc[i2, cols] = df.loc[p2, cols].to_numpy()
+    return g, t, q
+
+
+class Rate:
+    """Opponent-adjusted EPA per play: offense and defense for every club, nudged by each game."""
+    def __init__(self, k):
+        self.k, self.O, self.Df, self.mu, self.last = k, {}, {}, 0.0, {}
+
+    def pre(self, t, s):
+        self.O.setdefault(t, 0.0); self.Df.setdefault(t, 0.0)
+        if self.last.get(t) not in (None, s):
+            self.O[t] *= 1 - REV_EPA; self.Df[t] *= 1 - REV_EPA
+        self.last[t] = s
+
+    def edge(self, h, a):
+        return (self.O[h] + self.Df[a]) - (self.O[a] + self.Df[h])
+
+    def update(self, off, de, x):
+        e = x - (self.mu + self.O[off] + self.Df[de]); self.O[off] += self.k * e; self.Df[de] += self.k * e; self.mu += K_MU * e
+
+
+def build(g, t, q):
+    c = G.CFG["NFL"]; el, pp = G.Elo(c), G.Pts(G.PTS["NFL"])
+    R = {n: Rate(k) for n, k in (("pf", K_FAST), ("ps", K_SLOW), ("rf", K_FAST), ("rs", K_SLOW))}
+    TG = {(r.game_id, NORM.get(r.posteam, r.posteam)): r for r in t.itertuples()}
+    QG = {}
+    for r in q.itertuples():
+        QG.setdefault((r.game_id, NORM.get(r.posteam, r.posteam)), []).append(r)
+    qn, qd, qlast = {}, {}, {}             # quarterback: decayed EPA above expectation, decayed dropbacks, last season seen
+    tq, lastqb, lastday, lastwd = {}, {}, {}, {}
+    MR, mlast, H = {}, {}, 2.5
+    rows = []
+
+    def qrate(i, s):
+        if i is None or (isinstance(i, float) and math.isnan(i)):
+            return QB_PRIOR
+        if i in qlast and qlast[i] != s:
+            qn[i] *= QB_OFF; qd[i] *= QB_OFF; qlast[i] = s
+        return (qn.get(i, 0.0) + QB_PRIOR * QB_PRIOR_N) / (qd.get(i, 0.0) + QB_PRIOR_N)
+
+    for r in g.itertuples():
+        s = int(r.season); h0, a0 = r.home_team, r.away_team; h, a = NORM.get(h0, h0), NORM.get(a0, a0); neu = r.location == "Neutral"
+        el.pre(h0, s); el.pre(a0, s); pp.pre(h0, s); pp.pre(a0, s)      # the shipped ratings keep the file's own club codes
+        d = el.diff(h0, a0, neu); ph, pa = pp.proj(h0, a0, neu)
+        for x in R.values():
+            x.pre(h, s); x.pre(a, s)
+        for tm in (h, a):
+            MR.setdefault(tm, 0.0)
+            if mlast.get(tm) not in (None, s):
+                MR[tm] *= 1 - REV_MM
+            mlast[tm] = s
+        day = datetime.date.fromisoformat(str(r.gameday))
+        qh = None if pd.isna(r.home_qb_id) else r.home_qb_id; qa = None if pd.isna(r.away_qb_id) else r.away_qb_id
+        rh, ra = qrate(qh, s), qrate(qa, s)
+        rh0, ra0 = qrate(lastqb.get(h), s), qrate(lastqb.get(a), s)       # the passer who started each club's previous game
+        th, ta = tq.get(h, rh0), tq.get(a, ra0)
+        mnf = any(lastwd.get(tm) == "Monday" and (day - lastday[tm]).days <= 8 for tm in (h, a))
+        res = None if pd.isna(r.result) else float(r.result)
+        rest = 0.0 if pd.isna(r.home_rest) or pd.isna(r.away_rest) else float(np.clip(r.home_rest - r.away_rest, -7, 7))
+        f = dict(elo=d / c["PPE"], pts=ph - pa, pf=R["pf"].edge(h, a), ps=R["ps"].edge(h, a), rf=R["rf"].edge(h, a), rs=R["rs"].edge(h, a),
+                 qb=rh - ra, qgap=(rh - th) - (ra - ta), rest=rest, div=float(r.div_game) * (0 if neu else 1), hm=0.0 if neu else 1.0,
+                 mm=MR[h] - MR[a] + (0 if neu else H))
+        rows.append(dict(f, season=s, week=int(r.week), gid=r.game_id, gt=r.game_type, day=str(r.gameday), wd=r.weekday, home=h, away=a, res=res,
+                         spr=None if pd.isna(r.spread_line) else float(r.spread_line), tl=None if pd.isna(r.total_line) else float(r.total_line),
+                         tot=None if res is None else float(r.home_score + r.away_score), pm_elo=d / c["PPE"], pt=ph + pa,
+                         qb_open=rh0 - ra0, qgap_open=(rh0 - th) - (ra0 - ta), mnf=int(mnf), qb_same=int(qh == lastqb.get(h) and qa == lastqb.get(a)),
+                         roof=None if pd.isna(r.roof) else r.roof, wind=None if pd.isna(r.wind) else float(r.wind), temp=None if pd.isna(r.temp) else float(r.temp), neutral=int(neu)))
+        if res is None:
+            continue
+        # ---- everything below happens after the game ----
+        el.update(h0, a0, d, res, True); pp.update(h0, a0, r.home_score, r.away_score, neu)
+        for off, de in ((h, a), (a, h)):
+            b = TG.get((r.game_id, off))
+            if b is not None:
+                if b.db >= 5:
+                    R["pf"].update(off, de, b.epa_db / b.db)
+                if b.ru >= 5:
+                    R["rf"].update(off, de, b.epa_ru / b.ru)
+                exp = R["ps"].mu + R["ps"].Df[de]              # what an average passer was expected to do against this defense
+                for z in QG.get((r.game_id, off), []):
+                    if z.id in qlast and qlast[z.id] != s:
+                        qn[z.id] *= QB_OFF; qd[z.id] *= QB_OFF
+                    qn[z.id] = qn.get(z.id, 0.0) * QB_DECAY + (z.epa - z.db * exp); qd[z.id] = qd.get(z.id, 0.0) * QB_DECAY + z.db; qlast[z.id] = s
+                if b.db >= 5:
+                    R["ps"].update(off, de, b.epa_db / b.db)
+                if b.ru >= 5:
+                    R["rs"].update(off, de, b.epa_ru / b.ru)
+        for tm, qi, rr in ((h, qh, rh), (a, qa, ra)):
+            if qi is not None:
+                tq[tm] = rr if tm not in tq else tq[tm] + TQ_A * (rr - tq[tm]); lastqb[tm] = qi
+            lastday[tm] = day; lastwd[tm] = r.weekday
+        if not pd.isna(r.spread_line):
+            e = float(r.spread_line) - (MR[h] - MR[a] + (0 if neu else H)); MR[h] += K_MM * e / 2; MR[a] -= K_MM * e / 2
+            if not neu:
+                H += K_H * e
+    return pd.DataFrame(rows), el, pp
+
+
+def ridge(X, y, a):
+    return np.linalg.solve(X.T @ X + a * np.eye(X.shape[1]), X.T @ y)
+
+
+def fit_predict(d):
+    """Season walk-forward. Scale and penalty are chosen inside the training window (the last three training seasons
+    as the inner check), then the model is refitted on every training season and the test season is priced once."""
+    d = d.copy(); d["pm_v2"] = np.nan; d["pm_v2o"] = np.nan; log = []
+    for S in sorted(x for x in d.season.unique() if x >= FIRST_TEST):
+        tr = d[(d.season >= FIRST_TRAIN) & (d.season < S) & d.res.notna()]
+        sc = tr[FEATS].std().replace(0, 1.0).to_numpy()
+        inner_tr = tr[tr.season < S - 3]; inner_va = tr[tr.season >= S - 3]; best = None
+        for a in ALPHAS:
+            b = ridge(inner_tr[FEATS].to_numpy() / sc, inner_tr.res.to_numpy(), a)
+            m = float(np.mean(np.abs(inner_va.res.to_numpy() - (inner_va[FEATS].to_numpy() / sc) @ b)))
+            if best is None or m < best[0]:
+                best = (m, a)
+        b = ridge(tr[FEATS].to_numpy() / sc, tr.res.to_numpy(), best[1])
+        te = d.season == S
+        d.loc[te, "pm_v2"] = (d.loc[te, FEATS].to_numpy() / sc) @ b
+        Xo = d.loc[te, FEATS].copy(); Xo["qb"] = d.loc[te, "qb_open"]; Xo["qgap"] = d.loc[te, "qgap_open"]
+        d.loc[te, "pm_v2o"] = (Xo.to_numpy() / sc) @ b
+        assert tr.season.max() < S
+        log.append((int(S), len(tr), int(tr.season.min()), int(tr.season.max()), best[1], dict(zip(FEATS, np.round(b / sc, 3)))))
+    return d, log
+
+
+if __name__ == "__main__":
+    g, t, q = load()
+    d, el, pp = build(g, t, q)
+    d = d[d.season >= 2006].reset_index(drop=True)
+    d, log = fit_predict(d)
+    n = pd.read_csv(D + "nfelo_games.csv"); k = n.game_id.str.split("_", expand=True)
+    n["key"] = k[0] + "_" + k[1] + "_" + k[2].replace(NORM) + "_" + k[3].replace(NORM)
+    d["key"] = d.season.astype(str) + "_" + d.week.map(lambda w: "%02d" % w) + "_" + d.away + "_" + d.home
+    n = n.drop_duplicates("key").set_index("key")
+    d["op"] = -d.key.map(n.home_line_open); d["cl_nf"] = -d.key.map(n.home_line_close); d["top"] = d.key.map(n.total_line_open)
+    d.to_csv(OUT, index=False)
+    for x in log:
+        print("fold", x[0], "train", x[1], "games", x[2], "to", x[3], "penalty", x[4])
+    print("last fold weights (points per unit):", log[-1][5])
+    print("rows", len(d), "with a number", int(d.pm_v2.notna().sum()), "with an opener", int(d.op.notna().sum()))
