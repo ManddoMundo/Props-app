@@ -4,12 +4,10 @@
 # wind: reads the public forecast archive for each outdoor stadium and counts unders in forecast wind. No secret is used.
 # Both print their report in the run summary. Nothing is saved, no pick is logged, nothing is priced for the desk and
 # no credits are spent. Only counts and averages are printed.
-# Weekly: Tuesdays about 10:40 AM Eastern it recounts both on whatever closing files are on file (the new-games count).
-# The closing files themselves come from the hand-run history pull, which the weekly Claude task starts first.
+# Weekly: a Claude scheduled task ("Fair Line NFL shadow recount", Tuesdays) starts the history pull for the week's NFL
+# closing files and then this read, and reports the new-games count. This file has no schedule of its own.
 name: NFL lab read
 on:
-  schedule:
-    - cron: "40 15 * * 2"
   workflow_dispatch:
     inputs:
       what:
