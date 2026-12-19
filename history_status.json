@@ -2941,14 +2941,114 @@
    "credits": 80,
    "listed": 2,
    "hr": 87
+  },
+  "NFL_2026-12-18": {
+   "games": 0,
+   "rows": 0,
+   "credits": 0
+  },
+  "NFL_2026-12-17": {
+   "games": 1,
+   "rows": 282,
+   "credits": 40,
+   "listed": 1,
+   "hr": 36
+  },
+  "NFL_2026-12-14": {
+   "games": 1,
+   "rows": 302,
+   "credits": 40,
+   "listed": 1,
+   "hr": 38
+  },
+  "NFL_2026-12-13": {
+   "games": 13,
+   "rows": 3407,
+   "credits": 520,
+   "listed": 13,
+   "hr": 440
+  },
+  "NFL_2026-12-12": {
+   "games": 0,
+   "rows": 0,
+   "credits": 0
+  },
+  "NFL_2026-12-11": {
+   "games": 0,
+   "rows": 0,
+   "credits": 0
+  },
+  "NFL_2026-12-10": {
+   "games": 1,
+   "rows": 281,
+   "credits": 40,
+   "listed": 1,
+   "hr": 36
+  },
+  "NFL_2026-12-07": {
+   "games": 1,
+   "rows": 243,
+   "credits": 40,
+   "listed": 1,
+   "hr": 31
+  },
+  "NFL_2026-12-06": {
+   "games": 12,
+   "rows": 3100,
+   "credits": 480,
+   "listed": 12,
+   "hr": 399
+  },
+  "NFL_2026-12-05": {
+   "games": 0,
+   "rows": 0,
+   "credits": 0
+  },
+  "NFL_2026-12-04": {
+   "games": 0,
+   "rows": 0,
+   "credits": 0
+  },
+  "NFL_2026-12-03": {
+   "games": 1,
+   "rows": 329,
+   "credits": 40,
+   "listed": 1,
+   "hr": 42
+  },
+  "NFL_2026-11-30": {
+   "games": 1,
+   "rows": 251,
+   "credits": 40,
+   "listed": 1,
+   "hr": 36
+  },
+  "NFL_2026-11-29": {
+   "games": 10,
+   "rows": 2217,
+   "credits": 400,
+   "listed": 10,
+   "hr": 327
+  },
+  "NFL_2026-11-28": {
+   "games": 0,
+   "rows": 0,
+   "credits": 0
+  },
+  "NFL_2026-11-27": {
+   "games": 1,
+   "rows": 288,
+   "credits": 40,
+   "listed": 1,
+   "hr": 41
   }
  },
- "updated_utc": "2026-12-10 16:53",
- "last_spent": 18704,
- "remaining": 43811,
+ "updated_utc": "2026-12-19 20:32",
+ "last_spent": 1690,
+ "remaining": 39082,
  "errors": [],
  "notes": [
-  "early props (72h): every day in the seasons asked for is saved."
+  "closing props: every day in the seasons asked for is saved."
  ],
  "am": {
   "NBA_2026-11-27": {
