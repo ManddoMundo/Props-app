@@ -2,12 +2,14 @@
 
 Rule, fixed in file 65 before this was run: outdoor games, the wind forecast made one day before kickoff between 10 and 19 mph
 (Open-Meteo Previous Runs archive, GFS, at the stadium coordinates in weather.py, averaged over the four clock hours from
-kickoff: the app's own wind number as it would have read the day before), the under at the closing total. Seasons 2021 on.
+kickoff: the app's own wind number as it would have read the day before), the under at the closing total. Seasons 2021 on
+in the plan; the archive turned out to hold day-before wind from 2024 on only, so that is what can be scored.
 Pass: at least 150 games in the band, 52.4% or better with z of 2.0 or more, and 2024 and 2025 together not under 50%.
 
 Run: python3 nfl_wind_read.py <folder holding games.csv>      (from the pipeline folder; it reads weather.py's stadium table)
 """
 import os, sys, json, math, time, datetime, urllib.request, urllib.parse
+from concurrent.futures import ThreadPoolExecutor
 import pandas as pd
 
 D = sys.argv[1].rstrip("/") + "/"
@@ -24,11 +26,11 @@ def fetch(lat, lon, start, end):
     err = None
     for k in range(3):
         try:
-            with urllib.request.urlopen(API + "?" + q, timeout=90) as r:
+            with urllib.request.urlopen(API + "?" + q, timeout=60) as r:
                 h = json.load(r)["hourly"]
             return {v: dict(zip(h["time"], h.get(v) or [None] * len(h["time"]))) for v in VARS}
         except Exception as e:
-            err = e; time.sleep(30 * (k + 1))
+            err = e; time.sleep(10 * (k + 1))
     print("forecast not read:", lat, lon, start, end, str(err)[:160], file=sys.stderr, flush=True); return None
 
 
@@ -49,24 +51,32 @@ def fmt(w, l):
 
 def main():
     g = pd.read_csv(D + "games.csv", low_memory=False)
-    g = g[(g.season >= 2021) & g.result.notna() & g.total_line.notna() & g.roof.isin(["outdoors", "open"]) & g.gametime.notna()].copy()
+    FROM = int(os.environ.get("WIND_FROM", 2024))      # the day-before archive holds wind from 2024 on (the first run found none for 2021 and 2022)
+    g = g[(g.season >= FROM) & g.result.notna() & g.total_line.notna() & g.roof.isin(["outdoors", "open"]) & g.gametime.notna()].copy()
     g["tot"] = g.home_score + g.away_score
     yday = (datetime.date.today() - datetime.timedelta(days=1)).isoformat()
-    T0, WAIT, CAP = time.time(), float(os.environ.get("WIND_WAIT", 2)), float(os.environ.get("WIND_MINUTES", 30)) * 60
-    cache, rows, nosd, failed, skipped = {}, [], 0, 0, 0
+    T0, CAP = time.time(), float(os.environ.get("WIND_MINUTES", 30)) * 60
+    rows, nosd, failed, skipped = [], 0, 0, 0
     g["sid"] = g.stadium_id.astype(str)
     span = g.groupby(["sid", "season"]).gameday.agg(["min", "max"])
+    keys = [k for k in span.index if k[0] in weather.SD]
+
+    def one(key):
+        if time.time() - T0 > CAP:
+            return key, "late"
+        lo, hi = span.loc[key, "min"], min((datetime.date.fromisoformat(span.loc[key, "max"]) + datetime.timedelta(days=1)).isoformat(), yday)
+        out = fetch(weather.SD[key[0]][3], weather.SD[key[0]][4], lo, hi)
+        print("read", key, "ok" if out else "FAILED", round(time.time() - T0), "s", file=sys.stderr, flush=True)
+        return key, out
+
+    with ThreadPoolExecutor(max_workers=4) as ex:      # the archive answers some stretches slowly: four at a time
+        cache = dict(ex.map(one, keys))
     for r in g.itertuples():
         if r.sid not in weather.SD:
             nosd += 1; continue
-        key = (r.sid, int(r.season))
-        if key not in cache:
-            if time.time() - T0 > CAP:
-                skipped += 1; continue
-            lo, hi = span.loc[key, "min"], min((datetime.date.fromisoformat(span.loc[key, "max"]) + datetime.timedelta(days=1)).isoformat(), yday)
-            cache[key] = fetch(weather.SD[r.sid][3], weather.SD[r.sid][4], lo, hi); time.sleep(WAIT)
-            print("read", key, "ok" if cache[key] else "FAILED", round(time.time() - T0), "s", file=sys.stderr, flush=True)
-        s = cache[key]
+        s = cache.get((r.sid, int(r.season)))
+        if s == "late":
+            skipped += 1; continue
         if s is None:
             failed += 1; continue
         rows.append(dict(season=int(r.season), week=int(r.week), tot=r.tot, total_line=r.total_line, measured=None if pd.isna(r.wind) else float(r.wind),
@@ -75,7 +85,7 @@ def main():
     print("# NFL lab read: test G2b, wind and totals on the forecast\n")
     if d.empty:
         print("No forecast was read. NOT SCORED."); return
-    print(f"Outdoor games 2021 on with a closing total: {len(g)}. No stadium coordinates: {nosd}. Forecast request failed: {failed}. Not reached before the time cap: {skipped}. With a day-before forecast: {int(d.d1.notna().sum())}; two days before: {int(d.d2.notna().sum())}; newest run: {int(d.d0.notna().sum())}; a measured wind on file: {int(d.measured.notna().sum())}.")
+    print(f"Outdoor games {FROM} on with a closing total: {len(g)}. No stadium coordinates: {nosd}. Forecast request failed: {failed}. Not reached before the time cap: {skipped}. With a day-before forecast: {int(d.d1.notna().sum())}; two days before: {int(d.d2.notna().sum())}; newest run: {int(d.d0.notna().sum())}; a measured wind on file: {int(d.measured.notna().sum())}.")
     print("Day-before forecasts by season:", d[d.d1.notna()].groupby("season").size().to_dict(), "\n")
     b = d[d.d1.notna() & d.measured.notna()]
     if len(b) > 10:
