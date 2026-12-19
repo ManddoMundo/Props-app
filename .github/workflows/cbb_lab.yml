@@ -3,6 +3,8 @@
 # It saves nothing, logs no pick, prices nothing for the desk and spends no credits. Only counts and averages are printed.
 name: CBB lab read
 on:
+  schedule:
+    - cron: "20 13 * * 1"      # Mondays about 8:20 AM Eastern: the weekly read, printed in the run summary
   workflow_dispatch:
     inputs:
       what:

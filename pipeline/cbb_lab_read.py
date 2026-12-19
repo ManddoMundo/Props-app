@@ -144,7 +144,7 @@ def first_read():
     matched = {}; miss = 0; ex = []
     for gid, g in G.items():
         a, _, h = g["label"].partition(" @ ")
-        try: st = pd.Timestamp(g["st"][:16], tz="America/New_York")
+        try: st = pd.Timestamp(g["st"][:16], tz="America/New_York") if len(g["st"]) >= 16 and ":" in g["st"][:16] else None      # a start with no clock time is matched by its day
         except Exception: st = None
         best, bs, flip = None, 0.0, False
         for r, tip in rowsX:
@@ -155,10 +155,11 @@ def first_read():
             if max(s1, s2) > bs: best, bs, flip = r, max(s1, s2), s2 > s1
         if best is None or bs < 0.82:
             miss += 1
-            if len(ex) < 6: ex.append(f"{g['label']} ({g['st']}, best {bs:.2f})")
+            if len(ex) < 6 and g["st"][:10] < str(today): ex.append(f"{g['label']} ({g['st']}, best {bs:.2f})")
             continue
         matched[gid] = (best, flip)
-    print(f"Trail games tied to a finished schedule game: {len(matched)}. Not tied: {miss} (games still to come, non Division I opponents, or names too different)." + (f" Examples not tied: {'; '.join(ex)}." if ex else ""))
+    todo = sum(1 for g in G.values() if g["st"][:10] >= str(today))
+    print(f"Trail games tied to a finished schedule game: {len(matched)}. Not tied: {miss}, of which {todo} are today's or later (not finished). The rest are non Division I opponents or names too different." + (f" Examples not tied: {'; '.join(ex)}." if ex else ""))
     if not matched: print("Nothing to score."); return
     closes = cbb.load_lines()
     # which way round is a spread row written? Test both readings against ESPN's closing number.
