@@ -70,5 +70,5 @@ jobs:
         if: ${{ github.event.inputs.what != 'p1' }}
         run: |
           cd pipeline
-          python3 nfl_wind_read.py "$RUNNER_TEMP/nfl" | tee "$RUNNER_TEMP/wind.md"
+          python3 -u nfl_wind_read.py "$RUNNER_TEMP/nfl" | tee "$RUNNER_TEMP/wind.md"
           cat "$RUNNER_TEMP/wind.md" >> "$GITHUB_STEP_SUMMARY"
