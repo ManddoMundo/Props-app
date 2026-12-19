@@ -432,12 +432,30 @@ def nfl():
     c = CFG["NFL"]; g = pd.read_csv(D + "nfl_games.csv", low_memory=False)
     g = g[g.season >= 2005].sort_values(["season", "week", "gameday", "gametime"]).reset_index(drop=True)
     el, pp, rows, src = Elo(c), Pts(PTS["NFL"]), [], {}
+    # v4.29.0: game model v2 (nfl_v2.py) gives the margin where it has one: every game from 2015 on. It adds pass and rush
+    # efficiency, the quarterback and market memory to these ratings. If it cannot be read, the ratings carry on alone.
+    try:
+        import nfl_v2
+        V = nfl_v2.V2(D); v2n = 0
+    except Exception as e:
+        print("NFL v2 not used, the ratings carry on alone:", str(e)[:160]); V = None; v2n = 0
+    lastg = {}      # each club's previous game day and weekday: an opening line can be posted before a Monday game ends
     for r in g.itertuples():
         el.pre(r.home_team, r.season); el.pre(r.away_team, r.season); pp.pre(r.home_team, r.season); pp.pre(r.away_team, r.season)
         neu = r.location == "Neutral"; d = el.diff(r.home_team, r.away_team, neu); ph, pa = pp.proj(r.home_team, r.away_team, neu)
         res = None if pd.isna(r.result) else float(r.result)
+        pm0 = d / c["PPE"]; pm = pm0
+        day0 = datetime.date.fromisoformat(str(r.gameday))
+        mnf = any(t in lastg and lastg[t][1] == "Monday" and (day0 - lastg[t][0]).days <= 8 for t in (r.home_team, r.away_team))
+        if V is not None:
+            try:
+                x = V.margin(r, pm0, ph - pa)
+                if x is not None and x == x:
+                    pm = x; v2n += 1
+            except Exception as e:
+                print("NFL v2 stopped at", r.game_id, "and the ratings carry on alone:", str(e)[:160]); V = None
         rows.append(dict(season=int(r.season), week=int(r.week), gid=r.game_id, gt=r.game_type, day=str(r.gameday), time=None if pd.isna(r.gametime) else str(r.gametime), away=r.away_team, home=r.home_team,
-                         pm=d / c["PPE"], pt=ph + pa, res=res, spr=None if pd.isna(r.spread_line) else float(r.spread_line),
+                         pm=pm, pm0=pm0, mnf=int(mnf), pt=ph + pa, res=res, spr=None if pd.isna(r.spread_line) else float(r.spread_line),
                          tl=None if pd.isna(r.total_line) else float(r.total_line), tot=None if res is None else float(r.home_score + r.away_score),
                          sh=None if res is None else int(r.home_score), sa=None if res is None else int(r.away_score),
                          rest=[None if pd.isna(r.away_rest) else int(r.away_rest), None if pd.isna(r.home_rest) else int(r.home_rest)],
@@ -447,6 +465,14 @@ def nfl():
         src[r.game_id] = r
         if res is not None:
             el.update(r.home_team, r.away_team, d, res, True); pp.update(r.home_team, r.away_team, r.home_score, r.away_score, neu)
+            lastg[r.home_team] = lastg[r.away_team] = (day0, r.weekday)
+            if V is not None:
+                try:
+                    V.update(r)
+                except Exception as e:
+                    print("NFL v2 stopped at", r.game_id, "and the ratings carry on alone:", str(e)[:160]); V = None
+    v2on = V is not None and v2n > 0
+    print("NFL game model:", f"v2 on {v2n} games ({V.pbp_games} games of this season's play-by-play read)" if v2on else "the first ratings")
     cur = int(g.season.max()); test = [r for r in rows if 2015 <= r["season"] < cur]; bt = score(test)
     up = [r for r in rows if r["res"] is None and r["season"] == cur]
     wk = min((r["week"] for r in up), default=None)
@@ -477,7 +503,14 @@ def nfl():
         g["inj"] = inj_card(IJ, r["away"], r["home"], "NFL")
         g["venue"] = weather.venue(w, r.get("roof"), r.get("neutral"))      # v4.3.0: the same roof, wind and temp keys as before, plus wx (the whole forecast) for the weather report
         games.append(g)
-    return dict(games=games, week=wk, season=cur, bt=bt, this=score(done), seasons=seasons(rows, 2015), mvbt=moves_nfl(rows, NF) if NF else None, last=dict(week=lastwk, games=[final(r) for r in done if r["week"] == lastwk]),
+    mvbt = moves_nfl(rows, NF) if NF else None
+    if mvbt and v2on:      # the three lines about our own number are counted on the seasons v2 covers; the rest keep every season
+        # and without games where a club is coming off a Monday game: there the model already knows a result the opener did not
+        m2 = moves_nfl([r for r in rows if r["season"] >= 2015 and not r["mnf"]], NF)
+        if m2:
+            mvbt.update({k: m2[k] for k in ("called", "open_ats", "close_ats") if k in m2}); mvbt["model_since"] = 2015
+    return dict(games=games, week=wk, season=cur, bt=bt, this=score(done), seasons=seasons(rows, 2015), mvbt=mvbt, last=dict(week=lastwk, games=[final(r) for r in done if r["week"] == lastwk]),
+                model="v2" if v2on else "ratings",
                 cfg=dict(c, pts=PTS["NFL"], test="2015 to %d seasons, every game priced before it was played, against the closing consensus spread and total" % (cur - 1)))
 
 
