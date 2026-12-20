@@ -135,12 +135,12 @@ market lane (books only, no model; 710 sides priced the v3.45 way, 34 rebuilt fr
     NFL rush_yds (older, rebuilt) 1-0  hit 100.0%  books said 55.0%  break-even 53.5%  flat units +0.87  per bet +87.0%
 GAME PRICE LANE (v4.2 shadow, not staked). Hard Rock's price against the sharp-weighted market.
   no sides logged yet
-  fair number check, 555 graded Hard Rock markets (1110 sides): log-loss 0.67507 vs HR 0.67587 | Brier 0.2415 vs HR 0.24183
-    value -100% to -4%: 686 sides, hit 46.5% (avg EV -6.0%), return -3.6%
-    value -4% to +0%: 421 sides, hit 55.3% (avg EV -2.8%), return -4.2%
+  fair number check, 567 graded Hard Rock markets (1134 sides): log-loss 0.6746 vs HR 0.67544 | Brier 0.24125 vs HR 0.24161
+    value -100% to -4%: 701 sides, hit 46.4% (avg EV -6.0%), return -3.9%
+    value -4% to +0%: 430 sides, hit 55.6% (avg EV -2.8%), return -3.9%
     value +0% to +2%: 3 sides, hit 100.0% (avg EV +0.3%), return +90.9%
-  FL EXCHANGES (shadow): novig 13-23 (-11.96u, 5 open, CLV +0.7%/37); kalshi 14-15 (-3.23u, 5 open, CLV -1.5%/33)
-  does the fair chance come true (1 canonical side/market): said 51% hit 50% [45-55%] (404); said 58% hit 43% [26-63%] (23); said 65% hit 57% [44-69%] (58); said 79% hit 77% [66-85%] (70)
+  FL EXCHANGES (shadow): novig 14-23 (-10.90u, 4 open, CLV +0.7%/37); kalshi 14-15 (-3.23u, 5 open, CLV -1.5%/33)
+  does the fair chance come true (1 canonical side/market): said 51% hit 50% [46-55%] (412); said 58% hit 43% [26-63%] (23); said 65% hit 58% [46-70%] (62); said 79% hit 77% [66-85%] (70)
   PROMOTION TEST: not met
     -- graded sides: 0 (needs >= 200)
     -- closed sides: 0 (needs >= 200)
@@ -148,13 +148,13 @@ GAME PRICE LANE (v4.2 shadow, not staked). Hard Rock's price against the sharp-w
     -- clustered CLV t-stat: None (needs >= 2.0)
     -- share that beat the close: None (needs >= 0.5)
     -- ROI z-score guard: None (needs >= -2.0)
-POLYMARKET WALLET BOARD (v4.2 tracking only). 1675 wallets seen, 5 with 60+ directional NFL/NBA games.
+POLYMARKET WALLET BOARD (v4.2 tracking only). 1697 wallets seen, 5 with 60+ directional NFL/NBA games.
   last pull: 2026-12-19 21:00 ET, tracked list: 150 wallets from Polymarket sports leaderboard; errors: none
-  0x73c8..e1b1  games 72 (Neff 58, NBA 72, NFL 0)  dollars 128,567  CLV +1.47% (t=+1.68, post +1.11%)  result +11.97%
-  0x5268..135d  games 81 (Neff 46, NBA 63, NFL 18)  dollars 260,237  CLV +0.59% (t=+0.96, post +0.47%)  result -19.20%
-  0xdc41..dd7e  games 66 (Neff 44, NBA 63, NFL 3)  dollars 439,126  CLV -0.23% (t=-0.10, post -0.22%)  result -2.76%
-  0x821f..c7d3  games 91 (Neff 90, NBA 91, NFL 0)  dollars 21,490  CLV -0.91% (t=-1.59, post -0.82%)  result +16.44%
-  0x6ac5..4b6e  games 70 (Neff 69, NBA 66, NFL 4)  dollars 4,794,021  CLV -2.56% (t=-3.14, post -2.01%)  result +21.55%
+  0x73c8..e1b1  games 76 (Neff 61, NBA 76, NFL 0)  dollars 135,830  CLV +1.14% (t=+1.42, post +0.93%)  result +10.37%
+  0x5268..135d  games 82 (Neff 46, NBA 64, NFL 18)  dollars 260,919  CLV +0.59% (t=+0.98, post +0.48%)  result -19.02%
+  0xdc41..dd7e  games 67 (Neff 44, NBA 64, NFL 3)  dollars 439,792  CLV -0.22% (t=-0.02, post -0.19%)  result -2.68%
+  0x821f..c7d3  games 94 (Neff 93, NBA 94, NFL 0)  dollars 22,136  CLV -0.79% (t=-1.38, post -0.72%)  result +13.05%
+  0x6ac5..4b6e  games 72 (Neff 71, NBA 68, NFL 4)  dollars 4,989,442  CLV -2.55% (t=-3.13, post -1.97%)  result +18.34%
 
 COMBINED FAIR PRICE, SHADOW BOOK (tracking only; settings fixed from 2025-26; judge at 200 graded sides under the full price)
 days logged: 20, first 2026-11-29, last 2026-12-19
@@ -171,5 +171,5 @@ Hard Rock only
   where the full-price sides were: betrivers 97, betmgm 96, draftkings 66, fanduel 36, williamhill_us 13, hardrockbet 6, fanatics 2
   with Pinnacle on the line: 171 of 316
 College paper test (tracking only) since 2026-12-01: first line 59-68-0, -15.53 units, line moved toward the pick 29 of 39 | closing line 62-64-0, -8.71 units | open 0
-College props shadow book (tracking only) since 2026-12-01: 1069 graded of 500 needed, model side 599-470 +19.29 units, average miss 3.39 against the line's 3.43, 73 open
-College prop picks (tracking only; model 10% or more above the books on its side): 251-177 +33.17 units | overs 11-11 -1.67 | unders 240-166 +34.84 | at Hard Rock 28-20 +1.55 | 32 open
+College props shadow book (tracking only) since 2026-12-01: 1140 graded of 500 needed, model side 643-497 +28.84 units, average miss 3.46 against the line's 3.49, 0 open
+College prop picks (tracking only; model 10% or more above the books on its side): 271-189 +38.46 units | overs 11-13 -3.67 | unders 260-176 +42.13 | at Hard Rock 28-20 +1.55 | 0 open
