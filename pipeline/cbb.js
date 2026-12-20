@@ -127,10 +127,10 @@ function cbbHtml() {
       ${gd && !gd.done ? `<div class="gpl cb-gdl">${cbCard(gd, 0)}</div>` : ''}
       <button class="pv-link" data-go="games"><b>All ${T.length} games on the slate</b><span>Games</span></button>
       ${siteRowHtml()}
-      ${cbNote(`Prop picks are player prop lines where the model rates its side ${K.pk ? Math.round(K.pk.gap * 100) : 10}% or more above the books. Each is logged once at the first line seen, one unit, and never changed. Spread picks are off the page while the game model is reworked. College is still in testing and nothing here is staked.`, 'grec', 'The record and the method')}`; }
+      ${cbNote(`Prop picks are player prop lines where the model rates its side ${K.pk ? Math.round(K.pk.gap * 100) : 10}% or more above the books. Each is logged once at the first line seen and never changed. The grade is the size of that gap: A from 10%, AA from 15%, AAA from 20%, staked at half a unit, three quarters and one unit on paper. Spread picks are off the page while the game model is reworked. College is still in testing and no money is staked.`, 'grec', 'The record and the method')}`; }
   if (view === 'rank') return `${cbMast(d, `${d.teams.length} teams · ratings through ${esc(cbMD(d.through))}`)}${cbRank(d, H)}`;
   if (view === 'mu') return `${cbMast(d, 'Any two teams, on either floor')}${cbMatch(d, H)}`;
-  if (view === 'paper') return `${cbMast(d, 'Player prop picks on paper, one unit a pick, no stake')}${tv(cbPkRule())}${cbPropsRec()}${cbSeason(d)}
+  if (view === 'paper') return `${cbMast(d, 'Player prop picks on paper, graded A to AAA and staked by grade')}${tv(cbPkRule())}${cbPropsRec()}${cbSeason(d)}
     <details class="prose scr cb-how cb-spt"><summary>The spread test, off the page while the model is reworked</summary>${cbRuleTxt(d)}${cbPaper(d)}</details>${how}`;
   return `${cbMast(d, `${nUp} games to come · tracked, no stake`)}${tv()}${cbSlate(d, H)}
     ${cbNote(`Every Division I game on the slate with the model\u2019s projected score, spread, total and chance to win. A game tagged \u201coff\u201d sits ${d.k.gap} or more points from the book\u2019s spread. Spreads and totals here are projections only: no game is picked while the game model is reworked.`, 'sim', 'Compare any two teams')}`;
@@ -148,13 +148,26 @@ const cbUn = u => `${u >= 0 ? '+' : ''}${(+u).toFixed(2)} units`;
 const cbWL = r => r && r.w + r.l ? `${r.w}-${r.l}` : 'New';
 const cbPkRes = p => p.st === 'open' ? '' : p.st === 'void' ? '<span class="gp-tg">Void</span>' : p.st === 'push' ? '<span class="gp-tg">Push</span>' : `<span class="gp-tg ${p.won ? 'hit' : 'miss'}">${p.won ? 'Hit' : 'Miss'}</span>`;
 const cbPkGame = (p, t) => { const [a, h] = String(p.tm || '').split(' @ '); return !h ? `${t.ab}${p.tm ? ' · ' + p.tm : ''}` : t.ab === h ? `${h} vs ${a}` : t.ab === a ? `${a} at ${h}` : `${t.ab} · ${p.tm}`; };
+/* v4.30.0 the pick card as a ticket, with a grade and a paper stake (asked for by Armanddo, Dec 19: a grading system for unit betting, and a
+   card that says plainly what the bet is). Top to bottom: who and when; THE BET in large type with its price and book; the grade and the
+   stake; three labelled numbers (the model's chance, the books' chance with the house cut out, the gap between them); the projection
+   against the line. The grade and stake come with the pick from cbb_pl.py (PICK_GRADES) and never change after it is logged. A pick
+   logged before grades existed shows the grade its gap gives and the one flat unit it was tracked at. Display only. */
+const CB_STK = { 1: 'One unit', 0.75: 'Three quarters of a unit', 0.5: 'Half a unit', 0.25: 'A quarter of a unit' };
+const cbUnit = () => { const K = cbPkOf(); return (K.pk && K.pk.unit) || 25; };
+const cbUs = u => `${u >= 0 ? '+' : '\u2212'}${Math.abs(u).toFixed(2)}u`;
 function cbPkCard(p, i, pls) {
   const t = cbT(p.t), M = CB_MK[p.mk] || [p.mk, String(p.mk).toUpperCase()], mine = p.sd === 'o' ? p.po : 1 - p.po, bks = p.sd === 'o' ? p.nv : 1 - p.nv;
   const g = (CBB.d.games || []).find(x => x.id === p.g), pl = pls[p.pid] || { num: p.num != null ? p.num : '', pos: p.pos || '' };
-  const when = p.st === 'open' ? (g && g.tip ? ` · ${cbTime(g.tip)}` : '') : p.y != null ? ` · finished with ${p.y}` : '';
-  return `<article class="cbp cb-pk${p.st === 'open' ? '' : ' fin'}${S.fresh && i < 12 ? ' in' : ''}" style="${cbTc(t)};--i:${i}"><header class="cbp-h">${cbJersey(t, pl)}<span class="cbp-n"><b>${esc(p.nm)}</b><em>${esc(cbPkGame(p, t))}${when}</em></span></header>
-    <div class="cbp-r"><small>${M[1]}</small><span class="cbp-m"><b>${p.sd === 'o' ? 'Over' : 'Under'} ${p.l}<span class="gp-tg t-lean">${Math.round(p.gap * 100)}% apart</span>${cbPkRes(p)}</b><em>Model ${(+p.mu).toFixed(1)} · ${cbPc(mine)} · books ${cbPc(bks)}</em></span>
-      <span class="cbp-x"><b>${odds(p.px)}</b><small>${esc(cbBk(p.bk))}</small></span></div></article>`;
+  const when = p.st === 'open' ? (g && g.tip ? ` · ${cbTime(g.tip)}` : '') : '';
+  const su = p.su || 0, stake = su ? (CB_STK[su] || `${su} units`) : 'One unit', usd = su ? `${money(su * cbUnit())} on paper` : 'flat, logged before grades';
+  const res = p.st === 'open' ? '' : `<span class="cpk-res">${cbPkRes(p)}${p.y != null ? `<em>finished with ${p.y}</em>` : ''}${p.st === 'done' && p.u != null ? `<b class="${p.u >= 0 ? 'pos' : 'neg'}">${cbUs(su ? su * p.u : p.u)}</b>` : ''}</span>`;
+  const cell = (l, v, c) => `<span class="cell"><small>${l}</small><span${c ? ` class="${c}"` : ''}>${v}</span></span>`;
+  return `<article class="cbp cb-pk cpk${p.st === 'open' ? '' : ' fin'}${S.fresh && i < 12 ? ' in' : ''}" style="${cbTc(t)};--i:${i}"><header class="cbp-h">${cbJersey(t, pl)}<span class="cbp-n"><b>${esc(p.nm)}</b><em>${esc(cbPkGame(p, t))}${when}</em></span></header>
+    <div class="cpk-bet"><span class="cpk-k"><small>The bet</small><b>${p.sd === 'o' ? 'Over' : 'Under'} ${p.l}</b><em>${M[0].toLowerCase()}</em></span><span class="cbp-x"><b>${odds(p.px)}</b><small>${esc(cbBk(p.bk))}</small></span></div>
+    <div class="cpk-stk">${p.gr ? `<span class="seal sm g" aria-label="Grade ${esc(p.gr)}">${esc(p.gr)}</span>` : ''}<span class="cpk-u"><small>Stake</small><b>${stake}</b><em>${usd}</em></span>${res}</div>
+    <div class="tk-cells k3 cpk-c">${cell("Model's chance", cbPc(mine))}${cell("Books' chance", cbPc(bks))}${cell('Gap', '+' + Math.floor(p.gap * 100 + 1e-6), 'pos')}</div>
+    <p class="cpk-f">Model projects ${(+p.mu).toFixed(1)} against a line of ${p.l}</p></article>`;
 }
 function cbPkFold(L, key, word, pls) {
   return `<div class="dk-fold${S.unf[key] ? ' all' : ''}" data-fold="${key}"><div class="cbp-l cb-pkl">${L.map((p, i) => cbPkCard(p, i, pls).replace('<article class="', i >= CB_FIRST ? '<article class="xr ' : '<article class="')).join('')}</div>${L.length > CB_FIRST ? `<button type="button" class="more dk-unf" data-act="unfold" data-k="${key}" aria-expanded="${!!S.unf[key]}">${S.unf[key] ? 'Show fewer' : `Show all ${L.length} ${word}`}</button>` : ''}</div>`;
@@ -163,8 +176,8 @@ function cbPkDesk(d, live, T) {
   const K = cbPkOf(), gap = K.pk ? Math.round(K.pk.gap * 100) : 10, today = K.P.filter(p => p.d === live), prevDay = K.P.map(p => p.d).filter(x => x < live).sort().pop(), prev = prevDay ? K.P.filter(p => p.d === prevDay) : [];
   const pls = {}; if (K.D) for (const g of K.D.games || []) for (const pl of (g.hp || []).concat(g.ap || [])) pls[pl.pid] = pl;
   const nProp = K.D ? (K.D.games || []).filter(g => g.lined && g.day === live).length : 0, gr = prev.filter(p => p.st === 'done'), w = gr.filter(p => p.won).length;
-  const chips = `<div class="gp-slate cb-sl"><span><small>Games</small><b>${T.length}</b></span><span><small>With props</small><b>${nProp}</b></span><span><small>Prop picks</small><b class="g">${today.length}</b></span>${K.pk && K.pk.w + K.pk.l ? `<span><small>Pick record</small><b>${K.pk.w}-${K.pk.l}</b></span>` : ''}</div>
-      <div class="wr-head cb-dh"><b>${today.length ? "Today's prop picks" : 'No prop picks yet'}</b><span>first line seen, one unit, no stake</span></div>
+  const chips = `<div class="gp-slate cb-sl"><span><small>Games</small><b>${T.length}</b></span><span><small>With props</small><b>${nProp}</b></span><span><small>Prop picks</small><b class="g">${today.length}</b></span>${K.pk && K.pk.w + K.pk.l ? `<span><small>Pick record</small><b>${K.pk.w}-${K.pk.l}</b></span>` : ''}${K.pk && K.pk.stk && K.pk.stk.w + K.pk.stk.l ? `<span><small>Staked</small><b class="${K.pk.stk.units >= 0 ? 'g' : ''}">${cbUs(K.pk.stk.units)}</b></span>` : ''}</div>
+      <div class="wr-head cb-dh"><b>${today.length ? "Today's prop picks" : 'No prop picks yet'}</b><span>first line seen · graded A to AAA · paper stakes</span></div>
       <p class="wr-src">${CBP.st === 'error' ? 'The props file did not load. It comes back with the next build.' : !K.D ? 'Loading the prop picks.' : !K.has ? 'Prop picks start with the next run of the day.' : today.length ? `Player prop lines where the model rates its side ${gap}% or more above the books. Biggest gaps first.` : nProp ? `No line today has the model ${gap}% or more above the books on its side.` : 'Books post college props on game day, for the bigger games. Picks are logged with the late morning and evening pulls, once, and never changed.'}</p>`;
   const last = prev.length ? `<div class="wr-head cb-dh"><b>Last time out</b><span>${esc(cbMD(prevDay, { weekday: 'short', month: 'short', day: 'numeric' }))}${gr.length ? ` · ${w}-${gr.length - w}` : ''}</span></div>${cbPkFold(prev, 'cb2', 'results', pls)}` : '';
   return { n: today.length, chips, body: `${today.length ? cbPkFold(today, 'cb', 'prop picks', pls) : ''}${last}` };
@@ -234,7 +247,7 @@ function cbProps(d, H) {
       <p class="mut"><b>What is not known.</b> Whether it beats the books. That is still being tested, and nothing here is staked or reaches the desk.</p>
       ${D.unmatched && D.unmatched.length ? `<p class="mut">Book names not matched to a player today: ${D.unmatched.slice(0, 12).map(esc).join(', ')}.</p>` : ''}</details>`;
 }
-const cbPkRule = () => { const K = cbPkOf(), gap = K.pk ? Math.round(K.pk.gap * 100) : 10; return `<div class="wr-head cb-dh"><b>How it is scored</b><span>rule written down Dec 1</span></div><p class="wr-src">Every college prop line the books post is logged once, at the first line seen, with the model's side and the price. A line is a pick when the model rates its side ${gap}% or more above the books' chance with the house cut taken out. One unit a pick, graded from the box score the next morning. A player who does not play is void. Nothing is staked.</p>`; };
+const cbPkRule = () => { const K = cbPkOf(), gap = K.pk ? Math.round(K.pk.gap * 100) : 10; return `<div class="wr-head cb-dh"><b>How it is scored</b><span>rule written down Dec 1</span></div><p class="wr-src">Every college prop line the books post is logged once, at the first line seen, with the model's side and the price. A line is a pick when the model rates its side ${gap}% or more above the books' chance with the house cut taken out. Each pick gets a grade from the size of that gap and a paper stake from the grade: A from 10% is half a unit, AA from 15% is three quarters, AAA from 20% is one unit. A pick keeps the grade and stake it was logged with. Results come from the box score the next morning. A player who does not play is void. Paper only: no money is staked.</p>`; };
 function cbPropsRec() {
   if (CBP.st !== 'ready') { cbpLoad(); return CBP.st === 'error' ? '<p class="prose">The props record did not load. It comes back with the next build.</p>' : ''; }
   const K = cbPkOf(), sh = K.sh, pk = K.pk || {}, T = K.D.test || {}, t26 = (T['2026'] || {}).pts || {}, tile = cbPt, pct = r => r && r.w + r.l ? (100 * r.w / (r.w + r.l)).toFixed(1) + '%' : '';
@@ -244,6 +257,8 @@ function cbPropsRec() {
     return `<div class="cb-pr"><span class="cb-pd">${day(p.d)}</span><span class="cb-pb"><b>${esc(p.nm)}</b><em class="cb-pbk">${p.sd === 'o' ? 'Over' : 'Under'} ${p.l} ${M[0]} · ${odds(p.px)} · ${esc(cbBk(p.bk))}</em><em>${esc(cbPkGame(p, cbT(p.t)))}${p.y != null ? ` · finished with ${p.y}` : ''} · ${Math.round(p.gap * 100)}% apart</em></span>${cbPkRes(p)}</div>`; }).join('');
   const band = (lo, hi) => lo < 0 ? 'Books higher than the model' : hi > 1 ? `${Math.round(lo * 100)}% or more apart` : `${Math.round(lo * 100)}% to ${Math.round(hi * 100)}% apart`;
   const read = sh.read && sh.read.gap ? `<div class="wr-head cb-dh"><b>Every line, by how far apart</b><span>the model's side at the price logged</span></div><div class="cb-pl cb-rd">${sh.read.gap.filter(x => x[2] + x[3]).map(x => `<div class="cb-pr"><span class="cb-pb"><b>${band(x[0], x[1])}</b><em>${(100 * x[2] / (x[2] + x[3])).toFixed(1)}% · ${cbUn(x[4])}</em></span><span class="cb-rn">${x[2]}-${x[3]}</span></div>`).join('')}</div>` : '';
+  const gband = x => x.lo >= .2 ? `${Math.round(x.lo * 100)}% or more apart` : `${Math.round(x.lo * 100)}% to ${Math.round(x.lo * 100) + 5}% apart`, since = pk.stk && pk.stk.since ? day(pk.stk.since) : '';
+  const grades = pk.grades ? `<div class="wr-head cb-dh"><b>Grades</b><span>${since ? 'staked since ' + since : 'stakes start with the next picks logged'}</span></div><div class="cb-pl cb-rd cb-gr">${pk.grades.map(x => `<div class="cb-pr"><span class="seal sm g">${esc(x.g)}</span><span class="cb-pb"><b>${gband(x)} · ${(CB_STK[x.su] || x.su + ' units').toLowerCase()}</b><em>${x.flat.w + x.flat.l ? `${x.flat.w}-${x.flat.l} at one unit each · ${cbUn(x.flat.units)}` : 'none graded yet'}</em><em>${x.stk.w + x.stk.l ? `At its stake: ${x.stk.w}-${x.stk.l} · ${cbUn(x.stk.units)}` : 'At its stake: none graded yet'}</em></span></div>`).join('')}</div><p class="wr-src">The grades were set on Dec 19 from the record at one unit each, so the first line under each grade is how they were chosen, not a test of them. The test is the second line: picks logged with a grade, at its stake.</p>` : '';
   return `<section class="wr cb-pp" aria-label="College prop picks record"><div class="wr-head"><b>Prop picks</b><span>tracking only${sh.since ? ', since ' + day(sh.since) : ''}</span></div>
       <div class="cb-pts">${tile('Prop picks', cbWL(pk), pk.w + pk.l ? `${pct(pk)} · ${cbUn(pk.units)} at the prices logged` : K.has ? `${pk.open || 0} open · graded each morning` : 'counted from the next run', 'k')}
         ${tile('At Hard Rock\u2019s price', cbWL(pk.hr), pk.hr && pk.hr.w + pk.hr.l ? un(pk.hr) : 'picks where Hard Rock posted the line')}
@@ -254,7 +269,7 @@ function cbPropsRec() {
         ${tile('Tested, points', t26.model != null ? t26.model.toFixed(2) : '', t26.model != null ? `average miss in 2025-26 · his season average ${t26.avg.toFixed(2)}` : '')}
         ${tile('Open picks', String(pk.open || 0), 'graded from the box score each morning')}</div>
       <p class="wr-src">No past college prop lines existed to test against, so every line the books post has been logged on paper since Dec 1 and graded. The read planned at ${sh.need || 500} graded lines was done on Dec 19. The picks are ahead, and nearly all of them are unders, because the books' lines have run a little high. The model's own chances are too sure of themselves at the extremes, and the Hard Rock sample is still small, so this stays a paper record.</p>
-      ${rows ? `<div class="wr-head cb-dh"><b>Latest results</b><span>most recent first</span></div><div class="cb-pl">${rows}</div>` : ''}${read}</section>`;
+      ${grades}${rows ? `<div class="wr-head cb-dh"><b>Latest results</b><span>most recent first</span></div><div class="cb-pl">${rows}</div>` : ''}${read}</section>`;
 }
 const cbPt = (lab, big, sub) => `<div class="cb-pt"><small>${lab}</small><b>${big}</b><em>${sub}</em></div>`;
 

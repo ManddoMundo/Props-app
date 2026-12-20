@@ -1,5 +1,30 @@
 # Changelog
 
+## 2026-12-19 v4.30.0 College prop picks get a grade and a paper stake, and the pick card becomes a ticket (DISPLAY, plus a new paper staking rule for college picks. NO MODEL CHANGE: no projection or chance changes, and which lines are picks does not change. Nothing here touches the NBA or NFL desk, daily.py or history.json)
+Why: asked for by Armanddo on Dec 19: "Any way to add a grading system to the college basketball picks for unit betting? Also make the card a bit more obvious what the line being bet on is and the rest of the information is clear."
+The grades (`cbb_pl.py`, PICK_GRADES):
+| Grade | Model above the books on its side | Paper stake |
+|---|---|---|
+| A | 10% up to 15% | half a unit, $12.50 |
+| AA | 15% up to 20% | three quarters of a unit, $18.75 |
+| AAA | 20% or more | one unit, $25 |
+- The grade comes from the same gap that already decides what is a pick, so the pick list is exactly what it was. A unit is the desk's unit, $25.
+- A pick is graded and staked once, when it is logged, and keeps both.
+- Where the bands come from: the record through Dec 18 at one unit each was 130-97 (+10.97 units) at 10 to 15%, 85-61 (+10.32) at 15 to 20% and 36-19 (+11.88) at 20% or more. The grades were set from those numbers, so those numbers are not a test of the grades.
+- The staked record counts only picks logged with a grade (from the first pull after this release). Picks logged earlier stay as they were tracked, one flat unit, and no old row is rewritten. The Record shows both lines under each grade: "at one unit each" (how the grades were chosen) and "at its stake" (the test).
+- Honest caution, unchanged from project files 61 and 71: 88% of the college pick profit came in the first four days of December, Dec 6 to 18 is 99-83 at about break-even, and only 48 picks have been at Hard Rock's own line. This is a paper staking plan on a record that is not proven.
+The card (cbb.js, cbb.css), on the college Desk:
+- Who and when stay at the top with the jersey.
+- THE BET in large type: "Under 12.5", the stat spelled out under it, and the price on the scoreboard chip with the book's name.
+- The grade as a stamp, and the stake in words with its dollar figure. A pick logged before grades shows the grade its gap gives and "One unit · flat, logged before grades".
+- Three labelled numbers in place of the old run-on line: Model's chance, Books' chance, Gap. The gap is cut down to a whole number, never rounded up, so a 19.7 graded AA does not read as 20.
+- One plain line under them: "Model projects 8.9 against a line of 12.5".
+- Once graded: Hit or Miss, what he finished with, and the units won or lost at the stake.
+- The Desk gains a "Staked" chip once a staked pick is graded. The Record gains a "Grades" block and the rule text says how grades and stakes work. Spanish added for every new line (both copies of i18n.js).
+What did not change: the Props tab cards, the Games tab, the season board, the pick rule (10% bar), the price logged (the first line seen, Hard Rock's when it posts one).
+Checked: `test_cbb.py` gains `t_grades` (band edges, the staked tally, old rows left flat, an empty book). `cbb.py` run end to end on public files with a stand-in line file written from the page's own rows: 30 lines logged, 7 picks, every grade matching its gap (4 A, 3 AA), page file carries the unit, the grades and the staked tally. Visual: test copy of the live page at 360, 392 and 1148 wide, light and dark, reduced motion, English and Spanish: 38 pick cards, no page errors, no sideways scroll, screenshots looked at. Web fonts were not reachable from the test machine, so the fallback faces were showing.
+In the repository: pushed Dec 19, `VERSION` 4.23.5.
+
 ## 2026-12-19 v4.29.1 Fixes from the Dec 19 audit: Sunday closing pull, college archive guard, college display and grading guards, traded-player shares, a broken test (NO MODEL CHANGE. No projection, price, pick rule or bet changes. One display change on the College props cards, three data fixes to what the page shows)
 Why: Gemini audited the repository on Dec 19 and every finding was checked here first (project files 70 and 71). Armanddo's go-ahead: "Yes let's work on the fixes" for the Sunday runs and the fixes that change no model. The model and pick-rule items from the audit are not in this release; each needs a test first.
 Schedule and safety (no page change):

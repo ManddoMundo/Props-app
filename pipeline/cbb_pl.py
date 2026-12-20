@@ -24,6 +24,20 @@ READ_AT = 500                                             # graded lines before 
 PICK_GAP = 0.10                                           # v4.27.0: a logged line is a college prop pick when the model rates its own side this much above the books' no-vig chance.
                                                           # The 10% bar is the one written into the test plan on Dec 1 (project doc 35). Tracking only: nothing is staked.
 PICK_DAYS = 2                                             # the page gets the picks of the latest two days that have any
+# v4.30.0: grades for college prop picks, for unit betting on paper (asked for by Armanddo, Dec 19, 2026). The grade comes from the same gap
+# that makes a line a pick (how far the model rates its side above the books' no-vig chance), and the stake comes from the grade:
+# (gap at or above, grade, units). Set from the record through Dec 18 by gap band (10 to 15%: 130-97, 15 to 20%: 85-61, 20%+: 36-19 at one
+# unit each), so those bands are not a test of the grades. The staked record counts only picks logged after the grades existed.
+# A pick keeps the grade and stake it was logged with. One unit is the desk's unit, $25. Paper only.
+PICK_GRADES = ((0.20, "AAA", 1.0), (0.15, "AA", 0.75), (0.10, "A", 0.5))
+PICK_UNIT = 25.0
+
+
+def grade_of(gap):
+    """(grade, units) for a pick's gap, or (None, None) under the pick bar."""
+    for lo, g, u in PICK_GRADES:
+        if gap >= lo - 1e-9: return g, u
+    return None, None
 
 
 def load_state():
@@ -181,6 +195,8 @@ def shadow_log(CB, date, pulled, lab, G, info, tids=None):
                     S["rows"][k] = dict(d=date, g=int(gid), pid=pl["pid"], nm=pl["name"], tm=info.get(gid, ""), t=(tids or {}).get(gid, {}).get(side), mk=mk, l=base["l"], bk=base["b"], hr=bool(hr), mu=pl["pr"][mk],
                                         po=base["po"], nv=float(np.median([r["nv"] for r in same])), sd=sd, px=int(base["o"] if sd == "o" else base["u"]), best=int(bestp),
                                         at=f"{date} {pulled}", run=lab, st="open"); n += 1
+                    gr, su = grade_of(sgap(S["rows"][k]))      # v4.30.0: a pick is graded and staked once, when it is logged
+                    if gr: S["rows"][k].update(gr=gr, su=su)
     if n and not S["since"]: S["since"] = date
     _wj(CB + "pshadow.json", S); return S, n
 
@@ -223,6 +239,13 @@ def pick_summary(S, R):
     o["by"] = {mk: _rec([e for e in P if e["mk"] == mk]) for mk in sorted({e["mk"] for e in P})}
     days = sorted({e["d"] for e in P})[-14:]
     o["days"] = [[d] + [x[k] for k in ("w", "l", "units")] for d in days for x in [_rec([e for e in P if e["d"] == d])]]
+    # v4.30.0 grades. "flat": every graded pick by the grade its gap gives, at one unit (this includes the picks the grades were set from).
+    # "stk": only picks that were logged with a grade and a stake, at that stake.
+    def _stk(Z):
+        w = sum(1 for e in Z if e["won"]); return dict(w=int(w), l=int(len(Z) - w), units=round(float(sum(e["su"] * e["u"] for e in Z)), 2), risk=round(float(sum(e["su"] for e in Z)), 2))
+    G = [e for e in P if e.get("su")]; ALLG = [e for e in S["rows"].values() if e.get("su")]
+    o["unit"] = PICK_UNIT; o["stk"] = dict(_stk(G), since=min((e["d"] for e in ALLG), default=None), open=sum(1 for e in ALLG if e["st"] == "open"))
+    o["grades"] = [dict(g=g, lo=lo, su=u, flat=_rec([e for e in P if grade_of(sgap(e))[0] == g]), stk=_stk([e for e in G if e.get("gr") == g])) for lo, g, u in PICK_GRADES]
     return o
 
 
@@ -265,7 +288,8 @@ def pick_rows(S, tmap):
         who = tmap.get(e["pid"]) or {}
         out.append(dict(k=k, d=e["d"], g=e["g"], pid=e["pid"], nm=e["nm"], t=e.get("t") or who.get("t"), num=who.get("num", ""), pos=who.get("pos", ""), tm=e.get("tm", ""), mk=e["mk"], l=e["l"], sd=e["sd"], px=e["px"], bk=e["bk"],
                         hr=bool(e["hr"]), po=round(float(e["po"]), 4), nv=round(float(e["nv"]), 4), mu=round(float(e["mu"]), 2), gap=round(float(sgap(e)), 4), st=e["st"],
-                        y=e.get("y"), won=e.get("won"), u=e.get("u"), at=e.get("at", "")))
+                        y=e.get("y"), won=e.get("won"), u=e.get("u"), at=e.get("at", ""),
+                        gr=e.get("gr") or grade_of(sgap(e))[0], su=e.get("su")))      # v4.30.0: su is only there for picks logged with a stake
     out.sort(key=lambda r: (r["d"], r["gap"]), reverse=True)
     return out
 

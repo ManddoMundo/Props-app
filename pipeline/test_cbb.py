@@ -58,4 +58,30 @@ def t_paper():
     pap = cbb.paper_log("2026-11-20", dict(X=X)); assert pap["games"]["1"]["pick"] is None
 
 for f in (t_settle, t_names, t_paper): f(); print("ok", f.__name__)
+def t_grades():
+    """v4.30.0: a college prop pick's grade and paper stake come from its gap; the staked record counts only picks logged with a stake."""
+    import cbb_pl
+    assert cbb_pl.grade_of(0.09) == (None, None) and cbb_pl.grade_of(0.10) == ("A", 0.5) and cbb_pl.grade_of(0.1499) == ("A", 0.5)
+    assert cbb_pl.grade_of(0.15) == ("AA", 0.75) and cbb_pl.grade_of(0.1999) == ("AA", 0.75) and cbb_pl.grade_of(0.20) == ("AAA", 1.0) and cbb_pl.grade_of(0.4) == ("AAA", 1.0)
+    row = lambda d, po, nv, sd, st, won=None, u=None, **k: dict(d=d, g=1, pid=7, nm="A Player", mk="pts", l=12.5, bk="draftkings", hr=False, mu=9.0, po=po, nv=nv, sd=sd, px=-110, st=st, won=won, u=u, **k)
+    S = dict(since="2026-12-01", rows={
+        "old": row("2026-12-18", 0.30, 0.52, "u", "done", True, 0.9),                                # logged before grades: gap 22, flat only
+        "new1": row("2026-12-20", 0.28, 0.50, "u", "done", True, 0.8, gr="AAA", su=1.0),
+        "new2": row("2026-12-20", 0.33, 0.50, "u", "done", False, -1.0, gr="AA", su=0.75),
+        "new3": row("2026-12-20", 0.38, 0.50, "u", "open", gr="A", su=0.5),
+        "nopick": row("2026-12-20", 0.45, 0.50, "u", "done", True, 0.9)})                           # gap 5: not a pick, never graded
+    R = [e for e in S["rows"].values() if e["st"] == "done"]; o = cbb_pl.pick_summary(S, R)
+    assert (o["w"], o["l"]) == (2, 1) and o["unit"] == 25.0, o
+    assert o["stk"] == dict(w=1, l=1, units=0.05, risk=1.75, since="2026-12-20", open=1), o["stk"]
+    G = {x["g"]: x for x in o["grades"]}
+    assert G["AAA"]["flat"] == dict(w=2, l=0, units=1.7) and G["AAA"]["stk"] == dict(w=1, l=0, units=0.8, risk=1.0), G["AAA"]
+    assert G["AA"]["flat"] == dict(w=0, l=1, units=-1.0) and G["AA"]["stk"] == dict(w=0, l=1, units=-0.75, risk=0.75), G["AA"]
+    assert G["A"]["flat"] == dict(w=0, l=0, units=0.0) and G["A"]["stk"]["w"] + G["A"]["stk"]["l"] == 0, G["A"]
+    P = {r["k"]: r for r in cbb_pl.pick_rows(S, {})}
+    assert set(P) == {"old", "new1", "new2", "new3"} and P["old"]["gr"] == "AAA" and P["old"]["su"] is None and P["new2"]["gr"] == "AA" and P["new2"]["su"] == 0.75 and P["new3"]["su"] == 0.5
+    assert cbb_pl.pick_summary(dict(since=None, rows={}), [])["stk"]["since"] is None      # an empty book does not break the page file
+    print("ok t_grades")
+
+
+t_grades()
 print("cbb checks passed")

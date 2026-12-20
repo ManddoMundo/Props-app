@@ -238,3 +238,25 @@
 .cb-pp .cb-dh{margin:14px 0 8px}
 .cb-pb em.cb-pbk{color:var(--ink);font-weight:600}
 .cb-gdl{margin-top:14px}
+/* ---------- v4.30.0 the college pick ticket (asked for by Armanddo, Dec 19): the bet in large type with its price, then the grade and the
+   paper stake, then three labelled numbers, then the projection against the line. Same paper, seal and price board as the pro tickets. ---------- */
+.cpk-bet{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;padding:13px 14px 11px}
+.cpk-k{display:grid;gap:1px;min-width:0;padding-left:11px;border-left:5px solid var(--hazard)}
+.cpk-k small,.cpk-u small{font:700 9.5px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.cpk-k b{font:700 27px/1.06 var(--cond);letter-spacing:.01em;overflow-wrap:anywhere}
+.cpk-k em{font:italic 600 16px/1.15 var(--text);color:var(--accent)}
+.cpk .cbp-x b{padding:5px 11px;font-size:20px}
+.cpk .cbp-x small{font-size:11px}
+.cpk-stk{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;padding:9px 14px 10px;border-top:1px dashed var(--rule)}
+.cpk-stk .seal{flex:0 0 auto;box-sizing:border-box;min-width:84px;margin:3px 2px 0 5px;text-align:center}
+.cpk-u{display:grid;gap:1px;flex:1 1 128px;min-width:0}
+.cpk-u b{font:700 16px/1.15 var(--cond);letter-spacing:.02em;white-space:nowrap}
+.cpk-u em{white-space:nowrap}
+.cpk-u em{font:11.5px/1.3 var(--mono);font-style:normal;color:var(--mute)}
+.cpk-res{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:4px 10px;margin-left:auto;text-align:right}
+.cpk-res em{font:11px/1.3 var(--mono);font-style:normal;color:var(--mute);white-space:nowrap}
+.cpk-res b{font:700 14px var(--mono);font-variant-numeric:tabular-nums}
+.cpk .cpk-c{max-width:none;padding:10px 14px 4px;border-top:1px solid var(--rule)}
+.cpk-f{margin:0;padding:4px 14px 12px;font:11.5px/1.4 var(--mono);color:var(--mute)}
+.cb-gr .cb-pr{grid-template-columns:84px minmax(0,1fr);align-items:center}
+.cb-gr .seal{justify-self:center}

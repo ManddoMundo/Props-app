@@ -534,3 +534,10 @@ Read-only jobs, run by hand or by the Claude scheduled task "Fair Line NFL shado
 
 ## College: a neutral-court game the schedule turns round (v4.29.1)
 ESPN can swap which club it calls home on a neutral court after a line has been logged. A paper row keeps the home and away it was logged with (`h`, `a`), and its line, pick and model number all belong to that home club. `paper_grade` reads the score for that club, and the page file shows the line for today's home club. If a row on the College page ever shows a line that names the wrong favourite, look for this first, in the page file's own history in the repository, before suspecting the price.
+
+## College prop pick grades and paper stakes (v4.30.0)
+- `cbb_pl.py` PICK_GRADES: A from a 10% gap is half a unit, AA from 15% is three quarters, AAA from 20% is one unit. PICK_UNIT is $25. The gap is the model's chance on its side less the books' no-vig chance, the same number that makes a line a pick (PICK_GAP).
+- A pick gets `gr` and `su` once, in the shadow book row, when it is logged. Rows logged before v4.30.0 have neither and are never given them: the page shows the grade their gap gives and one flat unit.
+- The page file carries `shadow.pk.unit`, `shadow.pk.stk` (the staked record: only rows with `su`) and `shadow.pk.grades` (each grade's record at one unit, which includes the picks the grades were set from, and at its stake).
+- To change a band or a stake: edit PICK_GRADES. It applies to picks logged from then on. Do not rewrite `su` on rows already logged. Changing the bands is a staking change and needs Armanddo's say-so; note the date in the changelog so the staked record can be read in two parts.
+- The grades are a paper staking plan, not a proven edge. The read that matters is "at its stake" on the Record, once a few hundred staked picks are graded.
