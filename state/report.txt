@@ -139,7 +139,7 @@ GAME PRICE LANE (v4.2 shadow, not staked). Hard Rock's price against the sharp-w
     value -100% to -4%: 701 sides, hit 46.4% (avg EV -6.0%), return -3.9%
     value -4% to +0%: 430 sides, hit 55.6% (avg EV -2.8%), return -3.9%
     value +0% to +2%: 3 sides, hit 100.0% (avg EV +0.3%), return +90.9%
-  FL EXCHANGES (shadow): novig 14-23 (-10.90u, 5 open, CLV +0.9%/37); kalshi 14-15 (-3.23u, 6 open, CLV -1.4%/33)
+  FL EXCHANGES (shadow): novig 14-23 (-10.90u, 5 open, CLV +1.1%/38); kalshi 14-15 (-3.23u, 6 open, CLV -1.4%/34)
   does the fair chance come true (1 canonical side/market): said 51% hit 50% [46-55%] (412); said 58% hit 43% [26-63%] (23); said 65% hit 58% [46-70%] (62); said 79% hit 77% [66-85%] (70)
   PROMOTION TEST: not met
     -- graded sides: 0 (needs >= 200)
@@ -149,7 +149,7 @@ GAME PRICE LANE (v4.2 shadow, not staked). Hard Rock's price against the sharp-w
     -- share that beat the close: None (needs >= 0.5)
     -- ROI z-score guard: None (needs >= -2.0)
 POLYMARKET WALLET BOARD (v4.2 tracking only). 1697 wallets seen, 5 with 60+ directional NFL/NBA games.
-  last pull: 2026-12-20 11:09 ET, tracked list: 150 wallets from Polymarket sports leaderboard; errors: none
+  last pull: 2026-12-20 12:54 ET, tracked list: 150 wallets from Polymarket sports leaderboard; errors: none
   0x73c8..e1b1  games 76 (Neff 61, NBA 76, NFL 0)  dollars 135,830  CLV +1.14% (t=+1.42, post +0.93%)  result +10.37%
   0x5268..135d  games 82 (Neff 46, NBA 64, NFL 18)  dollars 260,919  CLV +0.59% (t=+0.98, post +0.48%)  result -19.02%
   0xdc41..dd7e  games 67 (Neff 44, NBA 64, NFL 3)  dollars 439,792  CLV -0.22% (t=-0.02, post -0.19%)  result -2.68%
