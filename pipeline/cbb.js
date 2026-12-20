@@ -216,7 +216,10 @@ function cbPropCard(g, t, pl, H, i) {
     return `<div class="cbp-r"><small>${M[1]}</small><span class="cbp-m"><b>${R.side === 'o' ? 'Over' : 'Under'} ${R.base.l}${tag}</b><em>Model ${pl.pr[k].toFixed(1)} · ${cbPc(R.p)} · fair ${cbFair(R.p)} · books ${cbPc(R.nv)}</em>${gl ? `<span class="cbp-why">${esc(gl)}</span>` : ''}<span class="cbp-bs">${bks}</span></span>
       <span class="cbp-x"><b>${odds(px)}</b><small>${esc(cbBk(R.best.b))}</small></span></div>`; };
   const few = pl.n < 5 ? ` · ${pl.n} game${pl.n === 1 ? '' : 's'} so far` : '';
-  return `<article class="cbp${lined.length ? '' : ' nl'}${S.fresh && i < 14 ? ' in' : ''}" style="${cbTc(t)};--i:${i}"><header class="cbp-h">${cbJersey(t, pl)}<span class="cbp-n"><b>${esc(pl.name)}</b><em>${esc(t.ab)} · ${pl.pos} · ${pl.mn.toFixed(0)} min projected${few}${pl.sat ? ' · sat last game' : ''}</em></span></header>
+  // v4.30.1: the game he is playing in, under his name (asked for by Armanddo: the card said who he was and not what game it was)
+  const home = g.h === t.id, opp = cbT(home ? g.a : g.h), gday = g.day ? cbDay(g.day) : 'Today';
+  const game = `${t.ab} ${g.nu || home ? 'vs' : 'at'} ${opp.ab}${gday !== 'Today' ? ' · ' + gday : ''}${g.tip ? ' · ' + cbTime(g.tip) : ''}${g.nu ? ' · Neutral site' : ''}`;
+  return `<article class="cbp${lined.length ? '' : ' nl'}${S.fresh && i < 14 ? ' in' : ''}" style="${cbTc(t)};--i:${i}"><header class="cbp-h">${cbJersey(t, pl)}<span class="cbp-n"><b>${esc(pl.name)}</b><em class="cbp-g">${esc(game)}</em><em>${esc(t.ab)} · ${pl.pos} · ${pl.mn.toFixed(0)} min projected${few}${pl.sat ? ' · sat last game' : ''}</em></span></header>
     ${mks.filter(k => lined.includes(k) || H.pshow === 'all').map(row).join('')}</article>`;
 }
 function cbProps(d, H) {

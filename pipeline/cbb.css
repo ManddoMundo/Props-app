@@ -260,3 +260,6 @@
 .cpk-f{margin:0;padding:4px 14px 12px;font:11.5px/1.4 var(--mono);color:var(--mute)}
 .cb-gr .cb-pr{grid-template-columns:84px minmax(0,1fr);align-items:center}
 .cb-gr .seal{justify-self:center}
+
+/* v4.30.1: the game line on a college props card, under the player's name and above his own details */
+.cbp-n em.cbp-g{color:var(--ink);font-weight:700;letter-spacing:.03em}

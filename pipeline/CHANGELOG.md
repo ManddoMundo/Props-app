@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-19 v4.30.1 College Props cards name the game (DISPLAY. No model, price, pick or record changes)
+Why: asked for by Armanddo on Dec 19: "On the player card I want the game they are playing in to also be in there and not just the player information."
+What you see: on the college Props tab, each player card now has a line under the name with his game: "BYU at SDSU · 10:00 PM ET". A home player reads "SDSU vs BYU", a neutral court reads "BYU vs SDSU · 10:00 PM ET · Neutral site", and a game that is not today carries its day ("· Tomorrow"). The line is in the card's ink colour so it stands apart from the player's own details (team, position, projected minutes), which move down a line.
+Not changed: the pick ticket on the Desk already carried its game and is as it was. Nothing on the NBA or NFL pages.
+Spanish: one new rule for the game line ("BYU en SDSU · 10:00 PM ET", "Cancha neutral", "Mañana"), in both copies of i18n.js. It also turns the pick ticket's game line, which was still in English.
+Files: `cbb.js` (cbPropCard), `cbb.css` (one rule), `i18n.js`.
+Checked: test copy of the live page at 360, 392 and 1148 wide, light and dark, reduced motion, English and Spanish: 11 cards, the game line on every one, none cut off, no page errors, no sideways scroll, screenshots looked at. On a phone a neutral-court line wraps to a second line. Web fonts were not reachable from the test machine, so the fallback faces were showing. All 367 team abbreviations fit the Spanish rule.
+In the repository: pushed Dec 19, `VERSION` 4.23.6.
+
 ## 2026-12-19 v4.30.0 College prop picks get a grade and a paper stake, and the pick card becomes a ticket (DISPLAY, plus a new paper staking rule for college picks. NO MODEL CHANGE: no projection or chance changes, and which lines are picks does not change. Nothing here touches the NBA or NFL desk, daily.py or history.json)
 Why: asked for by Armanddo on Dec 19: "Any way to add a grading system to the college basketball picks for unit betting? Also make the card a bit more obvious what the line being bet on is and the rest of the information is clear."
 The grades (`cbb_pl.py`, PICK_GRADES):
