@@ -181,5 +181,15 @@ class Desk(unittest.TestCase):
         self.assertEqual(fill(paused=True), [])
 
 
+    def test_nfl_tag_v431(self):
+        # v4.31.0: the season half of the tag comes from the slate file. Every 2026 pick keeps the tag it had ("26W15").
+        self.assertEqual(daily.nfl_tag({"label": "Week 15", "data_through": "2026 Week 14"}, "2026-12-20"), "26W15")
+        self.assertEqual(daily.nfl_tag({"label": "Week 19", "data_through": "2026 Week 18"}, "2027-01-16"), "26W19")      # January is still the 2026 season
+        self.assertEqual(daily.nfl_tag({"label": "Week 2", "data_through": "2027 Week 1"}, "2027-09-19"), "27W2")
+        self.assertEqual(daily.nfl_tag({"label": "Week 3", "season": 2027, "data_through": ""}, "2027-09-26"), "27W3")
+        self.assertEqual(daily.nfl_tag({"label": "Week 20"}, "2027-01-24"), "26W20")       # no year in the file: January to June belong to the season before
+        self.assertEqual(daily.nfl_tag({"label": "Week 1"}, "2027-09-12"), "27W1")
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

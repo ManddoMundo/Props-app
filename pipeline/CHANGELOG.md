@@ -1,5 +1,39 @@
 # Changelog
 
+## 2026-12-20 v4.31.0 NFL game model v2.1 on the Games tab, and two small fixes in the daily job (MODEL CHANGE to the NFL Games tab numbers only. Nothing is staked. No prop price, pick rule, bet, page file or `history.json` changes. The NFL props pause stays)
+Why: Gemini's Dec 19 audit found that game model v2 was fitted on the quarterback who really started but is served an early guess, and that week 1 used last season's final starter, often a backup (project file 70). A fix for both ("variant F") was tested on Dec 19 with its rule set first and passed. Gemini's own v2.1 patch was audited on Dec 20 and did not pass (project file 74), so this release builds the tested version, not the patch. Armanddo's go-ahead on Dec 20: "Do what ever is needed if it will be better".
+What changes in the model (`nfl_gbench.py`, `nfl_v2.py`, `nfl_v2_state.json.gz`):
+- The weights are fitted on the quarterback as he can be named early (last game's starter, unless Out or Doubtful), the same way the model is served.
+- In week 1 each club is read at its usual quarterback level.
+- Nothing else: the same inputs, the same speeds, the same early quarterback rule in every other week.
+The test (rule from file 70: better than the live version in 8 or more of 11 seasons, pooled gain with t of 2.0 or more by game week, this season not worse), 2015 to 2025, 3,028 games:
+| | Margin miss | Seasons better than live | Week 1 miss | This season (211 games) |
+|---|---|---|---|---|
+| First ratings | 10.174 | | 9.91 | |
+| v2 as it ran live | 10.062 | | 10.36 | 9.457 |
+| v2.1 | 10.031 | 8 of 11, gain 0.031 (t 3.03) | 9.99 | 9.449 |
+| Closing line | 9.807 | | | |
+- It passes its rule. It is a small gain, and it does not beat the closing spread: 1500-1453 against it (was 1496-1457). No pick lane comes from it.
+What you see on the NFL Games tab:
+- "Our ratings" margins, win chances, sides and tiers move a little. On today's slate the largest moves are under a point (Miami at Green Bay 15.4 to 14.5, New England at Kansas City 11.0 to 10.1, New Orleans at Tampa Bay 9.1 to 8.3). Three tiers change (Miami at Green Bay Lean to none, Jacksonville at Houston Lean to Pick, Jets at Arizona Strong to Pick) and three no-tier games change side.
+- Track record tiles replay with v2.1: miss 10.06 to 10.03; against the spread 1496-1457 to 1500-1453; Strong 142-137 to 132-125, Pick 209-183 to 205-171, Lean 460-430 to 458-420.
+- The move card's three lines about our own number are now counted with the number the model had before the week's injury report, because the first line is posted before the report. They read 386-194 (2.5+ off the opener, line moved our way; was 410-204), 301-267 (3+ off, bet at the opener; was 319-276) and 283-275 (same at the close; was 298-289). The old counts knew Friday's report against Monday's line.
+- Game picks already logged keep the numbers they were logged with.
+Honest label: in a new season with last season's state file, the run now prints that this season is on the first ratings and the data file says "ratings (v2 through 2026)" in place of "v2". Nothing on the page reads that key.
+Not built, on purpose (file 74): Gemini's roster check on stand-in quarterbacks (tested: no gain, 5 of 11 seasons) and its depth chart and sportsbook quarterback steps (the depth chart reader named the wrong starter for 11 of 32 clubs on the Dec 20 file, and neither step can be back tested). The known limit from v4.29.0 stays: a stand-in can be a passer who has left the club.
+Two fixes in `daily.py` (NO MODEL CHANGE, no pick or price changes):
+- A paused league's sides with no market number are no longer filed in the shadow book. Every anytime touchdown prop is one-sided, so it has no market number and was being priced from the paused NFL model alone; those rows filled the report's paused near-miss line (36-162 in the Dec 19 report). Rows already in the book stay and keep being graded.
+- The NFL week tag on a pick ("26W15") takes its season from the slate file in place of a fixed "26". Every 2026 pick gets the same tag as before; this only matters from next season.
+Checked:
+- The bench reproduces file 70's numbers for the live version and for variant F to three decimals.
+- The live file against the bench: all 3,028 frozen games and all 211 played 2026 games match on both numbers (largest gap 5e-15). The new `nfl_v2.py` with the old state file still gives the old numbers exactly.
+- Scrambling every result from 2020 on moved no earlier number (3,738 rows, largest change 0.0).
+- `games.py` run end to end on today's public files before and after: same card fields, v2 on 3,300 games, totals and every other move line unchanged.
+- `test_fairline.py` 15 pass (one new, the week tag), new `test_nfl_v2.py` 5 pass, `test_gline.py` 17 pass.
+Files: `nfl_gbench.py`, `nfl_v2.py`, `nfl_v2_state.json.gz` (repository only), `games.py`, `daily.py`, `test_fairline.py`, `test_nfl_v2.py`, RUNBOOK. No page file.
+To go back to v2: put back `nfl_v2_state.json.gz` from commit ce9c300. The code serves the old file exactly as before.
+In the repository: pushed Dec 20, `VERSION` 4.23.7.
+
 ## 2026-12-19 v4.30.1 College Props cards name the game (DISPLAY. No model, price, pick or record changes)
 Why: asked for by Armanddo on Dec 19: "On the player card I want the game they are playing in to also be in there and not just the player information."
 What you see: on the college Props tab, each player card now has a line under the name with his game: "BYU at SDSU · 10:00 PM ET". A home player reads "SDSU vs BYU", a neutral court reads "BYU vs SDSU · 10:00 PM ET · Neutral site", and a game that is not today carries its day ("· Tomorrow"). The line is in the card's ink colour so it stands apart from the player's own details (team, position, projected minutes), which move down a line.

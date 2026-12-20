@@ -455,6 +455,15 @@ def market_est(L, b):
     return dict(book=b.get("book"), line=b["line"], odds=b["odds"], p=round(p, 4), edge=round(p - 1 / dec(b["odds"]), 4), n=b["nb"], est=1)
 
 
+def nfl_tag(L, date):
+    """The week tag an NFL pick is graded by ("26W15"), matched against the weekly logs nfl.py writes (season % 100, "W", week).
+    v4.31.0: the season comes from the slate file, not a fixed "26". If the file names no year, January to June belong to
+    the season before. Same tag as before for every 2026 pick."""
+    m = re.search(r"(20\d\d)", str(L.get("season") or L.get("data_through") or ""))
+    yr = int(m.group(1)) if m else int(date[:4]) - (1 if int(date[5:7]) <= 6 else 0)
+    return f"{yr % 100}W" + re.sub(r"\D", "", L["label"])
+
+
 def price_all(date, lg, files):
     D, chk = load(); L = D[lg]; CAL = calib(D)
     games = {g["id"]: g for g in L["games"]}
@@ -547,7 +556,7 @@ def price_all(date, lg, files):
                            pid=p["id"], name=p["name"], team=p["team"], opp=s["opp"], mkt=mkt, side=side, line=line, odds=odds,
                            book=bk, mu=round(mu, 2), p=round(pn, 4), be=round(be, 4), edge=round(edge, 4), ev=round(ev, 4),
                            conf=round(c, 3), adj=round(adj, 4), rating=next(t[1] for t in TIERS if adj >= t[0]), flags=flags,
-                           n=p["n"], mn=m.get("mn"), tag=(date[5:] if lg == "NBA" else "26W" + re.sub(r"\D", "", L["label"])),
+                           n=p["n"], mn=m.get("mn"), tag=(date[5:] if lg == "NBA" else nfl_tag(L, date)),
                            ver=VER, nb=nb, nbet=len(x["bet"]), muf=round(muf, 2), mm=(None if mm is None else round(mm, 2)), cen=round(c0, 3),
                            p0=round(pw0 / (pw0 + pl0), 4), edge0=round(pw0 / (pw0 + pl0) - be, 4), edgec=round(edgec, 4),
                            **({"sh": round(sh, 3)} if sh else {}))
@@ -1583,6 +1592,11 @@ def cmd_shadow():
                 HR[k] = dict(date=b["date"], lg=b["lg"], name=b["name"], team=b.get("team"), mkt=b["mkt"], side=b["side"],
                              line=hr["line"], odds=hr["odds"], p=hr["p"], edge=hr["edge"], adj=hr["adj"])
             if k in R:
+                continue
+            # v4.31.0: a paused league is priced off the books alone. A side with no market number (every anytime touchdown
+            # prop: one-sided, so no market view) was priced from the paused model by itself, and it filled the paused
+            # near-miss line with the model's own numbers. Those are no longer filed. Rows already in the book stay.
+            if b["lg"] in CFG.get("model_pause", ()) and b.get("mm") is None:
                 continue
             if k in rank:
                 grp, stamp = ("picked" if k in took else "passed"), "CAP"

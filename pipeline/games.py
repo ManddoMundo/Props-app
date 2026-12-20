@@ -439,23 +439,26 @@ def nfl():
         V = nfl_v2.V2(D); v2n = 0
     except Exception as e:
         print("NFL v2 not used, the ratings carry on alone:", str(e)[:160]); V = None; v2n = 0
+    v2s = set()      # the seasons v2 gave a number for
     lastg = {}      # each club's previous game day and weekday: an opening line can be posted before a Monday game ends
     for r in g.itertuples():
         el.pre(r.home_team, r.season); el.pre(r.away_team, r.season); pp.pre(r.home_team, r.season); pp.pre(r.away_team, r.season)
         neu = r.location == "Neutral"; d = el.diff(r.home_team, r.away_team, neu); ph, pa = pp.proj(r.home_team, r.away_team, neu)
         res = None if pd.isna(r.result) else float(r.result)
-        pm0 = d / c["PPE"]; pm = pm0
+        pm0 = d / c["PPE"]; pm = pm0; pmo = None
         day0 = datetime.date.fromisoformat(str(r.gameday))
         mnf = any(t in lastg and lastg[t][1] == "Monday" and (day0 - lastg[t][0]).days <= 8 for t in (r.home_team, r.away_team))
         if V is not None:
             try:
                 x = V.margin(r, pm0, ph - pa)
                 if x is not None and x == x:
-                    pm = x; v2n += 1
+                    pm = x; v2n += 1; v2s.add(int(r.season))
+                    xo = V.margin_open(r)      # v4.31.0: the same model without the injury report, for the move card's count
+                    pmo = xo if (xo is not None and xo == xo) else None
             except Exception as e:
                 print("NFL v2 stopped at", r.game_id, "and the ratings carry on alone:", str(e)[:160]); V = None
         rows.append(dict(season=int(r.season), week=int(r.week), gid=r.game_id, gt=r.game_type, day=str(r.gameday), time=None if pd.isna(r.gametime) else str(r.gametime), away=r.away_team, home=r.home_team,
-                         pm=pm, pm0=pm0, mnf=int(mnf), pt=ph + pa, res=res, spr=None if pd.isna(r.spread_line) else float(r.spread_line),
+                         pm=pm, pm0=pm0, pm_open=pm if pmo is None else pmo, mnf=int(mnf), pt=ph + pa, res=res, spr=None if pd.isna(r.spread_line) else float(r.spread_line),
                          tl=None if pd.isna(r.total_line) else float(r.total_line), tot=None if res is None else float(r.home_score + r.away_score),
                          sh=None if res is None else int(r.home_score), sa=None if res is None else int(r.away_score),
                          rest=[None if pd.isna(r.away_rest) else int(r.away_rest), None if pd.isna(r.home_rest) else int(r.home_rest)],
@@ -472,8 +475,12 @@ def nfl():
                 except Exception as e:
                     print("NFL v2 stopped at", r.game_id, "and the ratings carry on alone:", str(e)[:160]); V = None
     v2on = V is not None and v2n > 0
-    print("NFL game model:", f"v2 on {v2n} games ({V.pbp_games} games of this season's play-by-play read)" if v2on else "the first ratings")
-    cur = int(g.season.max()); test = [r for r in rows if 2015 <= r["season"] < cur]; bt = score(test)
+    cur = int(g.season.max())
+    v2cur = v2on and cur in v2s      # v4.31.0: in a new season with last season's state file, this season's numbers are the first ratings: say so
+    print("NFL game model:", f"v2 on {v2n} games ({V.pbp_games} games of this season's play-by-play read, state {V.ver})" if v2on else "the first ratings")
+    if v2on and not v2cur:
+        print(f"NFL game model: v2 has no number for {cur}; this season runs on the first ratings until a new state file is made (RUNBOOK, 'NFL game model v2')")
+    test = [r for r in rows if 2015 <= r["season"] < cur]; bt = score(test)
     up = [r for r in rows if r["res"] is None and r["season"] == cur]
     wk = min((r["week"] for r in up), default=None)
     done = [r for r in rows if r["res"] is not None and r["season"] == cur]
@@ -506,11 +513,12 @@ def nfl():
     mvbt = moves_nfl(rows, NF) if NF else None
     if mvbt and v2on:      # the three lines about our own number are counted on the seasons v2 covers; the rest keep every season
         # and without games where a club is coming off a Monday game: there the model already knows a result the opener did not
-        m2 = moves_nfl([r for r in rows if r["season"] >= 2015 and not r["mnf"]], NF)
+        # v4.31.0: and with the number the model had before the week's injury report (pm_open), since the opener is posted before it
+        m2 = moves_nfl([dict(r, pm=r["pm_open"]) for r in rows if r["season"] >= 2015 and not r["mnf"]], NF)
         if m2:
             mvbt.update({k: m2[k] for k in ("called", "open_ats", "close_ats") if k in m2}); mvbt["model_since"] = 2015
     return dict(games=games, week=wk, season=cur, bt=bt, this=score(done), seasons=seasons(rows, 2015), mvbt=mvbt, last=dict(week=lastwk, games=[final(r) for r in done if r["week"] == lastwk]),
-                model="v2" if v2on else "ratings",
+                model=("v2" if v2cur else "ratings (v2 through %d)" % max(v2s)) if v2on else "ratings",
                 cfg=dict(c, pts=PTS["NFL"], test="2015 to %d seasons, every game priced before it was played, against the closing consensus spread and total" % (cur - 1)))
 
 

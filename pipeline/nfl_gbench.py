@@ -10,6 +10,14 @@ Rebuilds two pickers, every game priced only from what was known before it:
 
 Every speed below was set before anything was scored and is not tuned.
 
+v2.1 (v4.31.0, project files 70 and 74; "variant F" in file 70, tested there before it was built):
+  - the weights are fitted on the quarterback as he could be named early (pm_v2i), the same way the model is served live;
+    v2 fitted on the kickoff starter and was served the early guess.
+  - in week 1 each club is read at its usual quarterback level. Last season's final starter is often a backup.
+  - pm_v2o, the number for the page's move card, is the same model with the previous game's starter and NO injury report,
+    because the report is posted after the week's first line.
+  pm_v2 (kickoff starter known, fitted on kickoff starters) is kept as the ceiling to compare against.
+
 Set-up:  data/games.csv        raw.githubusercontent.com/nflverse/nfldata/master/data/games.csv
          data/nfelo_games.csv  raw.githubusercontent.com/greerreNFL/nfelo/main/output_data/nfelo_games.csv
          data/pbp_<y>.parquet  github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_<y>.parquet (2006 on)
@@ -139,6 +147,9 @@ def build(g, t, q):
         rh0, ra0 = qrate(lastqb.get(h), s), qrate(lastqb.get(a), s)       # the passer who started each club's previous game
         th, ta = tq.get(h, rh0), tq.get(a, ra0)
         eh, ea = early(h, s, int(r.week)), early(a, s, int(r.week)); rh1, ra1 = qpeek(eh, s), qpeek(ea, s)
+        rho, rao = rh0, ra0                                               # for the move card: previous starter, no injury report
+        if int(r.week) == 1:      # v2.1: week 1 at each club's usual quarterback level (last season's final starter is often a backup)
+            rh1, ra1, rho, rao = th, ta, th, ta
         mnf = any(lastwd.get(tm) == "Monday" and (day - lastday[tm]).days <= 8 for tm in (h, a))
         res = None if pd.isna(r.result) else float(r.result)
         rest = 0.0 if pd.isna(r.home_rest) or pd.isna(r.away_rest) else float(np.clip(r.home_rest - r.away_rest, -7, 7))
@@ -148,7 +159,7 @@ def build(g, t, q):
         rows.append(dict(f, season=s, week=int(r.week), gid=r.game_id, gt=r.game_type, day=str(r.gameday), wd=r.weekday, home=h, away=a, res=res,
                          spr=None if pd.isna(r.spread_line) else float(r.spread_line), tl=None if pd.isna(r.total_line) else float(r.total_line),
                          tot=None if res is None else float(r.home_score + r.away_score), pm_elo=d / c["PPE"], pt=ph + pa,
-                         qb_open=rh0 - ra0, qgap_open=(rh0 - th) - (ra0 - ta), qb_inj=rh1 - ra1, qgap_inj=(rh1 - th) - (ra1 - ta),
+                         qb_open=rho - rao, qgap_open=(rho - th) - (rao - ta), qb_inj=rh1 - ra1, qgap_inj=(rh1 - th) - (ra1 - ta),
                          ok_prev=int(qh == lastqb.get(h)) + int(qa == lastqb.get(a)), ok_inj=int(qh == eh) + int(qa == ea), mnf=int(mnf), qb_same=int(qh == lastqb.get(h) and qa == lastqb.get(a)),
                          roof=None if pd.isna(r.roof) else r.roof, wind=None if pd.isna(r.wind) else float(r.wind), temp=None if pd.isna(r.temp) else float(r.temp), neutral=int(neu)))
         if res is None:
@@ -198,7 +209,10 @@ def write_state(path, d):
               const=dict(K_FAST=K_FAST, K_SLOW=K_SLOW, REV_EPA=REV_EPA, K_MU=K_MU, QB_PRIOR_N=QB_PRIOR_N, QB_PRIOR=QB_PRIOR, QB_DECAY=QB_DECAY, QB_OFF=QB_OFF,
                          TQ_A=TQ_A, K_MM=K_MM, REV_MM=REV_MM, K_H=K_H),
               hist={r.gid: round(float(r.pm_v2i), 3) for r in d[(d.season >= FIRST_TEST) & (d.season < SNAP) & d.pm_v2i.notna()].itertuples()},
-              made="nfl_gbench.py, project file 67; early quarterback: last game's starter unless Out or Doubtful")
+              hist_open={r.gid: round(float(r.pm_v2o), 3) for r in d[(d.season >= FIRST_TEST) & (d.season < SNAP) & d.pm_v2o.notna()].itertuples()},
+              ver="2.1", wk1_usual=True,
+              made="nfl_gbench.py, project files 67, 70 and 74; v2.1: fitted on the early quarterback (last game's starter unless Out or "
+                   "Doubtful), week 1 at each club's usual level; hist_open is the same model with no injury report")
     with gzip.open(path, "wt") as f:
         json.dump(st, f)
     print("state written:", path, "| games with a frozen number:", len(st["hist"]))
@@ -206,10 +220,12 @@ def write_state(path, d):
 
 def fit_predict(d):
     """Season walk-forward. Scale and penalty are chosen inside the training window (the last three training seasons
-    as the inner check), then the model is refitted on every training season and the test season is priced once."""
+    as the inner check), then the model is refitted on every training season and the test season is priced once.
+    Two fits a season: on the kickoff starters (pm_v2, the ceiling) and, v2.1, on the early quarterback (pm_v2i, the live
+    number, and pm_v2o, the move card's number)."""
     d = d.copy(); d["pm_v2"] = np.nan; d["pm_v2o"] = np.nan; d["pm_v2i"] = np.nan; log = []
-    for S in sorted(x for x in d.season.unique() if x >= FIRST_TEST):
-        tr = d[(d.season >= FIRST_TRAIN) & (d.season < S) & d.res.notna()]
+
+    def fit(tr, S):
         sc = tr[FEATS].std().replace(0, 1.0).to_numpy()
         inner_tr = tr[tr.season < S - 3]; inner_va = tr[tr.season >= S - 3]; best = None
         for a in ALPHAS:
@@ -217,17 +233,22 @@ def fit_predict(d):
             m = float(np.mean(np.abs(inner_va.res.to_numpy() - (inner_va[FEATS].to_numpy() / sc) @ b)))
             if best is None or m < best[0]:
                 best = (m, a)
-        b = ridge(tr[FEATS].to_numpy() / sc, tr.res.to_numpy(), best[1])
+        return sc, ridge(tr[FEATS].to_numpy() / sc, tr.res.to_numpy(), best[1]), best[1]
+
+    for S in sorted(x for x in d.season.unique() if x >= FIRST_TEST):
+        tr = d[(d.season >= FIRST_TRAIN) & (d.season < S) & d.res.notna()]
+        assert tr.season.max() < S
+        sc, b, a_k = fit(tr, S)                                     # kickoff starters
         te = d.season == S
         d.loc[te, "pm_v2"] = (d.loc[te, FEATS].to_numpy() / sc) @ b
+        tre = tr.copy(); tre["qb"] = tre["qb_inj"]; tre["qgap"] = tre["qgap_inj"]
+        sce, be, a_e = fit(tre, S)                                  # v2.1: the early quarterback, as served
         Xo = d.loc[te, FEATS].copy(); Xo["qb"] = d.loc[te, "qb_open"]; Xo["qgap"] = d.loc[te, "qgap_open"]
-        d.loc[te, "pm_v2o"] = (Xo.to_numpy() / sc) @ b
-        if "qb_inj" in d:
-            Xi = d.loc[te, FEATS].copy(); Xi["qb"] = d.loc[te, "qb_inj"]; Xi["qgap"] = d.loc[te, "qgap_inj"]
-            d.loc[te, "pm_v2i"] = (Xi.to_numpy() / sc) @ b
-        assert tr.season.max() < S
-        fit_predict.fits[int(S)] = (sc, b)
-        log.append((int(S), len(tr), int(tr.season.min()), int(tr.season.max()), best[1], dict(zip(FEATS, np.round(b / sc, 3)))))
+        d.loc[te, "pm_v2o"] = (Xo.to_numpy() / sce) @ be
+        Xi = d.loc[te, FEATS].copy(); Xi["qb"] = d.loc[te, "qb_inj"]; Xi["qgap"] = d.loc[te, "qgap_inj"]
+        d.loc[te, "pm_v2i"] = (Xi.to_numpy() / sce) @ be
+        fit_predict.fits[int(S)] = (sce, be)
+        log.append((int(S), len(tr), int(tr.season.min()), int(tr.season.max()), a_e, dict(zip(FEATS, np.round(be / sce, 3)))))
     return d, log
 
 
