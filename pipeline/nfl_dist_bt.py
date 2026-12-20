@@ -2376,17 +2376,17 @@ def format_markdown_report(results: Dict[str, Any]) -> str:
             lines.append(f"### Season {se} (lines: {src})")
             lines.append("")
             lines.append(
-                "| Model | N | LogLoss | Delta LL | Week t | Brier | Pinball | CRPS | P(Y>Med) | Cov80 | ImpDist | DistRed | RT Err |"
+                "| Model | Rows | Lines scored | LogLoss | Delta LL | Week t | Brier | Pinball | CRPS | P(Y>Med) | Cov80 | ImpDist | DistRed | RT Err |"
             )
             lines.append(
-                "| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |"
+                "| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |"
             )
             for mname in results["models"]:
                 m = sdat["models"].get(mname)
                 if not m:
                     continue
                 lines.append(
-                    f"| {mname} | {m['n_rows']} | {m['logloss']:.4f} | {m['ll_gain']:+.4f} | {m['ll_tstat']:+.2f} "
+                    f"| {mname} | {m['n_rows']} | {m['n_lines']} | {m['logloss']:.4f} | {m['ll_gain']:+.4f} | {m['ll_tstat']:+.2f} "
                     f"| {m['brier']:.4f} | {m['pinball']:.3f} | {m['crps']:.3f} | {100.0 * m['over_median']:.1f}% "
                     f"| {100.0 * m['cover80']:.1f}% | {m['imp_distortion']:.2f} | {m['dist_reduction_pct']:+.1f}% | {m['rt_max_err']:.1e} |"
                 )
