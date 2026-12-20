@@ -1,0 +1,116 @@
+# Fair Line lab: three NFL reads on public data (project files 74 and 75). Run by hand only. READ ONLY.
+# dist:   the yardage curve test. The live one-part curve against a two-part curve (plays or not, then how much) and two
+#         other shapes, scored on 2025 and 2026. Opens the NFL closing price files in a temporary folder outside the
+#         repository so each curve is scored at the line the books closed at.
+# totals: a fuller NFL totals model against the shipped points model, and six-point teasers. Public files only.
+# copula: how player and game results move together inside one game. Public files only.
+# Each prints its report in the run summary. Nothing is saved, no pick is logged, nothing is priced for the desk and no
+# credits are spent. Only counts and averages are printed: no player name and no price row.
+# The early-price and books-only reads from the same pack are NOT here: they wait on corrected rules (project file 74).
+name: NFL edge lab
+on:
+  workflow_dispatch:
+    inputs:
+      what:
+        description: "dist (yardage curve), totals, copula, or all"
+        required: false
+        default: "dist"
+        type: choice
+        options:
+          - dist
+          - totals
+          - copula
+          - all
+permissions:
+  contents: read
+concurrency:
+  group: nfl-edge-lab
+  cancel-in-progress: false
+jobs:
+  lab:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Tools
+        run: python3 -m pip install --quiet numpy pandas scipy scikit-learn pyarrow
+      - name: Public files
+        env:
+          WHAT: ${{ inputs.what }}
+        run: |
+          set -euo pipefail
+          B="https://github.com/nflverse/nflverse-data/releases/download"
+          mkdir -p "$RUNNER_TEMP/nfl" && cd "$RUNNER_TEMP/nfl"
+          need(){ curl -sSfL --retry 3 --retry-delay 5 -o "$1" "$2"; }
+          soft(){ curl -sSfL --retry 2 -o "$1" "$2" || rm -f "$1"; }
+          need games.csv https://raw.githubusercontent.com/nflverse/nfldata/master/data/games.csv
+          need players.parquet "$B/players/players.parquet"
+          soft nfelo_games.csv https://raw.githubusercontent.com/greerreNFL/nfelo/main/output_data/nfelo_games.csv
+          for y in 2021 2022 2023 2024 2025 2026; do
+            need "pw_${y}.csv" "$B/stats_player/stats_player_week_${y}.csv"
+            need "snaps_${y}.csv" "$B/snap_counts/snap_counts_${y}.csv"
+            need "roster_${y}.parquet" "$B/weekly_rosters/roster_weekly_${y}.parquet"
+            need "inj_${y}.parquet" "$B/injuries/injuries_${y}.parquet"
+            need "pbp_${y}.parquet" "$B/pbp/play_by_play_${y}.parquet"
+            soft "participation_${y}.parquet" "$B/pbp_participation/pbp_participation_${y}.parquet"
+            soft "ftn_${y}.parquet" "$B/ftn_charting/ftn_charting_${y}.parquet"
+          done
+          if [ "$WHAT" = "all" ] || [ "$WHAT" = "totals" ]; then      # the totals walk needs play-by-play back to 2006
+            for y in $(seq 2006 2020); do
+              need "pbp_${y}.parquet" "$B/pbp/play_by_play_${y}.parquet"
+              soft "roster_${y}.parquet" "$B/weekly_rosters/roster_weekly_${y}.parquet"
+              soft "inj_${y}.parquet" "$B/injuries/injuries_${y}.parquet"
+            done
+          fi
+          ls "$RUNNER_TEMP/nfl" | wc -l
+      - name: Open the NFL closing files (temporary folder, never the repository)
+        if: ${{ inputs.what == 'all' || inputs.what == 'dist' }}
+        env:
+          RELAY_PASS: ${{ secrets.RELAY_PASS }}
+        run: |
+          set -euo pipefail
+          [ -n "$RELAY_PASS" ] || { echo "RELAY_PASS is not set"; exit 1; }
+          mkdir -p "$RUNNER_TEMP/close"
+          n=0
+          for f in data/history/NFL_*.txt.enc; do
+            b=$(basename "${f%.enc}")
+            case "$b" in *_am.txt|*_e[0-9]*.txt) continue;; esac
+            openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -md sha256 -pass env:RELAY_PASS -in "$f" -out "$RUNNER_TEMP/close/$b"
+            n=$((n+1))
+          done
+          echo "closing files opened: $n"
+      - name: The yardage curve test (nfl_dist_bt.py)
+        if: ${{ inputs.what == 'all' || inputs.what == 'dist' }}
+        run: |
+          set -euo pipefail
+          cd pipeline
+          # While the price files are open, nothing but the finished report reaches the log. If the script stops, only
+          # the kind of error is printed (its message could quote a row), and the step fails.
+          if ! PYTHONDONTWRITEBYTECODE=1 python3 -u nfl_dist_bt.py "$RUNNER_TEMP/nfl" "$RUNNER_TEMP/close" > "$RUNNER_TEMP/dist.md" 2> "$RUNNER_TEMP/dist.err"; then
+            echo "the curve test stopped: $(tail -n 1 "$RUNNER_TEMP/dist.err" | sed 's/:.*//' | cut -c1-60)"
+            exit 1
+          fi
+          cat "$RUNNER_TEMP/dist.md"
+          cat "$RUNNER_TEMP/dist.md" >> "$GITHUB_STEP_SUMMARY"
+      - name: Remove the readable files
+        if: always()
+        run: rm -rf "$RUNNER_TEMP/close" "$RUNNER_TEMP/dist.md" "$RUNNER_TEMP/dist.err"
+      - name: Totals and teasers (nfl_totals_v2.py)
+        if: ${{ inputs.what == 'all' || inputs.what == 'totals' }}
+        run: |
+          set -euo pipefail
+          cd pipeline
+          PYTHONDONTWRITEBYTECODE=1 python3 -u nfl_totals_v2.py "$RUNNER_TEMP/nfl" | tee "$RUNNER_TEMP/totals.md"
+          cat "$RUNNER_TEMP/totals.md" >> "$GITHUB_STEP_SUMMARY"
+      - name: Results that move together (nfl_copula_bt.py)
+        if: ${{ inputs.what == 'all' || inputs.what == 'copula' }}
+        run: |
+          set -euo pipefail
+          cd pipeline
+          PYTHONDONTWRITEBYTECODE=1 python3 -u nfl_copula_bt.py "$RUNNER_TEMP/nfl" | tee "$RUNNER_TEMP/copula.md"
+          cat "$RUNNER_TEMP/copula.md" >> "$GITHUB_STEP_SUMMARY"
