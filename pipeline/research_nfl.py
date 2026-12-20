@@ -45,12 +45,14 @@ def main(today=None):
     players = pd.read_parquet(DATA + "nfl_players.parquet", columns=["gsis_id", "pfr_id", "display_name", "position"])
     ros = pd.read_parquet(DATA + "nfl_roster_weekly_2026.parquet", columns=["team", "position", "status", "full_name", "gsis_id", "week", "game_type"])
     inj = pd.read_parquet(DATA + "nfl_injuries_2026.parquet")
-    games = pd.read_csv(DATA + "nfl_games.csv"); games = games[(games.season == SEASON) & (games.game_type == "REG")].copy()
+    allg = pd.read_csv(DATA + "nfl_games.csv"); allg = allg[allg.season == SEASON].copy(); games = allg[allg.game_type == "REG"].copy()
     thru = int(pbp.week.max())
     done = games[games.home_score.notna()]
     gp_team = pd.concat([done.home_team, done.away_team]).value_counts().to_dict()
     teams = sorted(gp_team)
-    up = games[(games.home_score.isna()) & (games.gameday >= today)].sort_values(["gameday", "gametime"])
+    # v4.29.1: the season's numbers stay regular-season only, but the games still to play include the playoffs (the list used to go
+    # empty the day the regular season ended).
+    up = allg[(allg.home_score.isna()) & (allg.gameday >= today)].sort_values(["gameday", "gametime"])
     up = up[up.week <= up.week.min() + 1] if len(up) else up
     next_game = {}
     for g in up.itertuples():
@@ -156,6 +158,9 @@ def main(today=None):
     pbp["who"] = np.where(pbp.is_run, pbp.rusher_player_id, np.where(pbp.is_tgt, pbp.receiver_player_id, None))
     looks = pbp[pbp.is_run | pbp.is_tgt].copy()
     played = pw.groupby("player_id").game_id.apply(set).to_dict()
+    # v4.29.1: the club a player was with in each game. A traded player's season totals used to be divided by his new club's totals
+    # alone, which gave shares over 100% (and 0% for a player with no game yet for the new club).
+    team_in = {pid: dict(zip(z.game_id, z.team)) for pid, z in pw.groupby("player_id")}
 
     # ---------------- red zone ----------------
     rz = looks[looks.yardline_100 <= 20]
@@ -173,8 +178,8 @@ def main(today=None):
 
     def share_in_games(pid, per_tg, total):
         """player's total over the team's total in the games he played"""
-        t = cur_team.get(pid); gs = played.get(pid, set())
-        den = sum(per_tg.get((t, g), 0) for g in gs)
+        t = cur_team.get(pid); gs = played.get(pid, set()); gt = team_in.get(pid, {})
+        den = sum(per_tg.get((gt.get(g, t), g), 0) for g in gs)
         return (total / den) if den else 0.0
     rz_tg_d = rz_tg.to_dict()
 
@@ -222,10 +227,12 @@ def main(today=None):
     share = {}
     for pid, x in pq[pq.who.isin(keep)].groupby("who"):
         t = cur_team.get(pid); gs = played.get(pid, set()); n = max(len(gs), 1); row = {}
+        gt = team_in.get(pid, {}); pairs = {(gt.get(g, t), g) for g in gs}; tms = sorted({p for p, _ in pairs if p})      # his club game by game (v4.29.1)
         for pn, qs in PER.items():
             a = x[x.per.isin(qs)][list(agg)].sum()
-            tm = pd.concat([tq_i[(t, q)] for q in qs if (t, q) in tq_i]) if t else None
-            tm = tm[tm.game_id.isin(gs)][list(agg)].sum() if tm is not None and len(tm) else None
+            parts = [tq_i[(tt, q)] for tt in tms for q in qs if (tt, q) in tq_i]
+            tm = pd.concat(parts) if parts else None
+            tm = tm[[(p, g) in pairs for p, g in zip(tm.posteam, tm.game_id)]][list(agg)].sum() if tm is not None and len(tm) else None
             sh = lambda k: max(0.0, r1(100 * a[k] / tm[k], 1)) if tm is not None and tm[k] > 0 else 0.0
             row[pn] = [r1(a.tgt / n, 1), sh("tgt"), r1(a.rec / n, 1), r1(a.ryd / n, 1), sh("air"), r1(a.car / n, 1), sh("car"), r1(a.ruyd / n, 1), sh("rz")]
         share[pid] = row

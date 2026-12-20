@@ -177,9 +177,11 @@ const cbJersey = (t, pl) => { const url = teamLogoUrl('CBB', String(t.id)), has 
 /* one line's best read: Hard Rock's row if it has one, else the row with the most common line; the model's side there, and the best price for that side at that line */
 function cbLineRead(rows) {
   const ok = rows.filter(r => !/^(pinnacle|novig|kalshi|polymarket)$/.test(r.b)); if (!ok.length) return null;
-  const hr = ok.find(r => r.b === 'hardrockbet'), cnt = l => ok.filter(r => r.l === l).length, base = hr || ok.slice().sort((x, y) => cnt(y.l) - cnt(x.l))[0];
+  const hr = ok.find(r => r.b === 'hardrockbet'), cnt = l => ok.filter(r => r.l === l).length, base = hr || ok.slice().sort((x, y) => cnt(y.l) - cnt(x.l) || (y.b === 'williamhill_us') - (x.b === 'williamhill_us'))[0];      // v4.29.1: the same tie-break as the logged pick (cbb_pl.py)
   const side = base.po >= .5 ? 'o' : 'u', same = ok.filter(r => r.l === base.l), px = r => { const v = side === 'o' ? r.o : r.u; return v == null ? -1e9 : v; }, best = same.slice().sort((x, y) => px(y) - px(x))[0];      // v4.17.0: a book with no price on this side counted as 0 and sorted ahead of -110; it now sorts last
-  const p = side === 'o' ? base.po : 1 - base.po, nv = side === 'o' ? base.nv : 1 - base.nv, e = side === 'o' ? best.eo : best.eu;
+  // v4.29.1: the books' chance is the middle one across every book on this line, as the logged pick uses, not one book's
+  const nvs = same.map(r => +r.nv).filter(v => isFinite(v)).sort((x, y) => x - y), nvm = !nvs.length ? base.nv : nvs.length % 2 ? nvs[(nvs.length - 1) / 2] : (nvs[nvs.length / 2 - 1] + nvs[nvs.length / 2]) / 2;
+  const p = side === 'o' ? base.po : 1 - base.po, nv = side === 'o' ? nvm : 1 - nvm, e = side === 'o' ? best.eo : best.eu;
   return { base, side, best, p, nv, e, gap: p - nv, hr: !!hr };
 }
 /* v4.22.1 the same gloss as the pro Board, for the rare college card that reads wrong: the side shown disagrees with the projection

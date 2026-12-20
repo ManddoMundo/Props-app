@@ -91,7 +91,7 @@ def nba(x):
 
 def nfl(x):
     s = pd.read_csv(D + "nfl_snaps_2026.csv")
-    s = s[s.game_type == "REG"] if "game_type" in s else s
+    s = s[s.game_type.isin(["REG", "WC", "DIV", "CON", "SB"])] if "game_type" in s else s      # v4.29.1: playoff games count, so January's starters are January's
     wk = {t: sorted(z.week.unique())[-3:] for t, z in s.groupby("team")}
     s = s[s.apply(lambda r: r.week in wk.get(r.team, []), axis=1)].copy()
     s["sh"] = s[["offense_pct", "defense_pct"]].max(axis=1)

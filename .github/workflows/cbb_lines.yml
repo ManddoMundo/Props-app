@@ -25,6 +25,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: Bring back earlier pulls, if any
+        id: restore
         run: |
           # v4.17.0: the save step replaces the cbb-lab branch with what is in this folder. So if earlier pulls exist they
           # must be here before anything else happens: a fetch that fails for a passing network reason stops the run and
@@ -49,7 +50,10 @@ jobs:
           pip install -q requests pandas pyarrow
           python3 pipeline/cbb_espn_odds.py $IN_SEASONS
       - name: Save to the cbb-lab branch
-        if: always()
+        # v4.29.1: the save replaces the branch, so it only runs when the earlier pulls were brought back. It still runs when the pull
+        # itself stops part way, so what was pulled is kept. Before this it also ran after a failed bring-back and could have replaced
+        # the branch with a folder that did not hold the earlier pulls.
+        if: always() && steps.restore.outcome == 'success'
         run: |
           git config user.name "fair-line"
           git config user.email "fair-line@users.noreply.github.com"

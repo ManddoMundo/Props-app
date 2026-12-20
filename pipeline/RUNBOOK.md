@@ -400,7 +400,7 @@ Display only. Since 4.9.0 the team badges show the clubs' logos, at Armanddo's r
 - `RELAY_PLAIN` (the daily job's working copy for the model) is `/home/claude/props/out`, outside the repository. Never point it inside.
 - relay_history.py is embedded in `.github/workflows/history.yml` between `python3 - <<'PY'` and `PY`, ten spaces in. After any change to it, replace the embedded copy and check the two match.
 - cbb-lab branch: `data/cbb/hist/*.json.gz.enc` are encrypted with the relay passphrase since v4.17.0 (`cbb_hist.py`). To read one: `openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -md sha256 -pass env:RELAY_PASS -in FILE | gunzip`, passphrase on the command line only. `python3 pipeline/cbb_hist.py seal` encrypts any readable file left in the folder. The ESPN odds files beside them (`espn_odds_*.jsonl.gz`) are ESPN's public feed and stay readable. Lab scripts that read the history must decrypt first.
-- The college lab jobs replace the cbb-lab branch at every save (main plus `data/cbb`). They ask GitHub whether the branch exists first and stop if they cannot fetch it.
+- The college lab jobs replace the cbb-lab branch at every save (main plus `data/cbb`). They ask GitHub whether the branch exists first and stop if they cannot fetch it. Since v4.29.1 the save step runs only when the step that brings back the earlier pulls succeeded; before that it ran "always" and could have replaced the branch after a failed bring-back.
 
 ## Main-line rule (relay_pull.py rows_for; counted from v4.17.0, switched in v4.18.2)
 - Where a book lists several lines for a player under the main market, the saved line is the one most balanced by implied chance. Before v4.18.2 it was the one most balanced by raw American odds. `relay_history.py` has always used implied chance.
@@ -525,3 +525,12 @@ Read-only jobs, run by hand or by the Claude scheduled task "Fair Line NFL shado
 - The closing files come from "Fair Line history" (what = close, leagues = NFL, seasons = this), which the weekly task starts first with a cap of 2,000 credits and a reserve of 10,000.
 - Closing line value, a caution found on Dec 19 (project file 68): any side taken at the best of several prices shows a positive closing line value even if the market never moves. Read the move (closing fair chance or middle line against the same at filing) beside it.
 - Tested and turned down on Dec 19, rules set first (project files 65 and 67): NFL spreads at the first line (shipped ratings and v2), NFL totals at the first line, previous-game snap load as a v2 input.
+
+## Sunday NFL closing pull (v4.29.1)
+- The pull for the 1 PM Eastern games runs when a "Fair Line daily" run starts between 12:00 and 1:45 PM Eastern on a Sunday and `status.json` does not already show `close_early` for that day. On a weekend the midday pull is still due until 12:45 PM, so a run in that stretch does midday first if it has not run, and the next start does the close.
+- Starts: `15,40 16,17,18 * * 0` (UTC). Four of the six land in the window in standard time and in daylight time. GitHub skips scheduled starts often, which is why there are four.
+- To check: `status.json` on main, `close_early` should be that Sunday's date by 2 PM. If it is not, start "Fair Line daily" by hand with mode `auto` before 1:45 PM. Do not use mode `close` if the pull may already have run: it pulls again.
+- A missed Sunday can be bought back with "Fair Line history" (what = close, leagues = NFL), which is what the Tuesday recount does anyway.
+
+## College: a neutral-court game the schedule turns round (v4.29.1)
+ESPN can swap which club it calls home on a neutral court after a line has been logged. A paper row keeps the home and away it was logged with (`h`, `a`), and its line, pick and model number all belong to that home club. `paper_grade` reads the score for that club, and the page file shows the line for today's home club. If a row on the College page ever shows a line that names the wrong favourite, look for this first, in the page file's own history in the repository, before suspecting the price.

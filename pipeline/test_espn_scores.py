@@ -133,12 +133,25 @@ if cbb is not None:
     cbb._wj = lambda p, o: saved.update(o=o)
     X = pd.DataFrame([dict(game_id=950, done=False, hs=float("nan"), as_=float("nan")), dict(game_id=960, done=True, hs=70.0, as_=60.0)])
     buf = io.StringIO()
+    os.environ["CBB_NOW"] = "2026-12-03T09:00"      # v4.29.1: the test games are dated Dec 2; without a fixed clock the 5-day void rule failed this check from Dec 8 on
     with contextlib.redirect_stdout(buf):
         _, k = cbb.paper_grade(dict(X=X))
+    os.environ.pop("CBB_NOW", None)
     g = pap["games"]
     ok(g["950"]["status"] == "done" and g["950"]["final"] == [71, 66] and g["950"]["m"] == -5.0 and g["950"]["src"] == "espn" and g["950"]["won"] == 1,
        "a college game the file has not finished is graded from ESPN's final (away won by 5, away +2.5 wins)")
     ok(g["951"]["status"] == "open", "an ESPN final whose team numbers are not this game's is not used")
     ok(g["960"]["status"] == "done" and g["960"]["final"] == [60, 70] and "src" not in g["960"], "a game the file has is graded from the file, as before")
     ok(k == 2 and "1 finals taken from ESPN" in buf.getvalue(), "the log says how many came from ESPN")
+    # v4.29.1: a neutral-court game whose home and away the schedule swapped after the line was logged is graded for the club it was logged with
+    pap = dict(v=1, games={"970": dict(date="2026-12-02", h=11, a=12, neutral=True, p=5.0, first=dict(line=-4.5, book="hardrockbet"), last=dict(line=-4.5, book="hardrockbet"), pick="h", price=-110, status="open"),
+                           "971": dict(date="2026-12-02", h=21, a=22, neutral=False, p=5.0, first=dict(line=-4.5, book="hardrockbet"), last=dict(line=-4.5, book="hardrockbet"), pick="h", price=-110, status="open")})
+    X = pd.DataFrame([dict(game_id=970, done=True, h=12, a=11, hs=60.0, as_=70.0), dict(game_id=971, done=True, h=21, a=22, hs=60.0, as_=70.0)])
+    os.environ["CBB_NOW"] = "2026-12-03T09:00"
+    with contextlib.redirect_stdout(io.StringIO()):
+        cbb.paper_grade(dict(X=X))
+    os.environ.pop("CBB_NOW", None)
+    g = pap["games"]
+    ok(g["970"]["m"] == 10.0 and g["970"]["final"] == [60, 70] and g["970"]["won"] == 1, "a game the schedule turned round is scored for the home club the line was logged with (won by 10, -4.5 covers)")
+    ok(g["971"]["m"] == -10.0 and g["971"]["final"] == [70, 60] and g["971"]["won"] == 0, "a game the schedule did not turn round is scored as before")
 print(f"espn_scores: {n} checks passed")

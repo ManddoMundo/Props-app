@@ -541,6 +541,10 @@ def paper_grade(M):
         r = X.loc[gid] if gid in X.index else None
         if r is not None and r.done:
             hs, as_ = int(r.hs), int(r.as_)
+            # v4.29.1: on a neutral court the schedule can swap which club it calls home after the line was logged (Iowa State and
+            # Missouri State, Dec 18). The line, the pick and the model number in this row belong to the home club it was logged with,
+            # so the score is read that way round too. No pick has ever been logged on a neutral court, so no past grade changes.
+            if "h" in r.index and "a" in r.index and e.get("h") is not None and r["h"] == r["h"] and r["a"] == r["a"] and int(r["h"]) == int(e["a"]) and int(r["a"]) == int(e["h"]): hs, as_ = as_, hs
         else:
             f = ES.get(str(gid))
             if f and int(f["h"]) == int(e["h"]) and int(f["a"]) == int(e["a"]):
@@ -630,6 +634,11 @@ def build_output(M, pap):
     G = []; sd = st["sd"]
     days = sorted({d for d in X.date.unique() if today - pd.Timedelta(days=1) <= pd.Timestamp(d) <= today + pd.Timedelta(days=1)})
     lines = load_lines()
+    try:      # v4.29.1: finals ESPN's scoreboard already has (the same file the grader reads), for games the schedule file has not finished yet
+        import espn_scores
+        ES = espn_scores.finals("CBB")
+    except Exception:
+        ES = {}
     for r in X[X.date.isin(days)].itertuples():
         q = quotes.get(int(r.game_id)) or {}; hr = (q.get("books") or {}).get(BET_BOOK) or {}
         ph = (r.pt + r.p) / 2.0; pa = (r.pt - r.p) / 2.0
@@ -640,14 +649,23 @@ def build_output(M, pap):
             e["fs"] = [int(r.as_), int(r.hs)]; cl = lines.get(int(r.game_id)) or {}
             if cl.get("s") is not None: e["cl"] = cl["s"]
             if cl.get("t") is not None: e["clt"] = cl["t"]
+        else:      # v4.29.1: a pick could be graded from ESPN's final while its game still showed as not finished
+            f = ES.get(str(int(r.game_id)))
+            try:
+                if f and int(f["h"]) == int(r.h) and int(f["a"]) == int(r.a): e["done"] = True; e["fs"] = [int(f["as"]), int(f["hs"])]; e["fsrc"] = "espn"
+                elif f and int(f["h"]) == int(r.a) and int(f["a"]) == int(r.h): e["done"] = True; e["fs"] = [int(f["hs"]), int(f["as"])]; e["fsrc"] = "espn"
+            except Exception: pass
         if q:
             bs = hr.get("s", q.get("cs")); bt = hr.get("t", q.get("ct"))
             e.update(bs=bs, bt=bt, bk="hr" if "s" in hr else "cs", nb=q.get("nb"), sph=hr.get("sp_h"), spa=hr.get("sp_a"), mlh=hr.get("ml_h"), mla=hr.get("ml_a"))
             if q.get("cs") is not None: e["cs"] = q["cs"]
         pe = pap["games"].get(str(int(r.game_id)))
         if pe:
-            e["pp"] = dict(pick=pe.get("pick"), line=pe["first"]["line"], price=pe.get("price"), at=pe["first"]["at"], last=pe["last"]["line"], won=pe.get("won"), cpick=pe.get("cpick"), cwon=pe.get("cwon"))
-            if e.get("bs") is None and not r.done: e["bs"] = pe["last"]["line"]; e["bk"] = "hr" if pe["last"]["book"] == BET_BOOK else "cs"
+            # v4.29.1: a row logged with the other club as home (a neutral court the schedule later turned round) is shown for today's home club
+            sw = pe.get("h") is not None and pe.get("a") is not None and int(pe["h"]) == int(r.a) and int(pe["a"]) == int(r.h)
+            fl = (lambda v: None if v is None else -v) if sw else (lambda v: v); sdf = (lambda s: {"h": "a", "a": "h"}.get(s, s)) if sw else (lambda s: s)
+            e["pp"] = dict(pick=sdf(pe.get("pick")), line=fl(pe["first"]["line"]), price=pe.get("price"), at=pe["first"]["at"], last=fl(pe["last"]["line"]), won=pe.get("won"), cpick=sdf(pe.get("cpick")), cwon=pe.get("cwon"))
+            if e.get("bs") is None and not r.done: e["bs"] = fl(pe["last"]["line"]); e["bk"] = "hr" if pe["last"]["book"] == BET_BOOK else "cs"
         G.append(e)
     # game of the day: best combined rank among today's games, closeness as the tiebreak
     td = [e for e in G if e["day"] == str(today.date())] or [e for e in G if not e["done"]]
