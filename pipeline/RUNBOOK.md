@@ -546,3 +546,12 @@ ESPN can swap which club it calls home on a neutral court after a line has been 
 - The page file carries `shadow.pk.unit`, `shadow.pk.stk` (the staked record: only rows with `su`) and `shadow.pk.grades` (each grade's record at one unit, which includes the picks the grades were set from, and at its stake).
 - To change a band or a stake: edit PICK_GRADES. It applies to picks logged from then on. Do not rewrite `su` on rows already logged. Changing the bands is a staking change and needs Armanddo's say-so; note the date in the changelog so the staked record can be read in two parts.
 - The grades are a paper staking plan, not a proven edge. The read that matters is "at its stake" on the Record, once a few hundred staked picks are graded.
+
+## Shadow logs (shadows.py, v4.32.0)
+Tracking only. `site_job.sh` runs `shadows.py run <date>` after grading on every run that builds, and adds `shadows.py report` to `state/report.txt`. Nothing reads these files but the report.
+- Files, all inside the books: `out/cbb/tshadow.json` (college totals), `out/cbb/gprice.json` (college game prices), `out/nfl_teaser.json` (teaser legs).
+- The trail: the job copies yesterday's and today's college files from the `bb-trail` branch to /tmp. "SHADOW TRAIL NOT READ" means that copy failed and first totals came from the relay's pull; those rows carry `src: relay`. Hard Rock's price is logged as takeable only when the newest trail file is under 60 minutes old.
+- `mkt` is the first total any sportsbook showed; `hr` is Hard Rock's when a run first found it. Both keep the two model numbers of that moment and are never rewritten. The read that decides uses `hr`. `mkt` has a small head start: the first line can be hours older than the model number beside it.
+- Read points and pass rules: project file 78. Do not change GAP, RULES or `shadow_set.json` before the reads. `shadow_fit.py` is the lab script that made the settings (needs the college bench data).
+- Log lines to look for: "shadow totals", "shadow college prices", "shadow teasers", and "SHADOW PART FAILED" when one stopped.
+- A log file that is there but cannot be read stops that part and is left as it is. Restore it from `books-prev`.

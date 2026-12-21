@@ -1,5 +1,19 @@
 # Changelog
 
+## 2026-12-21 v4.32.0 Three shadow logs: college totals at the first line, college game prices, NFL teaser legs (TRACKING ONLY. No model, projection, price, pick rule, stake, page file or `history.json` changes)
+Why: asked for by Armanddo on Dec 21 after Gemini's four-track build was checked (project file 77). Gemini's own patch files were on his PC and could not be reached, so nothing of theirs is in here: these logs were written fresh against the live code. Its daily picks bundle was not adopted.
+What is logged (new `shadows.py`, one file each inside the encrypted books, one failing never touches the others):
+1. College totals. For every game, the first total the BestBook trail saw, and Hard Rock's total and price at the run that first finds one. Beside each, two numbers frozen at that moment: the total the app already shows and a challenger (v2) with tempo, free throw, rebound, turnover, three point and close-game inputs. A side counts at 3 or more points off.
+2. College game prices. The NBA and NFL game price lane's own rules, unchanged, on college moneylines, spreads and totals at Hard Rock's price. A game whose moneyline and spread tell different stories is skipped as a bad quote.
+3. NFL six-point teaser legs. Underdogs of 1.5 to 2.5 at the last line before kickoff, with favorites of 7.5 to 8.5 beside them for comparison.
+When each is read (fixed before the first row): totals at 300 graded sides at Hard Rock's price, college prices at 200 graded sides with a later price, teasers at 100 underdog legs. The pass rules are in project file 78. A pass is a proposal to Armanddo, never a switch.
+Known going in: v2 is not more accurate than the live total (three seasons: 0.004 worse a game). Its case is the opening number only (2383-1956 at 3+ off ESPN's opener, seasons already looked at). Teaser underdogs won 77.6% from 2015 to 2025 and 73.1% from 1999 to 2014, against 73.9% needed.
+What you see: three new blocks at the end of `state/report.txt`. Nothing on the app.
+Checked: live v2 against the bench on the 91 games of Dec 12, average gap 0.02 points, largest 0.07; changing every box score from that day on moved nothing; `test_shadows.py` passes (first line kept, later line only updates the close, a started game is never logged, an old trail is never called a takeable price, grading both ways round, a log that cannot be read is never replaced); the step run on real season files in about 40 seconds; `test_cbb.py`, `test_gline.py` and `test_fairline.py` pass. Not checked here: the real trail prices, which only the job can open.
+Files: new `shadows.py`, `shadow_set.json`, `shadow_fit.py` (lab), `test_shadows.py`; changed `site_job.sh` (one block), RUNBOOK.
+To switch it off: remove the v4.32.0 block from `site_job.sh`.
+In the repository: `VERSION` 4.23.8.
+
 ## 2026-12-20 v4.31.0 NFL game model v2.1 on the Games tab, and two small fixes in the daily job (MODEL CHANGE to the NFL Games tab numbers only. Nothing is staked. No prop price, pick rule, bet, page file or `history.json` changes. The NFL props pause stays)
 Why: Gemini's Dec 19 audit found that game model v2 was fitted on the quarterback who really started but is served an early guess, and that week 1 used last season's final starter, often a backup (project file 70). A fix for both ("variant F") was tested on Dec 19 with its rule set first and passed. Gemini's own v2.1 patch was audited on Dec 20 and did not pass (project file 74), so this release builds the tested version, not the patch. Armanddo's go-ahead on Dec 20: "Do what ever is needed if it will be better".
 What changes in the model (`nfl_gbench.py`, `nfl_v2.py`, `nfl_v2_state.json.gz`):

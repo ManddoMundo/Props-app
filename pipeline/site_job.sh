@@ -109,6 +109,14 @@ timeout 60 python3 sharps.py report >> "$R/state/report.txt" || echo "WALLET BOA
 timeout 120 python3 fairshadow.py grade || echo "FAIR SHADOW GRADE FAILED"
 timeout 60 python3 fairshadow.py report >> "$R/state/report.txt" || echo "FAIR SHADOW REPORT FAILED"
 timeout 60 python3 cbb.py report >> "$R/state/report.txt" || echo "COLLEGE REPORT FAILED"      # v4.11.0
+# v4.32.0: three shadow logs (shadows.py): college totals at the first line, college game prices, NFL teaser legs. Tracking only, own files, never fatal.
+# The BestBook trail is read from its own branch into /tmp (yesterday's and today's college files only). Without it the totals part uses the relay's pull.
+rm -rf /tmp/fl_trail; Y=$(TZ=America/New_York date -d yesterday +%F)
+( set +e; export GIT_TERMINAL_PROMPT=0
+  timeout 120 git clone -q --depth 1 --filter=blob:none --no-checkout --single-branch -b bb-trail "https://github.com/${GITHUB_REPOSITORY:-ManddoMundo/Props-app}.git" /tmp/fl_trail \
+  && cd /tmp/fl_trail && git sparse-checkout set --no-cone "/data/trail/CBB_$Y*" "/data/trail/CBB_$D*" && timeout 120 git checkout -q ) || echo "SHADOW TRAIL NOT READ: the totals log uses the relay's pull"
+FL_TRAIL=/tmp/fl_trail timeout 420 python3 shadows.py run "$D" || echo "SHADOW LOGS FAILED (tracking only; nothing else is affected)"
+timeout 60 python3 shadows.py report >> "$R/state/report.txt" || echo "SHADOW REPORT FAILED"
 timeout 60 python3 gline.py summary "$R/state/summary.json" || echo "GAME PRICE SUMMARY FAILED"
 # v4.24.3: a small public file for the iPhone Home Screen widget (record, last results, latest tickets). Display only, reads the books and never changes them, never fatal.
 timeout 60 python3 widget_feed.py "$R/docs/widget.json" "$R/state/summary.json" || echo "WIDGET FEED FAILED"
