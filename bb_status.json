@@ -1,141 +1,105 @@
 {
- "updated_utc": "2026-12-21 01:43",
- "et": "2026-12-20 20:43",
- "run_started_et": "2026-12-20 15:03",
- "requests": 2438,
+ "updated_utc": "2026-12-21 01:44",
+ "et": "2026-12-20 20:44",
+ "run_started_et": "2026-12-20 20:43",
+ "requests": 73,
  "every_minutes": 15.0,
  "run_minutes": 345.0,
  "leagues": {
   "NBA": {
-   "pulls": 37,
-   "files": 37,
-   "changed": 483757,
+   "pulls": 1,
+   "files": 1,
+   "changed": 2308,
    "last": {
-    "et": "2026-12-20 20:43:00",
+    "et": "2026-12-20 20:43:40",
     "kind": "delta",
     "games": 3,
-    "on_board": 9076,
-    "changed": 5487,
+    "on_board": 9146,
+    "changed": 2308,
     "books": {
-     "betmgm": 223,
-     "betrivers": 297,
-     "draftkings": 658,
-     "fanatics": 852,
-     "fanduel": 797,
-     "hardrockbet": 214,
-     "kalshi": 442,
-     "novig": 518,
-     "pinnacle": 1,
-     "polymarket": 311,
-     "prophetx": 890
+     "betmgm": 88,
+     "draftkings": 268,
+     "fanatics": 656,
+     "fanduel": 676,
+     "hardrockbet": 25,
+     "kalshi": 175,
+     "novig": 186,
+     "polymarket": 69,
+     "prophetx": 144
     },
-    "file": "NBA_2026-12-20_204300.txt.gz.enc",
+    "file": "NBA_2026-12-20_204340.txt.gz.enc",
     "names": {
-     "relay_known": 289,
-     "rewritten": 13,
-     "new": 9,
+     "relay_known": 291,
+     "rewritten": 0,
+     "new": 1,
      "new_list": [
-      "Baba Miller",
-      "Craig Porter Jr.",
-      "Gary Trent Jr.",
-      "Isaiah Crawford",
-      "Jock Landale",
-      "Luka Garza",
-      "Nikola Topic",
-      "Nikola Topi\u0107",
-      "Ronald Holland II"
+      "Baba Miller"
      ]
     }
    }
   },
   "NFL": {
-   "pulls": 37,
-   "files": 37,
-   "changed": 168001,
+   "pulls": 1,
+   "files": 1,
+   "changed": 937,
    "last": {
-    "et": "2026-12-20 20:43:00",
+    "et": "2026-12-20 20:43:54",
     "kind": "delta",
     "games": 17,
-    "on_board": 14211,
-    "changed": 4050,
+    "on_board": 14312,
+    "changed": 937,
     "books": {
-     "betmgm": 56,
-     "draftkings": 89,
-     "fanatics": 1131,
-     "hardrockbet": 153,
-     "kalshi": 734,
-     "novig": 703,
-     "pinnacle": 53,
-     "polymarket": 596,
-     "prophetx": 511
+     "fanatics": 1,
+     "hardrockbet": 56,
+     "kalshi": 155,
+     "novig": 399,
+     "polymarket": 101,
+     "prophetx": 204
     },
-    "file": "NFL_2026-12-20_204300.txt.gz.enc",
+    "file": "NFL_2026-12-20_204354.txt.gz.enc",
     "names": {
      "relay_known": 581,
-     "rewritten": 12,
-     "new": 16,
+     "rewritten": 5,
+     "new": 7,
      "new_list": [
       "Davante Adams",
-      "Ke'Shawn Williams",
       "No Td Scorer",
       "Tanner Arkin",
       "Tanner McKee",
       "TreVeyon Henderson",
-      "sr4387 Defense",
-      "sr4390 Defense",
-      "sr4392 Defense",
-      "sr4412 Defense",
-      "sr4418 Defense",
-      "sr4419 Defense",
       "sr4422 Defense",
-      "sr4423 Defense",
-      "sr4424 Defense",
-      "sr4427 Defense"
+      "sr4424 Defense"
      ]
     }
    }
   },
   "CBB": {
-   "pulls": 37,
-   "files": 37,
-   "changed": 72738,
+   "pulls": 1,
+   "files": 1,
+   "changed": 1306,
    "last": {
-    "et": "2026-12-20 20:43:03",
+    "et": "2026-12-20 20:44:09",
     "kind": "delta",
     "games": 49,
-    "on_board": 8056,
-    "changed": 2922,
+    "on_board": 8072,
+    "changed": 1306,
     "books": {
-     "kalshi": 464,
-     "novig": 981,
-     "polymarket": 652,
-     "prophetx": 627,
-     "betmgm": 19,
-     "betrivers": 2,
-     "draftkings": 126,
-     "fanatics": 12,
-     "fanduel": 13
+     "draftkings": 17,
+     "kalshi": 240,
+     "novig": 656,
+     "polymarket": 182,
+     "prophetx": 184,
+     "betmgm": 1
     },
-    "file": "CBB_2026-12-20_204303.txt.gz.enc",
+    "file": "CBB_2026-12-20_204409.txt.gz.enc",
     "names": {
-     "relay_known": 361,
-     "rewritten": 11,
-     "new": 14,
+     "relay_known": 366,
+     "rewritten": 1,
+     "new": 3,
      "new_list": [
-      "Augusto Cassi\u00e1",
       "Bol Dengdit",
-      "Cam McDaniels",
-      "Chris Jeffrey",
-      "Dayan Nessah",
       "Dravyn Gibbs-Lawhorn",
-      "Jamichael Stillwell",
-      "Jason Schofield",
-      "Jayden Dawson",
-      "Leif Moeller",
-      "Na'jai Hines",
-      "Reese Miller",
-      "Ryan Agarwal",
-      "Youssouf Traore"
+      "Jamichael Stillwell"
      ]
     }
    }
