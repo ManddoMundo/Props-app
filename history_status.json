@@ -3041,11 +3041,32 @@
    "credits": 40,
    "listed": 1,
    "hr": 41
+  },
+  "NFL_2026-12-21": {
+   "games": 1,
+   "rows": 288,
+   "credits": 40,
+   "listed": 1,
+   "hr": 36
+  },
+  "NFL_2026-12-20": {
+   "games": 12,
+   "rows": 3165,
+   "credits": 480,
+   "listed": 12,
+   "hr": 407
+  },
+  "NFL_2026-12-19": {
+   "games": 2,
+   "rows": 577,
+   "credits": 80,
+   "listed": 2,
+   "hr": 76
   }
  },
- "updated_utc": "2026-12-19 20:32",
- "last_spent": 1690,
- "remaining": 39082,
+ "updated_utc": "2026-12-22 17:21",
+ "last_spent": 603,
+ "remaining": 37236,
  "errors": [],
  "notes": [
   "closing props: every day in the seasons asked for is saved."
