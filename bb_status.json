@@ -1,44 +1,45 @@
 {
- "updated_utc": "2026-12-22 00:08",
- "et": "2026-12-21 19:08",
+ "updated_utc": "2026-12-22 00:23",
+ "et": "2026-12-21 19:23",
  "run_started_et": "2026-12-21 14:59",
- "requests": 3574,
+ "requests": 3758,
  "every_minutes": 15.0,
  "run_minutes": 345.0,
  "leagues": {
   "NBA": {
-   "pulls": 22,
-   "files": 22,
-   "changed": 573523,
+   "pulls": 23,
+   "files": 23,
+   "changed": 603841,
    "last": {
-    "et": "2026-12-21 19:08:00",
+    "et": "2026-12-21 19:23:00",
     "kind": "delta",
-    "games": 21,
-    "on_board": 81912,
-    "changed": 23183,
+    "games": 18,
+    "on_board": 59275,
+    "changed": 30318,
     "books": {
-     "betmgm": 277,
-     "draftkings": 2017,
-     "fanatics": 3213,
-     "fanduel": 4612,
-     "kalshi": 944,
-     "novig": 3541,
-     "pinnacle": 186,
-     "polymarket": 1305,
-     "prophetx": 4711,
-     "betrivers": 778,
-     "hardrockbet": 598
+     "betmgm": 688,
+     "betrivers": 980,
+     "draftkings": 3299,
+     "fanatics": 4844,
+     "fanduel": 4823,
+     "kalshi": 1343,
+     "novig": 3082,
+     "pinnacle": 148,
+     "polymarket": 1572,
+     "prophetx": 5248,
+     "hardrockbet": 2499
     },
-    "file": "NBA_2026-12-21_190800.txt.gz.enc",
+    "file": "NBA_2026-12-21_192300.txt.gz.enc",
     "names": {
      "relay_known": 289,
      "rewritten": 16,
-     "new": 6,
+     "new": 7,
      "new_list": [
       "Baba Miller",
       "Cameron Boozer",
       "Emanuel Sharpe",
       "James Wiseman",
+      "Moritz Wagner",
       "Yanic Konan Niederhauser",
       "Yanic Konan Niederh\u00e4user"
      ]
@@ -46,28 +47,29 @@
    }
   },
   "NFL": {
-   "pulls": 22,
-   "files": 22,
-   "changed": 90146,
+   "pulls": 23,
+   "files": 23,
+   "changed": 94862,
    "last": {
-    "et": "2026-12-21 19:08:09",
+    "et": "2026-12-21 19:23:07",
     "kind": "delta",
     "games": 18,
-    "on_board": 30709,
-    "changed": 3847,
+    "on_board": 30962,
+    "changed": 4716,
     "books": {
-     "betmgm": 84,
-     "draftkings": 654,
-     "fanatics": 459,
-     "fanduel": 120,
-     "kalshi": 625,
-     "novig": 745,
-     "pinnacle": 103,
-     "polymarket": 410,
-     "prophetx": 515,
-     "hardrockbet": 4
+     "betmgm": 149,
+     "betrivers": 144,
+     "draftkings": 227,
+     "fanatics": 508,
+     "fanduel": 131,
+     "kalshi": 751,
+     "novig": 1012,
+     "pinnacle": 62,
+     "polymarket": 894,
+     "prophetx": 746,
+     "hardrockbet": 57
     },
-    "file": "NFL_2026-12-21_190809.txt.gz.enc",
+    "file": "NFL_2026-12-21_192307.txt.gz.enc",
     "names": {
      "relay_known": 571,
      "rewritten": 27,
@@ -101,28 +103,29 @@
    }
   },
   "CBB": {
-   "pulls": 22,
-   "files": 22,
-   "changed": 93267,
+   "pulls": 23,
+   "files": 23,
+   "changed": 99252,
    "last": {
-    "et": "2026-12-21 19:08:14",
+    "et": "2026-12-21 19:23:13",
     "kind": "delta",
     "games": 145,
-    "on_board": 10678,
-    "changed": 3399,
+    "on_board": 11638,
+    "changed": 5985,
     "books": {
-     "kalshi": 441,
-     "novig": 739,
-     "pinnacle": 89,
-     "polymarket": 554,
-     "prophetx": 515,
-     "betmgm": 7,
-     "fanatics": 302,
-     "draftkings": 58,
-     "fanduel": 334,
-     "hardrockbet": 22
+     "betmgm": 150,
+     "betrivers": 106,
+     "draftkings": 835,
+     "kalshi": 725,
+     "novig": 1081,
+     "polymarket": 1132,
+     "prophetx": 696,
+     "hardrockbet": 102,
+     "pinnacle": 93,
+     "fanatics": 372,
+     "fanduel": 383
     },
-    "file": "CBB_2026-12-21_190814.txt.gz.enc",
+    "file": "CBB_2026-12-21_192313.txt.gz.enc",
     "names": {
      "relay_known": 373,
      "rewritten": 24,
@@ -142,9 +145,7 @@
    }
   }
  },
- "errors": [
-  "CBB south_carolina_state @ west_virginia: HTTP 404 {\"error\":\"no such event\"}"
- ],
+ "errors": [],
  "notes": [],
  "save_failures": []
 }
