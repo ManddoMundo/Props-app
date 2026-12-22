@@ -15,7 +15,7 @@ if [ "$1" = open ]; then
   [ "$R/pipeline" -ef $P/src ] || cp -r "$R/pipeline/." $P/src/
   # v4.8.0: NBA tracking days (saved by the scheduled task on Armanddo's computer) for nba.py. No folder: the model runs as it did in 4.7.1.
   if [ -d "$R/data/tracking" ]; then mkdir -p $P/data/tracking && cp -r "$R/data/tracking/." $P/data/tracking/ && echo "tracking days: $(find $P/data/tracking -name '*.json.gz' | wc -l)"; fi
-  [ -n "$SKIP_PIP" ] || python3 -m pip install -q numpy scipy pandas pyarrow
+  [ -n "$SKIP_PIP" ] || python3 -m pip install -q --only-binary=:all: --require-hashes -r "$R/pipeline/requirements.txt"      # v4.34.0: exact versions with fingerprints
   # v4.20.0: the books open from their own branch (`books`), or from main's copy while the branch does not exist yet.
   # books_open.sh stops the run if the record cannot be opened whole. A run never starts from an empty record.
   rm -f /tmp/books_dirty

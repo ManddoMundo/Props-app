@@ -477,9 +477,15 @@ def price_all(date, lg, files):
             continue
         side_of[s["team"]] = s
     quotes = {}     # (player, market) -> {book: row}. v3.22: every book is a candidate to bet at; all of them are the market view.
+    # v4.34.0: a quote counts only for the game the file filed it under (the page has done this since v4.13.0). After a trade the
+    # model can still have a player on his old team, and his new team's prop was priced as the old team's game.
+    import books as _bk
+    filed = {}
     for f in files:
+        fg = _bk.file_games(f)
         for r in parse(f):
-            quotes.setdefault((norm(r["player"]), r["market"]), {})[r["book"]] = r
+            k = (norm(r["player"]), r["market"])
+            quotes.setdefault(k, {})[r["book"]] = r; filed[(k, r["book"])] = fg.get((k[0], k[1], r["book"]))
     out, feed, miss, rows = [], {}, [], []
 
     def sane(x, mkt):
@@ -501,6 +507,11 @@ def price_all(date, lg, files):
         if len(cands) != 1:
             miss.append(f'{r0["player"]} ({r0["market"]})'); continue
         p = cands[0]; s = side_of[p["team"]]; g = games[s["game"]]
+        here = lambda bk: filed.get(((nm, market), bk)) in (None, (g["away"], g["home"]))
+        if not all(here(bk) for bk in good):
+            good = {bk: x for bk, x in good.items() if here(bk)}; bet = {bk: x for bk, x in bet.items() if here(bk)}
+            miss.append(f'{r0["player"]} ({r0["market"]}) quoted in another game')
+            if not bet: continue
         m = chk[lg].get(f'{s["game"]}|{p["id"]}' if lg == "NBA" else p["id"])
         if not m or not p["active"]:
             miss.append(f'{r0["player"]} not in projected lineup'); continue
@@ -766,7 +777,8 @@ def cmd_pick(date, lg):
     if any(b["date"] == date and b["lg"] == lg and not b.get("superseded") and b.get("lane") != "confident" for b in h["bets"]):
         print("already picked for", lg, date); return
     priced = json.load(open(O + f"priced/{lg}_{date}.json"))
-    pool, picks, big = select_picks(priced)
+    held = {b["pid"] for b in h["bets"] if b["date"] == date and b["lg"] == lg and not b.get("superseded")}      # v4.34.0: a confident ticket from an earlier run today; never a second ticket on a player
+    pool, picks, big = select_picks([b for b in priced if b["pid"] not in held])
     logged = 0
     for i, b in enumerate(picks):
         b = dict(b); b.update(best=(logged == 0), status="open", result=None, lane="edge")
@@ -919,11 +931,15 @@ def cmd_scratch(date, lg):
     from zoneinfo import ZoneInfo
     t = datetime.datetime.now(ZoneInfo("America/New_York")).strftime("%-I:%M %p ET")
     h = history(); n = 0
+    # v4.34.0: once his game has started, "Out" on the injury report can be an injury in that game. The ticket is live, so only the
+    # league's inactive list (set before the tip) still scratches it. If he never played, grading voids it as always.
+    tip = {str(g["id"]): f'{g.get("day")} {g.get("time") or "99:99"}' for g in load()[0][lg]["games"]}
+    now = datetime.datetime.now(ZoneInfo("America/New_York")).strftime("%Y-%m-%d %H:%M")
     for b in h["bets"]:
         if b["date"] != date or b["lg"] != lg or b["status"] != "open" or b.get("superseded"):
             continue
-        nm = norm(b["name"])
-        why = "listed out on the injury report" if nm in firm else "on the league's inactive list" if nm in LU.get(b["team"], {}).get("inactive", ()) else None
+        nm = norm(b["name"]); started = tip.get(str(b["game"]), "9999") <= now
+        why = "listed out on the injury report" if nm in firm and not started else "on the league's inactive list" if nm in LU.get(b["team"], {}).get("inactive", ()) else None
         if not why:
             continue
         b["status"] = "void"; b["scratch"] = dict(t=t, why=why); n += 1
@@ -963,6 +979,8 @@ def _quotes(files):
     for f in files:
         if os.path.exists(f):
             for r in parse(f):
+                # v4.34.0: the same quote test the pricing uses. Stale exchange prices were left out of the desk number but still counted in the closing number.
+                if r["o"] and r["u"] and not (CFG["sane"][0] <= 1 / dec(r["o"]) + 1 / dec(r["u"]) <= CFG["sane"][1]): continue
                 q.setdefault((norm(r["player"]), r["market"]), {})[r["book"]] = r
     return q
 
@@ -1774,9 +1792,9 @@ def cmd_confident(date, lg, files):
     if not os.path.exists(fp):
         print("confident: no priced file for", lg, date); return
     D, _ = load(); L = D[lg]
-    base = {}
+    base, sflags = {}, {}      # v4.34.0: flags are kept by side. The news hold belongs to one side, and an Under on hold was read off the Over row
     for x in json.load(open(fp)):
-        base.setdefault((x["pid"], x["mkt"]), x)
+        base.setdefault((x["pid"], x["mkt"]), x); sflags[(x["pid"], x["mkt"], x["side"])] = x["flags"]
     taken = {b["pid"] for b in h["bets"] if b["date"] == date and b["lg"] == lg and not b.get("superseded")}
     byname = {}
     for (pid, mkt), x in base.items():
@@ -1811,7 +1829,7 @@ def cmd_confident(date, lg, files):
             if x.get("nb", 0) < CFG["conf_books"]: why_not.append("too few books")
             if x["n"] < CFG["min_games"]: why_not.append("thin history")
             if lg == "NBA" and (x.get("mn") or 0) < CFG["conf_nba_min"]: why_not.append("minutes too low")
-            if any(f in x["flags"] for f in ("missed last game", "questionable", "model far from market, check news", "minutes swing")): why_not.append("lineup or role question")
+            if any(f in sflags.get((x["pid"], mkt, side), x["flags"]) for f in ("missed last game", "questionable", "model far from market, check news", "minutes swing")): why_not.append("lineup or role question")
             if x["pid"] in taken: why_not.append("already bet today")
             cands.append(dict(x=x, r=r, alt=alt, mkt=mkt, side=side, odds=int(odds), fair=fair, model=model, desk=desk, be=be, edge=fair - be, ok=not why_not, why_not=why_not))
     os.makedirs(O + "conf", exist_ok=True)

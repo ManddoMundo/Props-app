@@ -575,7 +575,7 @@ const I18N = (() => {
     'Price and model agree.': 'El precio y el modelo coinciden.', 'A thin one.': 'Una ajustada.', 'A small price gap and a small model lean add up to just enough.': 'Una pequeña diferencia de precio y una pequeña inclinación del modelo suman lo justo.',
     'The ticket is void, as a book would void it.': 'El boleto queda anulado, como lo anularía una casa.', 'He played after being listed out, so the ticket stands and is graded.': 'Jugó después de aparecer como fuera, así que el boleto sigue en pie y se califica.',
     /* the Board, v4.22.0 */
-    'Watch, edge too thin to bet': 'Seguir, ventaja muy corta para apostar', 'Pass, no value at this price': 'Pasar, sin valor a este precio', 'No book line yet': 'Aún sin línea de casa',
+    'Value on paper, not a desk pick': 'Valor en papel, no es pick de la mesa', 'The price looks good on paper, but these did not pass every test the desk bets by. Its tickets are on the Desk.': 'El precio se ve bien en papel, pero no pasaron todas las pruebas de la mesa. Sus boletos están en la Mesa.', 'Watch, edge too thin to bet': 'Seguir, ventaja muy corta para apostar', 'Pass, no value at this price': 'Pasar, sin valor a este precio', 'No book line yet': 'Aún sin línea de casa',
     'Top graded, not picks.': 'Los mejor calificados, no son picks.', 'Watch list, not picks.': 'Lista de seguimiento, no son picks.',
     'No row here clears the bar the desk bets at, so none is called a pick. They are in grade order, best first.': 'Ninguna fila supera la barra con la que apuesta la mesa, así que a ninguna se le llama pick. Van en orden de nota, la mejor primero.',
     'Every row at the top is on hold: the model is too far from the books to trust without checking the news.': 'Todas las filas de arriba están en espera: el modelo está demasiado lejos de las casas para confiar sin revisar las noticias.',
@@ -769,7 +769,7 @@ const I18N = (() => {
     'Running hot: over in # of his last #': 'En racha: over en # de sus últimos #', 'Ice cold: over in only # of his last #': 'Helado: over en solo # de sus últimos #', 'Middle # of runs # to #, median #, line #': 'El # central de las corridas de # a #, mediana #, línea #',
     'of # opening drives ended in a touchdown, rank': 'de # series iniciales terminaron en touchdown, puesto',
   });
-  const KW = { Watch: 'Seguir', 'On hold': 'En espera', Pass: 'Pasar' }, md2 = (m, d) => `${d} de ${MON[m] || m}`, cnt2 = (n, one, many) => `${n} ${n === '1' ? one : many}`, pas = n => n === 'none' ? 'ninguno pasó' : n === '1' ? '1 pasó' : `${n} pasaron`;
+  const KW = { Value: 'Valor', Watch: 'Seguir', 'On hold': 'En espera', Pass: 'Pasar' }, md2 = (m, d) => `${d} de ${MON[m] || m}`, cnt2 = (n, one, many) => `${n} ${n === '1' ? one : many}`, pas = n => n === 'none' ? 'ninguno pasó' : n === '1' ? '1 pasó' : `${n} pasaron`;
   const TICK = [[/\bBOOKS\b/g, 'CASAS'], [/\bMODEL\b/g, 'MODELO'], [/\bEDGE\b/g, 'VENTAJA'], [/\bTO WIN\b/g, 'DE GANAR'], [/TRACKED, NO STAKE/g, 'SEGUIDO, SIN APUESTA']];
   const RX2 = [
     /* the Desk's one sentence for the day. v4.22.1: one sentence per lane, and every count agrees with its noun */
@@ -794,7 +794,7 @@ const I18N = (() => {
     [new RegExp('^(Last night|Yesterday|Tonight|Today) · (' + MK + ') (\\d+)$'), m => `${{ 'Last night': 'Anoche', Yesterday: 'Ayer', Tonight: 'Esta noche', Today: 'Hoy' }[m[1]]} · ${md2(m[2], m[3])}`],
     /* Board rank words */
     [/^Pick (\d+)(: ?| · )(.*)$/, m => `Pick ${m[1]}${m[2]}${m[3]}`],
-    [/^Top graded (\d+) · (Watch|On hold|Pass)(: ?| · )?(.*)$/, m => `Mejor calificado ${m[1]} · ${KW[m[2]]}${m[3] || ''}${m[4]}`],
+    [/^Top graded (\d+) · (Value|Watch|On hold|Pass)(: ?| · )?(.*)$/, m => `Mejor calificado ${m[1]} · ${KW[m[2]]}${m[3] || ''}${m[4]}`],
     [/^No\. (\d+) by projection(: ?| · )?(.*)$/, m => `N.º ${m[1]} por proyección${m[2] || ''}${m[3]}`],
     [/^The desk is not betting (NBA|NFL) props while its model is rechecked\.$/, m => `La mesa no está apostando props de ${m[1]} mientras se revisa su modelo.`],
     [/^Model projection ([\d.%]+) (.+?) · No book line yet · fair line (\S+) (.+)$/, m => `Proyección del modelo ${m[1]} ${m[2]} · Aún sin línea de casa · línea justa ${m[3]} ${m[4]}`],
@@ -1030,7 +1030,7 @@ const I18N = (() => {
   const RTC = { 'thin edge': 'ventaja corta', 'haircut': 'recorte por confianza', 'cap': 'tope del día', 'price': 'precio fuera de rango', 'questionable': 'dudoso', 'role unknown': 'rol desconocido', 'hold: news?': 'en espera: ¿noticia?', 'no second book': 'sin segunda casa', 'thin file': 'poco historial', 'minutes': 'minutos', 'paused': 'en pausa', 'on trial': 'a prueba', 'no line': 'sin línea' };
   RX.unshift(
     [/^Would not be picked now: (.+)$/, m => `Hoy no se elegiría: ${RTC[m[1]] || m[1]}`],
-    [/^(On hold: verify|Approve:|Watch:) (Over|Under|Yes|No)( [\d.]+)?$/, m => `${{ 'On hold: verify': 'En espera: verificar', 'Approve:': 'Aprobar:', 'Watch:': 'Seguir:' }[m[1]]} ${m[2] === 'Yes' ? 'Sí' : m[2]}${m[3] || ''}`],
+    [/^(On hold: verify|Approve:|Value:|Watch:) (Over|Under|Yes|No)( [\d.]+)?$/, m => `${{ 'On hold: verify': 'En espera: verificar', 'Approve:': 'Aprobar:', 'Value:': 'Valor:', 'Watch:': 'Seguir:' }[m[1]]} ${m[2] === 'Yes' ? 'Sí' : m[2]}${m[3] || ''}`],
     [/^(In|Not in) tonight's starting five \((expected|confirmed) by the team\) after (coming off the bench|starting) last game\. His minutes are projected about (\d+%) (higher|lower) for it\.$/, m => `${m[1] === 'In' ? 'En' : 'Fuera de'} el quinteto inicial de esta noche (${m[2] === 'expected' ? 'previsto' : 'confirmado'} por el equipo) después de ${m[3] === 'starting' ? 'ser titular' : 'salir de la banca'} el último juego. Por eso sus minutos se proyectan cerca de ${m[4]} más ${m[5] === 'higher' ? 'altos' : 'bajos'}.`],
     [new RegExp('^(@|vs) (\\S+) · (Tonight|Today|Tomorrow) ([\\d:]+ [AP]M)$'), m => `${m[1]} ${m[2]} · ${dEs(m[3])} ${m[4]}`],
     [new RegExp('^(' + DK + '), (' + MK + ') (\\d+) · (\\d+) games · (\\d+) paper picks? · tracked, no stake$'), m => `${DAY[m[1]]}, ${m[3]} de ${MON[m[2]]} · ${m[4]} juegos · ${m[5]} ${m[5] === '1' ? 'pick' : 'picks'} en papel · seguido, sin apuesta`],

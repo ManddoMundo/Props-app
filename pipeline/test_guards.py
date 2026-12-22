@@ -35,4 +35,20 @@ L = lambda a, b, m=0: f"console.log('NFL checked 9 worst rel diff {a}');console.
 ok(gate(L("1e-4", "2e-4")), "a clean check goes on"); ok(gate(L("1e-4", "2e-4", 1)), "one unchecked player goes on")
 ok(not gate(L("1e-4", "3.3e-1", 1)), "a wrong NBA number stops the run"); ok(not gate(L("1e-4", "2e-4", 6)), "six unchecked players stop it")
 ok(not gate("console.log('NFL checked 9 worst rel diff 1e-4')"), "a missing league stops it"); ok(not gate("throw 1"), "a crash stops it")
+
+# 5. v4.34.0: "Out" on the injury report scratches a ticket only before the tip; the inactive list always does
+import contextlib, datetime, io
+from zoneinfo import ZoneInfo
+T = tempfile.mkdtemp() + "/"; daily.O = T; daily.NEWS = T + "news.json"; now = datetime.datetime.now(ZoneInfo("America/New_York")); bet = dict(id="i", date="2026-12-21", lg="NBA", game="g1", pid="1", name="Test Man", team="ORL", mkt="pts", side="Over", line=9.5, odds=-110, status="open")
+def scratch(mins, firm, inactive):
+    t = now + datetime.timedelta(minutes=mins); daily.load = lambda: ({"NBA": {"games": [dict(id="g1", day=t.strftime("%Y-%m-%d"), time=t.strftime("%H:%M"))]}}, {})
+    json.dump({"NBA": {"date": bet["date"], "out_firm": ["test man"] if firm else []}}, open(daily.NEWS, "w")); json.dump({"bets": [dict(bet)], "days": []}, open(T + "history.json", "w"))
+    daily.load_lineups = lambda *a, **k: {"ORL": {"inactive": ["test man"]}} if inactive else {}
+    with contextlib.redirect_stdout(io.StringIO()): daily.cmd_scratch(bet["date"], "NBA")
+    return json.load(open(T + "history.json"))["bets"][0]["status"]
+ok(scratch(60, True, False) == "void", "Out before the tip scratches"); ok(scratch(-30, True, False) == "open", "Out after the tip does not"); ok(scratch(-30, False, True) == "void", "the inactive list still does")
+
+# 6. v4.34.0: the closing number leaves out the quotes the pricing leaves out
+open(T + "l.txt", "w").write("fanduel|player_points|One Man|10.5|-110|-110\nnovig|player_points|One Man|10.5|+150|+140\n")
+ok(list(daily._quotes([T + "l.txt"])[("one man", "player_points")]) == ["fanduel"], "a stale exchange quote is dropped")
 print("guards:", n, "checks passed")

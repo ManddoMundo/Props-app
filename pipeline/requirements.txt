@@ -1,0 +1,15 @@
+# v4.34.0: what the daily job installs, exact versions with their fingerprints (Python 3.12, GitHub's Linux machines).
+# The job holds the books' passphrase, so nothing it did not expect may be installed beside it. To update: change the versions, run
+# pip download -r <names==versions> --python-version 3.12 --only-binary=:all: --platform manylinux_2_28_x86_64 -d w && pip hash w/*
+numpy==2.5.3 \
+    --hash=sha256:b7e18c623bb5c95acb3b3328861272816ba199fb531921c5d6d0b675f1fde9e3
+pandas==3.0.5 \
+    --hash=sha256:d373ce03ffd84010ed9839fa73672a9c8256990532e158440c0085db7d914b34
+pyarrow==27.0.0 \
+    --hash=sha256:b7c4215d1230d7af4f53c88010bd94a30d91c5b6fc75b4e2dbc49dd366e9fd69
+python-dateutil==4.0.0 \
+    --hash=sha256:a5e246f79eb80475e691bf93862cead98decd8a498cf53ba0516fcdc0f50dc1c
+scipy==1.18.1 \
+    --hash=sha256:f55fa87b6c612ecd6b058f167c53231b1d14e412efe361d3d6e38b3631c73218
+tzdata==2026.6 \
+    --hash=sha256:0a10eec6e13ef16b627fabed9a5f2ba61a62b1c67f327305f4e7e412a70b4aec

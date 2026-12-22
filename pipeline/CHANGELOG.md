@@ -1,5 +1,20 @@
 # Changelog
 
+## 2026-12-21 v4.34.0 Audit, second batch: four fixes that can change a pick, the closing number, and the Board's wording (PICK HANDLING and DISPLAY. The model, the prices, the bars and the stakes do not change. No past bet changes)
+Why: Armanddo asked on Dec 21 to go on with the fixes listed in project file 79.
+Can change a future pick:
+- Scratches: once a player's game has started, "Out" on the injury report no longer voids his ticket. It can be an injury in that game, and then the ticket is live. Before, the ticket was voided, its slot was refilled, and grading brought it back, so both counted. The league's inactive list still scratches at any time. Expect fewer late refills.
+- Confident lane: the news hold is read from the side being bet. An Under on hold was read off the Over's row and could be logged.
+- A second midday run never bets a player who already has a ticket today.
+- A quote counts only for the game the lines file filed it under. This matters after a trade, while the model still has the player on his old team.
+Closing line value: the closing number leaves out the same stale quotes the pricing leaves out (all from Novig). On Dec 20, 218 of 899 props had one and 20 moved by more than a point of chance. Values already recorded stay as they are, so from today the average mixes two ways of measuring.
+On screen: the Board calls a row "The pick" only when it is one of the desk's open tickets. Rows that look good on paper but did not pass every desk test read "Value on paper, not a desk pick", and the memo says Value where it said Approve. Grades and numbers do not change. English and Spanish.
+The job: exact package versions with fingerprints (`requirements.txt`), and waiting runs queue in order.
+Tested and NOT built: a minutes correction for starters and bench. Its rule was written first and it failed: points miss -0.0018 (error 0.0037) in 2025-26 and -0.0054 (0.0061) in 2026-27.
+Checked: a real board (974 sides) priced with the old and new code is identical; each failure case run on the old code and the new; `test_guards.py` 14; pages at 360 to 1148 wide, light and dark, reduced motion, English and Spanish, no errors.
+In the repository: pushed Dec 21.
+Files: `daily.py`, `index.src.html`, `i18n.js`, `site_job.sh`, `requirements.txt` (new), `test_guards.py`, `lines.yml.txt`, `relay_history.yml.txt`, and both workflows. `VERSION` 4.23.10.
+
 ## 2026-12-21 v4.33.0 Full code audit: the daily job's safety checks, and small display fixes (NO MODEL CHANGE. No projection, price, pick rule, stake or past bet changes. Every projection file came out identical before and after)
 Why: Armanddo asked on Dec 21 for the whole code base to be examined again. Project file 79 has every finding, including the ones that need his go-ahead.
 The daily job:

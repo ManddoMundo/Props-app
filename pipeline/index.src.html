@@ -2694,7 +2694,7 @@ function assess(pr) {
   const hold = best.edge > MAX_EDGE || far || qh || paused; if (hold) t = [adj, 'HOLD', 'w', 'Hold'];
   const st = S.store.settings;
   const stake = t[3] === 'Approve' ? Math.min(st.bank * .02, st.bank * st.kf * E.kelly(best.pw, best.pl, best.odds) * cf.c) : 0;
-  return { ln, sp, sides, best, adj, conf: cf, rating: t[1], cls: t[2], decision: t[3], stake, hold, paused };
+  return { key: pr.key, ln, sp, sides, best, adj, conf: cf, rating: t[1], cls: t[2], decision: t[3], stake, hold, paused };
 }
 
 /* ---------- persistence: private cloud doc when available, this browser otherwise ---------- */
@@ -3062,11 +3062,15 @@ function filtered() {
   else { const sc = p => { const r = getLine(p.key) ? assess(p) : null; return r ? (r.hold ? 50 : 100) + r.adj : (p.binary ? p.mu * .02 : p.mu / 1000); }; const m = new Map(a.map(p => [p.key, sc(p)])); a.sort((x, y) => m.get(y.key) - m.get(x.key)); }
   return a;
 }
-/* v4.22.0 Board honesty (display only). A row is called a pick only when the memo's own verdict on it is Approve.
+/* v4.22.0 Board honesty (display only). A row is called a pick only when it is one of the desk's open tickets (v4.34.0; it was the memo's Approve).
    Watch, Decline and Hold rows are named for what they are; the order and every number are unchanged. */
-const rowKind = a => !a ? 'none' : a.hold ? 'hold' : a.decision === 'Approve' ? 'pick' : a.decision === 'Watch' ? 'watch' : 'pass';
-const KIND_WORD = { pick: 'The pick', watch: 'Watch, edge too thin to bet', pass: 'Pass, no value at this price', hold: 'On hold', none: 'No book line yet' };
-const rankWord = (a, i) => { const k = rowKind(a), n = i + 1; return k === 'pick' ? `Pick ${n}` : k === 'none' ? `No. ${n} by projection` : `Top graded ${n} · ${k === 'watch' ? 'Watch' : k === 'hold' ? 'On hold' : 'Pass'}`; };
+// v4.34.0: only a ticket the desk logged is called a pick. The page's own bar (2.5% return) is lower than the desk's (3 points of edge
+// plus the market, second book and minutes tests), so rows the desk had passed on were labelled The pick.
+const DESK_ON = new Set((DESK.bets || []).filter(b => b.status === 'open' && !b.superseded).map(b => [b.lg, b.game, b.pid, b.mkt, b.side].join('|')));
+const onDesk = a => DESK_ON.has(a.key + '|' + a.best.side);
+const rowKind = a => !a ? 'none' : a.hold ? 'hold' : onDesk(a) ? 'pick' : a.decision === 'Approve' ? 'value' : a.decision === 'Watch' ? 'watch' : 'pass';
+const KIND_WORD = { pick: 'The pick', value: 'Value on paper, not a desk pick', watch: 'Watch, edge too thin to bet', pass: 'Pass, no value at this price', hold: 'On hold', none: 'No book line yet' };
+const rankWord = (a, i) => { const k = rowKind(a), n = i + 1; return k === 'pick' ? `Pick ${n}` : k === 'none' ? `No. ${n} by projection` : `Top graded ${n} · ${k === 'value' ? 'Value' : k === 'watch' ? 'Watch' : k === 'hold' ? 'On hold' : 'Pass'}`; };
 /* v4.22.1 The gloss is for the rare card that reads wrong: the side shown disagrees with what a reader takes from the two
    numbers printed on it (the projection as printed, one decimal, against the line). Equal as printed, or less than half a
    point apart: no gloss. Its shares are the true share of simulated outcomes on each side (a whole-number line also names
@@ -3149,7 +3153,7 @@ function boardHtml() {
 function boardSay(a) {      // v4.22.0: a line above the list when its top row is not a bet the desk would make
   if (S.sort !== 'rated' || !a.length) return ''; const top = assess(a[0]); if (!top) return ''; const k = rowKind(top); if (k === 'pick') return '';
   const allHold = a.slice(0, 12).every(p => { const r = assess(p); return !r || r.hold; });
-  return `<p class="brd-say"><b>${allHold ? 'Watch list, not picks.' : 'Top graded, not picks.'}</b> ${top.paused ? `The desk is not betting ${esc(S.lg)} props while its model is rechecked. These are the other books' numbers, in grade order.` : allHold ? 'Every row at the top is on hold: the model is too far from the books to trust without checking the news.' : 'No row here clears the bar the desk bets at, so none is called a pick. They are in grade order, best first.'}</p>`;
+  return `<p class="brd-say"><b>${allHold ? 'Watch list, not picks.' : 'Top graded, not picks.'}</b> ${top.paused ? `The desk is not betting ${esc(S.lg)} props while its model is rechecked. These are the other books' numbers, in grade order.` : allHold ? 'Every row at the top is on hold: the model is too far from the books to trust without checking the news.' : k === 'value' ? 'The price looks good on paper, but these did not pass every test the desk bets by. Its tickets are on the Desk.' : 'No row here clears the bar the desk bets at, so none is called a pick. They are in grade order, best first.'}</p>`;
 }
 /* v4.22.0 speed (display only): the Board draws its first dozen rows and adds the rest a screen or two ahead of the reader.
    The space for the rows still to come is held open, so the page keeps its length and nothing jumps. The order, the round
@@ -3259,7 +3263,7 @@ function verdictHtml(pr) {
   const probs = `<div class="kvs"><div class="kv"><small>${pr.binary ? 'Scores' : 'Over ' + ln.line}</small><span>${pct(sp.over)}</span></div><div class="kv"><small>${pr.binary ? 'Does not' : 'Under ' + ln.line}</small><span>${pct(sp.under)}</span></div><div class="kv"><small>${pr.binary ? 'Fair price' : 'Push'}</small><span>${pr.binary ? odds(E.amer(sp.over)) : pct(sp.push)}</span></div></div>` + (a ? `<p class="mut" style="font-size:12px;margin:2px 0 8px">${a.ln.m != null && !pr.binary ? `Desk chances: the model blended with what the other books imply (desk number ${(+anchMu(pr, a.ln)).toFixed(1)}, model alone ${f1(pr.mu)})${Object.keys(S.scen[pr.lg] || {}).length ? ', moved by your lineup change' : ''}${a.ln.mine ? ', at the line you set' : ''}. The outcome chart shows the model alone.` : `The model alone: no market number for this prop${a.ln.mine ? ' at the line you set' : ''}.`}</p>` : `<p class="mut" style="font-size:12px;margin:2px 0 8px">The model alone, until a book line is entered.</p>`);
   if (!a) return `<div class="verdict">${probs}<div class="mut" style="font-size:13.5px">${pr.binary ? 'Enter the book price for Yes to get a rating.' : 'Showing the model fair line. Enter the book line and odds, or drag the marker, to get a rating.'}</div></div>`;
   const b = a.best, cf = a.conf, tk = S.seal === pr.key + a.rating ? '' : ' thunk'; S.seal = pr.key + a.rating;
-  return `<div class="verdict ${a.cls}"><div class="vtop"><span class="seal${tk}${/^A/.test(a.rating) && !a.hold ? ' shine' : ''}">${a.rating}</span><div><b>${a.hold ? 'On hold: verify ' + b.side + (pr.binary ? '' : ' ' + a.ln.line) : a.decision + (a.decision === 'Decline' ? '' : ': ' + b.side + (pr.binary ? '' : ' ' + a.ln.line))}</b><span class="mut num">${odds(b.odds)} · ${cf.c >= .999 ? 'no data warnings' : `data trust ${Math.round(cf.c * 100)}%, see the notes below`}</span></div></div>
+  return `<div class="verdict ${a.cls}"><div class="vtop"><span class="seal${tk}${/^A/.test(a.rating) && !a.hold ? ' shine' : ''}">${a.rating}</span><div><b>${a.hold ? 'On hold: verify ' + b.side + (pr.binary ? '' : ' ' + a.ln.line) : (rowKind(a) === 'value' ? 'Value' : a.decision) + (a.decision === 'Decline' ? '' : ': ' + b.side + (pr.binary ? '' : ' ' + a.ln.line))}</b><span class="mut num">${odds(b.odds)} · ${cf.c >= .999 ? 'no data warnings' : `data trust ${Math.round(cf.c * 100)}%, see the notes below`}</span></div></div>
     ${probs}
     <div class="kvs"><div class="kv"><small>Desk ${esc(b.side)}${sp.push > .005 ? ', push removed' : ''}</small><span>${pct(b.pn)}</span></div><div class="kv"><small>Break even</small><span>${pct(b.be)}</span></div><div class="kv"><small>Edge</small><span class="${b.edge >= 0 ? 'pos' : 'neg'}">${sgn(b.edge * 100)} pts</span></div>
       <div class="kv"><small>EV per $100</small><span class="${b.ev >= 0 ? 'pos' : 'neg'}">${sgn(b.ev * 100, 2)}</span></div><div class="kv"><small>Fair odds</small><span>${odds(E.amer(b.pn))}</span></div><div class="kv"><small>Suggested stake</small><span>${a.stake > 0 ? money(a.stake) : 'none'}</span></div></div>

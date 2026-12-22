@@ -47,6 +47,7 @@ permissions:
 concurrency:
   group: fair-line
   cancel-in-progress: false
+  queue: max      # v4.34.0: runs wait their turn. By default a newer waiting run throws the older waiting one away
 jobs:
   history:
     runs-on: ubuntu-latest
