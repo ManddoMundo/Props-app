@@ -1,35 +1,35 @@
 {
- "updated_utc": "2026-12-22 20:36",
- "et": "2026-12-22 15:36",
+ "updated_utc": "2026-12-22 20:51",
+ "et": "2026-12-22 15:51",
  "run_started_et": "2026-12-22 15:05",
- "requests": 619,
+ "requests": 836,
  "every_minutes": 15.0,
  "run_minutes": 345.0,
  "leagues": {
   "NBA": {
-   "pulls": 3,
-   "files": 3,
-   "changed": 23524,
+   "pulls": 4,
+   "files": 4,
+   "changed": 32272,
    "last": {
-    "et": "2026-12-22 15:35:59",
+    "et": "2026-12-22 15:50:59",
     "kind": "delta",
     "games": 6,
-    "on_board": 21767,
-    "changed": 9028,
+    "on_board": 21929,
+    "changed": 8748,
     "books": {
-     "fanatics": 2010,
-     "fanduel": 901,
-     "kalshi": 513,
-     "novig": 1035,
-     "pinnacle": 53,
-     "polymarket": 357,
-     "prophetx": 2015,
-     "betmgm": 216,
-     "betrivers": 609,
-     "draftkings": 594,
-     "hardrockbet": 549
+     "betmgm": 47,
+     "betrivers": 518,
+     "draftkings": 1406,
+     "fanatics": 1662,
+     "fanduel": 861,
+     "kalshi": 915,
+     "novig": 1052,
+     "pinnacle": 63,
+     "polymarket": 342,
+     "prophetx": 1466,
+     "hardrockbet": 257
     },
-    "file": "NBA_2026-12-22_153559.txt.gz.enc",
+    "file": "NBA_2026-12-22_155059.txt.gz.enc",
     "names": {
      "relay_known": 290,
      "rewritten": 5,
@@ -42,26 +42,27 @@
    }
   },
   "NFL": {
-   "pulls": 3,
-   "files": 3,
-   "changed": 11421,
+   "pulls": 4,
+   "files": 4,
+   "changed": 16401,
    "last": {
-    "et": "2026-12-22 15:36:02",
+    "et": "2026-12-22 15:51:02",
     "kind": "delta",
     "games": 16,
-    "on_board": 40081,
-    "changed": 3979,
+    "on_board": 40135,
+    "changed": 4980,
     "books": {
-     "betrivers": 377,
-     "kalshi": 532,
+     "fanatics": 1007,
+     "kalshi": 228,
      "novig": 1477,
-     "polymarket": 443,
-     "prophetx": 994,
-     "draftkings": 6,
-     "betmgm": 27,
-     "fanduel": 96
+     "polymarket": 412,
+     "prophetx": 887,
+     "betrivers": 314,
+     "draftkings": 536,
+     "betmgm": 1,
+     "fanduel": 72
     },
-    "file": "NFL_2026-12-22_153602.txt.gz.enc",
+    "file": "NFL_2026-12-22_155102.txt.gz.enc",
     "names": {
      "relay_known": 571,
      "rewritten": 27,
@@ -104,33 +105,33 @@
    }
   },
   "CBB": {
-   "pulls": 3,
-   "files": 3,
-   "changed": 12859,
+   "pulls": 4,
+   "files": 4,
+   "changed": 19336,
    "last": {
-    "et": "2026-12-22 15:36:10",
+    "et": "2026-12-22 15:51:08",
     "kind": "delta",
-    "games": 184,
-    "on_board": 27047,
-    "changed": 4566,
+    "games": 192,
+    "on_board": 27187,
+    "changed": 6477,
     "books": {
-     "kalshi": 496,
-     "novig": 878,
-     "polymarket": 812,
-     "prophetx": 1203,
-     "betrivers": 60,
-     "hardrockbet": 119,
-     "betmgm": 108,
-     "draftkings": 154,
-     "fanatics": 261,
-     "pinnacle": 126,
-     "fanduel": 166
+     "betrivers": 162,
+     "kalshi": 445,
+     "novig": 1170,
+     "pinnacle": 114,
+     "polymarket": 697,
+     "prophetx": 2744,
+     "betmgm": 57,
+     "hardrockbet": 198,
+     "draftkings": 296,
+     "fanatics": 231,
+     "fanduel": 132
     },
-    "file": "CBB_2026-12-22_153610.txt.gz.enc",
+    "file": "CBB_2026-12-22_155108.txt.gz.enc",
     "names": {
      "relay_known": 374,
      "rewritten": 11,
-     "new": 28,
+     "new": 30,
      "new_list": [
       "Adlan Elamin",
       "Amarion Dickerson",
@@ -159,7 +160,9 @@
       "Roberts Blums",
       "Sean Logan",
       "Tre Holloman",
-      "Tylen Riley"
+      "Tylen Riley",
+      "Vincent Iwuchukwu",
+      "kameron taylor"
      ]
     }
    }
