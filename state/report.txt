@@ -135,12 +135,12 @@ market lane (books only, no model; 790 sides priced the v3.45 way, 34 rebuilt fr
     NFL rush_yds (older, rebuilt) 1-0  hit 100.0%  books said 55.0%  break-even 53.5%  flat units +0.87  per bet +87.0%
 GAME PRICE LANE (v4.2 shadow, not staked). Hard Rock's price against the sharp-weighted market.
   no sides logged yet
-  fair number check, 631 graded Hard Rock markets (1262 sides): log-loss 0.6751 vs HR 0.67603 | Brier 0.24158 vs HR 0.24199
-    value -100% to -4%: 776 sides, hit 46.1% (avg EV -5.9%), return -4.2%
-    value -4% to +0%: 483 sides, hit 55.9% (avg EV -2.8%), return -3.3%
+  fair number check, 634 graded Hard Rock markets (1268 sides): log-loss 0.67705 vs HR 0.67813 | Brier 0.24235 vs HR 0.2428
+    value -100% to -4%: 780 sides, hit 46.3% (avg EV -5.9%), return -3.5%
+    value -4% to +0%: 485 sides, hit 55.7% (avg EV -2.8%), return -3.7%
     value +0% to +2%: 3 sides, hit 100.0% (avg EV +0.3%), return +90.9%
-  FL EXCHANGES (shadow): novig 16-25 (-10.71u, 1 open, CLV +1.1%/38); kalshi 17-17 (-3.00u, 1 open, CLV -1.4%/34)
-  does the fair chance come true (1 canonical side/market): said 51% hit 50% [46-55%] (457); said 58% hit 48% [30-66%] (25); said 65% hit 57% [45-68%] (70); said 78% hit 76% [65-84%] (79)
+  FL EXCHANGES (shadow): novig 17-25 (-9.69u, 0 open, CLV +1.1%/38); kalshi 18-17 (-1.96u, 0 open, CLV -1.4%/34)
+  does the fair chance come true (1 canonical side/market): said 51% hit 50% [45-54%] (459); said 58% hit 48% [30-66%] (25); said 65% hit 57% [45-68%] (70); said 78% hit 75% [65-83%] (80)
   PROMOTION TEST: not met
     -- graded sides: 0 (needs >= 200)
     -- closed sides: 0 (needs >= 200)
@@ -148,13 +148,13 @@ GAME PRICE LANE (v4.2 shadow, not staked). Hard Rock's price against the sharp-w
     -- clustered CLV t-stat: None (needs >= 2.0)
     -- share that beat the close: None (needs >= 0.5)
     -- ROI z-score guard: None (needs >= -2.0)
-POLYMARKET WALLET BOARD (v4.2 tracking only). 1782 wallets seen, 5 with 60+ directional NFL/NBA games.
+POLYMARKET WALLET BOARD (v4.2 tracking only). 1793 wallets seen, 5 with 60+ directional NFL/NBA games.
   last pull: 2026-12-21 21:58 ET, tracked list: 150 wallets from Polymarket sports leaderboard; errors: none
   0x73c8..e1b1  games 83 (Neff 67, NBA 83, NFL 0)  dollars 155,250  CLV +0.77% (t=+1.18, post +0.74%)  result +18.30%
   0x5268..135d  games 83 (Neff 47, NBA 65, NFL 18)  dollars 261,471  CLV +0.60% (t=+1.03, post +0.51%)  result -18.94%
   0xdc41..dd7e  games 76 (Neff 51, NBA 69, NFL 7)  dollars 520,529  CLV -0.04% (t=-0.17, post -0.24%)  result -1.58%
   0x821f..c7d3  games 99 (Neff 98, NBA 99, NFL 0)  dollars 23,207  CLV -0.79% (t=-1.45, post -0.73%)  result +10.20%
-  0x6ac5..4b6e  games 80 (Neff 79, NBA 73, NFL 7)  dollars 5,783,012  CLV -1.59% (t=-1.67, post -1.39%)  result +10.38%
+  0x6ac5..4b6e  games 81 (Neff 80, NBA 73, NFL 8)  dollars 5,841,812  CLV -1.58% (t=-1.67, post -1.38%)  result +9.27%
 
 COMBINED FAIR PRICE, SHADOW BOOK (tracking only; settings fixed from 2025-26; judge at 200 graded sides under the full price)
 days logged: 22, first 2026-11-29, last 2026-12-21
@@ -187,11 +187,11 @@ COLLEGE GAME PRICES (shadow, not staked) since 2026-12-21: Hard Rock against the
   totals                             none graded yet
   READ: 0 of 200 graded sides with a later price. Pass is the NBA and NFL lane's own promotion test, and the market's chance must not have moved against the sides (t above -2)
 NFL SIX-POINT TEASER LEGS (shadow, not staked) since 2026-12-21. A leg has to win 73.9% for a two-leg teaser at -120 to break even
-  underdogs +1.5 to +2.5, last line  none graded yet
-  the same at the first line logged  none graded yet
+  underdogs +1.5 to +2.5, last line  none graded yet, 2 open
+  the same at the first line logged  none graded yet, 2 open
   favorites -7.5 to -8.5, last line  none graded yet
   READ: 0 of 100 underdog legs (about two seasons)
-NFL TOTALS AT THE FIRST LINE (shadow, not staked) since 2026-12-21: 0 graded, 0 open. A side counts at 2+ points off Hard Rock's first total we see
+NFL TOTALS AT THE FIRST LINE (shadow, not staked) since 2026-12-21: 0 graded, 13 open. A side counts at 2+ points off Hard Rock's first total we see
   our side                           none graded yet
   blind under, same games            none graded yet
   READ: 0 of 150 sides. Pass needs 52.4% or better, a positive return, more units than the blind under, and the line moving toward the sides with t of 2 or more
