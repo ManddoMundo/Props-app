@@ -114,7 +114,11 @@ const I18N = (() => {
     'Yesterday': 'Ayer', 'Today': 'Hoy', 'Tomorrow': 'Mañana', 'Tip-off': 'Salto inicial', 'Kickoff': 'Patada inicial', 'Weather': 'Clima', 'Wind # mph': 'Viento # mph',
     'Away': 'Visitante', 'Home': 'Local', 'Favourite': 'Favorito', 'Week': 'Semana', 'Week #': 'Semana #', 'week #': 'semana #', 'Round #': 'Ronda #', 'Round # ·': 'Ronda # ·',
     'Total # or less': 'Total # o menos', 'Totals': 'Totales', 'Spread, tested': 'Spread, probado', 'How it would have done': 'Cómo le habría ido',
-    'What a move has meant': 'Qué ha significado un movimiento', 'How much to trust it.': 'Cuánto confiar en él.', 'Edge spots': 'Puntos con ventaja',
+    'What a move has meant': 'Qué ha significado un movimiento', 'How much to trust it.': 'Cuánto confiar en él.', 'Edge spots': 'Puntos con ventaja', 'Spread picks': 'Picks de spread', 'No pick': 'Sin pick', 'Pick': 'Pick',
+    'Paper tracked, not staked': 'Seguimiento en papel, sin apuesta', 'Full season, closing lines': 'Temporada completa, líneas de cierre', 'Tested # to #': 'Probado de # a #', 'Break-even': 'Punto de equilibrio', 'at #': 'a #', 'Our number': 'Nuestro número', 'Gap': 'Diferencia', 'Best now': 'Mejor ahora',
+    'Week # results': 'Resultados de la semana #', "No open spread picks. The next ones post with the late morning run once the week's lines are up.": 'No hay picks de spread abiertos. Los próximos se publican con la corrida de la mañana, cuando salgan las líneas de la semana.',
+    'Our number is # or more points off the line. Each pick is kept at the line it was logged at. Break-even is #, and the long test sits right around it, so read these as opinions, not a proven edge.': 'Nuestro número está a # o más puntos de la línea. Cada pick se guarda con la línea a la que se registró. El punto de equilibrio es # y la prueba larga queda justo ahí, así que tómalos como opiniones, no como una ventaja probada.',
+    '# off': '# de diferencia',
     'Yesterday, Today, Tomorrow · # games': 'Ayer, hoy, mañana · # juegos', 'Week # · # games': 'Semana # · # juegos', 'Week # finals': 'Finales de la semana #',
     /* research, sim, stress */
     'Film room': 'Sala de video', 'Alternate lines.': 'Líneas alternas.', 'Role matchups': 'Duelos por rol', 'Even': 'Parejo', 'Locked down': 'Cerrado',
@@ -352,6 +356,9 @@ const I18N = (() => {
     "The dashed mark is #, break-even at #.": "La marca punteada es #, el punto de equilibrio con #.",
     "Opening and closing numbers are DraftKings' as ESPN lists them on each finished game.": "Los números de apertura y cierre son los de DraftKings según los lista ESPN en cada juego terminado.",
     "Every spread, our ratings against the line: ## (#), above # in # of # seasons.": "Cada spread, nuestros ratings contra la línea: ## (#), por encima de # en # de # temporadas.",
+    "Spread picks (#+ points off the line): ## (#), above # in # of # seasons.": "Picks de spread (a #+ puntos de la línea): ## (#), por encima de # en # de # temporadas.",
+    "The spread picks, #+ points off the line, went ## (#), about break-even.": "Los picks de spread, a #+ puntos de la línea, van ## (#), cerca del punto de equilibrio.",
+    "A bigger gap has not meant a better pick: ## from # to # points, ## from # to #, ## past that.": "Una diferencia mayor no ha significado un mejor pick: ## de # a # puntos, ## de # a #, ## por encima de eso.",
     "Edge spots (#+ points off the line): ## (#), above # in # of # seasons.": "Puntos con ventaja (a #+ puntos de la línea): ## (#), por encima de # en # de # temporadas.",
     "Hit rates cover every market the books quote, trends by split cover home and away, rest and opponent strength, and market grades compare all seven books each day.": "Las tasas de acierto cubren cada mercado que cotizan las casas, las tendencias por situación cubren local y visitante, descanso y fuerza del rival, y las notas de mercado comparan las siete casas cada día.",
     "Alternate lines (the ladder of #+, #+, #+) are not in the daily pull yet; adding them costs about four times the credits.": "Las líneas alternas (la escalera de #+, #+, #+) todavía no están en la consulta diaria; agregarlas cuesta unas cuatro veces más créditos.",
@@ -870,7 +877,7 @@ const I18N = (() => {
     /* parlay, sim, stress */
     '# more fit': 'caben # más', 'ADD LEGS BELOW': 'AGREGA SELECCIONES ABAJO', 'RUN': 'CORRIDA', 'Clear scenario': 'Borrar el escenario', 'history says less': 'el historial dice menos', 'history says more': 'el historial dice más',
     /* games and game record */
-    'Final': 'Final', 'New': 'Nuevo', 'No games match.': 'Ningún juego coincide.', '# game': '# juego', '# games': '# juegos', 'Edge spots since #': 'Situaciones con ventaja desde #', 'Median total': 'Total mediano', 'Outdoor games': 'Juegos al aire libre',
+    'Final': 'Final', 'New': 'Nuevo', 'No games match.': 'Ningún juego coincide.', '# game': '# juego', '# games': '# juegos', 'Edge spots since #': 'Situaciones con ventaja desde #', 'Spread picks since #': 'Picks de spread desde #', 'Median total': 'Total mediano', 'Outdoor games': 'Juegos al aire libre',
     'Unders outdoors, wind #+ mph': 'Unders al aire libre, viento de #+ mph', 'Unders outdoors, wind under #': 'Unders al aire libre, viento menor de #', 'Week # · kickoff forecast': 'Semana # · pronóstico al kickoff', 'Wind': 'Viento', 'Wind #+ mph': 'Viento #+ mph',
     'Model # · final #': 'Modelo # · final #', '## · about break-even': '## · cerca del punto de equilibrio', '## · line then moved our way': '## · luego la línea se movió a nuestro favor', '## · no edge': '## · sin ventaja',
     'Line moves · # games since ##': 'Movimientos de línea · # juegos desde ##', 'Line moves · # games since #': 'Movimientos de línea · # juegos desde #', 'late injury news keeps moving NBA lines': 'las noticias tardías de lesiones siguen moviendo las líneas de la NBA',
@@ -927,6 +934,9 @@ const I18N = (() => {
   );
   Object.assign(ES, { 'Show all # games': 'Mostrar los # juegos', 'Rest of the roster (# player)': 'Resto de la plantilla (# jugador)', 'Retractable roof': 'Techo retráctil', 'Dome': 'Domo', 'Points ▾': 'Puntos ▾', 'Points ▴': 'Puntos ▴' });
   RX.unshift([/^Our ratings (.+?) · (.+) vs (.+) · unders went ([\d-]+) outdoors in (\d+)\+ mph wind$/, m => `Nuestros ratings ${m[1]} · ${m[2]} contra ${m[3]} · los unders fueron ${m[4]} al aire libre con viento de ${m[5]}+ mph`]);
+  /* v4.35.0 the NFL spread picks board */
+  RX.unshift([new RegExp('^Logged since (' + MK + ') (\\d+)$'), m => `Registrados desde el ${m[2]} de ${MON[m[1]]}`], [new RegExp('^([A-Z]{2,4}) at ([A-Z]{2,4})(?: · (.+))?$'), m => `${m[1]} en ${m[2]}${m[3] ? ' · ' + dEs(m[3]) : ''}`],
+    [/^Line when logged · closing (.+)$/, m => `Línea al registrarse · cierre ${m[1]}`]);
   Object.assign(ES, { 'Since midday': 'Desde el mediodía', 'Drop again': 'Soltar otra vez', 'Over odds': 'Precio del Over', 'Under odds': 'Precio del Under', 'proj #': 'proy. #', 'line #': 'línea #', '# over #. Hard Rock asks #.': '# sobre #. Hard Rock pide #.',
     "Books' chance": 'Prob. casas', "Desk's chance": 'Prob. mesa', 'Break-even': 'Equilibrio', 'The 10,000 drop': 'La caída de 10,000' });
   RX.unshift([/^Credit memo · (NBA|NFL)$/, m => `Memo de crédito · ${m[1]}`], [/^([\d-]+) in ([\d-]+) · needs ([\d.%]+)$/, m => `${m[1]} en ${m[2]} · necesita ${m[3]}`],

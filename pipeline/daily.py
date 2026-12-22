@@ -1552,7 +1552,8 @@ def cmd_audit():
             A[k] = dict(lg=b["lg"], mkt=b["mkt"], side=b["side"], date=b["date"], odds=b["odds"], p=b["p"], edge=b["edge"], mu=b["mu"], line=b["line"], result=v, win=int(win),
                         **{f: b[f] for f in ("ver", "nb", "mm", "muf", "cen", "p0", "edge0", "edgec", "sh") if b.get(f) is not None})
     json.dump(A, open(ap, "w"))
-    rows = list(A.values()); print("audited sides:", len(rows))
+    everyone = list(A.values()); rows = base = [r for r in everyone if r["mkt"] != "any_td"]      # v4.35.0: touchdowns only in the market table
+    print("audited sides:", len(everyone), "| the tables below leave out", len(everyone) - len(rows), "anytime touchdown sides, except the one by market")
     def tab(title, keyf):
         print(title)
         for k in sorted({keyf(r) for r in rows}, key=str):
@@ -1562,12 +1563,12 @@ def cmd_audit():
     if rows:
         eb = lambda r: "edge <0" if r["edge"] < 0 else "edge 0-3" if r["edge"] < .03 else "edge 3-6" if r["edge"] < .06 else "edge 6-12" if r["edge"] < .12 else "edge 12+"
         tab("by model edge (the key table: hit rate should climb with edge)", eb)
-        tab("by market", lambda r: r["lg"] + " " + r["mkt"]); tab("by side", lambda r: r["side"])
+        rows = everyone; tab("by market", lambda r: r["lg"] + " " + r["mkt"]); rows = base; tab("by side", lambda r: r["side"])
         tab("by version (1.3 on: probabilities anchored to the market)", lambda r: "v" + str(r.get("ver", "1.2")))
         v13 = [r for r in rows if r.get("ver") and r.get("nb", 0) >= CFG["min_books"]]
         if v13:
             rows = v13; print("v1.3 sides with a market check only:"); tab("  by edge", eb); tab("  by side", lambda r: r["side"])
-            rows = list(A.values())
+            rows = base
         ov = [r for r in rows if r["side"] in ("Over", "Yes") and r["mkt"] != "any_td"]
         for m in sorted({r["lg"] + " " + r["mkt"] for r in ov}):
             z = [r for r in ov if r["lg"] + " " + r["mkt"] == m]
@@ -1700,6 +1701,9 @@ def shadow_report(S=None):
             return
         S = json.load(open(O + "shadow.json"))
     rows = [r for r in S.get("rows", {}).values() if r.get("win") is not None]
+    # v4.35.0: anytime touchdowns pay long odds and hit about one time in five, so pooled with over/under props they hid what
+    # the rest was doing. They have their own line at the end. Nothing is removed from the book.
+    tds = [r for r in rows if r["mkt"] == "any_td"]; rows = [r for r in rows if r["mkt"] != "any_td"]
     if not rows:
         return
     def line(z, label, said="model said"):
@@ -1732,6 +1736,7 @@ def shadow_report(S=None):
     for u, t in tu[:3] + [x for x in tu[-3:] if x not in tu[:3]]: line(tm[t], "all cleared: team " + t)
     line([r for r in cl if r.get("clv") is not None and r["clv"] > 0], "cleared: beat the close")
     line([r for r in cl if r.get("clv") is not None and r["clv"] <= 0], "cleared: lost to the close")
+    line(tds, "anytime touchdowns, apart")
     market_report(S, lambda z, label: line(z, label, "books said"))
 
 

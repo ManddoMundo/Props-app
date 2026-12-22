@@ -34,7 +34,7 @@ OUT = sys.argv[3]
 SCR = int(sys.argv[4]) if len(sys.argv) > 4 and sys.argv[4].isdigit() and int(sys.argv[4]) > 0 else None
 import games as G      # the shipped classes: Elo, Pts, CFG, PTS, score
 
-NORM = {"OAK": "LV", "SD": "LAC", "STL": "LA"}
+NORM = {"OAK": "LV", "SD": "LAC", "STL": "LA", "LAR": "LA"}      # LAR: nfelo's code for the Rams (v4.35.0; their openers were missing before)
 K_FAST, K_SLOW, REV_EPA, K_MU = 0.12, 0.04, 0.35, 0.005        # EPA rating speeds and the pull to average each new season
 QB_PRIOR_N, QB_PRIOR, QB_DECAY, QB_OFF = 200.0, -0.05, 0.985, 0.80   # a new passer starts 0.05 EPA a dropback under average, worth 200 dropbacks
 TQ_A = 0.15                                                   # how fast a club's "usual quarterback" level follows its starters

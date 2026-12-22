@@ -587,13 +587,14 @@ def grade():
 def record(log, lg):
     """Sim against the model's own price and the books' no-vig price, on the same graded props."""
     rows = [v for v in log.values() if v["lg"] == lg and v["res"] in ("over", "under") and v["p_nb"] is not None]
+    td = sum(v["mkt"] == "any_td" for v in rows); rows = [v for v in rows if v["mkt"] != "any_td"]      # v4.35.0: touchdowns are long shots with easy Brier scores; pooled in, they flattered all three numbers
     if not rows:
         return dict(n=0)
     y = np.array([v["res"] == "over" for v in rows], float)
     def sc(p):
         p = np.asarray(p, float); c = np.clip(p, .01, .99)
         return dict(brier=round(float(((p - y) ** 2).mean()), 4), ll=round(float(-(y * np.log(c) + (1 - y) * np.log(1 - c)).mean()), 4))
-    out = dict(n=len(rows), sim=sc([v["p_sim"] for v in rows]), model=sc([v["p_nb"] for v in rows]), over=round(float(y.mean()), 3))
+    out = dict(n=len(rows), td=int(td), sim=sc([v["p_sim"] for v in rows]), model=sc([v["p_nb"] for v in rows]), over=round(float(y.mean()), 3))
     mk = [v for v in rows if v["p_mkt"] is not None]
     if mk:
         y2 = np.array([v["res"] == "over" for v in mk], float)

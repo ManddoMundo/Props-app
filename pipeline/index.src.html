@@ -1490,6 +1490,23 @@ body.memo-open .verdict .seal.shine::after{animation:shine .9s cubic-bezier(.23,
 }
 @media(prefers-reduced-motion:reduce){.gm-beam,.jb-tk span,.jb-clk i,.ref .bob{animation:none}.jb-tk span{padding-left:0}}
 /* ---------- v3.10 game picks: projected score, three markets, best price, finals ---------- */
+/* v4.35.0 NFL spread picks board */
+.spks{margin:14px 0;border:2px solid var(--ink);border-radius:14px;background:var(--panel);box-shadow:0 3px 0 var(--ink);overflow:hidden;color:var(--ink)}
+.spk-h{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;padding:12px 14px 10px} .spk-h h2{margin:2px 0 0;font:700 24px/1.05 var(--cond);letter-spacing:.02em}
+.spk-w{font:700 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;padding:5px 9px;border:1.5px solid var(--rule);border-radius:8px;white-space:nowrap}
+.spk-r{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.spk-r span{display:grid;gap:1px;padding:8px 14px;align-content:start} .spk-r span+span{border-left:1px solid var(--rule)}
+.spk-r small,.spk-n small{font:700 9.5px/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.spk-r b{font:700 19px/1.1 var(--cond);font-variant-numeric:tabular-nums} .spk-r em,.spk-n em{font:600 11px var(--mono);font-style:normal;color:var(--mute)}
+.spk-g{list-style:none;margin:0;padding:0;display:grid} .spk{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:8px 12px;padding:12px 14px 12px 18px;position:relative}
+.spk+.spk{border-top:1px solid var(--rule)} .spk::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--t1,var(--mute))}
+.spk-b{min-width:0;display:grid;gap:2px} .spk-l{font:700 26px/1 var(--cond);letter-spacing:.02em} .spk-b small{font:600 11.5px/1.35 var(--mono);color:var(--mute)}
+.spk-n{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px} .spk-n span{display:grid;gap:1px;align-content:start;min-width:0} .spk-n b{font:700 16px/1.15 var(--mono);font-variant-numeric:tabular-nums}
+.spk-p{margin:0;padding:10px 14px 12px;font-size:12.5px;line-height:1.45;color:var(--mute);max-width:75ch}
+.spk-d{border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)} .spk-d summary{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:44px;padding:0 14px;cursor:pointer;font:700 14px var(--cond)} .spk-d summary span{font:700 15px var(--mono)} .spk-d summary span::after{content:"\25BE";margin-left:8px;color:var(--mute)} .spk-d[open] summary span::after{content:"\25B4"}
+.spk-d ul{list-style:none;margin:0;padding:0 14px 10px;display:grid;gap:7px} .spk-d li{display:flex;flex-wrap:wrap;align-items:center;gap:4px 9px} .spk-d li b{font:700 15px var(--cond)} .spk-d li small{font:600 11px var(--mono);color:var(--mute)}
+@media(min-width:760px){.spk-g{grid-template-columns:repeat(2,minmax(0,1fr))}.spk{border-top:1px solid var(--rule)}.spk:nth-child(-n+2){border-top:0}.spk:nth-child(even){border-left:1px solid var(--rule)}.spk-d ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:380px){.spk-r span{padding:8px 9px}.spk-r b{font-size:17px}}
 .gpl{display:grid;gap:12px;margin-top:14px}
 @media(min-width:900px){.gpl{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(min-width:1280px){.gpl{grid-template-columns:repeat(3,minmax(0,1fr))}}
@@ -2917,7 +2934,7 @@ const ARTX = {
   },
   games: lg => {
     const G = (DATA.games || {})[lg] || {}, gs = G.games || [];
-    const f = gs.find(g => g.tier === 'Strong') || gs.slice().sort((a, b) => Math.abs(b.gap || 0) - Math.abs(a.gap || 0))[0] || gs[0];
+    const f = gs.slice().sort((a, b) => Math.abs(b.gap || 0) - Math.abs(a.gap || 0))[0] || gs[0];
     const nfl = lg === 'NFL';
     const ref = `<svg class="ref" viewBox="0 0 60 100" aria-hidden="true"><defs><pattern id="rstr" width="6" height="10" patternUnits="userSpaceOnUse"><rect width="6" height="10" fill="#f4f4f0"/><rect width="3" height="10" fill="#15171c"/></pattern></defs>
       <g class="bob"><path d="M22 86v12M38 86v12" stroke="#15171c" stroke-width="7" stroke-linecap="round"/><path d="M19 64h22l2 26H17Z" fill="${nfl ? '#f4f4f0' : '#15171c'}"/>
@@ -2931,7 +2948,7 @@ const ARTX = {
     const n = v => S.enter && !RM() ? '00' : String(Math.round(v)).padStart(2, '0');
     const lt = v => (v > 0 ? '+' : '') + v.toFixed(1);
     const tk = [f.spread != null ? `BOOKS ${f.spread >= 0 ? f.home : f.away} ${lineTxt(-Math.abs(f.spread))}` : '', `RATINGS ${f.pm >= 0 ? f.home : f.away} ${lt(-Math.abs(f.pm))}`,
-      f.ats && f.tier ? `${f.tier === 'Strong' ? 'EDGE' : f.tier.toUpperCase()} ${f.ats} ${lineTxt(f.ats === f.home ? -f.spread : f.spread)}` : '', f.total != null ? `O/U ${f.total}` : '',
+      f.ats && f.tier ? `PICK ${f.ats} ${lineTxt(f.ats === f.home ? -f.spread : f.spread)}` : '', f.total != null ? `O/U ${f.total}` : '',
       `${f.winner} ${Math.round(f.p_win * 100)}% TO WIN`].filter(Boolean).join('  ·  ');
     const row = (t, v, k, j) => `<div class="jb-t${(k === 0) === fa ? ' fav' : ''}" style="${(TC[lg] || {})[t] ? tcol(lg, t) : ''};--j:${j}">${badge(lg, t, 'sb')}<b>${esc(t)}${(f.rk || [])[k] ? `<small>#${f.rk[k]}</small>` : ''}</b><span class="jb-n" data-to="${Math.round(v)}">${n(v)}</span></div>`;
     return `<i class="gm-beam b1"></i><i class="gm-beam b2"></i><div class="gm-scene"><div class="jb"><div class="jb-hd"><span>${nfl ? 'Week ' + G.week : new Date(f.day + 'T12:00:00').toLocaleDateString('en-US', { weekday: 'short' }).toUpperCase()} </span><span class="jb-clk">PROJ. FINAL</span></div>
@@ -3682,6 +3699,7 @@ const PAPER_TAG = '<span class="mast-po">Paper only</span>';
 function deskHtml() {
   const P = deskParts(), LAST = 5, last = P.settled.filter(b => !b.superseded).slice(0, LAST);
   return `${mast('desk', 'The desk', `Logged before ${S.lg === 'NFL' ? 'kickoff' : 'tip'} at the best price across seven books. Paper only.`).replace('<div class="mast-t">', PAPER_TAG + '<div class="mast-t">')}
+    ${spreadPicksHtml(S.lg)}
     <div class="dk-top">${P.cardHtml}${P.recLine}</div>
     ${P.howHtml}
     ${P.passesHtml}
@@ -3991,7 +4009,7 @@ function trackHtml(lg, G) {      // the walk-forward record, one season per colu
   const lab = s => lg === 'NBA' ? `${String(s - 1).slice(2)}-${String(s).slice(2)}` : `'${String(s).slice(2)}`;
   const r = a => a && a[0] + a[1] ? a[0] / (a[0] + a[1]) : null;
   const [lo, hi] = md === 'su' ? [.5, .8] : [.3, .7], Y = v => Math.max(0, Math.min(100, (v - lo) / (hi - lo) * 100));
-  const key = lg === 'NFL' && md === 'ats' ? 'edge' : md;
+  const key = lg === 'NFL' && md === 'ats' ? (SS.some(x => x.picks) ? 'picks' : 'edge') : md;
   const cols = SS.map((x, j) => {
     if (md === 'su') { const a = x.su, b = x.su_mkt; return `<div class="tr-c" style="--j:${j}" title="${lab(x.s)}: our ratings ${a != null ? pct(a) : '-'}, the line's favourite ${b != null ? pct(b) : '-'}">
       <em></em><div class="tr-p"><i class="tr-b us" style="height:${a != null ? Y(a) : 0}%"></i><i class="tr-b bk" style="height:${b != null ? Y(b) : 0}%"></i></div><small>${lab(x.s)}</small></div>`; }
@@ -4000,10 +4018,10 @@ function trackHtml(lg, G) {      // the walk-forward record, one season per colu
   const tot = SS.reduce((t, x) => { const a = md === 'su' ? null : x[key]; if (a) { t[0] += a[0]; t[1] += a[1]; } return t; }, [0, 0]);
   const up = md === 'su' ? 0 : SS.filter(x => r(x[key]) != null && r(x[key]) >= .524).length, nn = md === 'su' ? 0 : SS.filter(x => r(x[key]) != null).length;
   const sum = md === 'su' ? `Bars: our ratings (left) and the line's favourite (right), share of winners picked. The line was right more often in ${SS.filter(x => x.su_mkt != null && x.su_mkt > x.su).length} of ${SS.filter(x => x.su_mkt != null).length} seasons.`
-    : `${lg === 'NFL' && md === 'ats' ? 'Edge spots (4.5+ points off the line)' : md === 'ats' ? 'Every spread, our ratings against the line' : 'Every total, our side against the line'}: ${tot[0]}-${tot[1]} (${tot[0] + tot[1] ? pct(tot[0] / (tot[0] + tot[1])) : '-'}), above 52.4% in ${up} of ${nn} seasons.`;
+    : `${lg === 'NFL' && md === 'ats' ? 'Spread picks (1.5+ points off the line)' : md === 'ats' ? 'Every spread, our ratings against the line' : 'Every total, our side against the line'}: ${tot[0]}-${tot[1]} (${tot[0] + tot[1] ? pct(tot[0] / (tot[0] + tot[1])) : '-'}), above 52.4% in ${up} of ${nn} seasons.`;
   return `<section class="card tr${S.fresh ? ' in' : ''}" aria-label="Track record">
     <div class="tr-h"><div><span class="tr-k">Track record · tested before each game</span><b>How it would have done</b></div>
-      <div class="seg so" data-seg="gm-tr" role="group" aria-label="Market"><span class="seg-ink" aria-hidden="true"></span><button data-gm="tr:ats" aria-pressed="${md === 'ats'}">${lg === 'NFL' ? 'Edge spots' : 'Spread'}</button><button data-gm="tr:su" aria-pressed="${md === 'su'}">Winners</button><button data-gm="tr:ou" aria-pressed="${md === 'ou'}">Totals</button></div></div>
+      <div class="seg so" data-seg="gm-tr" role="group" aria-label="Market"><span class="seg-ink" aria-hidden="true"></span><button data-gm="tr:ats" aria-pressed="${md === 'ats'}">${lg === 'NFL' ? 'Spread picks' : 'Spread'}</button><button data-gm="tr:su" aria-pressed="${md === 'su'}">Winners</button><button data-gm="tr:ou" aria-pressed="${md === 'ou'}">Totals</button></div></div>
     <div class="tr-g" style="--n:${SS.length}">${md === 'su' ? '' : `<span class="tr-be" style="bottom:calc(${(Y(.524) * 1.46).toFixed(1)}px + 16px)"><b>52.4% breaks even at -110</b></span>`}${cols}</div>
     <p class="tr-s">${sum}</p></section>`;
 }
@@ -4120,6 +4138,30 @@ function wxHtml(G) {
   return `${top}<div class="wx">${list}</div>${sims}${hist}
     <div class="card prose gp-honest"><b>How to read it.</b> The forecast is Open-Meteo's, taken at the stadium for the four hours from kickoff. Temperature and wind are the average of those hours; gusts and the chance of rain are the highest of them. The labels follow fixed rules: rain at a 60% chance, showers possible at 30%, breezy at 10 mph, windy at 15 mph or 25 mph gusts, very windy at 20 mph or 35 mph gusts, freezing at 32°. For a retractable or covered building the numbers are the weather outside, shown in grey, because whether a roof is open is decided on the day and is not known here. <b>Display only.</b> Weather does not change any projection, price or pick on this page, and NFL bets stay paused.</div>`;
 }
+/* ---------- v4.35.0 the NFL spread picks (asked for by Armanddo, Dec 21). Every pick here is a row daily.py logged before kickoff, with the side,
+   the line and the gap it was logged with; nothing is chosen or changed on the page. Paper tracked, not staked, not part of the desk record. ---------- */
+function spreadPicksHtml(lg) {
+  if (lg !== 'NFL') return '';
+  const G = (DATA.games || {})[lg] || {}, all = (DATA.gpicks || []).filter(x => x.lg === lg && x.tier && x.spread != null && (!G.season || String(x.id).startsWith(G.season + '_'))); if (!all.length) return '';
+  const UP = Object.fromEntries((G.games || []).map(g => [g.id, g])), wkOf = x => +String(x.id).split('_')[1] || 0, rec = a => `${a[0]}-${a[1]}`;
+  const open = all.filter(x => x.status === 'open' && UP[x.id]), done = all.filter(x => x.status === 'done');
+  const w = done.filter(x => x.cover === 1).length, l = done.filter(x => x.cover === 0).length, T = ((G.bt || {}).ats || {}).Picks, TS = ((G.this || {}).ats || {}).Picks, since = all.map(x => x.date).sort()[0], pc = (a, b) => a + b ? (a / (a + b) * 100).toFixed(1) + '%' : 'New';
+  const lastWk = done.length ? Math.max(...done.map(wkOf)) : null, LW = done.filter(x => wkOf(x) === lastWk), lw = LW.filter(x => x.cover === 1).length, ll = LW.filter(x => x.cover === 0).length;
+  const lineOf = (x, s) => lineTxt(x.ats === x.home ? -s : s), day = d => new Date(d + 'T12:00:00').toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
+  const num = x => { const v = x.ats === x.home ? -x.pm : x.pm; return (v > 0 ? '+' : '') + v.toFixed(1); };
+  const card = (x, i) => { const g = UP[x.id], sb = g.ats === x.ats ? g.sbest : null, moved = g.spread != null && g.spread !== x.spread;
+    return `<li class="spk" style="${(TC[lg] || {})[x.ats] ? tcol(lg, x.ats) : ''};--i:${i}">${badge(lg, x.ats, 'm')}
+      <div class="spk-b"><b class="spk-l">${esc(x.ats)} <span>${lineOf(x, x.spread)}</span></b><small>${esc(x.away)} at ${esc(x.home)} · ${esc(day(x.day))} · ${t12(g.time)}</small></div>
+      <div class="spk-n"><span><small>Our number</small><b>${num(x)}</b></span><span><small>Gap</small><b>${Math.abs(x.gap).toFixed(1)}</b></span><span><small>Best now</small><b>${sb ? `${lineTxt(sb.pt)}` : moved ? lineOf(x, g.spread) : 'n/a'}</b>${sb ? `<em>${odds(sb.px)} ${esc(sb.bk === 'consensus' ? 'consensus' : bkn(sb.bk))}</em>` : ''}</span></div></li>`; };
+  const past = x => `<li><span class="gp-tg ${x.cover == null ? '' : x.cover ? 'hit' : 'miss'}">${x.cover == null ? 'Push' : x.cover ? 'Hit' : 'Miss'}</span><b>${esc(x.ats)} ${lineOf(x, x.spread)}</b><small>${esc(x.away)} at ${esc(x.home)}</small></li>`;
+  const O2 = open.slice().sort((a, b) => ((a.day || '') + (UP[a.id].time || '')).localeCompare((b.day || '') + (UP[b.id].time || '')));
+  return `<section class="spks" aria-label="NFL spread picks">
+    <div class="spk-h"><div><span class="tr-k">Paper tracked, not staked</span><h2>Spread picks</h2></div>${G.week && O2.length ? `<span class="spk-w">Week ${wkOf(O2[0])}</span>` : ''}</div>
+    <div class="spk-r"><span><small>Logged since ${new Date(since + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}</small><b>${rec([w, l])}</b><em>${pc(w, l)}</em></span>${T ? `<span><small>Tested 2015 to ${(G.season || 2026) - 1}</small><b>${rec(T)}</b><em>${pc(T[0], T[1])}</em></span>` : ''}${TS ? `<span><small>Full season, closing lines</small><b>${rec(TS)}</b><em>${pc(TS[0], TS[1])}</em></span>` : ''}</div>
+    ${O2.length ? `<ul class="spk-g">${O2.map(card).join('')}</ul>` : '<p class="spk-p">No open spread picks. The next ones post with the late morning run once the week\'s lines are up.</p>'}
+    ${LW.length ? `<details class="spk-d"${O2.length ? '' : ' open'}><summary><b>Week ${lastWk} results</b><span>${rec([lw, ll])}</span></summary><ul>${LW.map(past).join('')}</ul></details>` : ''}
+    <p class="spk-p">Our number is 1.5 or more points off the line. Each pick is kept at the line it was logged at. Break-even is 52.4%, and the long test sits right around it, so read these as opinions, not a proven edge.</p></section>`;
+}
 function gamesHtml() {
   const lg = S.lg, G = (DATA.games || {})[lg];
   if (!G || !G.games) return `${mast('games', 'Game picks')}<p class="prose">The game model has not run for the ${lg} yet. It runs with the next daily build.</p>`;
@@ -4137,13 +4179,16 @@ function gamesHtml() {
   if (!views.some(v => v[0] === H.view)) H.view = lg === 'NFL' ? 'up' : ((G.days || [])[0] || (views[0] || [])[0]);
   const fin = H.view === 'last' || String(H.view).startsWith('L');
     let games = fin ? L.games.filter(g => lg === 'NFL' || g.day === H.view.slice(1)) : G.games.filter(g => lg === 'NFL' || g.day === H.view);
-  const tierOf = g => fin ? (LOG[g.id] ? LOG[g.id].tier : g.tier) : g.tier;
-  const cls = g => tierOf(g) === 'Strong' ? 'edge' : tierOf(g) ? 'lean' : 'none';
+  /* v4.35.0: one name for every NFL spread 1.5+ points off the line: a spread pick. The old Edge, Pick and Lean tags ranked them by the size of
+     the gap, and a bigger gap has not meant a better pick. A game that is logged keeps the pick it was logged with. */
+  const tierOf = g => LOG[g.id] ? LOG[g.id].tier : g.tier;
+  const cls = g => tierOf(g) ? 'pick' : 'none';
+  if (lg !== 'NFL' || !['all', 'pick', 'none'].includes(H.only)) H.only = 'all';
   const all = games;
   if (H.only !== 'all') games = games.filter(g => cls(g) === H.only);
   const gapOf = g => Math.abs(fin ? (g.spread != null ? g.pm - g.spread : 0) : (g.gap || 0));
   games = games.slice().sort(H.sort === 'gap' ? (a, b) => gapOf(b) - gapOf(a) : H.sort === 'move' && !fin ? (a, b) => Math.abs((b.mv || {}).d || 0) - Math.abs((a.mv || {}).d || 0) : (a, b) => ((a.day || '') + (a.time || '')).localeCompare((b.day || '') + (b.time || '')));
-  const nEdge = all.filter(g => cls(g) === 'edge').length, nLean = all.filter(g => cls(g) === 'lean').length;
+  const nPick = all.filter(g => cls(g) === 'pick').length;
   const big = all.filter(g => !fin && g.gap != null).sort((a, b) => Math.abs(b.gap) - Math.abs(a.gap))[0];
   const BKS_ = b => b === 'consensus' ? 'Close' : bkn(b);
   const side = (g, t) => `${badge(lg, t, 's')}${esc(t)}`;
@@ -4169,9 +4214,9 @@ function gamesHtml() {
     const mline = t => { const v = t === g.home ? -g.pm : g.pm; return (v > 0 ? '+' : '') + v.toFixed(1); };
     let rows = '';
     if (g.ats) {
-      const sb = g.sbest, pt = sb ? sb.pt : (g.ats === g.home ? -g.spread : g.spread), tr = g.tier;
+      const sb = g.sbest, pt = sb ? sb.pt : (g.ats === g.home ? -g.spread : g.spread), tr = tierOf(g);
       const sgap = Math.abs(g.pm - (g.ats === g.home ? -pt : pt));      // v3.14.1: the gap against the line shown, not the consensus
-      rows += `<div class="gp-r"><small>Spread</small><span class="gp-pk"><b>${side(g, g.ats)} ${lineTxt(pt)}${tr ? `<span class="gp-tg t-${tr.toLowerCase()}">${tr === 'Strong' ? 'Edge' : tr} ${sgap.toFixed(1)}</span>` : ''}</b>
+      rows += `<div class="gp-r"><small>Spread</small><span class="gp-pk"><b>${side(g, g.ats)} ${lineTxt(pt)}${tr && (!LOG[g.id] || LOG[g.id].ats === g.ats) ? `<span class="gp-tg t-strong">Pick</span><span class="gp-tg">${sgap.toFixed(1)} off</span>` : ''}</b>
         <em>Our ratings ${esc(g.ats)} ${mline(g.ats)}${g.p_cover != null ? ` · ${lg === 'NBA' ? 'ratings covered' : 'covered'} ${Math.round(g.p_cover * 100)}% ${lg === 'NBA' ? 'in testing' : 'at this gap'} (${g.cover_n} games)` : ' · no spread history yet'}</em></span>${pxCell(sb, 'pt')}</div>`;
     } else rows += `<div class="gp-r"><small>Spread</small><span class="gp-pk"><b>${esc(g.winner)} ${lineTxt(-Math.round(Math.abs(g.pm) * 10) / 10)}</b><em>Our ratings · the books' spread comes with the midday pull</em></span><span class="gp-px"><small>no line yet</small></span></div>`;
     if (g.ou) {
@@ -4209,7 +4254,7 @@ function gamesHtml() {
       rows += `<div class="gp-r"><small>nfelo</small><span class="gp-pk"><b>${nf.side ? `${side(g, nf.side)} ${at != null ? lineTxt(nf.side === g.home ? -at : at) : ''}<span class="gp-tg t-lean">EV ${(nf.ev * 100).toFixed(1)}%</span>` : `<span class="gp-nl">no play</span>`}</b>
         <em>Open-source model · its line ${sp(nf.line)}${MB.nf_close_recent ? ` · plays went ${MB.nf_close_recent[0]}-${MB.nf_close_recent[1]} at the close since 2022` : ''}</em></span><span></span></div>`; }
     const cn = g.spread != null || g.total != null ? `<div class="gp-cn"><b>Consensus</b> ${g.spread != null ? (g.spread === 0 ? 'Pick em' : `${esc(g.spread > 0 ? g.home : g.away)} ${lineTxt(-Math.abs(g.spread))}`) : ''}${g.total != null ? ` · O/U ${g.total}` : ''}${g.ml_mkt && g.ml_mkt[0] != null ? ` · ML ${esc(g.away)} ${odds(g.ml_mkt[0])} / ${esc(g.home)} ${odds(g.ml_mkt[1])}` : ''}</div>` : '';
-    return `<article class="gp ${g.tier === 'Strong' ? 'edge' : ''}${S.fresh && i < 12 ? ' in' : ''}" style="--i:${i}">${top}${wb}
+    return `<article class="gp ${cls(g) === 'pick' ? 'edge' : ''}${S.fresh && i < 12 ? ' in' : ''}" style="--i:${i}">${top}${wb}
       <div class="gp-hd"><span>Picks · best price</span><span>${books}</span></div>${rows}${cn}</article>`; };
   const fcard = (g, i) => {
     const lgd = LOG[g.id], spr = g.spread != null ? g.spread : lgd ? lgd.spread : null, tot = g.total != null ? g.total : lgd ? lgd.total : null;
@@ -4217,11 +4262,13 @@ function gamesHtml() {
     const chip = (ok) => ok == null ? '<span class="gp-tg">Push</span>' : `<span class="gp-tg ${ok ? 'hit' : 'miss'}">${ok ? 'Hit' : 'Miss'}</span>`;
     const m = g.fin[1] - g.fin[0], win = g.pm > 0 ? g.home : g.away;
     let atsT = g.ats, cov = g.cover, tr = g.tier;
+    const kept = lg === 'NFL' && lgd && lgd.status === 'done';      // v4.35.0: a logged NFL pick is graded at the line it was logged at, here and on the board above
+    if (kept) { atsT = lgd.ats; tr = lgd.tier; cov = lgd.cover; }
     if (!atsT && lgd && spr != null) { atsT = lgd.ats; tr = lgd.tier; cov = m === spr ? null : ((m > spr) === (atsT === g.home)) ? 1 : 0; }
     let ou = g.ou, ouh = g.ou_hit;
     if (!ou && lgd && lgd.ou && tot != null) { ou = lgd.ou; const T = g.fin[0] + g.fin[1]; ouh = T === tot ? null : ((T > tot) === (ou === 'Over')) ? 1 : 0; }
     const rows = `<div class="gp-r"><small>Winner</small><span class="gp-pk"><b>${side(g, win)}${chip(g.su)}</b><em>Model had ${esc(win)} by ${Math.abs(g.pm).toFixed(1)}</em></span><span></span></div>
-      <div class="gp-r"><small>Spread</small><span class="gp-pk"><b>${atsT ? `${side(g, atsT)} ${lineTxt(atsT === g.home ? -spr : spr)}${tr ? `<span class="gp-tg t-${tr.toLowerCase()}">${tr === 'Strong' ? 'Edge' : tr}</span>` : ''}${chip(cov)}` : '<span class="gp-nl">no line on file</span>'}</b>${atsT ? `<em>Closing ${esc(spr > 0 ? g.home : g.away)} ${lineTxt(-Math.abs(spr))}</em>` : ''}</span><span></span></div>
+      <div class="gp-r"><small>Spread</small><span class="gp-pk"><b>${atsT ? `${side(g, atsT)} ${lineTxt(atsT === g.home ? -(kept ? lgd.spread : spr) : (kept ? lgd.spread : spr))}${tr ? '<span class="gp-tg t-strong">Pick</span>' : ''}${chip(cov)}` : '<span class="gp-nl">no line on file</span>'}</b>${atsT && spr != null ? `<em>${kept ? 'Line when logged · closing ' : 'Closing '}${esc(spr > 0 ? g.home : g.away)} ${lineTxt(-Math.abs(spr))}</em>` : ''}</span><span></span></div>
       <div class="gp-r"><small>Total</small><span class="gp-pk"><b>${ou ? `${ou} ${tot}${chip(ouh)}` : `<span class="gp-nl">${tot != null ? tot : 'no line on file'}</span>`}</b><em>Model ${g.pt != null ? (+g.pt).toFixed(1) : '-'} · final ${g.fin[0] + g.fin[1]}</em></span><span></span></div>`;
     return `<article class="gp gp-fin${S.fresh && i < 12 ? ' in' : ''}" style="--i:${i}">${top}${rows}</article>`; };
   const tick = (n, lbl, sub, cls) => `<div class="tv-t${cls ? ' ' + cls : ''}"><small>${lbl}</small><b>${n}</b><em>${sub}</em></div>`;
@@ -4230,7 +4277,7 @@ function gamesHtml() {
   if (lg === 'NFL' && H.view === 'wx' && S.tab !== 'grec')      // v4.5.3: Game record is its own page and never shows the weather report. v4.3.0: the weather report takes the place of the game cards; the record panel and the Day switch stay
     return `${mast('games', 'Weather report', `Week ${G.week} · ${G.games.length} games · kickoff forecast`)}
     <section class="wr fr2 gpw" aria-label="Game picks record">
-      ${vcrHtml('games|' + lg, lg + ' game picks record', tick(th.su_mkt != null ? pct(th.su_mkt) : pct(th.su || 0), 'Winners, this season', th.su_mkt != null ? `the line's favourite · our ratings ${pct(th.su || 0)}` : `${th.n || 0} games, our ratings`) + tick(pc(tats.All) || 'New', 'Spread, this season', tats.All && tats.All[0] + tats.All[1] ? `${rec(tats.All)} our ratings vs the line` : 'starts with the daily game lines') + (lg === 'NFL' ? tick(pc(ats.Strong) || 'New', 'Edge spots since 2015', ats.Strong ? `${rec(ats.Strong)} · needs 52.4%` : '', 'show') : tick(pc(ats.All) || 'New', 'Spread, tested', ats.All ? `${rec(ats.All)} since 2025-26 · needs 52.4%` : '', '')) + tick(pw + pl ? `${pw}-${pl}` : String(PL), pw + pl ? 'Logged picks, to win' : 'Logged picks', cw + cl ? `spread ${cw}-${cl}` : 'graded as games finish'), esc(lg))}
+      ${vcrHtml('games|' + lg, lg + ' game picks record', tick(th.su_mkt != null ? pct(th.su_mkt) : pct(th.su || 0), 'Winners, this season', th.su_mkt != null ? `the line's favourite · our ratings ${pct(th.su || 0)}` : `${th.n || 0} games, our ratings`) + tick(pc(tats.All) || 'New', 'Spread, this season', tats.All && tats.All[0] + tats.All[1] ? `${rec(tats.All)} our ratings vs the line` : 'starts with the daily game lines') + (lg === 'NFL' ? tick(pc(ats.Picks) || 'New', 'Spread picks since 2015', ats.Picks ? `${rec(ats.Picks)} · needs 52.4%` : '', 'show') : tick(pc(ats.All) || 'New', 'Spread, tested', ats.All ? `${rec(ats.All)} since 2025-26 · needs 52.4%` : '', '')) + tick(pw + pl ? `${pw}-${pl}` : String(PL), pw + pl ? 'Logged picks, to win' : 'Logged picks', cw + cl ? `spread ${cw}-${cl}` : 'graded as games finish'), esc(lg))}
       <div class="hrk" role="group" aria-label="Game filters">
         <div class="hrk-r"><small>Day</small><div class="hrk-sc"><div class="seg so" data-seg="gm-view" role="group" aria-label="Day">${'<span class="seg-ink" aria-hidden="true"></span>'}${views.map(([v, n]) => `<button data-gm="view:${v}" aria-pressed="${H.view === v}">${esc(n)}</button>`).join('')}</div></div></div>
       </div>
@@ -4239,17 +4286,18 @@ function gamesHtml() {
   if (S.tab === 'grec') return `${mast('games', 'Game record', lg + ' game picks, tested and logged')}
     ${trackHtml(lg, G)}
     ${movesHtml(lg, G)}
-    <div class="card prose gp-honest"><b>How much to trust it.</b> ${lg === 'NFL' ? `Every game from 2015 on was priced using only what was known before it, then checked against the closing line. Winners: the line's favourite won ${pct(bt.su_mkt || 0)}, our ratings ${pct(bt.su || 0)}, and mixing our ratings into the line made it worse at every weight, so the projected score and the winner now follow the line. Spread: our ratings went ${rec(ats.All)} (${pc(ats.All)}), a coin flip; adding rest, division games, home underdogs, quarterback changes and recent form did not change that. Only the Edge spots, 4.5+ points off the line, have cleared 52.4%: ${rec(ats.Strong)} (${pc(ats.Strong)}), on a sample small enough to be luck. Totals: ${rec((bt.ou || {}).All)}, weather included. Moneylines: backing every price our ratings liked lost ${bt.ml_value ? Math.abs(bt.ml_value[1] * 100).toFixed(1) : '5.6'}% a bet. These are tracked, not staked.` : `Last season and this one were priced game by game and checked against DraftKings' closing numbers (${bt.n_mkt || 0} games with a line). Winners: the line's favourite won ${pct(bt.su_mkt || 0)}, our ratings ${pct(bt.su || 0)}. Spread: our ratings went ${rec(ats.All)} (${pc(ats.All)}), below a coin flip, so NBA spreads carry no Edge or Lean tag. Totals ${rec((bt.ou || {}).All)}. Moneylines: backing every price our ratings liked lost ${bt.ml_value ? Math.abs(bt.ml_value[1] * 100).toFixed(1) : '15'}% a bet. The books know who is injured or resting; our ratings do not. Projections follow the line when there is one.`}</div>`;
+    <div class="card prose gp-honest"><b>How much to trust it.</b> ${lg === 'NFL' ? `Every game from 2015 on was priced using only what was known before it, then checked against the closing line. Winners: the line's favourite won ${pct(bt.su_mkt || 0)}, our ratings ${pct(bt.su || 0)}, and mixing our ratings into the line made it worse at every weight, so the projected score and the winner now follow the line. Spread: our ratings went ${rec(ats.All)} (${pc(ats.All)}), a coin flip; adding rest, division games, home underdogs, quarterback changes and recent form did not change that. The spread picks, 1.5+ points off the line, went ${rec(ats.Picks)} (${pc(ats.Picks)}), about break-even. A bigger gap has not meant a better pick: ${rec(ats.Lean)} from 1.5 to 3 points, ${rec(ats.Pick)} from 3 to 4.5, ${rec(ats.Strong)} past that. Totals: ${rec((bt.ou || {}).All)}, weather included. Moneylines: backing every price our ratings liked lost ${bt.ml_value ? Math.abs(bt.ml_value[1] * 100).toFixed(1) : '5.6'}% a bet. These are tracked, not staked.` : `Last season and this one were priced game by game and checked against DraftKings' closing numbers (${bt.n_mkt || 0} games with a line). Winners: the line's favourite won ${pct(bt.su_mkt || 0)}, our ratings ${pct(bt.su || 0)}. Spread: our ratings went ${rec(ats.All)} (${pc(ats.All)}), below a coin flip, so NBA spreads carry no Edge or Lean tag. Totals ${rec((bt.ou || {}).All)}. Moneylines: backing every price our ratings liked lost ${bt.ml_value ? Math.abs(bt.ml_value[1] * 100).toFixed(1) : '15'}% a bet. The books know who is injured or resting; our ratings do not. Projections follow the line when there is one.`}</div>`;
   return `${mast('games', 'Game picks', hd)}
     <section class="wr fr2 gpw" aria-label="Game picks record">
-      ${vcrHtml('games|' + lg, lg + ' game picks record', tick(th.su_mkt != null ? pct(th.su_mkt) : pct(th.su || 0), 'Winners, this season', th.su_mkt != null ? `the line's favourite · our ratings ${pct(th.su || 0)}` : `${th.n || 0} games, our ratings`) + tick(pc(tats.All) || 'New', 'Spread, this season', tats.All && tats.All[0] + tats.All[1] ? `${rec(tats.All)} our ratings vs the line` : 'starts with the daily game lines') + (lg === 'NFL' ? tick(pc(ats.Strong) || 'New', 'Edge spots since 2015', ats.Strong ? `${rec(ats.Strong)} · needs 52.4%` : '', 'show') : tick(pc(ats.All) || 'New', 'Spread, tested', ats.All ? `${rec(ats.All)} since 2025-26 · needs 52.4%` : '', '')) + tick(pw + pl ? `${pw}-${pl}` : String(PL), pw + pl ? 'Logged picks, to win' : 'Logged picks', cw + cl ? `spread ${cw}-${cl}` : 'graded as games finish'), esc(lg))}
+      ${vcrHtml('games|' + lg, lg + ' game picks record', tick(th.su_mkt != null ? pct(th.su_mkt) : pct(th.su || 0), 'Winners, this season', th.su_mkt != null ? `the line's favourite · our ratings ${pct(th.su || 0)}` : `${th.n || 0} games, our ratings`) + tick(pc(tats.All) || 'New', 'Spread, this season', tats.All && tats.All[0] + tats.All[1] ? `${rec(tats.All)} our ratings vs the line` : 'starts with the daily game lines') + (lg === 'NFL' ? tick(pc(ats.Picks) || 'New', 'Spread picks since 2015', ats.Picks ? `${rec(ats.Picks)} · needs 52.4%` : '', 'show') : tick(pc(ats.All) || 'New', 'Spread, tested', ats.All ? `${rec(ats.All)} since 2025-26 · needs 52.4%` : '', '')) + tick(pw + pl ? `${pw}-${pl}` : String(PL), pw + pl ? 'Logged picks, to win' : 'Logged picks', cw + cl ? `spread ${cw}-${cl}` : 'graded as games finish'), esc(lg))}
       <div class="hrk" role="group" aria-label="Game filters">
         <div class="hrk-r"><small>Day</small><div class="hrk-sc"><div class="seg so" data-seg="gm-view" role="group" aria-label="Day">${'<span class="seg-ink" aria-hidden="true"></span>'}${views.map(([v, n]) => `<button data-gm="view:${v}" aria-pressed="${H.view === v}">${esc(n)}</button>`).join('')}</div></div></div>
-        <div class="hrk-r"><small>Show</small><div class="hrk-sc"><div class="seg so" data-seg="gm-only" role="group" aria-label="Show"><span class="seg-ink" aria-hidden="true"></span>${[['all', 'All'], ['edge', 'Edges'], ['lean', 'Leans'], ['none', 'No edge']].map(([v, n]) => `<button data-gm="only:${v}" aria-pressed="${H.only === v}">${n}</button>`).join('')}</div></div></div>
+        ${lg === 'NFL' ? `<div class="hrk-r"><small>Show</small><div class="hrk-sc"><div class="seg so" data-seg="gm-only" role="group" aria-label="Show"><span class="seg-ink" aria-hidden="true"></span>${[['all', 'All'], ['pick', 'Spread picks'], ['none', 'No pick']].map(([v, n]) => `<button data-gm="only:${v}" aria-pressed="${H.only === v}">${n}</button>`).join('')}</div></div></div>` : ''}
         <div class="hrk-r"><small>Order</small><div class="hrk-sc"><div class="seg so" data-seg="gm-sort" role="group" aria-label="Sort"><span class="seg-ink" aria-hidden="true"></span><button data-gm="sort:time" aria-pressed="${H.sort === 'time'}">${lg === 'NFL' ? 'Kickoff' : 'Tip-off'}</button><button data-gm="sort:gap" aria-pressed="${H.sort === 'gap'}">Biggest gap</button><button data-gm="sort:move" aria-pressed="${H.sort === 'move'}">Line move</button></div></div></div>
       </div>
-      <div class="gp-slate"><span><small>Games</small><b>${all.length}</b></span><span><small>Edges</small><b class="g">${nEdge}</b></span><span><small>Leans</small><b class="h">${nLean}</b></span>${big ? `<span><small>Biggest gap</small><b>${esc(big.ats)} ${Math.abs(big.gap).toFixed(1)}</b></span>` : ''}${fsum}</div>
+      <div class="gp-slate"><span><small>Games</small><b>${all.length}</b></span>${lg === 'NFL' ? `<span><small>Spread picks</small><b class="g">${nPick}</b></span>` : ''}${big ? `<span><small>Biggest gap</small><b>${esc(big.ats)} ${Math.abs(big.gap).toFixed(1)}</b></span>` : ''}${fsum}</div>
     </section>
+    ${fin ? '' : spreadPicksHtml(lg)}
     <div class="gpl">${games.map(fin ? fcard : card).join('') || '<p class="prose">No games match.</p>'}</div>
     ${priceLaneHtml(lg)}
     <button class="pv-link" data-go="grec"><b>Track record and how far to trust it</b><span>Record</span></button>`;

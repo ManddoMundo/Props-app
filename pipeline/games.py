@@ -136,7 +136,7 @@ def market_files(lg):
     return out
 
 
-NFN = {"OAK": "LV", "SD": "LAC", "STL": "LA"}       # nfelo keeps the old club codes
+NFN = {"OAK": "LV", "SD": "LAC", "STL": "LA", "LAR": "LA"}       # nfelo keeps the old club codes. v4.35.0: it writes the Rams as LAR, so none of their games had matched
 
 
 def nfelo_file():
@@ -344,6 +344,7 @@ def score(rows):
             z = [r for r in m if r["res"] != r["spr"] and (name == "All" or tier(r["pm"] - r["spr"]) == (None if name == "None" else name))]
             w = sum((r["pm"] > r["spr"]) == (r["res"] > r["spr"]) for r in z)
             ats[name] = [w, len(z) - w]
+        ats["Picks"] = [sum(ats[n][k] for _, n in TIERS) for k in (0, 1)]      # v4.35.0: every spread pick (1.5+ points off the line), which is what the page shows
         out["ats"] = ats
     tt = [r for r in t if r.get("pt") is not None and r.get("tot") is not None]
     if tt:
@@ -370,7 +371,7 @@ def seasons(rows, first):
     for S in sorted({r["season"] for r in rows if r["season"] >= first}):
         b = score([r for r in rows if r["season"] == S])
         a = b.get("ats") or {}
-        out.append(dict(s=S, n=b["n"], su=b.get("su"), su_mkt=b.get("su_mkt"), ats=a.get("All"), edge=a.get("Strong"), ou=(b.get("ou") or {}).get("All"),
+        out.append(dict(s=S, n=b["n"], su=b.get("su"), su_mkt=b.get("su_mkt"), ats=a.get("All"), edge=a.get("Strong"), picks=a.get("Picks"), ou=(b.get("ou") or {}).get("All"),
                         mae=b.get("mae"), mae_mkt=b.get("mae_mkt")))
     return out
 
@@ -440,6 +441,13 @@ def nfl():
     except Exception as e:
         print("NFL v2 not used, the ratings carry on alone:", str(e)[:160]); V = None; v2n = 0
     v2s = set()      # the seasons v2 gave a number for
+    # v4.35.0: the total comes from nfl_tot.py where it has one (2015 on). If it cannot be read, the points model carries on.
+    try:
+        import nfl_tot
+        TM = nfl_tot.Tot(D)
+    except Exception as e:
+        print("NFL total model not used, the points model carries on:", str(e)[:160]); TM = None
+    tms = set()
     lastg = {}      # each club's previous game day and weekday: an opening line can be posted before a Monday game ends
     for r in g.itertuples():
         el.pre(r.home_team, r.season); el.pre(r.away_team, r.season); pp.pre(r.home_team, r.season); pp.pre(r.away_team, r.season)
@@ -457,8 +465,16 @@ def nfl():
                     pmo = xo if (xo is not None and xo == xo) else None
             except Exception as e:
                 print("NFL v2 stopped at", r.game_id, "and the ratings carry on alone:", str(e)[:160]); V = None
+        ptt = ph + pa
+        if TM is not None:
+            try:
+                x = TM.total(r, ph + pa)
+                if x is not None and x == x:
+                    ptt = x; tms.add(int(r.season))
+            except Exception as e:
+                print("NFL total model stopped at", r.game_id, "and the points model carries on:", str(e)[:160]); TM = None
         rows.append(dict(season=int(r.season), week=int(r.week), gid=r.game_id, gt=r.game_type, day=str(r.gameday), time=None if pd.isna(r.gametime) else str(r.gametime), away=r.away_team, home=r.home_team,
-                         pm=pm, pm0=pm0, pm_open=pm if pmo is None else pmo, mnf=int(mnf), pt=ph + pa, res=res, spr=None if pd.isna(r.spread_line) else float(r.spread_line),
+                         pm=pm, pm0=pm0, pm_open=pm if pmo is None else pmo, mnf=int(mnf), pt=ptt, res=res, spr=None if pd.isna(r.spread_line) else float(r.spread_line),
                          tl=None if pd.isna(r.total_line) else float(r.total_line), tot=None if res is None else float(r.home_score + r.away_score),
                          sh=None if res is None else int(r.home_score), sa=None if res is None else int(r.away_score),
                          rest=[None if pd.isna(r.away_rest) else int(r.away_rest), None if pd.isna(r.home_rest) else int(r.home_rest)],
@@ -469,6 +485,11 @@ def nfl():
         if res is not None:
             el.update(r.home_team, r.away_team, d, res, True); pp.update(r.home_team, r.away_team, r.home_score, r.away_score, neu)
             lastg[r.home_team] = lastg[r.away_team] = (day0, r.weekday)
+            if TM is not None:
+                try:
+                    TM.update(r)
+                except Exception as e:
+                    print("NFL total model stopped at", r.game_id, "and the points model carries on:", str(e)[:160]); TM = None
             if V is not None:
                 try:
                     V.update(r)
@@ -480,6 +501,8 @@ def nfl():
     print("NFL game model:", f"v2 on {v2n} games ({V.pbp_games} games of this season's play-by-play read, state {V.ver})" if v2on else "the first ratings")
     if v2on and not v2cur:
         print(f"NFL game model: v2 has no number for {cur}; this season runs on the first ratings until a new state file is made (RUNBOOK, 'NFL game model v2')")
+    tmon = TM is not None and cur in tms
+    print("NFL total model:", f"on, {len(TM.box)} games of this season's play-by-play read" if tmon else "the points model" + (f" (no number for {cur}: a new state file is needed, RUNBOOK 'NFL total model')" if tms else ""))
     test = [r for r in rows if 2015 <= r["season"] < cur]; bt = score(test)
     up = [r for r in rows if r["res"] is None and r["season"] == cur]
     wk = min((r["week"] for r in up), default=None)
@@ -519,6 +542,7 @@ def nfl():
             mvbt.update({k: m2[k] for k in ("called", "open_ats", "close_ats") if k in m2}); mvbt["model_since"] = 2015
     return dict(games=games, week=wk, season=cur, bt=bt, this=score(done), seasons=seasons(rows, 2015), mvbt=mvbt, last=dict(week=lastwk, games=[final(r) for r in done if r["week"] == lastwk]),
                 model=("v2" if v2cur else "ratings (v2 through %d)" % max(v2s)) if v2on else "ratings",
+                tot_model="nfl_tot" if tmon else "points",
                 cfg=dict(c, pts=PTS["NFL"], test="2015 to %d seasons, every game priced before it was played, against the closing consensus spread and total" % (cur - 1)))
 
 

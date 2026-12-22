@@ -1,5 +1,28 @@
 # Changelog
 
+## 2026-12-21 v4.35.0 NFL spread picks on the app, a better NFL total, the Rams fix, touchdowns on their own line, and the shadow logs switched on (MODEL CHANGE to the NFL total on the Games tab. The rest is DISPLAY and TRACKING. No prop price, pick rule, stake, bet or `history.json` changes. The NFL props pause stays)
+Why: Armanddo, Dec 21: "Let's start showing the spread picks I want them on the app, and then also fix everything else you mentioned as well please", after the NFL deep dive (project files 80 and 81).
+On screen, NFL:
+- A Spread picks board at the top of the Desk and on the Games tab: the team and the line, the game, our number, the gap, the best line and price now, and last week's results. A pick is any game where our number is 1.5 or more points off the line, the same rule that has tagged games all along. Each is a row the daily job logged before kickoff and keeps the line it was logged at; the page chooses nothing. Paper tracked, not staked, not part of the desk record.
+- The board prints three records side by side: logged picks (21-17 since Nov 17), the 2015 to 2025 test (795-716, 52.6%, break-even is 52.4%) and this whole season replayed at closing lines (49-55). It says they are opinions, not a proven edge.
+- The Strong (shown as "Edge"), Pick and Lean tags are gone. They ranked picks by the size of the gap and a bigger gap has not meant a better pick: 458-420 from 1.5 to 3 points, 205-171 from 3 to 4.5, 132-125 past that. Every one is now "Pick" with its gap. Filters read All, Spread picks, No pick. The names stay in the data files.
+- A finished game that was logged is graded on its card at the line it was logged at, so the card and the board agree.
+- NBA: the Show filter is gone from the Games tab. NBA spreads never carried tags, so it filtered nothing.
+- Spanish for all of it.
+The NFL total (new `nfl_tot.py`, `nfl_tot_state.json.gz`): pass and rush efficiency for both clubs, plays a game, earlier games' closing totals, the old points model's number, and the kind of building. No wind, injury or quarterback input, and it does not use whether a retractable roof was open that day (the lab version did, which nobody knows in advance).
+| 2015 to 2025, 3,028 games | Average miss |
+|---|---|
+| Old total | 10.765 |
+| New total | 10.624, better in 11 of 11 seasons, t 4.67 |
+| Closing total | 10.442 |
+This season, 223 games: 11.126 to 10.975. It is a better number, not a bet: over/under against the close 1505-1495, and 101-122 this season. The rule was set before scoring (file 80). The version built is the simpler of the two that passed. If its file cannot be read the old total carries on.
+The Rams: nfelo writes them LAR and the code looked for LA, so none of their games ever matched. Their opening line, nfelo's side and 307 past games are now in. The move card's counts change: our number 2.5+ off the opener, line moved our way 415-202 (was 386-195); 3+ off, bet at the opener 318-281 (was 301-268), at the close 298-290 (was 283-276).
+Touchdowns apart: anytime touchdown props pay long odds and hit about one time in five. Pooled with the over/under props they hid the rest. They now have their own line in the shadow book report, and are left out of the audit tables (except by market) and of the Sim tab's live record. No row was removed from any book.
+Shadow logs on: v4.32.0 below was built but never merged. It is now, with a fourth log: NFL totals against the first Hard Rock total the job sees, always beside a blind under on the same games. Read at 150 sides; the pass rule is in project file 82.
+Checked: margins unchanged on every game; the live total matches the lab on all 272 games of 2026 (largest gap 7e-15); shuffling every result from 2020 on moved no earlier number; missing state file falls back to the old numbers exactly; all test files pass, one new test in `test_shadows.py`; pages at 360, 392 and 1148 wide, light and dark, reduced motion, English and Spanish, three leagues, tonight's real picks and a rehearsal of Week 16: no errors, no sideways scroll.
+To undo the total: delete `nfl_tot_state.json.gz`. To undo the logs: remove the v4.32.0 block from `site_job.sh`.
+Files: new `nfl_tot.py`, `nfl_tot_state.json.gz`, `shadows.py`, `shadow_set.json`, `shadow_fit.py`, `test_shadows.py`; changed `games.py`, `nfl_gbench.py` (lab), `daily.py` (two reports only), `sim.py` (record only), `simtab.js`, `index.src.html`, `i18n.js`, `site_job.sh`, RUNBOOK. `VERSION` 4.23.11.
+
 ## 2026-12-21 v4.34.0 Audit, second batch: four fixes that can change a pick, the closing number, and the Board's wording (PICK HANDLING and DISPLAY. The model, the prices, the bars and the stakes do not change. No past bet changes)
 Why: Armanddo asked on Dec 21 to go on with the fixes listed in project file 79.
 Can change a future pick:
@@ -37,6 +60,20 @@ On screen:
 - Spanish Research no longer prints "undefined". Small grey text is a little darker in light mode.
 Files: `site_job.sh`, `run.sh`, `reopen_slot.py` (new), `test_guards.py` (new), `check.js`, `relay_pull.py`, `nba.py`, `nfl.py`, `daily.py` (NFL grading guard only), `games.py`, `cbb_pl.py`, `espn_scores.py`, `fairshadow.py`, `injuries.py`, `pause_check.py`, `splits.py`, `nba_match.py`, `ww.py`, `index.src.html`, `fx.js`, `simtab.js`, `cbb.js`, `i18n.js`, `lines.yml.txt`, and `.github/workflows/lines.yaml`.
 In the repository: pushed Dec 21, `VERSION` 4.23.9.
+
+## 2026-12-21 v4.32.0 Three shadow logs: college totals at the first line, college game prices, NFL teaser legs (TRACKING ONLY. No model, projection, price, pick rule, stake, page file or `history.json` changes)
+Why: asked for by Armanddo on Dec 21 after Gemini's four-track build was checked (project file 77). Gemini's own patch files were on his PC and could not be reached, so nothing of theirs is in here: these logs were written fresh against the live code. Its daily picks bundle was not adopted.
+What is logged (new `shadows.py`, one file each inside the encrypted books, one failing never touches the others):
+1. College totals. For every game, the first total the BestBook trail saw, and Hard Rock's total and price at the run that first finds one. Beside each, two numbers frozen at that moment: the total the app already shows and a challenger (v2) with tempo, free throw, rebound, turnover, three point and close-game inputs. A side counts at 3 or more points off.
+2. College game prices. The NBA and NFL game price lane's own rules, unchanged, on college moneylines, spreads and totals at Hard Rock's price. A game whose moneyline and spread tell different stories is skipped as a bad quote.
+3. NFL six-point teaser legs. Underdogs of 1.5 to 2.5 at the last line before kickoff, with favorites of 7.5 to 8.5 beside them for comparison.
+When each is read (fixed before the first row): totals at 300 graded sides at Hard Rock's price, college prices at 200 graded sides with a later price, teasers at 100 underdog legs. The pass rules are in project file 78. A pass is a proposal to Armanddo, never a switch.
+Known going in: v2 is not more accurate than the live total (three seasons: 0.004 worse a game). Its case is the opening number only (2383-1956 at 3+ off ESPN's opener, seasons already looked at). Teaser underdogs won 77.6% from 2015 to 2025 and 73.1% from 1999 to 2014, against 73.9% needed.
+What you see: three new blocks at the end of `state/report.txt`. Nothing on the app.
+Checked: live v2 against the bench on the 91 games of Dec 12, average gap 0.02 points, largest 0.07; changing every box score from that day on moved nothing; `test_shadows.py` passes (first line kept, later line only updates the close, a started game is never logged, an old trail is never called a takeable price, grading both ways round, a log that cannot be read is never replaced); the step run on real season files in about 40 seconds; `test_cbb.py`, `test_gline.py` and `test_fairline.py` pass. Not checked here: the real trail prices, which only the job can open.
+Files: new `shadows.py`, `shadow_set.json`, `shadow_fit.py` (lab), `test_shadows.py`; changed `site_job.sh` (one block), RUNBOOK.
+To switch it off: remove the v4.32.0 block from `site_job.sh`.
+In the repository: merged with v4.35.0 (Dec 21, `VERSION` 4.23.11). Nothing was logged before that.
 
 ## 2026-12-20 v4.31.0 NFL game model v2.1 on the Games tab, and two small fixes in the daily job (MODEL CHANGE to the NFL Games tab numbers only. Nothing is staked. No prop price, pick rule, bet, page file or `history.json` changes. The NFL props pause stays)
 Why: Gemini's Dec 19 audit found that game model v2 was fitted on the quarterback who really started but is served an early guess, and that week 1 used last season's final starter, often a backup (project file 70). A fix for both ("variant F") was tested on Dec 19 with its rule set first and passed. Gemini's own v2.1 patch was audited on Dec 20 and did not pass (project file 74), so this release builds the tested version, not the patch. Armanddo's go-ahead on Dec 20: "Do what ever is needed if it will be better".
