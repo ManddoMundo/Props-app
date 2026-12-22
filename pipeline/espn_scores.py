@@ -148,6 +148,14 @@ def prove(lg, have, get=fetch):
     return False
 
 
+def keep(C, now):
+    C["updated"] = now.strftime("%Y-%m-%d %H:%M UTC")
+    os.makedirs(O, exist_ok=True)
+    with open(CACHE + ".tmp", "w") as f:
+        json.dump(C, f)
+    os.replace(CACHE + ".tmp", CACHE)
+
+
 def main(get=fetch, now=None):
     now = now or datetime.datetime.now(datetime.timezone.utc).replace(tzinfo=None)
     today = (now - datetime.timedelta(hours=5)).date()      # Eastern, near enough for a list of days
@@ -187,11 +195,8 @@ def main(get=fetch, now=None):
                     w = wait.get(g, "not on ESPN's scoreboard for that day"); waits[w.split(" (")[0]] = waits.get(w.split(" (")[0], 0) + 1
         print(f"espn scores: {lg} {len(ask)} games asked for over {len(days)} days, {got} final and on file, {sum(waits.values())} waiting" +
               ("" if not waits else ": " + "; ".join(f"{n} {w}" for w, n in sorted(waits.items(), key=lambda x: -x[1]))))
-    C["updated"] = now.strftime("%Y-%m-%d %H:%M UTC")
-    os.makedirs(O, exist_ok=True)
-    with open(CACHE + ".tmp", "w") as f:
-        json.dump(C, f)
-    os.replace(CACHE + ".tmp", CACHE)
+        keep(C, now)      # v4.33.0: saved after each league, so a slow second league cannot lose the first one's finals
+    keep(C, now)
 
 
 def finals(lg):

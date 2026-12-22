@@ -6,7 +6,7 @@ m = the team's status-weighted missing value. NFL lists only players who took 60
 three games, so long-term absences the line already reflects drop off. Display and tracking only: the game model does not
 use it (tested: injuries explain how lines move from the open, but add nothing against the closing line).
 A failure leaves the last file in place and the Games tab shows no injury notes."""
-import json, re, datetime, urllib.request
+import json, os, re, datetime, urllib.request
 import pandas as pd
 
 D = "/home/claude/props/data/"
@@ -41,6 +41,7 @@ def espn(path):
 
 def sportsleader(lg, season):
     """Same rows from the Sports Leader nightly file: the open entries seen in its newest snapshot."""
+    os.makedirs(D + "sl", exist_ok=True)      # v4.33.0: nothing made this folder, so the second source could never be used
     f = f"{D}sl/{lg}_injuries_{season}.parquet"
     urllib.request.urlretrieve(SL.format(lg, season), f)
     i = pd.read_parquet(f)

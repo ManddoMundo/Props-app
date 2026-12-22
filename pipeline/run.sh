@@ -36,10 +36,10 @@ soft cbb_pbox_2027.parquet $M/player_box/parquet/player_box_2027.parquet
 fi
 python3 -c "import pyarrow" 2>/dev/null || pip install --break-system-packages -q pyarrow
 cd /home/claude/props/src
-echo "== NFL =="; python3 nfl.py > /tmp/nfl.log && tail -n 14 /tmp/nfl.log
-echo "== NBA =="; python3 nba.py > /tmp/nba.log && tail -n 22 /tmp/nba.log
+echo "== NFL =="; python3 nfl.py > /tmp/nfl.log 2>&1 || echo "NFL MODEL FAILED: the NFL pages keep the last saved numbers (the NFL is paused, so nothing is bet)"; tail -n 14 /tmp/nfl.log
+echo "== NBA =="; python3 nba.py > /tmp/nba.log 2>&1 || { tail -n 22 /tmp/nba.log; echo "NBA MODEL FAILED: the run stops here, so nothing is picked from old projections"; exit 1; }; tail -n 22 /tmp/nba.log      # v4.33.0: a crash used to be skipped and the desk priced from the last saved file
 python3 build_data.py
-node check.js > /tmp/check.log && head -2 /tmp/check.log      # JS engine must match Python: worst rel diff should be under 1e-2
+node check.js > /tmp/check.log || { echo "ENGINE CHECK FAILED: check.js crashed"; exit 1; }; head -2 /tmp/check.log      # JS engine must match Python: worst rel diff should be under 1e-2
 # v4.18.0: last night's NBA box scores straight from ESPN for games the season file does not have yet, so tickets close at
 # the first run of the morning. Never fatal: if ESPN cannot be read or fails its own check, grading waits for the file as before.
 timeout 150 python3 espn_box.py || echo "ESPN BOX STEP FAILED: grading waits for the season file, as before"

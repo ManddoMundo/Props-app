@@ -2,7 +2,7 @@
 # Pulls player prop lines and game odds from The Odds API and injury reports from ESPN, saves them as small text files,
 # encrypts every data file with RELAY_PASS, and leaves a plain status.json (counts and timestamps only).
 # Secrets ODDS_API_KEY and RELAY_PASS come from the repository's Actions secrets. Neither is printed or written.
-import os, sys, json, math, re, shutil, tempfile, datetime, subprocess, urllib.request, urllib.parse, urllib.error
+import os, sys, json, math, re, shutil, tempfile, time, datetime, subprocess, urllib.request, urllib.parse, urllib.error
 from zoneinfo import ZoneInfo
 
 KEY = os.environ.get("ODDS_API_KEY", "").strip()
@@ -60,6 +60,10 @@ ST = {}
 KIND, TIER, CAP = None, "unknown", 0
 FULL_MIN = 500      # credits left at or above which the relay pulls everything
 errors, notes, spent = [], [], 0
+GAVE_UP = []   # v4.33.0: once a call has used up its tries, later calls in the run get one try each, so an outage cannot eat the job's time limit
+LOST = []      # v4.33.0: prop pulls that failed (not "no games"): one entry a league or game
+SAVED = []     # v4.33.0: leagues whose prop lines were saved in this run
+RETRY_WAIT = 8  # seconds before a failed call is tried again
 
 
 def _load_st():
@@ -93,14 +97,21 @@ def finish(exit_code=0):
 def get(url, params):
     """JSON and headers. Errors carry the status and the API's own message, never the request URL."""
     req = urllib.request.Request(url + ("?" + urllib.parse.urlencode(params) if params else ""), headers={"User-Agent": "lines-relay"})
-    try:
-        with urllib.request.urlopen(req, timeout=45) as r:
-            return json.load(r), r.headers
-    except urllib.error.HTTPError as e:
-        body = e.read().decode('utf8', 'replace')[:200]
-        raise RuntimeError(f"HTTP {e.code} {body.replace(KEY, '***') if KEY else body}") from None      # v4.17.0: the key can never ride along in an error
-    except Exception as e:
-        raise RuntimeError(type(e).__name__) from None
+    for attempt in (1, 2, 3):      # v4.33.0: a server error or a dropped connection gets two more tries; a refusal (4xx) does not
+        try:
+            with urllib.request.urlopen(req, timeout=45) as r:
+                return json.load(r), r.headers
+        except urllib.error.HTTPError as e:
+            if e.code >= 500 and attempt < 3 and not GAVE_UP:
+                time.sleep(RETRY_WAIT); continue
+            if e.code >= 500: GAVE_UP.append(e.code)
+            body = e.read().decode('utf8', 'replace')[:200]
+            raise RuntimeError(f"HTTP {e.code} {body.replace(KEY, '***') if KEY else body}") from None      # v4.17.0: the key can never ride along in an error
+        except Exception as e:
+            if attempt < 3 and not GAVE_UP:
+                time.sleep(RETRY_WAIT); continue
+            GAVE_UP.append(type(e).__name__)
+            raise RuntimeError(type(e).__name__) from None
 
 
 def quota(h):
@@ -254,7 +265,7 @@ def pull_lines(lg):
     try:
         evs, h = get(API + SPORT[lg] + "/events", {"apiKey": KEY, "dateFormat": "iso"})
     except RuntimeError as x:
-        errors.append(f"{lg} events: {x}")
+        errors.append(f"{lg} events: {x}"); LOST.append(lg)
         return
     quota(h)
     mk = (LITE if TIER == "lite" else MARKETS)[lg] + (ALT[lg] if TIER == "full" and KIND == "midday" else [])
@@ -281,7 +292,7 @@ def pull_lines(lg):
                     bks = bks[:4]
                     short.add(label)
                     continue
-                errors.append(f"{lg} {label}: {x}")
+                errors.append(f"{lg} {label}: {x}"); LOST.append(lg)
                 break
         if j is None:
             continue
@@ -305,6 +316,7 @@ def pull_lines(lg):
     name = f"{lg}_test" if KIND == "test" else f"{lg}_{TODAY}" + (f"_close{NOW:%H}" if KIND == "close" else "_pm" if KIND == "evening" else "_late" if KIND == "lineups" else "")
     save("lines", lg, name, f"# relay pulled {NOW:%Y-%m-%d %H:%M} ET, {KIND}, books: {','.join(BOOKS)}\nbookmaker_key|market_key|player|line|over_price|under_price",
          body, rows=sum(books.values()), games=games, books=books, markets=len(mk))
+    SAVED.append(lg)
 
 
 def pull_games(lg):
@@ -597,6 +609,11 @@ def main():
             pull_news(lg)
     if KIND in ("evening", "lineups", "test"):
         pull_lineups()
+    # v4.33.0: every prop pull failed and nothing was saved. Leave the slot open and end red, so the next start tries again and the
+    # outage is reported. Before, it was marked done and the day read as "no Hard Rock lines".
+    if KIND in ("midday", "evening") and LOST and not SAVED:
+        errors.append(f"No prop lines could be pulled ({len(LOST)} failed calls). The {KIND} slot is left open for the next start")
+        finish(1)
     if KIND in ("early", "midday", "evening"):
         ST["done"][KIND] = TODAY
     elif KIND == "close":

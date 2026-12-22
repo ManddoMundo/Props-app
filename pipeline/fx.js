@@ -476,7 +476,8 @@ FX.reg(() => {
   const SEEN = 'fl-fx-night';
   const uOf = b => b.status === 'won' ? (E.dec(b.odds) - 1) * b.units : b.status === 'lost' ? -b.units : 0;
   const usdOf = b => uOf(b) * (b.unit != null ? b.unit : (DESK.unit || .5));
-  function night() { const B = DESK.bets.filter(b => !b.superseded && b.status !== 'open'); if (!B.length) return null;
+  function night() { const op = new Set(DESK.bets.filter(b => !b.superseded && b.status === 'open').map(b => b.date)), B = DESK.bets.filter(b => !b.superseded && b.status !== 'open' && !op.has(b.date)); if (!B.length) return null;      // v4.33.0: a night with a ticket still open waits until it is all graded
+   
     const date = B.map(b => b.date).sort().pop(); return { date, list: B.filter(b => b.date === date) }; }
   const sgnU = x => (x >= 0 ? '+' : '-') + Math.abs(x).toFixed(2);
   let live = null;
@@ -496,7 +497,7 @@ FX.reg(() => {
       rB.textContent = `${w}-${l}`; dB.textContent = (usd >= 0 ? '+$' : '-$') + Math.abs(usd).toFixed(2); dB.className = usd > 0 ? 'gd' : usd < 0 ? 'bd' : ''; };
     const finish = () => { units = L.reduce((a, b) => a + uOf(b), 0); usd = L.reduce((a, b) => a + usdOf(b), 0); w = L.filter(b => b.status === 'won').length; l = L.filter(b => b.status === 'lost').length; roll();
       stage.querySelectorAll('.fx-rv-tk').forEach(t => t.remove()); const o = n - w - l;
-      stage.insertAdjacentHTML('beforeend', `<div class="fx-rv-sum"><b class="${units >= 0 ? 'gd' : 'bd'}">${units >= 0 ? 'A winning night' : units === 0 ? 'Flat' : 'A losing night'}</b><span>${w} paid, ${l} lost${o ? ', ' + o + ' void or push' : ''}. ${sgnU(units)} units on paper.</span></div>`);
+      stage.insertAdjacentHTML('beforeend', `<div class="fx-rv-sum"><b class="${units > -.005 ? 'gd' : 'bd'}">${units > .005 ? 'A winning night' : units > -.005 ? 'Flat' : 'A losing night'}</b><span>${w} paid, ${l} lost${o ? ', ' + o + ' void or push' : ''}. ${sgnU(units)} units on paper.</span></div>`);
       cap.textContent = `${n} ticket${n === 1 ? '' : 's'} graded`; el.querySelector('[data-fxrv]').textContent = 'Close'; el.querySelector('[data-fxrv]').dataset.fxrv = 'close'; el.classList.add('done'); };
     const close = () => { if (dead && !el.isConnected) return; dead = true; NAV.closed('reveal'); document.removeEventListener('keydown', onKey); timers.forEach(clearTimeout); cancelAnimationFrame(raf); live = null; document.documentElement.classList.remove('fx-rv-on');
       const a = el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 200, fill: 'forwards' }); a.onfinish = () => el.remove(); setTimeout(() => el.remove(), 260); };

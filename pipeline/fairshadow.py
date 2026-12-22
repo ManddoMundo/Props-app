@@ -42,10 +42,9 @@ def path():
 
 
 def book():
-    try:
-        return json.load(open(path()))
-    except Exception:
+    if not os.path.exists(path()):
         return []
+    return json.load(open(path()))      # v4.33.0: a damaged file stops the step. It used to read as empty, and the next save wrote the empty book over it
 
 
 def save(S):

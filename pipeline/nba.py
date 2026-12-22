@@ -51,7 +51,9 @@ def load():
     d = d.rename(columns={"points": "pts", "rebounds": "reb", "assists": "ast", "three_point_field_goals_made": "fg3",
                           "athlete_display_name": "name", "team_abbreviation": "team", "opponent_team_abbreviation": "opp",
                           "athlete_position_abbreviation": "posr", "minutes": "min"})
-    teams = d[d.season == 2027].team.unique()
+    # v4.33.0: real clubs only (ids 1 to 30). ESPN files the All-Star game as a regular one under made-up clubs; from mid February
+    # they would have counted as clubs, and every All-Star would have left the board until he played again.
+    teams = d[(d.season == 2027) & (pd.to_numeric(d.team_id, errors="coerce") <= 30)].team.unique()
     d = d[d.team.isin(teams) & d.opp.isin(teams)]
     d["pos"] = d.posr.map(lambda p: "G" if p in ("PG", "SG", "G") else ("C" if p == "C" else "F"))
     d["gd"] = d.game_date.astype(str)

@@ -313,7 +313,8 @@ def main():
     up = g[(g.season == 2026) & g.home_score.isna()]
     wk = int(up.week.min()); up = up[up.week == wk]
     last_game = {}
-    for r in g[g.home_score.notna()].sort_values("gameday").itertuples():
+    has_stats = set(pw.game_id)      # v4.33.0: a final score whose player stats have not landed yet is not a game everyone sat out
+    for r in g[g.home_score.notna() & g.game_id.isin(has_stats)].sort_values("gameday").itertuples():
         last_game[r.home_team] = r.game_id; last_game[r.away_team] = r.game_id
     recent = pw[pw.season == 2026].sort_values("week")
     prow, trow, meta, qbnew = [], [], {}, {}

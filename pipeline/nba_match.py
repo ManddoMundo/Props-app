@@ -17,7 +17,7 @@ STATS = ["pts", "reb", "ast", "fg3"]
 
 def main():
     d = pd.read_parquet(f"{D}nba_pb_2027.parquet")
-    d = d[d.season_type.isin([2, 3, 5]) & d.minutes.notna() & (d.minutes > 0)].copy()
+    d = d[d.season_type.isin([2, 3, 5]) & d.minutes.notna() & (d.minutes > 0) & (pd.to_numeric(d.team_id, errors="coerce") <= 30)].copy()      # v4.33.0: no All-Star clubs
     d = d.rename(columns={"points": "pts", "rebounds": "reb", "assists": "ast", "three_point_field_goals_made": "fg3",
                           "team_abbreviation": "team", "opponent_team_abbreviation": "opp", "minutes": "min"})
     for k in STATS + ["field_goals_attempted", "offensive_rebounds", "turnovers", "free_throws_attempted"]:

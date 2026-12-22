@@ -88,7 +88,8 @@ function cbRender() {
   if (d) { const days = [...new Set(d.games.filter(g => !g.done).map(g => g.day))].sort(), today = String(d.built).slice(0, 10) === cbToday();
     const slate = !days.length ? 'No games' : days.length > 1 ? `${md(days[0])} to ${md(days[days.length - 1]).replace(/^\D+ /, m => days[0].slice(5, 7) === days[days.length - 1].slice(5, 7) ? '' : m)}` : md(days[0]);
     const tm = (today ? 'Today ' : md(String(d.built).slice(0, 10)) + ', ') + cbTime(String(d.built).replace(' ', 'T'));
-    $('#stamp').innerHTML = sg('Slate', slate) + sg('Stats through', cbMD(d.through, { weekday: 'short', month: 'short', day: 'numeric' }) || 'No games yet') + sg('Updated', tm);
+    const oldH = (Date.now() - new Date(DATA.built.replace(' UTC', 'Z').replace(' ', 'T'))) / 36e5, old = oldH > 40 ? Math.floor(oldH / 24) + ' day' + (oldH >= 48 ? 's' : '') : '';      // v4.33.0: college says it is stale, like the NBA and NFL
+    $('#stamp').innerHTML = (old ? `<span class="sc bad"><small>Stale</small><b>${old}</b></span>` : '') + sg('Slate', slate) + sg('Stats through', cbMD(d.through, { weekday: 'short', month: 'short', day: 'numeric' }) || 'No games yet') + sg('Updated', tm);
     $('#stamp').setAttribute('aria-label', `College slate ${slate}, stats through ${d.through}, updated ${tm}`);
   } else { $('#stamp').innerHTML = sg('Slate', 'College') + sg('Updated', CBB.st === 'error' ? 'Not loaded' : 'Loading'); }
   const sc = secOf(S.tab); SLAST[sc] = S.tab; document.querySelectorAll('#tabs button').forEach(b => b.setAttribute('aria-selected', b.dataset.sec === sc));
@@ -177,7 +178,7 @@ function cbPkDesk(d, live, T) {
   const pls = {}; if (K.D) for (const g of K.D.games || []) for (const pl of (g.hp || []).concat(g.ap || [])) pls[pl.pid] = pl;
   const nProp = K.D ? (K.D.games || []).filter(g => g.lined && g.day === live).length : 0, gr = prev.filter(p => p.st === 'done'), w = gr.filter(p => p.won).length;
   const chips = `<div class="gp-slate cb-sl"><span><small>Games</small><b>${T.length}</b></span><span><small>With props</small><b>${nProp}</b></span><span><small>Prop picks</small><b class="g">${today.length}</b></span>${K.pk && K.pk.w + K.pk.l ? `<span><small>Pick record</small><b>${K.pk.w}-${K.pk.l}</b></span>` : ''}${K.pk && K.pk.stk && K.pk.stk.w + K.pk.stk.l ? `<span><small>Staked</small><b class="${K.pk.stk.units >= 0 ? 'g' : ''}">${cbUs(K.pk.stk.units)}</b></span>` : ''}</div>
-      <div class="wr-head cb-dh"><b>${today.length ? "Today's prop picks" : 'No prop picks yet'}</b><span>first line seen · graded A to AAA · paper stakes</span></div>
+      <div class="wr-head cb-dh"><b>${!today.length ? 'No prop picks yet' : live < cbToday() ? 'The latest prop picks' : "Today's prop picks"}</b><span>first line seen · graded A to AAA · paper stakes</span></div>
       <p class="wr-src">${CBP.st === 'error' ? 'The props file did not load. It comes back with the next build.' : !K.D ? 'Loading the prop picks.' : !K.has ? 'Prop picks start with the next run of the day.' : today.length ? `Player prop lines where the model rates its side ${gap}% or more above the books. Biggest gaps first.` : nProp ? `No line today has the model ${gap}% or more above the books on its side.` : 'Books post college props on game day, for the bigger games. Picks are logged with the late morning and evening pulls, once, and never changed.'}</p>`;
   const last = prev.length ? `<div class="wr-head cb-dh"><b>Last time out</b><span>${esc(cbMD(prevDay, { weekday: 'short', month: 'short', day: 'numeric' }))}${gr.length ? ` · ${w}-${gr.length - w}` : ''}</span></div>${cbPkFold(prev, 'cb2', 'results', pls)}` : '';
   return { n: today.length, chips, body: `${today.length ? cbPkFold(today, 'cb', 'prop picks', pls) : ''}${last}` };

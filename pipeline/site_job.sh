@@ -22,6 +22,27 @@ if [ "$1" = open ]; then
   P=$P bash "$R/pipeline/books_open.sh"
   exit 0
 fi
+# v4.33.0: the engine check, one copy for every kind of run. It stops the run when check.js crashes, when either league's line is
+# not there, when a number is off by 1e-2 or more (or is not a number), or when more than 5 players could not be checked.
+# Before, a crash was skipped over, and one unchecked NFL player pushed the NBA result out of the two lines that were read.
+engine_check(){
+  node check.js > /tmp/check_job.log || { echo "ENGINE CHECK FAILED: check.js crashed"; exit 1; }
+  grep -E 'worst row|not checked' /tmp/check_job.log || true
+  python3 -c "
+import re, sys
+t = open('/tmp/check_job.log').read(); v = [float(x) for x in re.findall(r'(?:NFL|NBA) checked \\d+ worst rel diff ([0-9.e+-]+)', t)]
+miss = sum(int(x) for x in re.findall(r'not checked (?:NFL|NBA) (\\d+)', t)); print('engine check', v)
+ok = len(v) == 2 and max(v) < 1e-2 and miss <= 5
+if not ok: print('ENGINE CHECK FAILED: nothing is published')
+sys.exit(0 if ok else 1)"
+}
+# v4.33.0: today's games out of a lines file. No games today is normal; a crash is not, and now says so instead of reading as "no lines".
+today_lines(){      # date, lines file, output file, league
+  local rc=0; python3 daily.py today "$1" "$2" "$3" || rc=$?
+  if [ "$rc" = 3 ]; then return 1; fi
+  if [ "$rc" != 0 ]; then echo "TODAY STEP FAILED for $4: its lines could not be read"; NOTE="$NOTE $4: the lines could not be read."; return 1; fi
+  grep -qE '^(hardrockbet|draftkings|fanduel|betmgm|williamhill_us|betrivers|fanatics)\|' "$3"
+}
 KIND=$(cat /tmp/relay_kind 2>/dev/null || echo none); [ -n "$FORCE" ] && KIND=$FORCE
 D=$(TZ=America/New_York date +%F); cd $P/src; NOTE=""
 case "$KIND" in
@@ -31,9 +52,9 @@ case "$KIND" in
       if [ -f "$L" ] || [ -f "$N" ]; then python3 daily.py news $D $LG "$([ -f "$N" ] && echo "$N" || echo -)" $([ -f "$L" ] && echo "$L"); fi; done
     bash run.sh
     [ "$KIND" = early ] && NOTE="Morning refresh. Lines and picks come with the late morning run."
-    node check.js > /tmp/check_job.log && { grep 'worst row' /tmp/check_job.log || true; } && head -2 /tmp/check_job.log | python3 -c "import sys,re; v=[float(x) for x in re.findall(r'rel diff ([0-9.e+-]+)', sys.stdin.read())]; print('engine check', v); sys.exit(0 if v and max(v) < 1e-2 else 1)"
+    engine_check
     if [ "$KIND" = midday ]; then for LG in NBA NFL; do L=$P/out/lines/${LG}_$D.txt; T=$P/out/lines/${LG}_${D}_today.txt
-      if [ -f "$L" ] && python3 daily.py today $D "$L" "$T" && grep -qE '^(hardrockbet|draftkings|fanduel|betmgm|williamhill_us|betrivers|fanatics)\|' "$T"; then python3 daily.py lines $D $LG "$T"; python3 daily.py pick $D $LG; python3 daily.py confident $D $LG "$T" || echo "CONFIDENT LANE FAILED for $LG"
+      if [ -f "$L" ] && today_lines $D "$L" "$T" $LG; then python3 daily.py lines $D $LG "$T"; python3 daily.py pick $D $LG; python3 daily.py confident $D $LG "$T" || echo "CONFIDENT LANE FAILED for $LG"
       else NOTE="$NOTE $LG: no Hard Rock lines for games today."; fi; done
       python3 daily.py fill $D || echo "FILL STEP FAILED"
       python3 games.py && python3 daily.py gpicks $D log || echo "GAME PICKS STEP FAILED"
@@ -48,12 +69,12 @@ case "$KIND" in
     for LG in NBA NFL; do L=$P/out/lines/${LG}_${D}_pm.txt; N=$P/out/news/${LG}_$D.txt
       if [ -f "$L" ] || [ -f "$N" ]; then python3 daily.py news $D $LG "$([ -f "$N" ] && echo "$N" || echo -)" $([ -f "$L" ] && echo "$L"); fi; done
     bash run.sh
-    node check.js > /tmp/check_job.log && { grep 'worst row' /tmp/check_job.log || true; } && head -2 /tmp/check_job.log | python3 -c "import sys,re; v=[float(x) for x in re.findall(r'rel diff ([0-9.e+-]+)', sys.stdin.read())]; print('engine check', v); sys.exit(0 if v and max(v) < 1e-2 else 1)"
+    engine_check
     # v3.37: a ticket on a player now ruled out is voided here, before the second look, so its slot goes to the next side that clears the bar
     for LG in NBA NFL; do python3 daily.py scratch $D $LG || echo "SCRATCH STEP FAILED for $LG"; done
     for LG in NBA NFL; do L=$P/out/lines/${LG}_${D}_pm.txt; T=$P/out/lines/${LG}_${D}_pm_today.txt
       if [ -f "$L" ]; then python3 daily.py close $D $LG "$(TZ=America/New_York date '+%-I:%M %p ET'), evening" "$L" || true; fi
-      if [ -f "$L" ] && python3 daily.py today $D "$L" "$T" && grep -qE '^(hardrockbet|draftkings|fanduel|betmgm|williamhill_us|betrivers|fanatics)\|' "$T"; then FL_RUN=pm python3 daily.py lines $D $LG "$T" && python3 daily.py evening $D $LG || echo "EVENING PASS FAILED for $LG"
+      if [ -f "$L" ] && today_lines $D "$L" "$T" $LG; then FL_RUN=pm python3 daily.py lines $D $LG "$T" && python3 daily.py evening $D $LG || echo "EVENING PASS FAILED for $LG"
       else NOTE="$NOTE $LG: no evening Hard Rock lines for games still to come."; fi; done
     python3 games.py || echo "GAME MODEL STEP FAILED"
     timeout 180 python3 sharps.py pull $D || echo "POLYMARKET STEP FAILED"
@@ -68,7 +89,7 @@ case "$KIND" in
     # repository grows only when a result came in.
     BEFORE=$(python3 night_sig.py); echo "night check, before: $BEFORE"
     bash run.sh
-    node check.js > /tmp/check_job.log && { grep 'worst row' /tmp/check_job.log || true; } && head -2 /tmp/check_job.log | python3 -c "import sys,re; v=[float(x) for x in re.findall(r'rel diff ([0-9.e+-]+)', sys.stdin.read())]; print('engine check', v); sys.exit(0 if v and max(v) < 1e-2 else 1)"
+    engine_check
     AFTER=$(python3 night_sig.py); echo "night check, after:  $AFTER"
     if [ "$BEFORE" = "$AFTER" ]; then echo "night check: nothing new was settled; the app is left as it is and nothing is saved"; exit 0; fi
     echo "night check: results came in; rebuilding the app"
@@ -81,13 +102,13 @@ case "$KIND" in
     for LG in NBA NFL; do N=$P/out/news/${LG}_$D.txt; F=$P/out/lines/${LG}_${D}_late.txt; L=$P/out/lines/${LG}_${D}_pm.txt; [ -f "$L" ] || L=$P/out/lines/${LG}_$D.txt
       if [ -f "$N" ]; then if fresh "$F"; then python3 daily.py news $D $LG "$N" "$F"; else FL_NEWS=late python3 daily.py news $D $LG "$N" $([ -f "$L" ] && echo "$L"); fi; fi; done
     bash run.sh
-    node check.js > /tmp/check_job.log && { grep 'worst row' /tmp/check_job.log || true; } && head -2 /tmp/check_job.log | python3 -c "import sys,re; v=[float(x) for x in re.findall(r'rel diff ([0-9.e+-]+)', sys.stdin.read())]; print('engine check', v); sys.exit(0 if v and max(v) < 1e-2 else 1)"
+    engine_check
     for LG in NBA NFL; do python3 daily.py scratch $D $LG || echo "SCRATCH STEP FAILED for $LG"; done
     for LG in NBA NFL; do F=$P/out/lines/${LG}_${D}_late.txt; L=$P/out/lines/${LG}_${D}_pm.txt; [ -f "$L" ] || L=$P/out/lines/${LG}_$D.txt; T=$P/out/lines/${LG}_${D}_late_today.txt
       if fresh "$F"; then
         python3 daily.py close $D $LG "$(TZ=America/New_York date '+%-I:%M %p ET'), late" "$F" || true
-        if python3 daily.py today $D "$F" "$T" && grep -qE '^(hardrockbet|draftkings|fanduel|betmgm|williamhill_us|betrivers|fanatics)\|' "$T"; then FL_RUN=late python3 daily.py lines $D $LG "$T" && python3 daily.py evening $D $LG late || echo "LATE PASS FAILED for $LG"; fi
-      elif [ -f "$L" ] && python3 daily.py today $D "$L" "$T" && grep -qE '^(hardrockbet|draftkings|fanduel|betmgm|williamhill_us|betrivers|fanatics)\|' "$T"; then FL_RUN=late python3 daily.py lines $D $LG "$T" || echo "LATE PRICING FAILED for $LG"; fi; done
+        if today_lines $D "$F" "$T" $LG; then FL_RUN=late python3 daily.py lines $D $LG "$T" && python3 daily.py evening $D $LG late || echo "LATE PASS FAILED for $LG"; fi
+      elif [ -f "$L" ] && today_lines $D "$L" "$T" $LG; then FL_RUN=late python3 daily.py lines $D $LG "$T" || echo "LATE PRICING FAILED for $LG"; fi; done
     # v4.2: capture real pre-kickoff Sunday NFL closes (12:30 PM) and late NBA pre-tip closes (6:40 / 9:15 PM) + final Polymarket trades
     timeout 180 python3 sharps.py pull $D || echo "POLYMARKET STEP FAILED"
     timeout 60 python3 gline.py close $D || echo "GAME PRICE LANE CLOSE FAILED"

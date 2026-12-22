@@ -329,8 +329,8 @@ Display only, and only in the standalone site: the block is written into the pag
 
 ## When a run fails (v4.7.1)
 - Open the failed run and read which step has the red mark.
-- "Run the day and rebuild the app" with DOWNLOAD FAILED in the log: a data file would not download after four tries. Nothing was saved. Run it again later; if the same file fails for hours, the data host changed something and run.sh needs a look.
-- "Save to the repository" with SAVE FAILED: main changed during the run three times over, or the changes could not be combined. Nothing was saved. Run it again once no other run is going.
+- "Run the day and rebuild the app" with DOWNLOAD FAILED in the log: a data file would not download after four tries. No page or bets were saved, and since v4.33.0 the slot stays open, so the next scheduled start does it again; if the same file fails for hours, the data host changed something and run.sh needs a look.
+- "Save to the repository" with SAVE FAILED: main changed during the run three times over, or the changes could not be combined. The page was not saved, but the books already were (they are saved first), so no bet is lost and the next run shows it. Run it again once no other run is going.
 - A run started while another is going waits its turn (the fair-line group) and then starts from the newest books. A release pushed mid-run is brought in at the save step.
 - GitHub can start scheduled runs an hour or more late. A manual run in the meantime is safe; the late one then finds its work already done or redoes it from the saved books.
 

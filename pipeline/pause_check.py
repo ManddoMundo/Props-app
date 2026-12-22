@@ -7,7 +7,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import daily as M
 
 T = tempfile.mkdtemp() + "/o/"; shutil.copytree(M.O, T, ignore=shutil.ignore_patterns("research", "index.html")); M.O = T; M.NEWS = T + "news.json"
-D = json.load(open(T + "data.json")); bad = 0
+D = json.load(open(T + "data.json")); bad = 0; seen = 0
 for lg in M.CFG.get("model_pause", ()):
     files = sorted(f for f in glob.glob(T + f"lines/{lg}_*.txt") if f[-14:-4].count("-") == 2)
     if not files: print(lg, "no saved lines to check with"); continue
@@ -21,5 +21,6 @@ for lg in M.CFG.get("model_pause", ()):
             n0 = len(json.load(open(T + "history.json"))["bets"])
             with contextlib.redirect_stdout(io.StringIO()): fn()
             made[name] = len(json.load(open(T + "history.json"))["bets"]) - n0
-        bad += sum(made.values()); print(f"{lg} {date}: {len(priced)} sides priced from {os.path.basename(files[-1])}, tickets logged {made}")
+        seen += 1; bad += sum(made.values()); print(f"{lg} {date}: {len(priced)} sides priced from {os.path.basename(files[-1])}, tickets logged {made}")
+if not seen and M.CFG.get("model_pause"): print("NOT CHECKED: no saved lines for a paused league, so nothing was tested"); sys.exit(1)      # v4.33.0: this used to print PASS
 print("PASS: a paused league logs no tickets" if not bad else f"FAIL: {bad} tickets logged in a paused league"); sys.exit(1 if bad else 0)

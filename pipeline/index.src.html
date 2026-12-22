@@ -7,7 +7,7 @@
    the tote board, amber dot matrix on black. Fat-face wood type for the shouts, a Clarendon for the reading, typewriter
    for the figures. Motion is paper and rubber: stamps land, tickets get dealt and torn, the board flips. Nothing else moves. */
 :root{
-  --desk:#cdd8c4; --paper:#e6eddb; --panel:#f5f7ea; --ink:#17222f; --mute:#566559; --rule:#b1c6c2; --margin:#cf7d7d;
+  --desk:#cdd8c4; --paper:#e6eddb; --panel:#f5f7ea; --ink:#17222f; --mute:#505e53; --rule:#b1c6c2; --margin:#cf7d7d;
   --accent:#1c3d8f; --accent-soft:#dbe3f1;
   --good:#1a6a3d; --good-soft:#d9ead6; --warn:#855000; --warn-soft:#f1e5c4; --bad:#b0281f; --bad-soft:#f3dad3; --under:#a5b5aa;
   /* the tote board is the same object in both themes */
@@ -2724,6 +2724,13 @@ async function cloud(first) {
   } catch (e) { if (first) S.sync = 'This device'; }
 }
 document.addEventListener('visibilitychange', () => { if (!document.hidden && ref) cloud(false); });
+// v4.33.0: an app left open and brought back later redraws, so last night's card is not still called tonight's. After an hour away it
+// loads the newest build, unless something is open or a parlay is being put together, which a reload would lose.
+let leftAt = 0;
+document.addEventListener('visibilitychange', () => { if (document.hidden) { leftAt = Date.now(); return; }
+  const away = leftAt ? Date.now() - leftAt : 0; if (away < 6e5 || S.memo || NAV.state.sheets.length) return;
+  const legs = ['NBA', 'NFL'].some(l => { try { return smLegsOf(l).length > 0; } catch (e) { return false; } }), typing = /^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement || {}).tagName || '');
+  if (typing) return; if (!FRAMED && !legs && navigator.onLine && away > 36e5) location.reload(); else render(); });
 
 /* ---------- book ---------- */
 function grade() {

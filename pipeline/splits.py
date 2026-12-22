@@ -26,7 +26,7 @@ def ranks(df, team_col, opp_col, game_col, stats):
 
 def nba():
     d = pd.concat([pd.read_parquet(f"{D}nba_pb_{y}.parquet") for y in (2026, 2027)])
-    d = d[d.season_type.isin([2, 3, 5]) & d.minutes.notna() & (d.minutes > 0)].copy()
+    d = d[d.season_type.isin([2, 3, 5]) & d.minutes.notna() & (d.minutes > 0) & (pd.to_numeric(d.team_id, errors="coerce") <= 30)].copy()      # v4.33.0: no All-Star clubs
     d = d.rename(columns={"points": "pts", "rebounds": "reb", "assists": "ast", "three_point_field_goals_made": "fg3",
                           "team_abbreviation": "team", "opponent_team_abbreviation": "opp", "minutes": "min"})
     for k in ("pts", "reb", "ast", "fg3"): d[k] = d[k].fillna(0)

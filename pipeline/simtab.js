@@ -1175,7 +1175,7 @@ function pkPressHtml(lg) {
 }
 function parlayHtml() {
   const lg = S.lg, z = SMD[lg]; loadSim(lg);
-  const head = mast('parlay', 'Pack a parlay', 'Legs from one game are priced together from that game\'s 10,000 runs; legs from different games are multiplied');
+  const head = mast('parlay', 'Pack a parlay', 'Legs from one game are priced together from the 2,000 runs kept from that game; legs from different games are multiplied');
   if (z.st === 'error') return head + `<div class="banner"><span>The simulator file did not load, and the press prices from it.</span><button class="btn ghost sm" data-sm="retry">Try again</button></div>`;
   if (z.st !== 'ready') return head + `<div class="card"><span class="lbl">Loading the runs</span><div class="wait"><i></i><i></i><i></i></div></div>`;
   const d = z.d; if (!d.games.length) return head + `<p class="prose">No ${lg} games left on the slate to build from. The next slate is simulated with the morning run.</p>`;
@@ -1234,7 +1234,7 @@ function pkTicketHtml(lg, T, stale) {
     <header class="pk-th"><b>Fair Line</b><span>Parlay ticket · No. ${T.no}</span></header>
     <div class="pk-tm"><span>${n} legs${P.games > 1 ? ` · ${P.games} games` : ' · one game'}</span><span>${esc(S.lg)} · ${esc(pkWhen(T.asof))}</span></div>
     <ol class="pk-tl">${rows}</ol>
-    <div class="pk-tn"><div><small>Hit together</small><b class="num">${pct(P.pj)}</b><span>${P.games === 1 ? 'of the game\'s 10,000 runs' : 'each game from its runs, games multiplied'}</span></div>
+    <div class="pk-tn"><div><small>Hit together</small><b class="num">${pct(P.pj)}</b><span>${P.games === 1 ? (Object.values(P.by).some(L => L.length > 1) ? 'of the 2,000 runs kept from the game' : 'of the game\'s 10,000 runs') : 'each game from its runs, games multiplied'}</span></div>
       <div><small>Fair price</small><b class="num">${smOdds(P.pj)}</b><span>legs multiplied: ${pct(P.pm)}</span></div></div>
     ${P.multi ? `<p class="pk-tx">Legs from the same game hit together <b class="${P.pj >= P.pm ? 'pos' : 'neg'}">${(P.pj / P.pm).toFixed(2)}x</b> as often as multiplying them says.</p>` : ''}
     <div class="pk-tf"><div><p class="pk-tb">${P.dec && P.multi ? `The single prices multiply to ${odds(smAm(P.dec))}, but a book prices legs from one game together and pays less. Type the price you are offered to see the edge.` : P.dec ? `Books ${odds(smAm(P.dec))} (implied ${pct(1 / P.dec)}): <b class="${ev >= 0 ? 'pos' : 'neg'}">${ev >= 0 ? '+' : '−'}$${Math.abs(ev * 100).toFixed(0)}</b> per $100 on the runs.` : `The books price ${P.priced} of the ${n} legs, so there is no books total to hold it against.`}</p>

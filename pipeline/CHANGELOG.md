@@ -1,5 +1,28 @@
 # Changelog
 
+## 2026-12-21 v4.33.0 Full code audit: the daily job's safety checks, and small display fixes (NO MODEL CHANGE. No projection, price, pick rule, stake or past bet changes. Every projection file came out identical before and after)
+Why: Armanddo asked on Dec 21 for the whole code base to be examined again. Project file 79 has every finding, including the ones that need his go-ahead.
+The daily job:
+- A run that fails after the price pull leaves its slot open. It used to be marked done, so the backup starts skipped and the day had no picks.
+- If the odds service is down, calls are tried again. If no prop line can be pulled at all, the run ends red and the slot stays open. It used to pass and read as "no Hard Rock lines".
+- If the NBA model crashes, the run stops. It used to go on and pick from the last saved projections. An NFL crash is named in the log and the run goes on (the NFL is paused).
+- The engine check now stops the run when the check itself crashes, when a league is missing from it, when a value is not a number, or when more than 5 players could not be checked. One unchecked NFL player used to hide the NBA result.
+- A crash while reading today's lines is named as one.
+Data:
+- The All-Star game no longer counts as a real game with real clubs. In mid February it would have taken every All-Star off the board (23 of 424 players in a test) until his next game.
+- NFL: a final score whose player stats have not landed is not read as "everyone sat out", and snap counts alone never grade a stat as zero.
+- College: a prop line of zero or less is ignored. FanDuel's -0.5 points for Urban Klavzar (Dec 12) was logged as a pick and won. That row stays as logged.
+- If one league's game model fails, its last games stay on the page. ESPN finals are saved league by league. The second injury source works. A damaged combined-price shadow file stops that step and is not written over.
+- `pause_check.py` says NOT CHECKED when it had nothing to check.
+On screen:
+- An app left open and brought back the next day redraws, so last night's card is not called tonight's. After an hour away it loads the newest build, unless a parlay is being put together.
+- College shows the red Stale mark like the NBA and NFL, and old picks are headed "The latest prop picks".
+- Same-game parlays say 2,000 runs, which is what they are counted on.
+- The morning reveal waits until the whole night is graded, and an even night says Flat.
+- Spanish Research no longer prints "undefined". Small grey text is a little darker in light mode.
+Files: `site_job.sh`, `run.sh`, `reopen_slot.py` (new), `test_guards.py` (new), `check.js`, `relay_pull.py`, `nba.py`, `nfl.py`, `daily.py` (NFL grading guard only), `games.py`, `cbb_pl.py`, `espn_scores.py`, `fairshadow.py`, `injuries.py`, `pause_check.py`, `splits.py`, `nba_match.py`, `ww.py`, `index.src.html`, `fx.js`, `simtab.js`, `cbb.js`, `i18n.js`, `lines.yml.txt`, and `.github/workflows/lines.yaml`.
+In the repository: pushed Dec 21, `VERSION` 4.23.9.
+
 ## 2026-12-20 v4.31.0 NFL game model v2.1 on the Games tab, and two small fixes in the daily job (MODEL CHANGE to the NFL Games tab numbers only. Nothing is staked. No prop price, pick rule, bet, page file or `history.json` changes. The NFL props pause stays)
 Why: Gemini's Dec 19 audit found that game model v2 was fitted on the quarterback who really started but is served an early guess, and that week 1 used last season's final starter, often a backup (project file 70). A fix for both ("variant F") was tested on Dec 19 with its rule set first and passed. Gemini's own v2.1 patch was audited on Dec 20 and did not pass (project file 74), so this release builds the tested version, not the patch. Armanddo's go-ahead on Dec 20: "Do what ever is needed if it will be better".
 What changes in the model (`nfl_gbench.py`, `nfl_v2.py`, `nfl_v2_state.json.gz`):

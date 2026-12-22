@@ -141,6 +141,7 @@ def read_props(O, date):
         elif cur is not None and ln.count("|") == 5 and not ln.startswith("bookmaker_key"):
             bk, mk, nm, pt, ov, un = [x.strip() for x in ln.split("|")]
             if mk not in MKT or num(pt) is None or num(ov) is None or num(un) is None: continue
+            if num(pt) <= 0: continue      # v4.33.0: a player prop line of zero or less is a feed error (FanDuel, Dec 12: -0.5 points was logged as a pick and won)
             cur["q"].setdefault((norm(nm), MKT[mk]), {})[bk] = (num(pt), int(num(ov)), int(num(un))); cur["names"][norm(nm)] = nm
     return pulled, best[1], games
 

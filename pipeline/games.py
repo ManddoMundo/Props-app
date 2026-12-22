@@ -574,7 +574,8 @@ def nba():
     c = CFG["NBA"]; LN = nba_lines(); IJ = injuries("NBA")
     d = pd.concat([pd.read_parquet(f"{D}nba_pb_{y}.parquet", columns=["game_id", "season", "season_type", "game_date", "team_abbreviation", "opponent_team_abbreviation",
                                                                      "home_away", "team_score", "opponent_team_score"]) for y in (2025, 2026, 2027)])
-    d = d[d.season_type.isin([2, 3])].drop_duplicates(["game_id", "team_abbreviation"])
+    real = set(pd.read_parquet(D + "nba_pb_2027.parquet", columns=["team_id", "team_abbreviation"]).pipe(lambda z: z[pd.to_numeric(z.team_id, errors="coerce") <= 30]).team_abbreviation)      # v4.33.0: no All-Star clubs
+    d = d[d.season_type.isin([2, 3]) & d.team_abbreviation.isin(real) & d.opponent_team_abbreviation.isin(real)].drop_duplicates(["game_id", "team_abbreviation"])
     h = d[d.home_away == "home"].rename(columns={"team_abbreviation": "home", "opponent_team_abbreviation": "away"})
     h["gd"] = pd.to_datetime(h.game_date); h = h.sort_values("gd").reset_index(drop=True)
     el, pp, last, rows = Elo(c), Pts(PTS["NBA"]), {}, []
@@ -625,11 +626,18 @@ def nba():
 
 if __name__ == "__main__":
     res = {}
+    try: old = json.load(open(O + "games.json"))
+    except Exception: old = {}
     for lg, f in (("NFL", nfl), ("NBA", nba)):
         try:
             res[lg] = f(); b = res[lg]["bt"]
             print(lg, "games", len(res[lg]["games"]), "| test", b.get("n"), "SU", b.get("su"), "MAE", b.get("mae"), "market MAE", b.get("mae_mkt"), "ATS", b.get("ats"),
                   "| total MAE", b.get("mae_tot"), "market", b.get("mae_tot_mkt"), "O/U", b.get("ou"))
         except Exception as e:
-            print(lg, "game model failed:", e)
-    json.dump(res, open(O + "games.json", "w"), separators=(",", ":"))
+            # v4.33.0: keep the league's last numbers for games still to come. It used to drop the whole league from the page.
+            print(f"GAME MODEL STEP FAILED for {lg}: {type(e).__name__}: {e}. Its last file stays")
+            if lg in old:
+                now = datetime.datetime.now(ZoneInfo("America/New_York")).strftime("%Y-%m-%d")
+                res[lg] = dict(old[lg], games=[g for g in old[lg].get("games", []) if g.get("day", "") >= now], stale=True)
+    with open(O + "games.json.tmp", "w") as f: json.dump(res, f, separators=(",", ":"))
+    os.replace(O + "games.json.tmp", O + "games.json")

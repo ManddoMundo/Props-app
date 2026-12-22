@@ -1270,7 +1270,7 @@ def nfl_actual(box, b):
     r = box["rows"].get((pid, tag))
     if r is None:
         # no stat line. If the snap counts show he played, every counting stat is a real zero and the bet stands.
-        if box["snaps"] is not None and (b["game"], norm(b["name"])) in box["snaps"]:
+        if box["snaps"] is not None and b["game"] in box["games"] and (b["game"], norm(b["name"])) in box["snaps"]:      # v4.33.0: only once the stats file has the game
             return 0
         return None
     if mkt == "any_td":
@@ -1367,7 +1367,7 @@ def cmd_grade():
             elif box:
                 # void only once we know he did not play: the game is in the snap counts and he has no snaps.
                 # Without snap counts, fall back to "stats have landed and the player has no line in them".
-                past = (b["game"] in box["snap_games"]) if box["snaps"] is not None else (b["game"] in box["games"])
+                past = b["game"] in box["games"] and (box["snaps"] is None or b["game"] in box["snap_games"])      # v4.33.0: both files, not the snap counts alone
             else:
                 past = (thru > b["date"]) if b["lg"] == "NBA" else (int(re.sub(r"\D", "", thru.split("Week")[-1])) >= int(b["tag"].split("W")[1]))
                 # v3.43: do not wait a whole extra day to void an NBA ticket. Once the stats run through the game's own date and

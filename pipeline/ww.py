@@ -65,7 +65,7 @@ def mean(v):
 def nba():
     L = DATA["NBA"]
     d = pd.concat([pd.read_parquet(f"{D}nba_pb_{y}.parquet") for y in (2026, 2027)])
-    d = d[d.season_type.isin([2, 3, 5])].copy()
+    d = d[d.season_type.isin([2, 3, 5]) & (pd.to_numeric(d.team_id, errors="coerce") <= 30)].copy()      # v4.33.0: no All-Star clubs
     d["pid"] = d.athlete_id.astype(float).astype(str)
     d["min"] = d.minutes.fillna(0)
     d = d.rename(columns={"points": "pts", "rebounds": "reb", "assists": "ast", "three_point_field_goals_made": "fg3", "team_abbreviation": "team"})

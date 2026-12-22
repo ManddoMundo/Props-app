@@ -56,6 +56,7 @@ jobs:
           MODE: ${{ (github.event.inputs.mode == 'build' || github.event.inputs.mode == 'night') && 'none' || github.event.inputs.mode || 'auto' }}
         run: python3 pipeline/relay_pull.py
       - name: Run the day and rebuild the app
+        id: day
         env:
           RELAY_PASS: ${{ secrets.RELAY_PASS }}
           FORCE: ${{ github.event.inputs.mode == 'build' && 'build' || github.event.inputs.mode == 'night' && 'night' || '' }}
@@ -65,6 +66,7 @@ jobs:
         env:
           RELAY_PASS: ${{ secrets.RELAY_PASS }}
           GH_TOKEN: ${{ github.token }}
+          DAY_OK: ${{ steps.day.outcome }}
         run: |
           git config user.name "fair-line"
           git config user.email "fair-line@users.noreply.github.com"
@@ -75,6 +77,9 @@ jobs:
           # v4.17.0: nothing readable is ever saved. The pull writes readable copies outside this folder, .gitignore refuses
           # them, and this removes any that are here anyway before the save looks at the folder.
           find data -type f \( -name '*.txt' -o -name '*.tmp' \) -delete 2>/dev/null || true
+          # v4.33.0: a run that failed after the price pull leaves its slot open, so the next start does the day again.
+          # Before, the pull had already marked the slot done, every later start said "Nothing due" and the day had no picks.
+          if [ "$DAY_OK" != "success" ]; then python3 pipeline/reopen_slot.py; fi
           git add -A .
           if git diff --cached --quiet; then exit 0; fi
           git commit -q -m "day $(date -u +%Y-%m-%dT%H:%MZ)"
