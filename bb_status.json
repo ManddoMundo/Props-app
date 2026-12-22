@@ -1,30 +1,33 @@
 {
- "updated_utc": "2026-12-22 10:06",
- "et": "2026-12-22 05:06",
+ "updated_utc": "2026-12-22 10:21",
+ "et": "2026-12-22 05:21",
  "run_started_et": "2026-12-22 03:51",
- "requests": 1279,
+ "requests": 1492,
  "every_minutes": 15.0,
  "run_minutes": 345.0,
  "leagues": {
   "NBA": {
-   "pulls": 6,
-   "files": 6,
-   "changed": 34320,
+   "pulls": 7,
+   "files": 7,
+   "changed": 43337,
    "last": {
-    "et": "2026-12-22 05:06:11",
+    "et": "2026-12-22 05:21:11",
     "kind": "delta",
     "games": 6,
-    "on_board": 17412,
-    "changed": 6841,
+    "on_board": 19322,
+    "changed": 9017,
     "books": {
-     "fanatics": 1056,
-     "kalshi": 269,
-     "novig": 1086,
-     "polymarket": 285,
-     "prophetx": 1680,
-     "hardrockbet": 342
+     "betmgm": 385,
+     "betrivers": 1233,
+     "draftkings": 1114,
+     "fanatics": 1553,
+     "kalshi": 254,
+     "novig": 1059,
+     "polymarket": 259,
+     "prophetx": 3057,
+     "hardrockbet": 62
     },
-    "file": "NBA_2026-12-22_050611.txt.gz.enc",
+    "file": "NBA_2026-12-22_052111.txt.gz.enc",
     "names": {
      "relay_known": 288,
      "rewritten": 3,
@@ -38,23 +41,25 @@
    }
   },
   "NFL": {
-   "pulls": 6,
-   "files": 6,
-   "changed": 16719,
+   "pulls": 7,
+   "files": 7,
+   "changed": 18204,
    "last": {
-    "et": "2026-12-22 05:06:14",
+    "et": "2026-12-22 05:21:14",
     "kind": "delta",
     "games": 16,
-    "on_board": 30273,
-    "changed": 1677,
+    "on_board": 30285,
+    "changed": 1485,
     "books": {
-     "kalshi": 109,
-     "novig": 651,
-     "polymarket": 301,
-     "prophetx": 527,
-     "draftkings": 83
+     "kalshi": 122,
+     "novig": 543,
+     "polymarket": 267,
+     "prophetx": 279,
+     "draftkings": 49,
+     "fanatics": 167,
+     "fanduel": 40
     },
-    "file": "NFL_2026-12-22_050614.txt.gz.enc",
+    "file": "NFL_2026-12-22_052114.txt.gz.enc",
     "names": {
      "relay_known": 571,
      "rewritten": 24,
@@ -90,39 +95,42 @@
    }
   },
   "CBB": {
-   "pulls": 6,
-   "files": 6,
-   "changed": 24574,
+   "pulls": 7,
+   "files": 7,
+   "changed": 26916,
    "last": {
-    "et": "2026-12-22 05:06:20",
+    "et": "2026-12-22 05:21:19",
     "kind": "delta",
     "games": 188,
-    "on_board": 19384,
-    "changed": 3192,
+    "on_board": 19630,
+    "changed": 2342,
     "books": {
-     "kalshi": 326,
-     "novig": 646,
-     "polymarket": 617,
-     "prophetx": 1020,
-     "betmgm": 22,
-     "betrivers": 4,
-     "draftkings": 456,
-     "fanatics": 11,
-     "hardrockbet": 2,
-     "fanduel": 73
+     "kalshi": 213,
+     "polymarket": 425,
+     "prophetx": 884,
+     "betmgm": 8,
+     "draftkings": 166,
+     "novig": 484,
+     "pinnacle": 83,
+     "fanatics": 17,
+     "fanduel": 45
     },
-    "file": "CBB_2026-12-22_050620.txt.gz.enc",
+    "file": "CBB_2026-12-22_052119.txt.gz.enc",
     "names": {
      "relay_known": 373,
      "rewritten": 0,
-     "new": 6,
+     "new": 10,
      "new_list": [
+      "BJ Ranson",
       "Griffin Barrouk",
       "Jaden Slaughter",
+      "Jaiden Glover-Toscano",
       "Jamyron Keller",
       "Jaylen Robinson",
       "Kedrick Curtis",
-      "Mouhamed Dioubate"
+      "Khaafiq Myers",
+      "Mouhamed Dioubate",
+      "Sean Logan"
      ]
     }
    }
