@@ -1095,48 +1095,6 @@
    "games": 17
   },
   {
-   "path": "data/games/CBB_2026-12-21_late.txt.enc",
-   "what": "games",
-   "lg": "CBB",
-   "date": "2026-12-21",
-   "kind": "lineups",
-   "et": "2026-12-21 19:45",
-   "rows": 2540,
-   "games": 59
-  },
-  {
-   "path": "data/lines/NBA_2026-12-21_late.txt.enc",
-   "what": "lines",
-   "lg": "NBA",
-   "date": "2026-12-21",
-   "kind": "lineups",
-   "et": "2026-12-21 19:45",
-   "rows": 3296,
-   "games": 5,
-   "books": {
-    "fanduel": 392,
-    "novig": 543,
-    "fanatics": 307,
-    "betrivers": 430,
-    "draftkings": 463,
-    "williamhill_us": 242,
-    "hardrockbet": 458,
-    "pinnacle": 149,
-    "betmgm": 312
-   },
-   "markets": 8
-  },
-  {
-   "path": "data/games/NBA_2026-12-21_late.txt.enc",
-   "what": "games",
-   "lg": "NBA",
-   "date": "2026-12-21",
-   "kind": "lineups",
-   "et": "2026-12-21 19:45",
-   "rows": 310,
-   "games": 5
-  },
-  {
    "path": "data/lines/NFL_2026-12-21_late.txt.enc",
    "what": "lines",
    "lg": "NFL",
@@ -1159,14 +1117,56 @@
    "markets": 9
   },
   {
+   "path": "data/games/CBB_2026-12-21_late.txt.enc",
+   "what": "games",
+   "lg": "CBB",
+   "date": "2026-12-21",
+   "kind": "lineups",
+   "et": "2026-12-21 21:55",
+   "rows": 3020,
+   "games": 75
+  },
+  {
+   "path": "data/lines/NBA_2026-12-21_late.txt.enc",
+   "what": "lines",
+   "lg": "NBA",
+   "date": "2026-12-21",
+   "kind": "lineups",
+   "et": "2026-12-21 21:55",
+   "rows": 1437,
+   "games": 2,
+   "books": {
+    "fanduel": 176,
+    "novig": 230,
+    "fanatics": 126,
+    "draftkings": 191,
+    "williamhill_us": 101,
+    "hardrockbet": 198,
+    "betmgm": 176,
+    "betrivers": 179,
+    "pinnacle": 60
+   },
+   "markets": 8
+  },
+  {
+   "path": "data/games/NBA_2026-12-21_late.txt.enc",
+   "what": "games",
+   "lg": "NBA",
+   "date": "2026-12-21",
+   "kind": "lineups",
+   "et": "2026-12-21 21:55",
+   "rows": 124,
+   "games": 2
+  },
+  {
    "path": "data/games/NFL_2026-12-21_late.txt.enc",
    "what": "games",
    "lg": "NFL",
    "date": "2026-12-21",
    "kind": "lineups",
-   "et": "2026-12-21 19:45",
-   "rows": 1032,
-   "games": 17
+   "et": "2026-12-21 21:55",
+   "rows": 862,
+   "games": 14
   },
   {
    "path": "data/news/NBA_2026-12-21.txt.enc",
@@ -1174,8 +1174,8 @@
    "lg": "NBA",
    "date": "2026-12-21",
    "kind": "lineups",
-   "et": "2026-12-21 19:45",
-   "rows": 109
+   "et": "2026-12-21 21:55",
+   "rows": 112
   },
   {
    "path": "data/news/NFL_2026-12-21.txt.enc",
@@ -1183,7 +1183,7 @@
    "lg": "NFL",
    "date": "2026-12-21",
    "kind": "lineups",
-   "et": "2026-12-21 19:45",
+   "et": "2026-12-21 21:55",
    "rows": 800
   },
   {
@@ -1192,48 +1192,43 @@
    "lg": "NBA",
    "date": "2026-12-21",
    "kind": "lineups",
-   "et": "2026-12-21 19:45",
-   "rows": 299,
-   "confirmed": 279
+   "et": "2026-12-21 21:55",
+   "rows": 360,
+   "confirmed": 355
   }
  ],
  "done": {
   "midday": "2026-12-21",
   "evening": "2026-12-21",
   "lineups_a": "2026-12-21",
-  "lineups_b": "2026-12-20",
+  "lineups_b": "2026-12-21",
   "early": "2026-12-21",
   "close_early": "2026-12-20"
  },
  "quota": {
-  "remaining": 37937,
-  "used": 62063
+  "remaining": 37912,
+  "used": 62088
  },
- "updated_utc": "2026-12-22 00:45",
- "et": "2026-12-21 19:45",
+ "updated_utc": "2026-12-22 02:55",
+ "et": "2026-12-21 21:55",
  "kind": "lineups",
  "tier": "full",
- "spent": 58,
+ "spent": 25,
  "errors": [],
- "notes": [],
+ "notes": [
+  "NFL: no lines to save (0 games in the window)"
+ ],
  "main_line_check": {
-  "players": 3861,
-  "multi": 559,
-  "differ": 52,
+  "players": 1437,
+  "multi": 223,
+  "differ": 19,
   "by_book": {
-   "novig": 52
+   "novig": 19
   },
-  "et": "2026-12-21 19:45",
+  "et": "2026-12-21 21:55",
   "kind": "lineups"
  },
  "main_line_log": [
-  {
-   "et": "2026-12-12 17:57",
-   "kind": "evening",
-   "players": 11765,
-   "multi": 1193,
-   "differ": 99
-  },
   {
    "et": "2026-12-12 21:49",
    "kind": "lineups",
@@ -1436,6 +1431,13 @@
    "players": 3861,
    "multi": 559,
    "differ": 52
+  },
+  {
+   "et": "2026-12-21 21:55",
+   "kind": "lineups",
+   "players": 1437,
+   "multi": 223,
+   "differ": 19
   }
  ]
 }

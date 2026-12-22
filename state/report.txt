@@ -17,7 +17,7 @@ bets 126, open 1
   BBB            5-4  hit 55.6%  units +0.19  dollars +4.74  avg model prob 52.4%
   closing line value: 67 bets tracked, average +1.5%, beat the close on 41
 proof (reporting only; the standing test is in the RUNBOOK):
-  closing line value: 67 tracked, average +1.53%, spread 9.1%, t 1.38 (needs 3 on 200+ bets). At this average it takes about 317 tracked bets. Status: in progress
+  closing line value: 67 tracked, average +1.52%, spread 9.1%, t 1.37 (needs 3 on 200+ bets). At this average it takes about 322 tracked bets. Status: in progress
   flat return a bet: 112 graded, average +6.7%, spread 96%, t 0.73. Results alone need about 5591 bets to show a 3% edge and 2013 for 5%, which is why the closing line is the test
   a normal bad run, edge lane, 40 days replayed 4,000 times at the stakes placed: half the time the worst drop from a high is $257 or more, 1 time in 20 it is $581 or more (116% of the $500 lane); ending result 5th percentile -414, median +100 dollars
   retest, still cleared      3-5  units -5.44  later line -2.1% on 8
@@ -148,7 +148,7 @@ GAME PRICE LANE (v4.2 shadow, not staked). Hard Rock's price against the sharp-w
     -- share that beat the close: None (needs >= 0.5)
     -- ROI z-score guard: None (needs >= -2.0)
 POLYMARKET WALLET BOARD (v4.2 tracking only). 1782 wallets seen, 5 with 60+ directional NFL/NBA games.
-  last pull: 2026-12-21 19:50 ET, tracked list: 150 wallets from Polymarket sports leaderboard; errors: none
+  last pull: 2026-12-21 21:58 ET, tracked list: 150 wallets from Polymarket sports leaderboard; errors: none
   0x73c8..e1b1  games 83 (Neff 67, NBA 83, NFL 0)  dollars 155,250  CLV +0.77% (t=+1.18, post +0.74%)  result +18.30%
   0x5268..135d  games 83 (Neff 47, NBA 65, NFL 18)  dollars 261,471  CLV +0.60% (t=+1.03, post +0.51%)  result -18.94%
   0xdc41..dd7e  games 76 (Neff 51, NBA 69, NFL 7)  dollars 520,529  CLV -0.04% (t=-0.17, post -0.24%)  result -1.58%
@@ -159,9 +159,9 @@ COMBINED FAIR PRICE, SHADOW BOOK (tracking only; settings fixed from 2025-26; ju
 days logged: 22, first 2026-11-29, last 2026-12-21
 Best price at any of the seven books
   US books only        logged  100 (33 unders)  graded   91  won 49.5%  return +1.9% a unit (+1.7 units)  | against the later price on 73: +1.67%, beat it 70%
-  + over shift         logged  252 (242 unders)  graded  223  won 46.2%  return -6.3% a unit (-14.0 units)  | against the later price on 201: +0.25%, beat it 52%
+  + over shift         logged  252 (242 unders)  graded  223  won 46.2%  return -6.3% a unit (-14.0 units)  | against the later price on 201: +0.30%, beat it 53%
   + Pinnacle + model   logged  140 (56 unders)  graded  128  won 46.1%  return -6.1% a unit (-7.8 units)  | against the later price on 106: +1.53%, beat it 64%
-  + all three          logged  359 (345 unders)  graded  320  won 52.2%  return +4.1% a unit (+13.0 units)  | against the later price on 279: -0.14%, beat it 47%
+  + all three          logged  359 (345 unders)  graded  320  won 52.2%  return +4.1% a unit (+13.0 units)  | against the later price on 279: -0.13%, beat it 47%
 Hard Rock only
   US books only        no sides yet
   + over shift         logged    7 (7 unders)  graded    7  won 28.6%  return -40.0% a unit (-2.8 units)  | against the later price on 6: -0.68%, beat it 50%
