@@ -1,77 +1,67 @@
 {
- "updated_utc": "2026-12-22 01:43",
- "et": "2026-12-21 20:43",
- "run_started_et": "2026-12-21 14:59",
- "requests": 5411,
+ "updated_utc": "2026-12-22 01:45",
+ "et": "2026-12-21 20:45",
+ "run_started_et": "2026-12-21 20:44",
+ "requests": 182,
  "every_minutes": 15.0,
  "run_minutes": 345.0,
  "leagues": {
   "NBA": {
-   "pulls": 32,
-   "files": 32,
-   "changed": 755906,
+   "pulls": 1,
+   "files": 1,
+   "changed": 6587,
    "last": {
-    "et": "2026-12-21 20:43:00",
+    "et": "2026-12-21 20:44:11",
     "kind": "delta",
     "games": 13,
-    "on_board": 21794,
-    "changed": 10588,
+    "on_board": 21770,
+    "changed": 6587,
     "books": {
-     "betrivers": 400,
-     "draftkings": 1275,
-     "fanduel": 838,
-     "kalshi": 652,
-     "novig": 808,
-     "pinnacle": 24,
-     "polymarket": 355,
-     "prophetx": 1202,
-     "betmgm": 273,
-     "fanatics": 814,
-     "hardrockbet": 2758
+     "betmgm": 158,
+     "draftkings": 695,
+     "fanatics": 623,
+     "fanduel": 884,
+     "kalshi": 327,
+     "novig": 475,
+     "polymarket": 193,
+     "prophetx": 606,
+     "hardrockbet": 1914
     },
-    "file": "NBA_2026-12-21_204300.txt.gz.enc",
+    "file": "NBA_2026-12-21_204411.txt.gz.enc",
     "names": {
-     "relay_known": 289,
-     "rewritten": 16,
-     "new": 8,
+     "relay_known": 292,
+     "rewritten": 7,
+     "new": 2,
      "new_list": [
       "Baba Miller",
-      "Cameron Boozer",
-      "Emanuel Sharpe",
-      "James Wiseman",
-      "Jayson Kent",
-      "Moritz Wagner",
-      "Yanic Konan Niederhauser",
-      "Yanic Konan Niederh\u00e4user"
+      "Jayson Kent"
      ]
     }
    }
   },
   "NFL": {
-   "pulls": 32,
-   "files": 32,
-   "changed": 136168,
+   "pulls": 1,
+   "files": 1,
+   "changed": 2212,
    "last": {
-    "et": "2026-12-21 20:43:04",
+    "et": "2026-12-21 20:44:27",
     "kind": "delta",
     "games": 17,
-    "on_board": 25639,
-    "changed": 4779,
+    "on_board": 25656,
+    "changed": 2212,
     "books": {
-     "kalshi": 777,
-     "novig": 1178,
-     "polymarket": 993,
-     "prophetx": 1144,
-     "draftkings": 335,
-     "betmgm": 79,
-     "fanatics": 11,
-     "hardrockbet": 214
+     "kalshi": 200,
+     "novig": 592,
+     "polymarket": 511,
+     "prophetx": 406,
+     "draftkings": 336,
+     "hardrockbet": 148
     },
-    "file": "NFL_2026-12-21_204304.txt.gz.enc",
+    "file": "NFL_2026-12-21_204427.txt.gz.enc",
     "names": {
      "relay_known": 571,
-     "rewritten": 27,
-     "new": 26,
+     "rewritten": 23,
+     "new": 23,
      "new_list": [
       "Colston Loveland",
       "Davante Adams",
@@ -80,7 +70,6 @@
       "Ke'Shawn Williams",
       "Tanner Arkin",
       "Tanner McKee",
-      "TreVeyon Henderson",
       "sr4324 Defense",
       "sr4345 Defense",
       "sr4376 Defense",
@@ -93,9 +82,7 @@
       "sr4418 Defense",
       "sr4420 Defense",
       "sr4421 Defense",
-      "sr4422 Defense",
       "sr4423 Defense",
-      "sr4424 Defense",
       "sr4428 Defense",
       "sr4430 Defense",
       "sr4432 Defense"
@@ -104,44 +91,32 @@
    }
   },
   "CBB": {
-   "pulls": 32,
-   "files": 32,
-   "changed": 136070,
+   "pulls": 1,
+   "files": 1,
+   "changed": 2923,
    "last": {
-    "et": "2026-12-21 20:43:10",
+    "et": "2026-12-21 20:44:41",
     "kind": "delta",
-    "games": 149,
-    "on_board": 9509,
-    "changed": 5375,
+    "games": 148,
+    "on_board": 9507,
+    "changed": 2923,
     "books": {
-     "kalshi": 787,
-     "novig": 1022,
-     "polymarket": 1668,
-     "prophetx": 522,
-     "betmgm": 26,
-     "draftkings": 247,
-     "fanatics": 249,
-     "betrivers": 21,
-     "fanduel": 320,
-     "hardrockbet": 71
+     "kalshi": 447,
+     "novig": 619,
+     "polymarket": 946,
+     "prophetx": 123,
+     "fanatics": 262,
+     "fanduel": 241,
+     "hardrockbet": 57
     },
-    "file": "CBB_2026-12-21_204310.txt.gz.enc",
+    "file": "CBB_2026-12-21_204441.txt.gz.enc",
     "names": {
      "relay_known": 373,
-     "rewritten": 24,
-     "new": 11,
+     "rewritten": 0,
+     "new": 2,
      "new_list": [
-      "Dravyn Gibbs-Lawhorn",
-      "Dylan James",
-      "Felix Kossaras",
       "Jamyron Keller",
-      "Jaylen Alexander",
-      "Jean Aranguren",
-      "Lovro Urbiha",
-      "Mouhamed Dioubate",
-      "Omari Witherspoon",
-      "Promis N'Landu",
-      "Timotej Malovec"
+      "Mouhamed Dioubate"
      ]
     }
    }
