@@ -1,69 +1,71 @@
 {
- "updated_utc": "2026-12-23 20:33",
- "et": "2026-12-23 15:33",
+ "updated_utc": "2026-12-23 20:48",
+ "et": "2026-12-23 15:48",
  "run_started_et": "2026-12-23 15:04",
- "requests": 122,
+ "requests": 161,
  "every_minutes": 15.0,
  "run_minutes": 345.0,
  "leagues": {
   "NBA": {
-   "pulls": 3,
-   "files": 3,
-   "changed": 70593,
+   "pulls": 4,
+   "files": 4,
+   "changed": 105705,
    "last": {
-    "et": "2026-12-23 15:33:00",
+    "et": "2026-12-23 15:48:00",
     "kind": "delta",
     "games": 15,
-    "on_board": 107112,
-    "changed": 27455,
+    "on_board": 107424,
+    "changed": 35112,
     "books": {
-     "betrivers": 882,
-     "hardrockbet": 313,
-     "kalshi": 930,
-     "novig": 4477,
-     "pinnacle": 72,
-     "polymarket": 1285,
-     "prophetx": 4825,
-     "betmgm": 614,
-     "draftkings": 2610,
-     "fanatics": 5464,
-     "fanduel": 5640
+     "betmgm": 637,
+     "draftkings": 6202,
+     "fanatics": 7332,
+     "fanduel": 4558,
+     "hardrockbet": 1032,
+     "kalshi": 1338,
+     "novig": 4877,
+     "polymarket": 1535,
+     "prophetx": 5497,
+     "betrivers": 614,
+     "pinnacle": 130
     },
-    "file": "NBA_2026-12-23_153300.txt.gz.enc",
+    "file": "NBA_2026-12-23_154800.txt.gz.enc",
     "names": {
      "relay_known": 290,
      "rewritten": 18,
-     "new": 1,
+     "new": 3,
      "new_list": [
-      "Christian Anderson\u00a0(CHA)"
+      "Baba Miller",
+      "Christian Anderson\u00a0(CHA)",
+      "Gradey Dick"
      ]
     }
    }
   },
   "NFL": {
-   "pulls": 3,
-   "files": 3,
-   "changed": 22515,
+   "pulls": 4,
+   "files": 4,
+   "changed": 31975,
    "last": {
-    "et": "2026-12-23 15:33:04",
+    "et": "2026-12-23 15:48:04",
     "kind": "delta",
     "games": 16,
-    "on_board": 62977,
-    "changed": 10168,
+    "on_board": 63352,
+    "changed": 9460,
     "books": {
-     "betmgm": 247,
-     "betrivers": 386,
-     "fanatics": 1977,
-     "fanduel": 401,
-     "hardrockbet": 177,
-     "kalshi": 1189,
-     "novig": 2284,
-     "pinnacle": 68,
-     "polymarket": 407,
-     "prophetx": 1844,
-     "draftkings": 1029
+     "betmgm": 222,
+     "fanatics": 2130,
+     "fanduel": 481,
+     "hardrockbet": 133,
+     "kalshi": 916,
+     "novig": 2187,
+     "pinnacle": 12,
+     "polymarket": 442,
+     "prophetx": 1647,
+     "draftkings": 813,
+     "betrivers": 340
     },
-    "file": "NFL_2026-12-23_153304.txt.gz.enc",
+    "file": "NFL_2026-12-23_154804.txt.gz.enc",
     "names": {
      "relay_known": 578,
      "rewritten": 25,
@@ -108,32 +110,31 @@
    }
   },
   "CBB": {
-   "pulls": 3,
-   "files": 3,
-   "changed": 2522,
+   "pulls": 4,
+   "files": 4,
+   "changed": 3040,
    "last": {
-    "et": "2026-12-23 15:33:08",
+    "et": "2026-12-23 15:48:08",
     "kind": "delta",
-    "games": 6,
-    "on_board": 3395,
-    "changed": 1060,
+    "games": 5,
+    "on_board": 2986,
+    "changed": 518,
     "books": {
-     "betmgm": 15,
-     "betrivers": 26,
-     "draftkings": 85,
-     "fanatics": 42,
-     "fanduel": 46,
-     "hardrockbet": 22,
-     "kalshi": 58,
-     "novig": 99,
-     "polymarket": 86,
-     "prophetx": 182
+     "betmgm": 7,
+     "draftkings": 155,
+     "fanatics": 116,
+     "fanduel": 47,
+     "kalshi": 14,
+     "novig": 40,
+     "pinnacle": 10,
+     "polymarket": 33,
+     "prophetx": 83
     },
-    "file": "CBB_2026-12-23_153308.txt.gz.enc",
+    "file": "CBB_2026-12-23_154808.txt.gz.enc",
     "names": {
      "relay_known": 383,
      "rewritten": 7,
-     "new": 8,
+     "new": 9,
      "new_list": [
       "Damari Wheeler-Thomas",
       "Daniel Freitag",
@@ -142,6 +143,7 @@
       "Hudson Mayes",
       "Josiah Lake II",
       "Na'jai Hines",
+      "Nolan Minessale",
       "Vincent Iwuchukwu"
      ]
     }
