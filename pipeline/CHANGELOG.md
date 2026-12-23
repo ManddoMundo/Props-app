@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-23 v4.35.1 The midday run no longer stops when a quarterback changes clubs (FIX to who is on a club this week. No model weight, price formula, pick rule, stake, bet or `history.json` changes. The NFL props pause stays)
+Why: the Dec 23 midday run pulled the lines and then stopped at the engine check ("NFL worst row: Daniel Jones IND f_pass app 19.188 model 32.5637"), so nothing was priced, picked or published, NBA included.
+Cause: Indianapolis cut Daniel Jones in November and the books now post him as Atlanta's starter. `nfl.py` added him to Atlanta but left him active on Indianapolis too, because his last game was there. Players are keyed by id, so his Atlanta row overwrote his Indianapolis check row, and the two sides of the check disagreed. It also split Indianapolis' passes between him and Anthony Richardson.
+Fix: a quarterback the books name for a new club is taken off his old one, whichever game comes first on the slate.
+Checked on live data with the books' names from the failed run: the failure reproduced at 4.11e-1, after the fix 1.32e-3 (limit 1e-2), the same with the games in reverse order. Only Indianapolis' nine rows change (Richardson 13.7 to 32.7 pass attempts). With no quarterback changing clubs the output is byte for byte the same. test_fairline.py passes, one new test.
+Files: `nfl.py`, `test_fairline.py`, `RUNBOOK.md`, `CHANGELOG.md`, `VERSION`.
+
 ## 2026-12-21 v4.35.0 NFL spread picks on the app, a better NFL total, the Rams fix, touchdowns on their own line, and the shadow logs switched on (MODEL CHANGE to the NFL total on the Games tab. The rest is DISPLAY and TRACKING. No prop price, pick rule, stake, bet or `history.json` changes. The NFL props pause stays)
 Why: Armanddo, Dec 21: "Let's start showing the spread picks I want them on the app, and then also fix everything else you mentioned as well please", after the NFL deep dive (project files 80 and 81).
 On screen, NFL:

@@ -190,6 +190,13 @@ class Desk(unittest.TestCase):
         self.assertEqual(daily.nfl_tag({"label": "Week 20"}, "2027-01-24"), "26W20")       # no year in the file: January to June belong to the season before
         self.assertEqual(daily.nfl_tag({"label": "Week 1"}, "2027-09-12"), "27W1")
 
+    def test_moved_quarterback_one_club(self):
+        # v4.35.1: Daniel Jones, cut by IND and starting for ATL, was active on both and the engine check stopped the day
+        import nfl
+        rows = [dict(player_id="J", team="IND"), dict(player_id="R", team="IND"), dict(player_id="J", team="ATL"), dict(player_id="B", team="ATL")]
+        self.assertEqual([(r["player_id"], r["team"]) for r in nfl.one_club(rows, {"J": "ATL"})], [("R", "IND"), ("J", "ATL"), ("B", "ATL")])
+        self.assertEqual(nfl.one_club(rows, {}), rows)      # nobody moved: nothing changes
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

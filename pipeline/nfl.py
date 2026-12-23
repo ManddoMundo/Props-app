@@ -222,6 +222,12 @@ def project(pr, tr, M, P):
     return d
 
 
+def one_club(prow, moved):
+    """v4.35.1: a quarterback who starts for a new club this week is taken off the club he played for last. `moved` is
+    {player id: new club}. Every row and check in the page is keyed by player, so he can only be on one club."""
+    return [r for r in prow if moved.get(r["player_id"], r["team"]) == r["team"]]
+
+
 def main():
     pw, g = load()
     P = priors(pw)
@@ -317,7 +323,7 @@ def main():
     for r in g[g.home_score.notna() & g.game_id.isin(has_stats)].sort_values("gameday").itertuples():
         last_game[r.home_team] = r.game_id; last_game[r.away_team] = r.game_id
     recent = pw[pw.season == 2026].sort_values("week")
-    prow, trow, meta, qbnew = [], [], {}, {}
+    prow, trow, meta, qbnew, moved = [], [], {}, {}, {}
     # v3.19: also take a report dated today. NFL games are days apart, so Tuesday's injury report has to count for
     # Thursday's game; before, only a report dated on a game day did, and the desk priced injured players clean all week.
     from zoneinfo import ZoneInfo
@@ -347,13 +353,15 @@ def main():
                 z = pw[(pw.pos == "QB") & (pw.player_display_name.map(norm) == left[0])].sort_values(["season", "week"])
                 if len(z) and z.iloc[-1].player_id in S.last:
                     imported[open_t[0]] = SimpleNamespace(player_id=z.iloc[-1].player_id, player_display_name=z.iloc[-1].player_display_name, pos="QB")
-                    qbn[open_t[0]] = left[0]
+                    qbn[open_t[0]] = left[0]; moved[z.iloc[-1].player_id] = open_t[0]
         for t, o in ((r.home_team, r.away_team), (r.away_team, r.home_team)):
             tf = S.team_feat(t, o); c = C[(r.game_id, t)]
             trow.append(dict(game_id=r.game_id, team=t, opp=o, season=r.season, week=r.week, **tf, **c))
             tg, cand = cands[t]
             played_last = set(tg[tg.game_id == last_game[t]].player_id)
             for x in cand + ([imported[t]] if t in imported else []):
+                if moved.get(x.player_id, t) != t:      # v4.35.1: his new club's game came first; he is not on this one any more
+                    continue
                 pf = S.player_feat(x.player_id, x.pos)
                 nm = norm(x.player_display_name)
                 if x.pos == "QB":
@@ -367,6 +375,9 @@ def main():
                 prow.append(dict(game_id=r.game_id, team=t, opp=o, season=r.season, week=r.week, player_id=x.player_id,
                                  name=x.player_display_name, pos=x.pos, **pf))
                 meta[x.player_id] = dict(active=bool(active), missed_last=x.player_id not in played_last, q=nm in news["q"])
+    if moved:
+        print("new club this week:", ", ".join(f"{r['name']} {r['team']} to {moved[r['player_id']]}" for r in prow if moved.get(r["player_id"], r["team"]) != r["team"]) or "taken off the old club")
+    prow = one_club(prow, moved)      # v4.35.1: and where the old club's game came first, his row there comes out
     upr, utr = pd.DataFrame(prow), pd.DataFrame(trow)
     act = upr[upr.player_id.map(lambda i: meta[i]["active"])]
     proj = project(act, utr, MF, P)
