@@ -1,64 +1,6 @@
 {
  "files": [
   {
-   "path": "data/games/CBB_2026-12-18_late.txt.enc",
-   "what": "games",
-   "lg": "CBB",
-   "date": "2026-12-18",
-   "kind": "lineups",
-   "et": "2026-12-18 21:16",
-   "rows": 3996,
-   "games": 88
-  },
-  {
-   "path": "data/games/NBA_2026-12-18_late.txt.enc",
-   "what": "games",
-   "lg": "NBA",
-   "date": "2026-12-18",
-   "kind": "lineups",
-   "et": "2026-12-18 21:16",
-   "rows": 76,
-   "games": 2
-  },
-  {
-   "path": "data/games/NFL_2026-12-18_late.txt.enc",
-   "what": "games",
-   "lg": "NFL",
-   "date": "2026-12-18",
-   "kind": "lineups",
-   "et": "2026-12-18 21:16",
-   "rows": 1198,
-   "games": 21
-  },
-  {
-   "path": "data/news/NBA_2026-12-18.txt.enc",
-   "what": "news",
-   "lg": "NBA",
-   "date": "2026-12-18",
-   "kind": "lineups",
-   "et": "2026-12-18 21:16",
-   "rows": 119
-  },
-  {
-   "path": "data/news/NFL_2026-12-18.txt.enc",
-   "what": "news",
-   "lg": "NFL",
-   "date": "2026-12-18",
-   "kind": "lineups",
-   "et": "2026-12-18 21:16",
-   "rows": 800
-  },
-  {
-   "path": "data/lineups/NBA_2026-12-18.txt.enc",
-   "what": "lineups",
-   "lg": "NBA",
-   "date": "2026-12-18",
-   "kind": "lineups",
-   "et": "2026-12-18 21:16",
-   "rows": 421,
-   "confirmed": 421
-  },
-  {
    "path": "data/games/CBB_2026-12-19.txt.enc",
    "what": "games",
    "lg": "CBB",
@@ -1152,12 +1094,97 @@
    "confirmed": 71
   },
   {
+   "path": "data/games/CBB_2026-12-23.txt.enc",
+   "what": "games",
+   "lg": "CBB",
+   "date": "2026-12-23",
+   "kind": "midday",
+   "et": "2026-12-23 11:27",
+   "rows": 544,
+   "games": 9
+  },
+  {
+   "path": "data/cprops/CBB_2026-12-23.txt.enc",
+   "what": "cprops",
+   "lg": "CBB",
+   "date": "2026-12-23",
+   "kind": "midday",
+   "et": "2026-12-23 11:27",
+   "rows": 106,
+   "games": 4
+  },
+  {
+   "path": "data/lines/NBA_2026-12-23.txt.enc",
+   "what": "lines",
+   "lg": "NBA",
+   "date": "2026-12-23",
+   "kind": "midday",
+   "et": "2026-12-23 11:27",
+   "rows": 55037,
+   "games": 15,
+   "books": {
+    "fanduel": 5321,
+    "kalshi": 2577,
+    "novig": 1309,
+    "fanatics": 8891,
+    "draftkings": 7529,
+    "williamhill_us": 11894,
+    "betrivers": 5286,
+    "betmgm": 4437,
+    "hardrockbet": 7323,
+    "pinnacle": 470
+   },
+   "markets": 13
+  },
+  {
+   "path": "data/games/NBA_2026-12-23.txt.enc",
+   "what": "games",
+   "lg": "NBA",
+   "date": "2026-12-23",
+   "kind": "midday",
+   "et": "2026-12-23 11:27",
+   "rows": 1210,
+   "games": 20
+  },
+  {
+   "path": "data/lines/NFL_2026-12-23.txt.enc",
+   "what": "lines",
+   "lg": "NFL",
+   "date": "2026-12-23",
+   "kind": "midday",
+   "et": "2026-12-23 11:27",
+   "rows": 28237,
+   "games": 16,
+   "books": {
+    "draftkings": 5799,
+    "fanduel": 4099,
+    "betmgm": 1590,
+    "williamhill_us": 4168,
+    "kalshi": 2466,
+    "novig": 980,
+    "betrivers": 2547,
+    "fanatics": 3494,
+    "hardrockbet": 3094
+   },
+   "markets": 13
+  },
+  {
+   "path": "data/games/NFL_2026-12-23.txt.enc",
+   "what": "games",
+   "lg": "NFL",
+   "date": "2026-12-23",
+   "kind": "midday",
+   "et": "2026-12-23 11:27",
+   "rows": 986,
+   "games": 16
+  },
+  {
    "path": "data/news/NBA_2026-12-23.txt.enc",
    "what": "news",
    "lg": "NBA",
    "date": "2026-12-23",
-   "kind": "early",
-   "et": "2026-12-23 06:36",
+   "kind": "midday",
+   "et": "2026-12-23 11:27",
    "rows": 117
   },
   {
@@ -1165,8 +1192,8 @@
    "what": "news",
    "lg": "NFL",
    "date": "2026-12-23",
-   "kind": "early",
-   "et": "2026-12-23 06:36",
+   "kind": "midday",
+   "et": "2026-12-23 11:27",
    "rows": 800
   }
  ],
@@ -1179,36 +1206,29 @@
   "close_early": "2026-12-20"
  },
  "quota": {
-  "remaining": 37130,
-  "used": 62870
+  "remaining": 36704,
+  "used": 63296
  },
- "updated_utc": "2026-12-23 11:36",
- "et": "2026-12-23 06:36",
- "kind": "early",
+ "updated_utc": "2026-12-23 16:27",
+ "et": "2026-12-23 11:27",
+ "kind": "midday",
  "tier": "full",
- "spent": 0,
+ "spent": 426,
  "errors": [],
  "notes": [
-  "Morning refresh: no lines pulled, they post later in the morning"
+  "The run failed after the pull. Its slot is left open for the next start"
  ],
  "main_line_check": {
-  "players": 674,
-  "multi": 97,
-  "differ": 11,
+  "players": 15922,
+  "multi": 1747,
+  "differ": 171,
   "by_book": {
-   "novig": 11
+   "novig": 171
   },
-  "et": "2026-12-22 21:12",
-  "kind": "lineups"
+  "et": "2026-12-23 11:27",
+  "kind": "midday"
  },
  "main_line_log": [
-  {
-   "et": "2026-12-14 17:57",
-   "kind": "evening",
-   "players": 7355,
-   "multi": 1106,
-   "differ": 92
-  },
   {
    "et": "2026-12-15 11:13",
    "kind": "midday",
@@ -1411,6 +1431,13 @@
    "players": 674,
    "multi": 97,
    "differ": 11
+  },
+  {
+   "et": "2026-12-23 11:27",
+   "kind": "midday",
+   "players": 15922,
+   "multi": 1747,
+   "differ": 171
   }
  ]
 }
