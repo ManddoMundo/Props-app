@@ -149,7 +149,7 @@ GAME PRICE LANE (v4.2 shadow, not staked). Hard Rock's price against the sharp-w
     -- share that beat the close: None (needs >= 0.5)
     -- ROI z-score guard: None (needs >= -2.0)
 POLYMARKET WALLET BOARD (v4.2 tracking only). 1836 wallets seen, 5 with 60+ directional NFL/NBA games.
-  last pull: 2026-12-22 18:45 ET, tracked list: 150 wallets from Polymarket sports leaderboard; errors: none
+  last pull: 2026-12-22 21:14 ET, tracked list: 150 wallets from Polymarket sports leaderboard; errors: none
   0x5268..135d  games 83 (Neff 47, NBA 65, NFL 18)  dollars 261,471  CLV +0.60% (t=+1.03, post +0.51%)  result -18.94%
   0x73c8..e1b1  games 88 (Neff 71, NBA 88, NFL 0)  dollars 163,897  CLV +0.55% (t=+0.83, post +0.48%)  result +19.66%
   0xdc41..dd7e  games 84 (Neff 57, NBA 77, NFL 7)  dollars 549,042  CLV +0.00% (t=+0.05, post -0.13%)  result -3.86%
@@ -160,7 +160,7 @@ COMBINED FAIR PRICE, SHADOW BOOK (tracking only; settings fixed from 2025-26; ju
 days logged: 23, first 2026-11-29, last 2026-12-22
 Best price at any of the seven books
   US books only        logged  102 (34 unders)  graded   93  won 48.4%  return -0.3% a unit (-0.3 units)  | against the later price on 75: +1.53%, beat it 68%
-  + over shift         logged  260 (250 unders)  graded  241  won 45.6%  return -7.4% a unit (-17.9 units)  | against the later price on 208: +0.23%, beat it 52%
+  + over shift         logged  260 (250 unders)  graded  241  won 45.6%  return -7.4% a unit (-17.9 units)  | against the later price on 208: +0.22%, beat it 52%
   + Pinnacle + model   logged  142 (58 unders)  graded  135  won 45.2%  return -8.1% a unit (-10.9 units)  | against the later price on 107: +1.48%, beat it 64%
   + all three          logged  370 (356 unders)  graded  340  won 51.5%  return +2.5% a unit (+8.4 units)  | against the later price on 284: -0.11%, beat it 47%
 Hard Rock only
@@ -170,24 +170,24 @@ Hard Rock only
   + all three          logged   12 (12 unders)  graded   12  won 75.0%  return +54.6% a unit (+6.5 units)  | against the later price on 11: +1.21%, beat it 64%
   where the full-price sides were: betrivers 118, betmgm 113, draftkings 71, fanduel 45, williamhill_us 15, hardrockbet 6, fanatics 2
   with Pinnacle on the line: 206 of 370
-College paper test (tracking only) since 2026-12-01: first line 66-76-0, -17.16 units, line moved toward the pick 32 of 43 | closing line 69-70-0, -8.45 units | open 12
+College paper test (tracking only) since 2026-12-01: first line 68-78-0, -17.34 units, line moved toward the pick 33 of 44 | closing line 70-72-0, -9.54 units | open 8
 College props shadow book (tracking only) since 2026-12-01: 1209 graded of 500 needed, model side 679-530 +24.95 units, average miss 3.48 against the line's 3.5, 10 open
 College prop picks (tracking only; model 10% or more above the books on its side): 288-207 +34.28 units | overs 12-13 -3.02 | unders 276-194 +37.30 | at Hard Rock 34-28 -1.72 | 0 open
-COLLEGE TOTALS AT THE FIRST LINE (shadow, not staked) since 2026-12-21: 22 graded, 62 open. A side counts at 3+ points off.
-  shipped, Hard Rock when logged     none graded yet
+COLLEGE TOTALS AT THE FIRST LINE (shadow, not staked) since 2026-12-21: 45 graded, 39 open. A side counts at 3+ points off.
+  shipped, Hard Rock when logged     1-0 (100.0%)  +0.87 units, +87.0% a bet  | line moved toward 1, against 0, +20.00 points
   v2, Hard Rock when logged          1-0 (100.0%)  +0.91 units, +90.9% a bet  | line moved toward 1, against 0, +10.00 points
-  shipped, market's first line       2-0 (100.0%)  +1.82 units, +90.9% a bet  | line moved toward 2, against 0, +27.00 points
-  v2, market's first line            2-2 (50.0%)  -0.18 units, -4.5% a bet  | line moved toward 3, against 1, +8.12 points
-  average miss on 22 games: shipped 13.98, v2 14.41, first line 14.14
-  READ, shipped at Hard Rock's price: 0 of 300 sides. Pass needs 52.4% or better, a positive return, and the line moving toward the sides with t of 2 or more
+  shipped, market's first line       6-1 (85.7%)  +4.45 units, +63.6% a bet  | line moved toward 4, against 3, +8.00 points
+  v2, market's first line            6-4 (60.0%)  +1.45 units, +14.5% a bet  | line moved toward 6, against 4, +3.10 points
+  average miss on 45 games: shipped 12.05, v2 12.39, first line 12.28
+  READ, shipped at Hard Rock's price: 1 of 300 sides. Pass needs 52.4% or better, a positive return, and the line moving toward the sides with t of 2 or more
   READ, v2 at Hard Rock's price: 1 of 300 sides. Pass needs 52.4% or better, a positive return, and the line moving toward the sides with t of 2 or more
 COLLEGE GAME PRICES (shadow, not staked) since 2026-12-21: Hard Rock against the other books, the same rules as the NBA and NFL lane. 1 sides logged, 0 graded
   all sides                          none graded yet
   moneylines                         none graded yet
   spreads                            none graded yet
   totals                             none graded yet
-  against the later price on 1: value +1.33% (part of it is built in), the market's own chance moved -0.47 points, toward 0, against 1
-  fair number check on 56 markets: log loss 0.6244 against Hard Rock's own 0.6179
+  against the later price on 1: value -3.14% (part of it is built in), the market's own chance moved -2.81 points, toward 0, against 1
+  fair number check on 117 markets: log loss 0.6409 against Hard Rock's own 0.6414
   READ: 0 of 200 graded sides with a later price. Pass is the NBA and NFL lane's own promotion test, and the market's chance must not have moved against the sides (t above -2)
 NFL SIX-POINT TEASER LEGS (shadow, not staked) since 2026-12-21. A leg has to win 73.9% for a two-leg teaser at -120 to break even
   underdogs +1.5 to +2.5, last line  none graded yet, 4 open
