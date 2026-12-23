@@ -4,7 +4,7 @@ Walk-forward: every feature for a game is built only from games played before it
 import json, os
 from collections import defaultdict, deque
 import numpy as np, pandas as pd
-from common import fit_dispersion, score, norm, pid_str, load_news, load_lineups
+from common import fit_dispersion, score, norm, pid_str, load_news, load_lineups, moved_clubs
 import track      # v4.8.0: NBA.com tracking stats in the assists and rebounds rates
 
 D = "/home/claude/props/data/"
@@ -302,6 +302,10 @@ def main():
     ACT = {}      # v4.14.2: who plays, as settled in a team's first game on the slate (see the rotation fill below)
     print("starting lineups:", f"{len(LU)} teams ({sum(v['confirmed'] for v in LU.values())} confirmed)" if LU else "none posted yet")
     print("lineup news:", "on, %d out, %d questionable, %d with a book line" % (len(news["out"]), len(news["q"]), len(news["inn"])) if news["on"] else "none for " + (days[0] if days else "?") + ", lineup is whoever played last game")
+    # v4.35.2: a player the books quote in another club's game has been traded or signed there: off his old club until he plays for the new one
+    lastc = {x.pid: (norm(x.name), list(S.last[x.pid]["team"])[-1], None) for x in cur.drop_duplicates("pid", keep="last").itertuples()}
+    moved = moved_clubs(lastc, [f"{r.away_abbreviation}@{r.home_abbreviation}" for r in up.itertuples()], news["games"])
+    if moved: print("changed clubs:", ", ".join(f"{lastc[p][0]} off {lastc[p][1]}" for p in moved))
     games, sides, prow, trow, players, seen = [], [], [], [], {}, set()
     for r in up.itertuples():
         gid = str(r.game_id)
@@ -320,7 +324,7 @@ def main():
             pool = []
             for x in cand.itertuples():
                 L = S.last[x.pid]
-                if list(L["team"])[-1] != t:
+                if list(L["team"])[-1] != t or x.pid in moved:
                     continue
                 pf = S.player_feat(x.pid, x.pos); tkf = None
                 if TK is not None and TRK["live"]:      # v4.8.0: the tracking factors go into tonight's rates, so the page and the model read the same number

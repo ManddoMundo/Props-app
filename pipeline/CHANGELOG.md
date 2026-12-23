@@ -1,5 +1,17 @@
 # Changelog
 
+## 2026-12-23 v4.35.2 A player who is cut, traded or signed elsewhere comes off his old club at once, both leagues, any position (FIX to who is on a club for the upcoming slate. No model weight, price formula, pick rule, stake, past bet or `history.json` changes. The NFL props pause stays)
+Why: Armanddo, Dec 23, after the Daniel Jones stop (v4.35.1): "find a way to make sure this doesn't happen again with future players in case they get traded cut and then signed by another team".
+Before: both models only knew a club from box scores, so a player who left stayed on his old club until he had played for the new one, and a sportsbook quote on him anywhere counted as "he plays" for the old club.
+Now, `moved_clubs` in `common.py`, used by `nba.py` and `nfl.py`:
+- The books: a player at least two bettable sportsbooks quote in another club's game is off his old club (NFL quarterbacks: one book's passing line, as before). The news step saves whose game each player is quoted in (`games` in news.json). If he is quoted in his own club's game he stays. Two players with the same name are told apart by whose game it is.
+- NFL also: the newest weekly roster file (cut, traded, retired or on another club), if it is not older than his last game. Injured reserve is not a move. There is no such file in the run for the NBA, so an NBA move is seen once the books quote him for the new club, or when he plays there.
+- He joins the new club with his first game there. Only an NFL quarterback the books name as starter is added sooner, as before.
+- NFL: if the starter leaves and nobody is named, the club's own quarterback with the biggest recent role takes over.
+- Last line of defence (NFL): anyone still on two clubs keeps one row and the log says "ONE CLUB GUARD". One player can no longer stop the day this way. The engine check itself is as strict as before.
+Checked: the roster rule replayed week by week on 2024 to 2026: 135 players taken off, 4 of them then played for the old club (practice squad moves), 15 played for a new one, the rest did not play. The books rule has no replay (past lines were not opened), so it rests on its tests and a pretend NBA trade run through the real news and model steps. Today's numbers: no NFL projection changes; NBA output byte for byte the same when nobody has moved. Engine check NFL 1.32e-3, NBA 2.37e-4. test_fairline.py (17), test_guards.py, test_espn_box.py and test_sharps_close.py pass.
+Files: `common.py`, `daily.py` (the news step only), `nba.py`, `nfl.py`, `test_fairline.py`, `RUNBOOK.md`, `CHANGELOG.md`, `VERSION`.
+
 ## 2026-12-23 v4.35.1 The midday run no longer stops when a quarterback changes clubs (FIX to who is on a club this week. No model weight, price formula, pick rule, stake, bet or `history.json` changes. The NFL props pause stays)
 Why: the Dec 23 midday run pulled the lines and then stopped at the engine check ("NFL worst row: Daniel Jones IND f_pass app 19.188 model 32.5637"), so nothing was priced, picked or published, NBA included.
 Cause: Indianapolis cut Daniel Jones in November and the books now post him as Atlanta's starter. `nfl.py` added him to Atlanta but left him active on Indianapolis too, because his last game was there. Players are keyed by id, so his Atlanta row overwrote his Indianapolis check row, and the two sides of the check disagreed. It also split Indianapolis' passes between him and Anthony Richardson.

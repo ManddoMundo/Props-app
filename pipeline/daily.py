@@ -381,7 +381,9 @@ def cmd_news(date, lg, files):
     out -= set(quoted_out); inn -= out
     by_team = {t: [x for x in v if norm(x[0]) in out] for t, v in by_team.items()}
     from zoneinfo import ZoneInfo
-    cur[lg] = {"date": date, "out": sorted(out), "q": sorted(q), "in": sorted(inn), "qb_game": qb_game, "listed_out_but_quoted": quoted_out,
+    cur[lg] = {"date": date, "out": sorted(out), "q": sorted(q), "in": sorted(inn), "qb_game": qb_game,
+               "games": {n: sorted({k[1] for k in pgame[n] if k[1]}) for n in sorted(strong) if len(strong[n]) >= 2 and any(k[1] for k in pgame[n])},      # v4.35.2: whose game each player is quoted in
+               "listed_out_but_quoted": quoted_out,
                "out_despite_quote": stays, "out_firm": sorted(out & firm), "out_team": by_team,
                "t": datetime.datetime.now(ZoneInfo("America/New_York")).strftime("%-I:%M %p ET")}
     json.dump(cur, open(NEWS, "w"), indent=1)

@@ -28,14 +28,44 @@ def pid_str(x):
 def load_news(lg, dates, path="/home/claude/props/out/news.json"):
     """Today's lineup news for one league (built by `daily.py news`). Ignored unless it is dated inside the slate,
     so a stale file can never set a lineup. Returns sets of normalised names: out, q (questionable), inn (book has a line)."""
-    empty = dict(out=set(), q=set(), inn=set(), qb_game={}, on=False)
+    empty = dict(out=set(), q=set(), inn=set(), qb_game={}, games={}, on=False)
     try:
         n = json.load(open(path)).get(lg) or {}
     except Exception:
         return empty
     if n.get("date") not in set(dates):
         return empty
-    return dict(out=set(n.get("out", [])), q=set(n.get("q", [])), inn=set(n.get("in", [])), qb_game=n.get("qb_game", {}), on=True)
+    return dict(out=set(n.get("out", [])), q=set(n.get("q", [])), inn=set(n.get("in", [])), qb_game=n.get("qb_game", {}), games=n.get("games", {}), on=True)
+
+
+GONE = {"CUT", "TRD", "TRC", "RET"}      # nflverse weekly roster: off the club that row names
+
+
+def moved_clubs(cands, slate, book_games, roster=None):
+    """v4.35.2: who is no longer on the club he last played for (cut, traded, signed elsewhere). A box score only shows
+    a move once he has played for the new club; until then he was still counted on the old one.
+    cands: {player id: (normalised name, club of his last game, week of that game or None)}; slate: "AWAY@HOME" games;
+    book_games: {normalised name: [games at least two bettable sportsbooks quote him in]}; roster: {player id: (club, status, week)}.
+    Returns {player id: new club, or "" when only the leaving is known}. The sportsbooks come first, being freshest: quoted in
+    his club's game, he stays, whatever the roster file says. A quote in someone else's game counts only when that game and
+    his club's are both on the slate and nobody else of that name plays in it. Then the roster file, if it is not older than his last game."""
+    slate, roster, out = set(slate), roster or {}, {}
+    on = {c for g in slate for c in g.split("@")}
+    names = {}
+    for pid, (nm, club, wk) in cands.items():
+        names.setdefault(nm, []).append((pid, club))
+    for pid, (nm, club, wk) in cands.items():
+        gs = [g for g in book_games.get(nm, []) if g in slate]
+        rc, st, rw = roster.get(pid, (None, "", None))
+        if any(club in g.split("@") for g in gs):
+            continue
+        fresh = rc is not None and (wk is None or rw is None or rw >= wk)
+        there = {c for g in gs for c in g.split("@")}
+        if gs and club in on and not any(p != pid and c in there for p, c in names[nm]):
+            out[pid] = rc if fresh and rc in there and st not in GONE else ""
+        elif fresh and (rc != club or st in GONE):
+            out[pid] = rc if rc != club and st not in GONE else ""
+    return out
 
 
 def load_lineups(lg, day, d="/home/claude/props/out/lineups/"):

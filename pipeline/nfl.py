@@ -4,7 +4,7 @@ import datetime, json, os, sys
 from types import SimpleNamespace
 from collections import defaultdict, deque
 import numpy as np, pandas as pd
-from common import fit_dispersion, score, nb_k, norm, load_news
+from common import fit_dispersion, score, nb_k, norm, load_news, moved_clubs
 
 D = "/home/claude/props/data/"
 OUT = "/home/claude/props/out/"
@@ -224,8 +224,22 @@ def project(pr, tr, M, P):
 
 def one_club(prow, moved):
     """v4.35.1: a quarterback who starts for a new club this week is taken off the club he played for last. `moved` is
-    {player id: new club}. Every row and check in the page is keyed by player, so he can only be on one club."""
-    return [r for r in prow if moved.get(r["player_id"], r["team"]) == r["team"]]
+    {player id: new club}. Every row and check in the page is keyed by player, so he can only be on one club. Last line of defence (v4.35.2): anyone still on two clubs keeps one row, the newest."""
+    rows = [r for r in prow if moved.get(r["player_id"], r["team"]) == r["team"]]
+    last = {r["player_id"]: r["team"] for r in rows}
+    for r in rows:
+        if last[r["player_id"]] != r["team"]: print("ONE CLUB GUARD:", r.get("name", r["player_id"]), "was on", r["team"], "and", last[r["player_id"]])
+    return [r for r in rows if last[r["player_id"]] == r["team"]]
+
+
+def roster_now():
+    """v4.35.2: {player id: (club, status, week)} from the newest week of nflverse's weekly roster file. No file: {}."""
+    try:
+        r = pd.read_parquet(D + "nfl_roster_weekly_2026.parquet", columns=["gsis_id", "team", "status", "week"]).dropna(subset=["gsis_id", "team"])
+        return {x.gsis_id: (x.team, str(x.status), int(x.week)) for x in r.sort_values("week").drop_duplicates("gsis_id", keep="last").itertuples()}
+    except Exception as e:
+        print("ROSTER FILE NOT READ, club changes come from the books alone:", type(e).__name__)
+        return {}
 
 
 def main():
@@ -323,13 +337,21 @@ def main():
     for r in g[g.home_score.notna() & g.game_id.isin(has_stats)].sort_values("gameday").itertuples():
         last_game[r.home_team] = r.game_id; last_game[r.away_team] = r.game_id
     recent = pw[pw.season == 2026].sort_values("week")
-    prow, trow, meta, qbnew, moved = [], [], {}, {}, {}
+    prow, trow, meta, qbnew = [], [], {}, {}
     # v3.19: also take a report dated today. NFL games are days apart, so Tuesday's injury report has to count for
     # Thursday's game; before, only a report dated on a game day did, and the desk priced injured players clean all week.
     from zoneinfo import ZoneInfo
     today_et = str(datetime.datetime.now(ZoneInfo("America/New_York")).date())
     news = load_news("NFL", [str(x) for x in up.gameday] + [today_et])
     print("lineup news:", "on, %d out, %d questionable, %d with a book line, book QBs %s" % (len(news["out"]), len(news["q"]), len(news["inn"]), news["qb_game"]) if news["on"] else "none this week, lineup is whoever played last game")
+    # v4.35.2: players cut, traded or signed elsewhere since their last game, any position. They come off the old club at once.
+    # A quarterback the books name for the new club is added there below; anyone else joins it with his first game there.
+    lastc = {x.player_id: (norm(x.player_display_name), x.team, int(x.week)) for x in recent.drop_duplicates("player_id", keep="last").itertuples()}
+    quoted = {n: list(v) for n, v in news["games"].items()}
+    for gm, ns in news["qb_game"].items():
+        for n in ns:
+            if gm not in quoted.setdefault(n, []): quoted[n].append(gm)
+    moved = moved_clubs(lastc, [f"{r.away_team}@{r.home_team}" for r in up.itertuples()], quoted, roster_now())
     for r in up.itertuples():
         qb = {r.home_team: r.home_qb_name, r.away_team: r.away_qb_name}
         qbn = {t: (norm(qb[t]) if isinstance(qb[t], str) else None) for t in qb}
@@ -359,6 +381,14 @@ def main():
             trow.append(dict(game_id=r.game_id, team=t, opp=o, season=r.season, week=r.week, **tf, **c))
             tg, cand = cands[t]
             played_last = set(tg[tg.game_id == last_game[t]].player_id)
+            # the starter himself has left and nobody is named in his place: the club's own quarterback with the biggest recent role takes over
+            if t not in imported:
+                qbs = [x for x in cand if x.pos == "QB"]
+                role = lambda x: S.player_feat(x.player_id, "QB")["as_"]
+                gone = [x for x in qbs if moved.get(x.player_id, t) != t]
+                if any((norm(x.player_display_name) == qbn[t]) if qbn[t] else (x.player_id in played_last and role(x) > 0.5) for x in gone):
+                    stay = [x for x in qbs if x not in gone]
+                    qbn[t] = norm(max(stay, key=role).player_display_name) if stay else None
             for x in cand + ([imported[t]] if t in imported else []):
                 if moved.get(x.player_id, t) != t:      # v4.35.1: his new club's game came first; he is not on this one any more
                     continue
@@ -376,8 +406,8 @@ def main():
                                  name=x.player_display_name, pos=x.pos, **pf))
                 meta[x.player_id] = dict(active=bool(active), missed_last=x.player_id not in played_last, q=nm in news["q"])
     if moved:
-        print("new club this week:", ", ".join(f"{r['name']} {r['team']} to {moved[r['player_id']]}" for r in prow if moved.get(r["player_id"], r["team"]) != r["team"]) or "taken off the old club")
-    prow = one_club(prow, moved)      # v4.35.1: and where the old club's game came first, his row there comes out
+        print("changed clubs:", ", ".join(f"{lastc[p][0]} {lastc[p][1]} to {c or 'unknown'}" for p, c in moved.items() if p in lastc))
+    prow = one_club(prow, moved)      # v4.35.1: where the old club's game came first, his row there comes out
     upr, utr = pd.DataFrame(prow), pd.DataFrame(trow)
     act = upr[upr.player_id.map(lambda i: meta[i]["active"])]
     proj = project(act, utr, MF, P)

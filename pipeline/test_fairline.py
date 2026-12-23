@@ -192,10 +192,30 @@ class Desk(unittest.TestCase):
 
     def test_moved_quarterback_one_club(self):
         # v4.35.1: Daniel Jones, cut by IND and starting for ATL, was active on both and the engine check stopped the day
-        import nfl
+        import contextlib, io, nfl
         rows = [dict(player_id="J", team="IND"), dict(player_id="R", team="IND"), dict(player_id="J", team="ATL"), dict(player_id="B", team="ATL")]
         self.assertEqual([(r["player_id"], r["team"]) for r in nfl.one_club(rows, {"J": "ATL"})], [("R", "IND"), ("J", "ATL"), ("B", "ATL")])
-        self.assertEqual(nfl.one_club(rows, {}), rows)      # nobody moved: nothing changes
+        self.assertEqual(nfl.one_club(rows[1:], {}), rows[1:])      # nobody moved: nothing changes
+        with contextlib.redirect_stdout(io.StringIO()) as o:
+            self.assertEqual(len(nfl.one_club(rows, {})), 3)      # v4.35.2: a move nothing caught still leaves him on one club
+        self.assertIn("ONE CLUB GUARD", o.getvalue())
+
+    def test_moved_clubs(self):
+        # v4.35.2: cut, traded or signed elsewhere, any position
+        f = common.moved_clubs; S = ["CIN@IND", "TB@ATL", "BUF@DEN"]
+        one = lambda games, ros=None, wk=11: f({"J": ("joe x", "IND", wk)}, S, {"joe x": games} if games else {}, {"J": ros} if ros else {})
+        self.assertEqual(one([]), {})                                              # nothing known: stays
+        self.assertEqual(one(["CIN@IND"], ("ATL", "ACT", 15)), {})                 # books have him in his club's game: stays, whatever the file says
+        self.assertEqual(one(["TB@ATL"]), {"J": ""})                               # quoted elsewhere: off the old club
+        self.assertEqual(one(["TB@ATL"], ("ATL", "ACT", 15)), {"J": "ATL"})        # and the file says where
+        self.assertEqual(one(["TB@ATL"], ("IND", "ACT", 15)), {"J": ""})           # the file lags the books
+        self.assertEqual(one([], ("ATL", "DEV", 13)), {"J": "ATL"})                # signed, no quote yet
+        self.assertEqual(one([], ("IND", "CUT", 12)), {"J": ""})                   # cut, no new club
+        self.assertEqual(one([], ("IND", "RES", 12)), {})                          # injured reserve is not a move
+        self.assertEqual(one([], ("ATL", "ACT", 9)), {})                           # a file older than his last game says nothing
+        self.assertEqual(one(["XX@YY"]), {})                                       # a game that is not on the slate says nothing
+        two = {"A": ("josh allen", "BUF", 15), "B": ("josh allen", "IND", 15)}      # same name: the quote is the other man's
+        self.assertEqual(f(two, S, {"josh allen": ["BUF@DEN"]}), {})
 
 
 if __name__ == "__main__":
