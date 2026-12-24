@@ -1,31 +1,31 @@
 {
- "updated_utc": "2026-12-24 10:51",
- "et": "2026-12-24 05:51",
+ "updated_utc": "2026-12-24 11:06",
+ "et": "2026-12-24 06:06",
  "run_started_et": "2026-12-24 03:51",
- "requests": 215,
+ "requests": 239,
  "every_minutes": 15.0,
  "run_minutes": 345.0,
  "leagues": {
   "NBA": {
-   "pulls": 9,
-   "files": 9,
-   "changed": 39720,
+   "pulls": 10,
+   "files": 10,
+   "changed": 43619,
    "last": {
-    "et": "2026-12-24 05:51:19",
+    "et": "2026-12-24 06:06:19",
     "kind": "delta",
     "games": 4,
-    "on_board": 20250,
-    "changed": 2997,
+    "on_board": 20428,
+    "changed": 3899,
     "books": {
-     "draftkings": 316,
-     "hardrockbet": 5,
-     "kalshi": 250,
-     "novig": 752,
-     "polymarket": 355,
-     "prophetx": 929,
-     "fanatics": 376
+     "hardrockbet": 6,
+     "kalshi": 265,
+     "novig": 758,
+     "polymarket": 548,
+     "prophetx": 1022,
+     "fanatics": 957,
+     "draftkings": 306
     },
-    "file": "NBA_2026-12-24_055119.txt.gz.enc",
+    "file": "NBA_2026-12-24_060619.txt.gz.enc",
     "names": {
      "relay_known": 289,
      "rewritten": 1,
@@ -35,26 +35,28 @@
    }
   },
   "NFL": {
-   "pulls": 9,
-   "files": 9,
-   "changed": 78438,
+   "pulls": 10,
+   "files": 10,
+   "changed": 84251,
    "last": {
-    "et": "2026-12-24 05:51:21",
+    "et": "2026-12-24 06:06:20",
     "kind": "delta",
     "games": 17,
-    "on_board": 66469,
-    "changed": 4657,
+    "on_board": 66455,
+    "changed": 5813,
     "books": {
-     "draftkings": 124,
-     "fanatics": 936,
-     "hardrockbet": 58,
-     "kalshi": 463,
-     "novig": 1492,
-     "polymarket": 245,
-     "prophetx": 1236,
-     "betmgm": 61
+     "draftkings": 95,
+     "hardrockbet": 60,
+     "kalshi": 393,
+     "novig": 1851,
+     "pinnacle": 1,
+     "polymarket": 880,
+     "prophetx": 1963,
+     "fanatics": 440,
+     "betrivers": 29,
+     "betmgm": 36
     },
-    "file": "NFL_2026-12-24_055121.txt.gz.enc",
+    "file": "NFL_2026-12-24_060620.txt.gz.enc",
     "names": {
      "relay_known": 574,
      "rewritten": 27,
@@ -102,11 +104,11 @@
    }
   },
   "CBB": {
-   "pulls": 9,
+   "pulls": 10,
    "files": 0,
    "changed": 0,
    "last": {
-    "et": "2026-12-24 05:51:26",
+    "et": "2026-12-24 06:06:25",
     "kind": "full",
     "games": 0,
     "on_board": 0,
