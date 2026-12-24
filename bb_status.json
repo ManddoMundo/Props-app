@@ -1,33 +1,29 @@
 {
- "updated_utc": "2026-12-24 14:21",
- "et": "2026-12-24 09:21",
- "run_started_et": "2026-12-24 03:51",
- "requests": 562,
+ "updated_utc": "2026-12-24 14:22",
+ "et": "2026-12-24 09:22",
+ "run_started_et": "2026-12-24 09:22",
+ "requests": 26,
  "every_minutes": 15.0,
  "run_minutes": 345.0,
  "leagues": {
   "NBA": {
-   "pulls": 23,
-   "files": 23,
-   "changed": 105437,
+   "pulls": 1,
+   "files": 1,
+   "changed": 1121,
    "last": {
-    "et": "2026-12-24 09:21:19",
+    "et": "2026-12-24 09:22:08",
     "kind": "delta",
     "games": 5,
-    "on_board": 27432,
-    "changed": 5059,
+    "on_board": 27429,
+    "changed": 1121,
     "books": {
-     "betrivers": 875,
-     "draftkings": 524,
-     "hardrockbet": 41,
-     "kalshi": 413,
-     "novig": 792,
-     "polymarket": 430,
-     "prophetx": 974,
-     "betmgm": 9,
-     "fanatics": 902
+     "kalshi": 115,
+     "novig": 410,
+     "polymarket": 163,
+     "prophetx": 426,
+     "hardrockbet": 1
     },
-    "file": "NBA_2026-12-24_092119.txt.gz.enc",
+    "file": "NBA_2026-12-24_092208.txt.gz.enc",
     "names": {
      "relay_known": 289,
      "rewritten": 3,
@@ -37,29 +33,26 @@
    }
   },
   "NFL": {
-   "pulls": 23,
-   "files": 23,
-   "changed": 149044,
+   "pulls": 1,
+   "files": 1,
+   "changed": 763,
    "last": {
-    "et": "2026-12-24 09:21:21",
+    "et": "2026-12-24 09:22:18",
     "kind": "delta",
     "games": 17,
-    "on_board": 66691,
-    "changed": 5922,
+    "on_board": 66688,
+    "changed": 763,
     "books": {
-     "betmgm": 41,
-     "draftkings": 425,
-     "fanatics": 1227,
-     "fanduel": 216,
-     "hardrockbet": 97,
-     "kalshi": 386,
-     "novig": 1219,
-     "pinnacle": 5,
-     "polymarket": 289,
-     "prophetx": 1209,
-     "betrivers": 708
+     "fanatics": 4,
+     "kalshi": 101,
+     "novig": 238,
+     "polymarket": 65,
+     "prophetx": 311,
+     "hardrockbet": 3,
+     "draftkings": 9,
+     "fanduel": 25
     },
-    "file": "NFL_2026-12-24_092121.txt.gz.enc",
+    "file": "NFL_2026-12-24_092218.txt.gz.enc",
     "names": {
      "relay_known": 574,
      "rewritten": 28,
@@ -107,11 +100,11 @@
    }
   },
   "CBB": {
-   "pulls": 23,
+   "pulls": 1,
    "files": 0,
    "changed": 0,
    "last": {
-    "et": "2026-12-24 09:21:26",
+    "et": "2026-12-24 09:22:29",
     "kind": "full",
     "games": 0,
     "on_board": 0,
