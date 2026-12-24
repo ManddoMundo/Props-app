@@ -1,74 +1,63 @@
 {
- "updated_utc": "2026-12-24 01:38",
- "et": "2026-12-23 20:38",
- "run_started_et": "2026-12-23 15:04",
- "requests": 1029,
+ "updated_utc": "2026-12-24 01:39",
+ "et": "2026-12-23 20:39",
+ "run_started_et": "2026-12-23 20:38",
+ "requests": 26,
  "every_minutes": 15.0,
  "run_minutes": 345.0,
  "leagues": {
   "NBA": {
-   "pulls": 29,
-   "files": 29,
-   "changed": 979294,
+   "pulls": 1,
+   "files": 1,
+   "changed": 1802,
    "last": {
-    "et": "2026-12-23 20:38:00",
+    "et": "2026-12-23 20:38:45",
     "kind": "delta",
     "games": 5,
-    "on_board": 33343,
-    "changed": 11369,
+    "on_board": 33354,
+    "changed": 1802,
     "books": {
-     "betmgm": 462,
-     "betrivers": 287,
-     "draftkings": 1438,
-     "fanatics": 1673,
-     "fanduel": 1666,
-     "hardrockbet": 409,
-     "kalshi": 713,
-     "novig": 1592,
-     "pinnacle": 48,
-     "polymarket": 635,
-     "prophetx": 2147
+     "betmgm": 109,
+     "fanatics": 391,
+     "hardrockbet": 28,
+     "kalshi": 108,
+     "novig": 645,
+     "polymarket": 125,
+     "prophetx": 354,
+     "draftkings": 38
     },
-    "file": "NBA_2026-12-23_203800.txt.gz.enc",
+    "file": "NBA_2026-12-23_203845.txt.gz.enc",
     "names": {
-     "relay_known": 290,
-     "rewritten": 19,
-     "new": 6,
+     "relay_known": 292,
+     "rewritten": 4,
+     "new": 1,
      "new_list": [
-      "Baba Miller",
-      "Christian Anderson\u00a0(CHA)",
-      "Gary Trent Jr.",
-      "Gradey Dick",
-      "Jaylen Clark",
-      "Nique Clifford"
+      "Baba Miller"
      ]
     }
    }
   },
   "NFL": {
-   "pulls": 29,
-   "files": 29,
-   "changed": 272175,
+   "pulls": 1,
+   "files": 1,
+   "changed": 1812,
    "last": {
-    "et": "2026-12-23 20:38:01",
+    "et": "2026-12-23 20:38:59",
     "kind": "delta",
     "games": 17,
-    "on_board": 65647,
-    "changed": 11648,
+    "on_board": 65659,
+    "changed": 1812,
     "books": {
-     "betmgm": 133,
-     "draftkings": 534,
-     "fanatics": 933,
-     "fanduel": 187,
-     "hardrockbet": 123,
-     "kalshi": 2070,
-     "novig": 3833,
-     "pinnacle": 44,
-     "polymarket": 552,
-     "prophetx": 2980,
-     "betrivers": 184
+     "kalshi": 233,
+     "novig": 781,
+     "polymarket": 100,
+     "prophetx": 514,
+     "fanatics": 7,
+     "hardrockbet": 5,
+     "fanduel": 148,
+     "betrivers": 13
     },
-    "file": "NFL_2026-12-23_203801.txt.gz.enc",
+    "file": "NFL_2026-12-23_203859.txt.gz.enc",
     "names": {
      "relay_known": 578,
      "rewritten": 27,
@@ -115,12 +104,12 @@
    }
   },
   "CBB": {
-   "pulls": 29,
-   "files": 26,
-   "changed": 15346,
+   "pulls": 1,
+   "files": 0,
+   "changed": 0,
    "last": {
-    "et": "2026-12-23 20:38:05",
-    "kind": "full",
+    "et": "2026-12-23 20:39:12",
+    "kind": "delta",
     "games": 0,
     "on_board": 0,
     "changed": 0,
@@ -128,20 +117,9 @@
     "file": null,
     "names": {
      "relay_known": 383,
-     "rewritten": 8,
-     "new": 10,
-     "new_list": [
-      "Damari Wheeler-Thomas",
-      "Daniel Freitag",
-      "DeShawn Gory",
-      "Devin Williams",
-      "Hudson Mayes",
-      "Josiah Lake II",
-      "Na'jai Hines",
-      "Nolan Minessale",
-      "T.J. Copeland Jr.",
-      "Vincent Iwuchukwu"
-     ]
+     "rewritten": 0,
+     "new": 0,
+     "new_list": []
     }
    }
   }
