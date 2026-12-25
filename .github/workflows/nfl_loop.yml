@@ -1,0 +1,67 @@
+# Fair Line lab: the NFL improvement-loop model against the closing lines (project files 86 and 87). By hand only. READ ONLY.
+# Builds the frozen model from public files first, then opens the closing files in a temporary folder outside the repository.
+# Prints counts and averages in the run summary. Saves nothing, logs no pick, spends no credits, prints no player name or price.
+name: NFL loop read
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: nfl-loop-read
+  cancel-in-progress: false
+jobs:
+  read:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Tools
+        run: python3 -m pip install --quiet numpy pandas scipy scikit-learn pyarrow lightgbm==4.7.0
+      - name: Public files
+        run: |
+          set -euo pipefail
+          B="https://github.com/nflverse/nflverse-data/releases/download"
+          mkdir -p "$RUNNER_TEMP/loop" && cd "$RUNNER_TEMP/loop"
+          need(){ curl -sSfL --retry 3 --retry-delay 5 -o "$1" "$2"; }
+          need games.csv https://raw.githubusercontent.com/nflverse/nfldata/master/data/games.csv
+          need players.parquet "$B/players/players.parquet"
+          for y in $(seq 2012 2026); do
+            need "stats_player_week_${y}.parquet" "$B/stats_player/stats_player_week_${y}.parquet"
+            need "snap_counts_${y}.parquet" "$B/snap_counts/snap_counts_${y}.parquet"
+            need "injuries_${y}.parquet" "$B/injuries/injuries_${y}.parquet"
+            need "roster_weekly_${y}.parquet" "$B/weekly_rosters/roster_weekly_${y}.parquet"
+          done
+      - name: Build the frozen model on earlier seasons
+        run: |
+          set -euo pipefail
+          export LOOP_D="$RUNNER_TEMP/loop" PYTHONDONTWRITEBYTECODE=1
+          cd pipeline && python3 nfl_loop_feats.py > /dev/null && python3 nfl_loop_fit.py
+      - name: Open the NFL closing files (temporary folder, never the repository)
+        env:
+          RELAY_PASS: ${{ secrets.RELAY_PASS }}
+        run: |
+          set -euo pipefail
+          [ -n "$RELAY_PASS" ] || { echo "RELAY_PASS is not set"; exit 1; }
+          mkdir -p "$RUNNER_TEMP/close"; n=0
+          for f in data/history/NFL_*.txt.enc; do
+            b=$(basename "${f%.enc}")
+            case "$b" in *_am.txt|*_e[0-9]*.txt) continue;; esac
+            openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -md sha256 -pass env:RELAY_PASS -in "$f" -out "$RUNNER_TEMP/close/$b"; n=$((n+1))
+          done
+          echo "closing files opened: $n"
+      - name: Read
+        run: |
+          set -euo pipefail
+          cd pipeline
+          if ! PYTHONDONTWRITEBYTECODE=1 python3 nfl_loop_read.py "$RUNNER_TEMP/loop/nfl_loop_pred.parquet" "$RUNNER_TEMP/close" "$RUNNER_TEMP/loop/games.csv" > "$RUNNER_TEMP/read.md" 2> "$RUNNER_TEMP/read.err"; then
+            echo "the read stopped: $(tail -n 1 "$RUNNER_TEMP/read.err" | sed 's/:.*//' | cut -c1-60)"; exit 1
+          fi
+          cat "$RUNNER_TEMP/read.md"; cat "$RUNNER_TEMP/read.md" >> "$GITHUB_STEP_SUMMARY"
+      - name: Remove the readable files
+        if: always()
+        run: rm -rf "$RUNNER_TEMP/close" "$RUNNER_TEMP/read.md" "$RUNNER_TEMP/read.err"
