@@ -1,67 +1,69 @@
 {
- "updated_utc": "2026-12-25 19:33",
- "et": "2026-12-25 14:33",
+ "updated_utc": "2026-12-25 19:46",
+ "et": "2026-12-25 14:46",
  "run_started_et": "2026-12-25 09:22",
- "requests": 549,
+ "requests": 572,
  "every_minutes": 15.0,
  "run_minutes": 345.0,
  "leagues": {
   "NBA": {
-   "pulls": 23,
-   "files": 23,
-   "changed": 273999,
+   "pulls": 24,
+   "files": 24,
+   "changed": 286702,
    "last": {
-    "et": "2026-12-25 14:33:00",
+    "et": "2026-12-25 14:46:00",
     "kind": "delta",
     "games": 5,
-    "on_board": 32937,
-    "changed": 16031,
+    "on_board": 33327,
+    "changed": 12703,
     "books": {
-     "betmgm": 277,
-     "betrivers": 537,
-     "draftkings": 1135,
-     "fanatics": 2519,
-     "fanduel": 1591,
-     "hardrockbet": 309,
-     "kalshi": 1577,
-     "novig": 1905,
-     "pinnacle": 59,
-     "polymarket": 802,
-     "prophetx": 4035
+     "betmgm": 216,
+     "betrivers": 178,
+     "draftkings": 879,
+     "fanatics": 2085,
+     "fanduel": 2086,
+     "hardrockbet": 124,
+     "kalshi": 1361,
+     "novig": 1647,
+     "pinnacle": 56,
+     "polymarket": 788,
+     "prophetx": 2446
     },
-    "file": "NBA_2026-12-25_143300.txt.gz.enc",
+    "file": "NBA_2026-12-25_144600.txt.gz.enc",
     "names": {
      "relay_known": 290,
      "rewritten": 5,
-     "new": 0,
-     "new_list": []
+     "new": 1,
+     "new_list": [
+      "Jaylen Clark"
+     ]
     }
    }
   },
   "NFL": {
-   "pulls": 23,
-   "files": 23,
-   "changed": 190420,
+   "pulls": 24,
+   "files": 24,
+   "changed": 197848,
    "last": {
-    "et": "2026-12-25 14:33:03",
+    "et": "2026-12-25 14:46:03",
     "kind": "delta",
     "games": 15,
-    "on_board": 64016,
-    "changed": 6653,
+    "on_board": 64055,
+    "changed": 7428,
     "books": {
-     "draftkings": 830,
-     "fanatics": 1100,
-     "hardrockbet": 136,
-     "kalshi": 705,
-     "novig": 1374,
-     "pinnacle": 5,
-     "polymarket": 489,
-     "prophetx": 1615,
-     "betmgm": 48,
-     "fanduel": 221,
-     "betrivers": 41
+     "betmgm": 120,
+     "draftkings": 709,
+     "fanatics": 1227,
+     "fanduel": 474,
+     "hardrockbet": 129,
+     "kalshi": 726,
+     "novig": 1511,
+     "pinnacle": 43,
+     "polymarket": 588,
+     "prophetx": 1769,
+     "betrivers": 46
     },
-    "file": "NFL_2026-12-25_143303.txt.gz.enc",
+    "file": "NFL_2026-12-25_144603.txt.gz.enc",
     "names": {
      "relay_known": 576,
      "rewritten": 26,
@@ -108,11 +110,11 @@
    }
   },
   "CBB": {
-   "pulls": 23,
+   "pulls": 24,
    "files": 0,
    "changed": 0,
    "last": {
-    "et": "2026-12-25 14:33:09",
+    "et": "2026-12-25 14:46:09",
     "kind": "full",
     "games": 0,
     "on_board": 0,
