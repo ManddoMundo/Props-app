@@ -41,6 +41,8 @@ jobs:
           set -euo pipefail
           export LOOP_D="$RUNNER_TEMP/loop" PYTHONDONTWRITEBYTECODE=1
           cd pipeline && python3 nfl_loop_feats.py > /dev/null && python3 nfl_loop_fit.py
+          mkdir -p "$RUNNER_TEMP/early_pred"; ln -s "$RUNNER_TEMP"/loop/{games.csv,players.parquet,stats_player_week_*,snap_counts_*,injuries_*,roster_weekly_*} "$RUNNER_TEMP/early_pred/"
+          LOOP_D="$RUNNER_TEMP/early_pred" LOOP_EARLY=1 python3 nfl_loop_feats.py > /dev/null && LOOP_D="$RUNNER_TEMP/early_pred" python3 nfl_loop_fit.py > /dev/null
       - name: Open the NFL closing files (temporary folder, never the repository)
         env:
           RELAY_PASS: ${{ secrets.RELAY_PASS }}
@@ -54,6 +56,12 @@ jobs:
             openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -md sha256 -pass env:RELAY_PASS -in "$f" -out "$RUNNER_TEMP/close/$b"; n=$((n+1))
           done
           echo "closing files opened: $n"
+          mkdir -p "$RUNNER_TEMP/early"; n=0
+          for f in data/history/NFL_*_e72.txt.enc; do
+            b=$(basename "${f%_e72.txt.enc}").txt
+            openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -md sha256 -pass env:RELAY_PASS -in "$f" -out "$RUNNER_TEMP/early/$b"; n=$((n+1))
+          done
+          echo "early files opened: $n"
       - name: Read
         run: |
           set -euo pipefail
@@ -64,7 +72,11 @@ jobs:
           if ! PYTHONDONTWRITEBYTECODE=1 python3 nfl_loop_price.py "$RUNNER_TEMP/loop/nfl_loop_pred.parquet" "$RUNNER_TEMP/close" "$RUNNER_TEMP/loop/games.csv" >> "$RUNNER_TEMP/read.md" 2> "$RUNNER_TEMP/read.err"; then
             echo "the price round stopped: $(tail -n 1 "$RUNNER_TEMP/read.err" | sed 's/:.*//' | cut -c1-60)"; exit 1
           fi
+          echo "## Early prices" >> "$RUNNER_TEMP/read.md"
+          if ! PYTHONDONTWRITEBYTECODE=1 python3 nfl_loop_early.py "$RUNNER_TEMP/early_pred/nfl_loop_pred.parquet" "$RUNNER_TEMP/early" "$RUNNER_TEMP/close" "$RUNNER_TEMP/loop/games.csv" >> "$RUNNER_TEMP/read.md" 2> "$RUNNER_TEMP/read.err"; then
+            echo "the early round stopped: $(tail -n 1 "$RUNNER_TEMP/read.err" | sed 's/:.*//' | cut -c1-60)"; exit 1
+          fi
           cat "$RUNNER_TEMP/read.md"; cat "$RUNNER_TEMP/read.md" >> "$GITHUB_STEP_SUMMARY"
       - name: Remove the readable files
         if: always()
-        run: rm -rf "$RUNNER_TEMP/close" "$RUNNER_TEMP/read.md" "$RUNNER_TEMP/read.err"
+        run: rm -rf "$RUNNER_TEMP/close" "$RUNNER_TEMP/early" "$RUNNER_TEMP/read.md" "$RUNNER_TEMP/read.err"

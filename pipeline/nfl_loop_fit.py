@@ -7,6 +7,6 @@ for k in MK:d["mu_"+k]=x["mu_"+k]
 for c,p in(("isR","RB"),("isT","TE"),("isW","WR")): d[c]=(d.pos==p).astype(int)
 line={k:lin_med(d,k,range(2015,2027)) for k in MK};t={k:gbm(d,k,fin["feats"],S,seeds=(1,2,3,4)) for k in MK};F={k:np.maximum((1-w)*line[k]+w*t[k],0) for k in MK}
 for nm,ss in(("2024",[2024]),("2025",[2025]),("2024+2025",[2024,2025]),("2026",[2026])): print("--",nm);compare(d,b0,F,ss)
-o=d.loc[d.season.isin(S),["game_id","season","week","team","player_id","name","pos","played","mu_tgt","f_rush","f_pass","y_receiving_yards","y_receptions","y_rushing_yards","y_passing_yards"]].copy()
+o=d.loc[d.season.isin(S),["game_id","qbsame","season","week","team","player_id","name","pos","played","mu_tgt","f_rush","f_pass","y_receiving_yards","y_receptions","y_rushing_yards","y_passing_yards"]].copy()
 for k in MK:o["new_"+k]=F[k];o["old_"+k]=b0[k]
 o.to_parquet(D+"nfl_loop_pred.parquet");print(o.shape)

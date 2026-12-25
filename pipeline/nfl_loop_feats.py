@@ -4,6 +4,7 @@ Everything on a row is known before kickoff: earlier games, the week's roster st
 import sys, numpy as np, pandas as pd
 from collections import defaultdict, deque
 import os
+EARLY=os.environ.get("LOOP_EARLY")=="1"   # what was knowable about three days out: no injury report, last game's starter at quarterback
 D=os.environ.get("LOOP_D","/home/claude/loop/data").rstrip("/")+"/"; OUT=sys.argv[1] if len(sys.argv)>1 else D+"rows.parquet"; SCR=float(sys.argv[2]) if len(sys.argv)>2 else None
 NORM={"OAK":"LV","SD":"LAC","STL":"LA","LAR":"LA","JAC":"JAX","ARZ":"ARI","BLT":"BAL","CLV":"CLE","HST":"HOU","SL":"LA"}
 nt=lambda s: s.replace(NORM)
@@ -58,7 +59,7 @@ for r in g.itertuples():
         box=byg.get((r.game_id,t))
         if box is None: continue
         act={x["player_id"]:x for x in box}; pend.append((t,o,box))
-        qb=r.home_qb_id if h else r.away_qb_id; ros=RO.get((s,w,t),{}); lastg=TG[t][-1] if TG[t] else set(); wk1=LASTDAY.get(t,(0,))[0]!=s
+        qb=(LASTQB.get(t) if EARLY else None) or (r.home_qb_id if h else r.away_qb_id); ros=RO.get((s,w,t),{}); lastg=TG[t][-1] if TG[t] else set(); wk1=LASTDAY.get(t,(0,))[0]!=s
         cand=set(ros)|set(lastg)|({qb} if isinstance(qb,str) else set()); lst=[];out=[]
         for i in sorted(cand):
             st,p0,bd,yx=ros.get(i,(None,None,None,None)); pos=NAME.get(i,(None,p0))[1] or p0
@@ -66,6 +67,7 @@ for r in g.itertuples():
             rep,pra=INJ.get((s,w,i),(None,None)); q=S[i]; ts=q["tgt"]/(q["ttgt"]+10) if q["ttgt"] else 0; cs=q["car"]/(q["tcar"]+10) if q["tcar"] else 0
             onr=st in("ACT","INA") or (not ros)
             gone=rep in("Out","Doubtful") or not onr
+            if EARLY: rep=pra=None;gone=(i not in lastg) and not onr
             if i==qb: lst.append((i,pos,rep,pra,bd,yx,0)); continue
             if pos=="QB": continue
             inl=i in lastg and not wk1
@@ -107,7 +109,7 @@ for r in g.itertuples():
               age=(day-bd).days/365.25 if bd is not None and pd.notna(bd) else np.nan,exp=yx if yx is not None else np.nan,dr=DR.get(i,np.nan),
               dome=int(r.roof in("dome","closed")),turf=int(str(r.surface).strip()!="grass"),rest=r.home_rest if h else r.away_rest,div=r.div_game,wk=w,
               **{"y_"+c:(y[c] if y else 0.) for c in("receiving_yards","receptions","rushing_yards","passing_yards","targets","carries","attempts")},
-              y_pa=sum(x["attempts"] for x in box),y_car=sum(x["carries"] for x in box))
+              qbsame=int(qb==(r.home_qb_id if h else r.away_qb_id)),y_pa=sum(x["attempts"] for x in box),y_car=sum(x["carries"] for x in box))
             rows.append(f)
     for t,o,box in pend:
         tot={c:sum(x[c] for x in box) for c in NUM+["passing_epa","rushing_epa"]};TT,OO=T[t],T[o]
