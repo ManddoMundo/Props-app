@@ -36,6 +36,11 @@ jobs:
           cd /home/claude/props/src
           python3 books_lane_read.py /home/claude/props/out/shadow.json "$LEAGUE" | tee "$RUNNER_TEMP/read.md"
           cat "$RUNNER_TEMP/read.md" >> "$GITHUB_STEP_SUMMARY"
+      - name: Open NFL sides already filed (nfl_lane_today.py)
+        if: ${{ github.event.inputs.league == 'NFL' }}
+        run: |
+          python3 pipeline/nfl_lane_today.py /home/claude/props/out/shadow.json | tee "$RUNNER_TEMP/today.md"
+          cat "$RUNNER_TEMP/today.md" >> "$GITHUB_STEP_SUMMARY"
       - name: Open the NFL closing files (temporary folder, never the repository)
         if: ${{ github.event.inputs.league == 'NFL' }}
         env:
