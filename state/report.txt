@@ -150,7 +150,7 @@ GAME PRICE LANE (v4.2 shadow, not staked). Hard Rock's price against the sharp-w
     -- share that beat the close: None (needs >= 0.5)
     -- ROI z-score guard: None (needs >= -2.0)
 POLYMARKET WALLET BOARD (v4.2 tracking only). 1920 wallets seen, 7 with 60+ directional NFL/NBA games.
-  last pull: 2026-12-24 18:45 ET, tracked list: 150 wallets from Polymarket sports leaderboard; errors: none
+  last pull: 2026-12-24 20:58 ET, tracked list: 150 wallets from Polymarket sports leaderboard; errors: none
   0x5268..135d  games 87 (Neff 49, NBA 69, NFL 18)  dollars 269,336  CLV +0.62% (t=+1.27, post +0.78%)  result -16.52%
   0x2559..b2e3  games 60 (Neff 35, NBA 54, NFL 6)  dollars 126,142  CLV +3.33% (t=+0.53, post +0.39%)  result -8.64%
   0x73c8..e1b1  games 98 (Neff 78, NBA 98, NFL 0)  dollars 177,513  CLV +0.13% (t=+0.21, post +0.04%)  result +15.22%

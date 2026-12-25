@@ -1136,16 +1136,6 @@
    "games": 17
   },
   {
-   "path": "data/games/NBA_2026-12-24_late.txt.enc",
-   "what": "games",
-   "lg": "NBA",
-   "date": "2026-12-24",
-   "kind": "lineups",
-   "et": "2026-12-24 18:42",
-   "rows": 310,
-   "games": 5
-  },
-  {
    "path": "data/lines/NFL_2026-12-24_late.txt.enc",
    "what": "lines",
    "lg": "NFL",
@@ -1168,14 +1158,24 @@
    "markets": 9
   },
   {
+   "path": "data/games/NBA_2026-12-24_late.txt.enc",
+   "what": "games",
+   "lg": "NBA",
+   "date": "2026-12-24",
+   "kind": "lineups",
+   "et": "2026-12-24 20:56",
+   "rows": 310,
+   "games": 5
+  },
+  {
    "path": "data/games/NFL_2026-12-24_late.txt.enc",
    "what": "games",
    "lg": "NFL",
    "date": "2026-12-24",
    "kind": "lineups",
-   "et": "2026-12-24 18:42",
-   "rows": 1020,
-   "games": 17
+   "et": "2026-12-24 20:56",
+   "rows": 958,
+   "games": 16
   },
   {
    "path": "data/news/NBA_2026-12-24.txt.enc",
@@ -1183,8 +1183,8 @@
    "lg": "NBA",
    "date": "2026-12-24",
    "kind": "lineups",
-   "et": "2026-12-24 18:42",
-   "rows": 111
+   "et": "2026-12-24 20:56",
+   "rows": 115
   },
   {
    "path": "data/news/NFL_2026-12-24.txt.enc",
@@ -1192,7 +1192,7 @@
    "lg": "NFL",
    "date": "2026-12-24",
    "kind": "lineups",
-   "et": "2026-12-24 18:42",
+   "et": "2026-12-24 20:56",
    "rows": 800
   }
  ],
@@ -1200,23 +1200,24 @@
   "midday": "2026-12-24",
   "evening": "2026-12-24",
   "lineups_a": "2026-12-24",
-  "lineups_b": "2026-12-23",
+  "lineups_b": "2026-12-24",
   "early": "2026-12-24",
   "close_early": "2026-12-20"
  },
  "quota": {
-  "remaining": 35718,
-  "used": 64282
+  "remaining": 35709,
+  "used": 64291
  },
- "updated_utc": "2026-12-24 23:42",
- "et": "2026-12-24 18:42",
+ "updated_utc": "2026-12-25 01:56",
+ "et": "2026-12-24 20:56",
  "kind": "lineups",
  "tier": "full",
- "spent": 18,
+ "spent": 9,
  "errors": [],
  "notes": [
   "CBB: no game odds to save",
   "NBA: no lines to save (0 games in the window)",
+  "NFL: no lines to save (0 games in the window)",
   "NBA lineups: nba.com has no lineups posted for today yet"
  ],
  "main_line_check": {
