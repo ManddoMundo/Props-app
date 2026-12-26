@@ -136,12 +136,12 @@ market lane (books only, no model; 857 sides priced the v3.45 way, 34 rebuilt fr
     NFL rush_yds (older, rebuilt) 1-0  hit 100.0%  books said 55.0%  break-even 53.5%  flat units +0.87  per bet +87.0%
 GAME PRICE LANE (v4.2 shadow, not staked). Hard Rock's price against the sharp-weighted market.
   no sides logged yet
-  fair number check, 727 graded Hard Rock markets (1454 sides): log-loss 0.67528 vs HR 0.67634 | Brier 0.24165 vs HR 0.24209
-    value -100% to -4%: 889 sides, hit 46.0% (avg EV -6.0%), return -4.5%
-    value -4% to +0%: 562 sides, hit 56.0% (avg EV -2.8%), return -2.5%
+  fair number check, 730 graded Hard Rock markets (1460 sides): log-loss 0.67499 vs HR 0.67602 | Brier 0.24151 vs HR 0.24193
+    value -100% to -4%: 891 sides, hit 46.0% (avg EV -6.0%), return -4.5%
+    value -4% to +0%: 566 sides, hit 56.0% (avg EV -2.8%), return -2.6%
     value +0% to +2%: 3 sides, hit 100.0% (avg EV +0.3%), return +90.9%
   FL EXCHANGES (shadow): novig 20-29 (-11.01u, 8 open, CLV +1.1%/53); kalshi 18-18 (-2.96u, 6 open, CLV -1.2%/41)
-  does the fair chance come true (1 canonical side/market): said 51% hit 50% [46-54%] (526); said 58% hit 46% [30-64%] (28); said 65% hit 56% [45-67%] (78); said 78% hit 76% [66-83%] (95)
+  does the fair chance come true (1 canonical side/market): said 51% hit 50% [46-54%] (528); said 58% hit 46% [30-64%] (28); said 65% hit 57% [46-67%] (79); said 78% hit 76% [66-83%] (95)
   PROMOTION TEST: not met
     -- graded sides: 0 (needs >= 200)
     -- closed sides: 0 (needs >= 200)
@@ -149,7 +149,7 @@ GAME PRICE LANE (v4.2 shadow, not staked). Hard Rock's price against the sharp-w
     -- clustered CLV t-stat: None (needs >= 2.0)
     -- share that beat the close: None (needs >= 0.5)
     -- ROI z-score guard: None (needs >= -2.0)
-POLYMARKET WALLET BOARD (v4.2 tracking only). 1966 wallets seen, 7 with 60+ directional NFL/NBA games.
+POLYMARKET WALLET BOARD (v4.2 tracking only). 1984 wallets seen, 7 with 60+ directional NFL/NBA games.
   last pull: 2026-12-25 21:14 ET, tracked list: 150 wallets from Polymarket sports leaderboard; errors: none
   0x5268..135d  games 87 (Neff 49, NBA 69, NFL 18)  dollars 269,336  CLV +0.62% (t=+1.27, post +0.78%)  result -16.52%
   0x2559..b2e3  games 60 (Neff 35, NBA 54, NFL 6)  dollars 126,142  CLV +3.33% (t=+0.53, post +0.39%)  result -8.64%
@@ -197,7 +197,7 @@ NFL SIX-POINT TEASER LEGS (shadow, not staked) since 2026-12-21. A leg has to wi
   the same at the first line logged  none graded yet, 3 open
   favorites -7.5 to -8.5, last line  none graded yet, 1 open
   READ: 0 of 100 underdog legs (about two seasons)
-NFL TOTALS AT THE FIRST LINE (shadow, not staked) since 2026-12-21: 3 graded, 13 open. A side counts at 2+ points off Hard Rock's first total we see
+NFL TOTALS AT THE FIRST LINE (shadow, not staked) since 2026-12-21: 4 graded, 12 open. A side counts at 2+ points off Hard Rock's first total we see
   our side                           1-1 (50.0%)  -0.09 units, -4.5% a bet  | line moved toward 0, against 2, -0.75 points
   blind under, same games            2-0 (100.0%)  +1.86 units, +93.1% a bet  | line moved toward 1, against 1, +0.25 points
   READ: 2 of 150 sides. Pass needs 52.4% or better, a positive return, more units than the blind under, and the line moving toward the sides with t of 2 or more
