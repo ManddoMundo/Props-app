@@ -1,84 +1,69 @@
 {
- "updated_utc": "2026-12-26 01:43",
- "et": "2026-12-25 20:43",
- "run_started_et": "2026-12-25 15:01",
- "requests": 568,
+ "updated_utc": "2026-12-26 01:44",
+ "et": "2026-12-25 20:44",
+ "run_started_et": "2026-12-25 20:43",
+ "requests": 28,
  "every_minutes": 15.0,
  "run_minutes": 345.0,
  "leagues": {
   "NBA": {
-   "pulls": 25,
-   "files": 25,
-   "changed": 184559,
+   "pulls": 1,
+   "files": 1,
+   "changed": 519,
    "last": {
-    "et": "2026-12-25 20:43:00",
+    "et": "2026-12-25 20:43:41",
     "kind": "delta",
     "games": 9,
-    "on_board": 9434,
-    "changed": 3259,
+    "on_board": 9444,
+    "changed": 519,
     "books": {
-     "betmgm": 67,
-     "betrivers": 41,
-     "draftkings": 207,
-     "fanatics": 466,
-     "fanduel": 732,
-     "hardrockbet": 94,
-     "kalshi": 92,
-     "novig": 668,
-     "pinnacle": 25,
-     "polymarket": 123,
-     "prophetx": 675
+     "betmgm": 72,
+     "kalshi": 9,
+     "novig": 246,
+     "polymarket": 48,
+     "prophetx": 138
     },
-    "file": "NBA_2026-12-25_204300.txt.gz.enc",
+    "file": "NBA_2026-12-25_204341.txt.gz.enc",
     "names": {
-     "relay_known": 290,
-     "rewritten": 4,
-     "new": 1,
-     "new_list": [
-      "Jaylen Clark"
-     ]
+     "relay_known": 291,
+     "rewritten": 2,
+     "new": 0,
+     "new_list": []
     }
    }
   },
   "NFL": {
-   "pulls": 25,
-   "files": 25,
-   "changed": 249351,
+   "pulls": 1,
+   "files": 1,
+   "changed": 790,
    "last": {
-    "et": "2026-12-25 20:43:01",
+    "et": "2026-12-25 20:43:54",
     "kind": "delta",
     "games": 15,
-    "on_board": 61773,
-    "changed": 4295,
+    "on_board": 61782,
+    "changed": 790,
     "books": {
-     "draftkings": 105,
-     "fanatics": 302,
-     "fanduel": 34,
-     "hardrockbet": 71,
-     "kalshi": 964,
-     "novig": 1177,
-     "pinnacle": 120,
-     "polymarket": 385,
-     "prophetx": 1060,
-     "betrivers": 46
+     "hardrockbet": 3,
+     "kalshi": 395,
+     "novig": 218,
+     "pinnacle": 2,
+     "polymarket": 40,
+     "prophetx": 131
     },
-    "file": "NFL_2026-12-25_204301.txt.gz.enc",
+    "file": "NFL_2026-12-25_204354.txt.gz.enc",
     "names": {
      "relay_known": 576,
-     "rewritten": 25,
-     "new": 33,
+     "rewritten": 21,
+     "new": 28,
      "new_list": [
       "Craig Reynolds",
       "Jack Westover",
-      "Joe Mixon",
       "Jordan James",
       "Lake McRee",
       "sr367364 Defense",
       "sr4287 Defense",
       "sr4345 Defense",
-      "sr4376 Defense",
       "sr4386 Defense",
-      "sr4387 Defense",
       "sr4388 Defense",
       "sr4389 Defense",
       "sr4390 Defense",
@@ -89,7 +74,6 @@
       "sr4415 Defense",
       "sr4416 Defense",
       "sr4417 Defense",
-      "sr4418 Defense",
       "sr4419 Defense",
       "sr4421 Defense",
       "sr4422 Defense",
@@ -99,18 +83,17 @@
       "sr4426 Defense",
       "sr4427 Defense",
       "sr4429 Defense",
-      "sr4430 Defense",
       "sr4432 Defense"
      ]
     }
    }
   },
   "CBB": {
-   "pulls": 25,
+   "pulls": 1,
    "files": 0,
    "changed": 0,
    "last": {
-    "et": "2026-12-25 20:43:04",
+    "et": "2026-12-25 20:44:08",
     "kind": "full",
     "games": 0,
     "on_board": 0,
