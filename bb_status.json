@@ -1,38 +1,38 @@
 {
- "updated_utc": "2026-12-26 18:38",
- "et": "2026-12-26 13:38",
+ "updated_utc": "2026-12-26 18:52",
+ "et": "2026-12-26 13:52",
  "run_started_et": "2026-12-26 09:22",
- "requests": 449,
+ "requests": 494,
  "every_minutes": 15.0,
  "run_minutes": 345.0,
  "leagues": {
   "NBA": {
-   "pulls": 16,
-   "files": 16,
-   "changed": 270878,
+   "pulls": 17,
+   "files": 17,
+   "changed": 293354,
    "last": {
-    "et": "2026-12-26 13:07:01",
+    "et": "2026-12-26 13:52:01",
     "kind": "delta",
-    "games": 8,
-    "on_board": 53906,
-    "changed": 23284,
+    "games": 19,
+    "on_board": 46889,
+    "changed": 22476,
     "books": {
-     "betmgm": 864,
-     "betrivers": 1171,
-     "draftkings": 2607,
-     "fanatics": 4302,
-     "fanduel": 3381,
-     "hardrockbet": 660,
-     "kalshi": 953,
-     "novig": 3135,
-     "pinnacle": 160,
-     "polymarket": 1052,
-     "prophetx": 4125
+     "betmgm": 1003,
+     "betrivers": 941,
+     "draftkings": 3617,
+     "fanatics": 4477,
+     "fanduel": 2254,
+     "hardrockbet": 771,
+     "kalshi": 1091,
+     "novig": 2657,
+     "pinnacle": 110,
+     "polymarket": 1093,
+     "prophetx": 4224
     },
-    "file": "NBA_2026-12-26_130701.txt.gz.enc",
+    "file": "NBA_2026-12-26_135201.txt.gz.enc",
     "names": {
      "relay_known": 290,
-     "rewritten": 10,
+     "rewritten": 11,
      "new": 1,
      "new_list": [
       "Baba Miller"
@@ -41,32 +41,32 @@
    }
   },
   "NFL": {
-   "pulls": 16,
-   "files": 16,
-   "changed": 108122,
+   "pulls": 17,
+   "files": 17,
+   "changed": 127934,
    "last": {
-    "et": "2026-12-26 13:07:06",
+    "et": "2026-12-26 13:52:09",
     "kind": "delta",
     "games": 23,
-    "on_board": 65448,
-    "changed": 13728,
+    "on_board": 65721,
+    "changed": 19812,
     "books": {
-     "betmgm": 132,
-     "betrivers": 590,
-     "draftkings": 1595,
-     "fanatics": 2310,
-     "hardrockbet": 164,
-     "kalshi": 1311,
-     "novig": 2837,
-     "pinnacle": 29,
-     "polymarket": 1236,
-     "prophetx": 2791,
-     "fanduel": 457
+     "betmgm": 407,
+     "betrivers": 1172,
+     "draftkings": 2428,
+     "fanatics": 3000,
+     "fanduel": 501,
+     "hardrockbet": 544,
+     "kalshi": 2816,
+     "novig": 3340,
+     "pinnacle": 113,
+     "polymarket": 1184,
+     "prophetx": 3889
     },
-    "file": "NFL_2026-12-26_130706.txt.gz.enc",
+    "file": "NFL_2026-12-26_135209.txt.gz.enc",
     "names": {
      "relay_known": 576,
-     "rewritten": 22,
+     "rewritten": 24,
      "new": 28,
      "new_list": [
       "Craig Reynolds",
@@ -102,11 +102,11 @@
    }
   },
   "CBB": {
-   "pulls": 16,
+   "pulls": 17,
    "files": 0,
    "changed": 0,
    "last": {
-    "et": "2026-12-26 13:07:15",
+    "et": "2026-12-26 13:52:19",
     "kind": "full",
     "games": 0,
     "on_board": 0,
@@ -122,11 +122,7 @@
    }
   }
  },
- "errors": [
-  "NBA games: HTTP 502 {\"type\":\"https://developers.cloudflare.com/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-502/\",\"title\":\"Error 502: Bad gateway\",\"status\":502,\"detail\":\"The origin web server ret",
-  "NFL games: HTTP 502 {\"type\":\"https://developers.cloudflare.com/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-502/\",\"title\":\"Error 502: Bad gateway\",\"status\":502,\"detail\":\"The origin web server ret",
-  "CBB games: HTTP 502 {\"type\":\"https://developers.cloudflare.com/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-502/\",\"title\":\"Error 502: Bad gateway\",\"status\":502,\"detail\":\"The origin web server ret"
- ],
+ "errors": [],
  "notes": [],
  "save_failures": []
 }
