@@ -1,8 +1,8 @@
 {
- "updated_utc": "2026-12-26 18:23",
- "et": "2026-12-26 13:23",
+ "updated_utc": "2026-12-26 18:38",
+ "et": "2026-12-26 13:38",
  "run_started_et": "2026-12-26 09:22",
- "requests": 437,
+ "requests": 449,
  "every_minutes": 15.0,
  "run_minutes": 345.0,
  "leagues": {
