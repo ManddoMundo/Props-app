@@ -1,8 +1,8 @@
 {
- "updated_utc": "2026-12-26 18:07",
- "et": "2026-12-26 13:07",
+ "updated_utc": "2026-12-26 18:23",
+ "et": "2026-12-26 13:23",
  "run_started_et": "2026-12-26 09:22",
- "requests": 425,
+ "requests": 437,
  "every_minutes": 15.0,
  "run_minutes": 345.0,
  "leagues": {
@@ -122,7 +122,11 @@
    }
   }
  },
- "errors": [],
+ "errors": [
+  "NBA games: HTTP 502 {\"type\":\"https://developers.cloudflare.com/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-502/\",\"title\":\"Error 502: Bad gateway\",\"status\":502,\"detail\":\"The origin web server ret",
+  "NFL games: HTTP 502 {\"type\":\"https://developers.cloudflare.com/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-502/\",\"title\":\"Error 502: Bad gateway\",\"status\":502,\"detail\":\"The origin web server ret",
+  "CBB games: HTTP 502 {\"type\":\"https://developers.cloudflare.com/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-502/\",\"title\":\"Error 502: Bad gateway\",\"status\":502,\"detail\":\"The origin web server ret"
+ ],
  "notes": [],
  "save_failures": []
 }
