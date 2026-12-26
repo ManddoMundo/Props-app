@@ -1,29 +1,35 @@
 {
- "updated_utc": "2026-12-26 01:44",
- "et": "2026-12-25 20:44",
+ "updated_utc": "2026-12-26 01:58",
+ "et": "2026-12-25 20:58",
  "run_started_et": "2026-12-25 20:43",
- "requests": 28,
+ "requests": 55,
  "every_minutes": 15.0,
  "run_minutes": 345.0,
  "leagues": {
   "NBA": {
-   "pulls": 1,
-   "files": 1,
-   "changed": 519,
+   "pulls": 2,
+   "files": 2,
+   "changed": 7726,
    "last": {
-    "et": "2026-12-25 20:43:41",
+    "et": "2026-12-25 20:58:41",
     "kind": "delta",
     "games": 9,
-    "on_board": 9444,
-    "changed": 519,
+    "on_board": 11346,
+    "changed": 7207,
     "books": {
-     "betmgm": 72,
-     "kalshi": 9,
-     "novig": 246,
-     "polymarket": 48,
-     "prophetx": 138
+     "betmgm": 208,
+     "betrivers": 37,
+     "draftkings": 771,
+     "fanatics": 886,
+     "fanduel": 971,
+     "hardrockbet": 317,
+     "kalshi": 1899,
+     "novig": 720,
+     "pinnacle": 190,
+     "polymarket": 260,
+     "prophetx": 884
     },
-    "file": "NBA_2026-12-25_204341.txt.gz.enc",
+    "file": "NBA_2026-12-25_205841.txt.gz.enc",
     "names": {
      "relay_known": 291,
      "rewritten": 2,
@@ -33,24 +39,26 @@
    }
   },
   "NFL": {
-   "pulls": 1,
-   "files": 1,
-   "changed": 790,
+   "pulls": 2,
+   "files": 2,
+   "changed": 4124,
    "last": {
-    "et": "2026-12-25 20:43:54",
+    "et": "2026-12-25 20:58:41",
     "kind": "delta",
     "games": 15,
-    "on_board": 61782,
-    "changed": 790,
+    "on_board": 61847,
+    "changed": 3334,
     "books": {
-     "hardrockbet": 3,
-     "kalshi": 395,
-     "novig": 218,
-     "pinnacle": 2,
-     "polymarket": 40,
-     "prophetx": 131
+     "hardrockbet": 33,
+     "kalshi": 857,
+     "novig": 890,
+     "polymarket": 371,
+     "prophetx": 773,
+     "fanatics": 295,
+     "fanduel": 77,
+     "pinnacle": 21
     },
-    "file": "NFL_2026-12-25_204354.txt.gz.enc",
+    "file": "NFL_2026-12-25_205841.txt.gz.enc",
     "names": {
      "relay_known": 576,
      "rewritten": 21,
@@ -89,11 +97,11 @@
    }
   },
   "CBB": {
-   "pulls": 1,
+   "pulls": 2,
    "files": 0,
    "changed": 0,
    "last": {
-    "et": "2026-12-25 20:44:08",
+    "et": "2026-12-25 20:58:44",
     "kind": "full",
     "games": 0,
     "on_board": 0,
