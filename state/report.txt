@@ -15,9 +15,9 @@ bets 137, open 3
   AA             16-14  hit 53.3%  units +2.61  dollars +89.81  avg model prob 54.8%
   A              14-9  hit 60.9%  units +0.73  dollars +3.00  avg model prob 55.6%
   BBB            6-4  hit 60.0%  units +0.47  dollars +11.74  avg model prob 52.0%
-  closing line value: 73 bets tracked, average +1.6%, beat the close on 44
+  closing line value: 75 bets tracked, average +1.5%, beat the close on 45
 proof (reporting only; the standing test is in the RUNBOOK):
-  closing line value: 73 tracked, average +1.58%, spread 9.3%, t 1.45 (needs 3 on 200+ bets). At this average it takes about 313 tracked bets. Status: in progress
+  closing line value: 75 tracked, average +1.53%, spread 9.2%, t 1.44 (needs 3 on 200+ bets). At this average it takes about 325 tracked bets. Status: in progress
   flat return a bet: 121 graded, average +4.9%, spread 96%, t 0.56. Results alone need about 5587 bets to show a 3% edge and 2012 for 5%, which is why the closing line is the test
   a normal bad run, edge lane, 44 days replayed 4,000 times at the stakes placed: half the time the worst drop from a high is $267 or more, 1 time in 20 it is $596 or more (119% of the $500 lane); ending result 5th percentile -439, median +68 dollars
   retest, still cleared      3-6  units -6.44  later line -2.1% on 9
@@ -150,7 +150,7 @@ GAME PRICE LANE (v4.2 shadow, not staked). Hard Rock's price against the sharp-w
     -- share that beat the close: None (needs >= 0.5)
     -- ROI z-score guard: None (needs >= -2.0)
 POLYMARKET WALLET BOARD (v4.2 tracking only). 2054 wallets seen, 8 with 60+ directional NFL/NBA games.
-  last pull: 2026-12-26 18:02 ET, tracked list: 150 wallets from Polymarket sports leaderboard; errors: none
+  last pull: 2026-12-26 18:45 ET, tracked list: 150 wallets from Polymarket sports leaderboard; errors: none
   0x5268..135d  games 90 (Neff 51, NBA 72, NFL 18)  dollars 276,751  CLV +0.63% (t=+1.14, post +0.69%)  result -16.74%
   0x2559..b2e3  games 62 (Neff 37, NBA 56, NFL 6)  dollars 131,343  CLV +3.32% (t=+0.57, post +0.43%)  result -3.27%
   0x73c8..e1b1  games 101 (Neff 81, NBA 101, NFL 0)  dollars 183,513  CLV +0.14% (t=+0.22, post +0.05%)  result +11.46%
@@ -164,13 +164,13 @@ COMBINED FAIR PRICE, SHADOW BOOK (tracking only; settings fixed from 2025-26; ju
 days logged: 26, first 2026-11-29, last 2026-12-26
 Best price at any of the seven books
   US books only        logged  123 (39 unders)  graded  114  won 48.2%  return -0.1% a unit (-0.1 units)  | against the later price on 89: +1.28%, beat it 65%
-  + over shift         logged  319 (308 unders)  graded  299  won 44.8%  return -9.3% a unit (-27.8 units)  | against the later price on 247: +0.31%, beat it 52%
-  + Pinnacle + model   logged  177 (76 unders)  graded  169  won 45.0%  return -8.1% a unit (-13.8 units)  | against the later price on 128: +1.54%, beat it 65%
-  + all three          logged  454 (438 unders)  graded  421  won 52.0%  return +3.8% a unit (+16.0 units)  | against the later price on 340: -0.03%, beat it 46%
+  + over shift         logged  319 (308 unders)  graded  299  won 44.8%  return -9.3% a unit (-27.8 units)  | against the later price on 247: +0.29%, beat it 52%
+  + Pinnacle + model   logged  177 (76 unders)  graded  169  won 45.0%  return -8.1% a unit (-13.8 units)  | against the later price on 128: +1.55%, beat it 64%
+  + all three          logged  454 (438 unders)  graded  421  won 52.0%  return +3.8% a unit (+16.0 units)  | against the later price on 340: -0.04%, beat it 46%
 Hard Rock only
   US books only        no sides yet
   + over shift         logged    9 (9 unders)  graded    9  won 33.3%  return -27.2% a unit (-2.5 units)  | against the later price on 6: -0.68%, beat it 50%
-  + Pinnacle + model   logged    4 (2 unders)  graded    3  won 33.3%  return -33.3% a unit (-1.0 units)  | against the later price on 4: +0.30%, beat it 50%
+  + Pinnacle + model   logged    4 (2 unders)  graded    3  won 33.3%  return -33.3% a unit (-1.0 units)  | against the later price on 4: +0.93%, beat it 50%
   + all three          logged   16 (16 unders)  graded   16  won 75.0%  return +58.8% a unit (+9.4 units)  | against the later price on 14: +1.19%, beat it 57%
   where the full-price sides were: betrivers 155, betmgm 136, draftkings 88, fanduel 49, williamhill_us 16, hardrockbet 8, fanatics 2
   with Pinnacle on the line: 248 of 454
