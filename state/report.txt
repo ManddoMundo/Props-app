@@ -136,12 +136,12 @@ market lane (books only, no model; 887 sides priced the v3.45 way, 34 rebuilt fr
     NFL rush_yds (older, rebuilt) 1-0  hit 100.0%  books said 55.0%  break-even 53.5%  flat units +0.87  per bet +87.0%
 GAME PRICE LANE (v4.2 shadow, not staked). Hard Rock's price against the sharp-weighted market.
   no sides logged yet
-  fair number check, 748 graded Hard Rock markets (1496 sides): log-loss 0.67404 vs HR 0.67507 | Brier 0.24106 vs HR 0.2415
-    value -100% to -4%: 913 sides, hit 45.8% (avg EV -6.0%), return -5.1%
-    value -4% to +0%: 580 sides, hit 56.4% (avg EV -2.8%), return -2.0%
+  fair number check, 751 graded Hard Rock markets (1502 sides): log-loss 0.67511 vs HR 0.67617 | Brier 0.24154 vs HR 0.24198
+    value -100% to -4%: 916 sides, hit 45.9% (avg EV -6.0%), return -4.8%
+    value -4% to +0%: 583 sides, hit 56.3% (avg EV -2.8%), return -2.1%
     value +0% to +2%: 3 sides, hit 100.0% (avg EV +0.3%), return +90.9%
   FL EXCHANGES (shadow): novig 20-29 (-11.01u, 10 open, CLV +1.1%/54); kalshi 18-18 (-2.96u, 7 open, CLV -1.2%/42)
-  does the fair chance come true (1 canonical side/market): said 51% hit 50% [46-54%] (541); said 58% hit 46% [30-64%] (28); said 65% hit 58% [47-68%] (83); said 78% hit 76% [67-83%] (96)
+  does the fair chance come true (1 canonical side/market): said 51% hit 50% [46-54%] (543); said 58% hit 46% [30-64%] (28); said 65% hit 58% [47-68%] (83); said 78% hit 75% [66-83%] (97)
   PROMOTION TEST: not met
     -- graded sides: 0 (needs >= 200)
     -- closed sides: 0 (needs >= 200)
@@ -149,15 +149,15 @@ GAME PRICE LANE (v4.2 shadow, not staked). Hard Rock's price against the sharp-w
     -- clustered CLV t-stat: None (needs >= 2.0)
     -- share that beat the close: None (needs >= 0.5)
     -- ROI z-score guard: None (needs >= -2.0)
-POLYMARKET WALLET BOARD (v4.2 tracking only). 2063 wallets seen, 8 with 60+ directional NFL/NBA games.
+POLYMARKET WALLET BOARD (v4.2 tracking only). 2069 wallets seen, 8 with 60+ directional NFL/NBA games.
   last pull: 2026-12-26 21:14 ET, tracked list: 150 wallets from Polymarket sports leaderboard; errors: none
   0x5268..135d  games 91 (Neff 52, NBA 72, NFL 19)  dollars 286,566  CLV +0.65% (t=+1.16, post +0.69%)  result -15.26%
   0x2559..b2e3  games 62 (Neff 37, NBA 56, NFL 6)  dollars 131,343  CLV +3.32% (t=+0.57, post +0.43%)  result -3.27%
   0x73c8..e1b1  games 101 (Neff 81, NBA 101, NFL 0)  dollars 183,513  CLV +0.14% (t=+0.22, post +0.05%)  result +11.46%
   0xdc41..dd7e  games 95 (Neff 64, NBA 86, NFL 9)  dollars 693,784  CLV +0.12% (t=+0.19, post -0.06%)  result +0.10%
-  0xe907..cff6  games 61 (Neff 30, NBA 49, NFL 12)  dollars 102,064  CLV -1.23% (t=-1.37, post -0.65%)  result -1.71%
+  0xe907..cff6  games 62 (Neff 30, NBA 49, NFL 13)  dollars 102,350  CLV -1.23% (t=-1.41, post -0.66%)  result -1.99%
   0x821f..c7d3  games 110 (Neff 109, NBA 110, NFL 0)  dollars 25,548  CLV -0.74% (t=-1.45, post -0.69%)  result +9.38%
-  0x6ac5..4b6e  games 99 (Neff 98, NBA 91, NFL 8)  dollars 6,662,102  CLV -1.45% (t=-1.79, post -1.28%)  result +5.78%
+  0x6ac5..4b6e  games 100 (Neff 99, NBA 91, NFL 9)  dollars 6,731,254  CLV -1.46% (t=-1.82, post -1.29%)  result +4.69%
   0x1610..ae49  games 70 (Neff 64, NBA 70, NFL 0)  dollars 977,779  CLV -3.04% (t=-3.55, post -2.12%)  result +1.59%
 
 COMBINED FAIR PRICE, SHADOW BOOK (tracking only; settings fixed from 2025-26; judge at 200 graded sides under the full price)
@@ -198,7 +198,7 @@ NFL SIX-POINT TEASER LEGS (shadow, not staked) since 2026-12-21. A leg has to wi
   the same at the first line logged  none graded yet, 3 open
   favorites -7.5 to -8.5, last line  1-0 (100.0%)
   READ: 0 of 100 underdog legs (about two seasons)
-NFL TOTALS AT THE FIRST LINE (shadow, not staked) since 2026-12-21: 5 graded, 11 open. A side counts at 2+ points off Hard Rock's first total we see
+NFL TOTALS AT THE FIRST LINE (shadow, not staked) since 2026-12-21: 6 graded, 10 open. A side counts at 2+ points off Hard Rock's first total we see
   our side                           1-2 (33.3%)  -1.09 units, -36.4% a bet  | line moved toward 0, against 3, -0.83 points (t -5.0)
   blind under, same games            2-1 (66.7%)  +0.86 units, +28.7% a bet  | line moved toward 1, against 2, -0.17 points (t -0.3)
   READ: 3 of 150 sides. Pass needs 52.4% or better, a positive return, more units than the blind under, and the line moving toward the sides with t of 2 or more
