@@ -15,9 +15,9 @@ bets 139, open 2
   AA             16-16  hit 50.0%  units +0.61  dollars +39.81  avg model prob 55.1%
   A              14-10  hit 58.3%  units +0.48  dollars -3.25  avg model prob 55.1%
   BBB            6-4  hit 60.0%  units +0.47  dollars +11.74  avg model prob 52.0%
-  closing line value: 75 bets tracked, average +1.4%, beat the close on 45
+  closing line value: 76 bets tracked, average +1.4%, beat the close on 46
 proof (reporting only; the standing test is in the RUNBOOK):
-  closing line value: 75 tracked, average +1.41%, spread 9.3%, t 1.31 (needs 3 on 200+ bets). At this average it takes about 393 tracked bets. Status: in progress
+  closing line value: 76 tracked, average +1.42%, spread 9.3%, t 1.33 (needs 3 on 200+ bets). At this average it takes about 385 tracked bets. Status: in progress
   flat return a bet: 124 graded, average +2.3%, spread 96%, t 0.27. Results alone need about 5609 bets to show a 3% edge and 2019 for 5%, which is why the closing line is the test
   a normal bad run, edge lane, 44 days replayed 4,000 times at the stakes placed: half the time the worst drop from a high is $301 or more, 1 time in 20 it is $663 or more (133% of the $500 lane); ending result 5th percentile -515, median +10 dollars
   retest, still cleared      3-7  units -6.69  later line -1.4% on 10
@@ -140,7 +140,7 @@ GAME PRICE LANE (v4.2 shadow, not staked). Hard Rock's price against the sharp-w
     value -100% to -4%: 945 sides, hit 46.1% (avg EV -5.9%), return -4.3%
     value -4% to +0%: 602 sides, hit 55.8% (avg EV -2.8%), return -2.9%
     value +0% to +2%: 3 sides, hit 100.0% (avg EV +0.3%), return +90.9%
-  FL EXCHANGES (shadow): novig 21-29 (-10.03u, 11 open, CLV +0.8%/54); kalshi 18-18 (-2.96u, 8 open, CLV -1.5%/42)
+  FL EXCHANGES (shadow): novig 21-29 (-10.03u, 11 open, CLV +0.7%/56); kalshi 18-18 (-2.96u, 8 open, CLV -1.4%/43)
   does the fair chance come true (1 canonical side/market): said 51% hit 50% [46-55%] (559); said 58% hit 52% [35-68%] (31); said 65% hit 57% [47-67%] (87); said 78% hit 76% [66-83%] (98)
   PROMOTION TEST: not met
     -- graded sides: 0 (needs >= 200)
@@ -150,7 +150,7 @@ GAME PRICE LANE (v4.2 shadow, not staked). Hard Rock's price against the sharp-w
     -- share that beat the close: None (needs >= 0.5)
     -- ROI z-score guard: None (needs >= -2.0)
 POLYMARKET WALLET BOARD (v4.2 tracking only). 2101 wallets seen, 8 with 60+ directional NFL/NBA games.
-  last pull: 2026-12-27 11:31 ET, tracked list: 150 wallets from Polymarket sports leaderboard; errors: none
+  last pull: 2026-12-27 12:25 ET, tracked list: 150 wallets from Polymarket sports leaderboard; errors: none
   0x5268..135d  games 94 (Neff 54, NBA 75, NFL 19)  dollars 298,331  CLV +0.78% (t=+1.30, post +0.79%)  result -11.91%
   0x2559..b2e3  games 65 (Neff 38, NBA 59, NFL 6)  dollars 145,370  CLV +3.25% (t=+0.57, post +0.42%)  result +3.68%
   0x73c8..e1b1  games 107 (Neff 86, NBA 107, NFL 0)  dollars 200,562  CLV +0.29% (t=+0.35, post +0.14%)  result +10.35%
@@ -196,7 +196,7 @@ COLLEGE GAME PRICES (shadow, not staked) since 2026-12-21: Hard Rock against the
 NFL SIX-POINT TEASER LEGS (shadow, not staked) since 2026-12-21. A leg has to win 73.9% for a two-leg teaser at -120 to break even
   underdogs +1.5 to +2.5, last line  none graded yet, 2 open
   the same at the first line logged  none graded yet, 3 open
-  favorites -7.5 to -8.5, last line  1-0 (100.0%)
+  favorites -7.5 to -8.5, last line  1-0 (100.0%), 1 open
   READ: 0 of 100 underdog legs (about two seasons)
 NFL TOTALS AT THE FIRST LINE (shadow, not staked) since 2026-12-21: 6 graded, 10 open. A side counts at 2+ points off Hard Rock's first total we see
   our side                           1-2 (33.3%)  -1.09 units, -36.4% a bet  | line moved toward 0, against 3, -0.83 points (t -5.0)
