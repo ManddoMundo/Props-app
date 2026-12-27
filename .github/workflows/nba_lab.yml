@@ -1,5 +1,5 @@
 # Fair Line lab: NBA improvement round (project file 90, parts B and C). Runs only on a push to the nba-lab branch.
-# Reads the closing files and the shadow book, writes ONE file of counts and averages (lab/nba_loop.md) back to nba-lab.
+# Reads the closing files and the shadow book, writes ONE file of counts and averages (lab/nba_loop2.md) back to nba-lab.
 # No pick, no price, no player name, no credits. main, the books branch and the app are never written.
 name: NBA lab read
 on:
@@ -50,17 +50,16 @@ jobs:
           cd /home/claude/props/src
           { echo "# NBA lab read"; echo; echo "Commit $GITHUB_SHA"; } > "$RUNNER_TEMP/read.md"
           for t in old new; do mkdir -p "$RUNNER_TEMP/$t"; cp "$GITHUB_WORKSPACE/lab/proj_$t.parquet" "$RUNNER_TEMP/$t/nba_round_proj.parquet"; cp "$GITHUB_WORKSPACE/lab/disp_$t.json" "$RUNNER_TEMP/$t/nba_round_disp.json"; done
-          if ! { python3 nba_round_cmp.py "$RUNNER_TEMP/old" "$RUNNER_TEMP/new" "$RUNNER_TEMP/close" && echo "# OLD" && python3 nba_round_read.py "$RUNNER_TEMP/old" "$RUNNER_TEMP/close" \
-              && echo "# NEW" && python3 nba_round_read.py "$RUNNER_TEMP/new" "$RUNNER_TEMP/close"; } >> "$RUNNER_TEMP/read.md" 2> "$RUNNER_TEMP/read.err"; then
+          if ! { python3 nba_round_cmp.py "$RUNNER_TEMP/old" "$RUNNER_TEMP/new" "$RUNNER_TEMP/close"; } >> "$RUNNER_TEMP/read.md" 2> "$RUNNER_TEMP/read.err"; then
             echo "STOPPED: $(tail -n 1 "$RUNNER_TEMP/read.err" | sed 's/:.*//' | cut -c1-60) $(grep -o 'line [0-9]*' "$RUNNER_TEMP/read.err" | tail -n 1)" >> "$RUNNER_TEMP/read.md"
           fi
           cat "$RUNNER_TEMP/read.md" >> "$GITHUB_STEP_SUMMARY"
       - name: Save the totals to the lab branch
         run: |
           set -euo pipefail
-          mkdir -p lab && cp "$RUNNER_TEMP/read.md" lab/nba_loop.md
+          mkdir -p lab && cp "$RUNNER_TEMP/read.md" lab/nba_loop2.md
           git config user.name "fair-line-lab"; git config user.email "actions@users.noreply.github.com"
-          git add lab/nba_loop.md && git commit -qm "NBA lab read" && git push -q origin HEAD:nba-lab
+          git add lab/nba_loop2.md && git commit -qm "NBA lab read" && git push -q origin HEAD:nba-lab
       - name: Remove the readable files
         if: always()
         run: rm -rf "$RUNNER_TEMP/close" "$RUNNER_TEMP/proj" "$RUNNER_TEMP/read.err"

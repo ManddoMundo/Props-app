@@ -27,9 +27,9 @@ for lab, ms in (("pts", ["pts"]), ("reb", ["reb"]), ("ast", ["ast"]), ("fg3", ["
     for s in (2026, 2027):
         z = a.m.isin(ms) & (a.s == s); x, y = a[z].copy(), b[z].copy()
         if len(ms) > 1:
+            rt = np.sqrt(x.mm.values)      # fixed Dec 27: the first version scaled the new column with an already scaled number
             for t in (x, y):
-                for c in ("mu", "y"): t[c] = t[c] / np.sqrt(x.mm)
-                t["mm"] = np.sqrt(x.mm)
+                for c in ("mu", "y", "mm"): t[c] = t[c].values / rt
         u, v = sh(x, x.d), sh(y, x.d); i = rng.integers(0, len(u), (4000, len(u))); f = lambda t: t[i, 0].sum(1) / t[i, 1].sum(1)
         mi = lambda c, t: np.abs(t.y - t[c]).mean()
         print(f"| {lab} | {s} | {mi('mm', x):.4f} | {mi('mu', x):.4f} | {mi('mu', y):.4f} | {u[:, 0].sum() / u[:, 1].sum():+.3f} | {v[:, 0].sum() / v[:, 1].sum():+.3f} ({np.percentile(f(v), 2.5):+.2f} to {np.percentile(f(v), 97.5):+.2f}) | {np.mean(f(v) > f(u)):.0%} |")
