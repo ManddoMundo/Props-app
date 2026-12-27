@@ -177,7 +177,7 @@ Hard Rock only
 College paper test (tracking only) since 2026-12-01: first line 75-80-0, -13.00 units, line moved toward the pick 36 of 47 | closing line 75-74-0, -7.10 units | open 0
 College props shadow book (tracking only) since 2026-12-01: 1242 graded of 500 needed, model side 695-547 +21.18 units, average miss 3.5 against the line's 3.51, 0 open
 College prop picks (tracking only; model 10% or more above the books on its side): 296-213 +34.95 units | overs 13-13 -2.11 | unders 283-200 +37.06 | at Hard Rock 38-32 -2.64 | 0 open
-COLLEGE TOTALS AT THE FIRST LINE (shadow, not staked) since 2026-12-21: 84 graded, 0 open. A side counts at 3+ points off.
+COLLEGE TOTALS AT THE FIRST LINE (shadow, not staked) since 2026-12-21: 84 graded, 1 open. A side counts at 3+ points off.
   shipped, Hard Rock when logged     1-0 (100.0%)  +0.87 units, +87.0% a bet  | line moved toward 1, against 0, +20.00 points
   v2, Hard Rock when logged          1-1 (50.0%)  -0.09 units, -4.5% a bet  | line moved toward 1, against 1, -4.00 points
   shipped, market's first line       10-5 (66.7%)  +4.09 units, +27.3% a bet  | line moved toward 9, against 6, +3.43 points
