@@ -1,0 +1,64 @@
+# Fair Line lab: NBA improvement round (project file 90, parts B and C). Runs only on a push to the nba-lab branch.
+# Reads the closing files and the shadow book, writes ONE file of counts and averages (lab/nba_round.md) back to nba-lab.
+# No pick, no price, no player name, no credits. main, the books branch and the app are never written.
+name: NBA lab read
+on:
+  push:
+    branches: [nba-lab]
+    paths: ["pipeline/nba_round_*.py", ".github/workflows/nba_lab.yml"]
+permissions:
+  contents: write
+concurrency:
+  group: nba-lab-read
+  cancel-in-progress: false
+jobs:
+  read:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: nba-lab
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Open the books (read only)
+        env:
+          RELAY_PASS: ${{ secrets.RELAY_PASS }}
+        run: bash pipeline/site_job.sh open
+      - name: Public box scores
+        run: |
+          set -euo pipefail
+          S=https://github.com/sportsdataverse/sportsdataverse-data/releases/download
+          cd /home/claude/props/data
+          for y in 2025 2026 2027; do curl -sSfL --retry 3 -o nba_pb_$y.parquet $S/espn_nba_player_boxscores/player_box_$y.parquet; done
+      - name: Open the NBA closing files (temporary folder, never the repository)
+        env:
+          RELAY_PASS: ${{ secrets.RELAY_PASS }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/close" "$RUNNER_TEMP/proj"; n=0
+          for f in data/history/NBA_*.txt.enc; do
+            b=$(basename "${f%.enc}")
+            case "$b" in *_am.txt) continue;; esac
+            openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -md sha256 -pass env:RELAY_PASS -in "$f" -out "$RUNNER_TEMP/close/$b"; n=$((n+1))
+          done
+          echo "closing files opened: $n"
+      - name: Read
+        run: |
+          set -euo pipefail
+          cd /home/claude/props/src
+          { echo "# NBA lab read"; echo; echo "Commit $GITHUB_SHA"; } > "$RUNNER_TEMP/read.md"
+          if ! { python3 nba_round_proj.py "$RUNNER_TEMP/proj" && python3 nba_round_read.py "$RUNNER_TEMP/proj" "$RUNNER_TEMP/close" /home/claude/props/out/fshadow.json; } >> "$RUNNER_TEMP/read.md" 2> "$RUNNER_TEMP/read.err"; then
+            echo "STOPPED: $(tail -n 1 "$RUNNER_TEMP/read.err" | sed 's/:.*//' | cut -c1-60) $(grep -o 'line [0-9]*' "$RUNNER_TEMP/read.err" | tail -n 1)" >> "$RUNNER_TEMP/read.md"
+          fi
+          cat "$RUNNER_TEMP/read.md" >> "$GITHUB_STEP_SUMMARY"
+      - name: Save the totals to the lab branch
+        run: |
+          set -euo pipefail
+          mkdir -p lab && cp "$RUNNER_TEMP/read.md" lab/nba_round.md
+          git config user.name "fair-line-lab"; git config user.email "actions@users.noreply.github.com"
+          git add lab/nba_round.md && git commit -qm "NBA lab read" && git push -q origin HEAD:nba-lab
+      - name: Remove the readable files
+        if: always()
+        run: rm -rf "$RUNNER_TEMP/close" "$RUNNER_TEMP/proj" "$RUNNER_TEMP/read.err"
