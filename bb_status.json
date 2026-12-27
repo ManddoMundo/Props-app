@@ -1,71 +1,74 @@
 {
- "updated_utc": "2026-12-27 22:23",
- "et": "2026-12-27 17:23",
+ "updated_utc": "2026-12-27 22:38",
+ "et": "2026-12-27 17:38",
  "run_started_et": "2026-12-27 15:03",
- "requests": 578,
+ "requests": 625,
  "every_minutes": 15.0,
  "run_minutes": 345.0,
  "leagues": {
   "NBA": {
-   "pulls": 12,
-   "files": 12,
-   "changed": 269880,
+   "pulls": 13,
+   "files": 13,
+   "changed": 303394,
    "last": {
-    "et": "2026-12-27 17:23:00",
+    "et": "2026-12-27 17:38:00",
     "kind": "delta",
     "games": 15,
-    "on_board": 75051,
-    "changed": 28118,
+    "on_board": 75801,
+    "changed": 33514,
     "books": {
-     "betmgm": 430,
-     "betrivers": 898,
-     "draftkings": 3591,
-     "fanatics": 4712,
-     "fanduel": 5490,
-     "hardrockbet": 539,
-     "kalshi": 1398,
-     "novig": 3885,
-     "polymarket": 1236,
-     "prophetx": 5552,
-     "pinnacle": 86
+     "betmgm": 225,
+     "betrivers": 1259,
+     "draftkings": 3856,
+     "fanatics": 5588,
+     "fanduel": 6741,
+     "hardrockbet": 1224,
+     "kalshi": 1651,
+     "novig": 4023,
+     "pinnacle": 86,
+     "polymarket": 1732,
+     "prophetx": 6497
     },
-    "file": "NBA_2026-12-27_172300.txt.gz.enc",
+    "file": "NBA_2026-12-27_173800.txt.gz.enc",
     "names": {
      "relay_known": 294,
      "rewritten": 14,
-     "new": 1,
+     "new": 3,
      "new_list": [
+      "Bub Carrington",
+      "Jock Landale",
       "Malik Monk"
      ]
     }
    }
   },
   "NFL": {
-   "pulls": 12,
-   "files": 12,
-   "changed": 46424,
+   "pulls": 13,
+   "files": 13,
+   "changed": 49688,
    "last": {
-    "et": "2026-12-27 17:23:08",
+    "et": "2026-12-27 17:38:08",
     "kind": "delta",
     "games": 17,
-    "on_board": 11987,
-    "changed": 1534,
+    "on_board": 12767,
+    "changed": 3264,
     "books": {
-     "betrivers": 5,
-     "draftkings": 12,
-     "fanatics": 275,
-     "hardrockbet": 12,
-     "kalshi": 245,
-     "novig": 404,
-     "pinnacle": 3,
-     "polymarket": 135,
-     "prophetx": 372,
-     "betmgm": 38
+     "betmgm": 73,
+     "betrivers": 233,
+     "draftkings": 461,
+     "fanatics": 368,
+     "hardrockbet": 99,
+     "kalshi": 392,
+     "novig": 448,
+     "pinnacle": 18,
+     "polymarket": 695,
+     "prophetx": 403,
+     "fanduel": 33
     },
-    "file": "NFL_2026-12-27_172308.txt.gz.enc",
+    "file": "NFL_2026-12-27_173808.txt.gz.enc",
     "names": {
      "relay_known": 581,
-     "rewritten": 13,
+     "rewritten": 14,
      "new": 10,
      "new_list": [
       "Jordan James",
@@ -83,23 +86,21 @@
    }
   },
   "CBB": {
-   "pulls": 12,
-   "files": 12,
-   "changed": 3589,
+   "pulls": 13,
+   "files": 13,
+   "changed": 3961,
    "last": {
-    "et": "2026-12-27 17:23:12",
+    "et": "2026-12-27 17:38:12",
     "kind": "delta",
     "games": 12,
     "on_board": 1580,
-    "changed": 377,
+    "changed": 372,
     "books": {
-     "betmgm": 2,
-     "fanatics": 3,
-     "kalshi": 49,
-     "novig": 152,
-     "polymarket": 170
+     "kalshi": 53,
+     "novig": 172,
+     "polymarket": 147
     },
-    "file": "CBB_2026-12-27_172312.txt.gz.enc",
+    "file": "CBB_2026-12-27_173812.txt.gz.enc",
     "names": {
      "relay_known": 355,
      "rewritten": 0,
