@@ -3,6 +3,7 @@ Since v3.50 the points and threes rates are built from shots taken and shooting 
 Walk-forward: every feature for a game is built only from games played before it."""
 import json, os
 from collections import defaultdict, deque
+from datetime import date
 import numpy as np, pandas as pd
 from common import fit_dispersion, score, norm, pid_str, load_news, load_lineups, moved_clubs
 import track      # v4.8.0: NBA.com tracking stats in the assists and rebounds rates
@@ -39,6 +40,19 @@ SHOT = ["a2", "m2", "a3", "m3", "fa", "fm"]
 SH_N = dict(p2=60.0, p3=120.0, pf=40.0)
 HL3, N3 = 100.0, 240.0
 D3 = 0.5 ** (1 / HL3)
+# v4.36.0 how long old form counts after a change of club, a long layoff or a new season (project file 90). Before, history was
+# only cut at a new season (kept at CARRY) and a player who changed clubs carried his old club's shots and minutes over whole.
+# Points and threes now keep their own memory (rebounds and assists stay on the old one: the same change did not pass for them).
+#   first game for a new club: keep CLUB_M of the minutes history, CLUB_P of the shots behind points, CLUB_3 of the threes volume
+#   a new season: keep CARRY_P of the shots behind points and CARRY_3 of the threes (volume and percentage)
+#   back after GAP_DAYS or more inside a season: keep GAP_3 of the threes volume
+# Chosen on 2021-22 to 2024-25, scored once on 2025-26 and 2026-27 (29,951 player-games): points miss -0.19%, threes -0.04%,
+# minutes -0.24%, each better in both seasons; first 15 games at a new club: points -1.2%, minutes -2.2%.
+# To restore the old build exactly: CLUB_M = CLUB_P = CLUB_3 = GAP_3 = 1.0 and CARRY_P = CARRY_3 = CARRY.
+CLUB_M, CLUB_P, CLUB_3 = 0.25, 0.2, 0.5
+CARRY_P, CARRY_3 = 0.3, 0.45
+GAP_3, GAP_DAYS = 0.35, 45
+PSH = ["a2", "m2", "a3", "m3", "fa", "fm", "min"]      # what the points memory holds; the threes memory holds a3 and min
 ROT_T = 250.0       # live lineup with no news: fill the rotation by minutes to this team total (walk-forward tested, CHANGELOG v1.3)
 ROT_T_NEWS = 246.0  # with lineup news. v3.16: replayed 2025-26 as the desk sees it at noon (last game's roster, the official
                     # injury report at noon). Tuned on games to Jan 31: 236 under-projected points by 0.23 a player, 246 by 0.10;
@@ -89,19 +103,23 @@ class State:
             f["r_" + k] = (s[k] + PM0 * self.pri[pos][k]) / (s["minr" if k == "reb" else "min"] + PM0)      # v3.53: rebounds on their own memory
         if self.spri:      # v3.50 the shot build (see SHOT_ON above)
             P = self.spri[pos]
-            v2, v3, vf = ((s[a] + PM0 * P[v]) / (s["min"] + PM0) for v, a in (("v2", "a2"), ("v3", "a3"), ("vf", "fa")))
-            p2, p3, pf = ((s[m] + SH_N[k] * P[k]) / (s[a] + SH_N[k]) for k, m, a in (("p2", "m2", "a2"), ("p3", "m3", "a3"), ("pf", "fm", "fa")))
+            v2, v3, vf, p2, p3, pf = self.shots(s, P)
             f["r_pts"] = 2 * v2 * p2 + 3 * v3 * p3 + vf * pf
-            f["r_fg3"] = v3 * (s["m3L"] + N3 * P["p3"]) / (s["a3L"] + N3)
+            f["r_fg3"] = (s["3a3"] + PM0 * P["v3"]) / (s["3min"] + PM0) * (s["m3L"] + N3 * P["p3"]) / (s["a3L"] + N3)
         return f
+
+    @staticmethod
+    def shots(s, P):
+        """Tries per minute and steadied percentages from the points memory (v4.36.0: its own keys, "P" in front)."""
+        v = [(s["P" + a] + PM0 * P[k]) / (s["Pmin"] + PM0) for k, a in (("v2", "a2"), ("v3", "a3"), ("vf", "fa"))]
+        return v + [(s["P" + m] + SH_N[k] * P[k]) / (s["P" + a] + SH_N[k]) for k, m, a in (("p2", "m2", "a2"), ("p3", "m3", "a3"), ("pf", "fm", "fa"))]
 
     def shot_view(self, pid, pos, recent):
         """v3.50, for the page only: the parts of the shot build (per 36 minutes and the steadied percentages), the per-minute
         rates the old build would have used, and his shots and shooting over his last 10 and last 60 games (recent = his box
         score rows, oldest first). a/b rows: games, shots a game, threes tried a game, true shooting, three-point percentage."""
         s, P = self.pl[pid], self.spri[pos]
-        v2, v3, vf = ((s[a] + PM0 * P[v]) / (s["min"] + PM0) for v, a in (("v2", "a2"), ("v3", "a3"), ("vf", "fa")))
-        p2, p3, pf = ((s[m] + SH_N[k] * P[k]) / (s[a] + SH_N[k]) for k, m, a in (("p2", "m2", "a2"), ("p3", "m3", "a3"), ("pf", "fm", "fa")))
+        v2, v3, vf, p2, p3, pf = self.shots(s, P)
         p3L = (s["m3L"] + N3 * P["p3"]) / (s["a3L"] + N3)
 
         def cut(z):
@@ -125,21 +143,31 @@ class State:
             T[k] += tot; O[k + "_a"] += tot
         for r in rows:
             pid = r["pid"]; s = self.pl[pid]
-            if self.ps.get(pid, season) != season:
+            L = self.last[pid]; new = self.ps.get(pid, season) != season
+            club = bool(L["team"]) and L["team"][-1] != t      # v4.36.0: his first game for a new club
+            gap = bool(L["meta"]) and not new and (date.fromisoformat(r["gd"][:10]) - date.fromisoformat(L["meta"][-1][0][:10])).days >= GAP_DAYS
+            if new:
                 s["mw"] *= 0.35; s["w"] *= 0.35
-                for k in BASE + ["min", "minr"] + SHOT + ["a3L", "m3L"]:
+                for k in BASE + ["min", "minr"]:
                     s[k] *= CARRY
+                s["a3L"] *= CARRY_3; s["m3L"] *= CARRY_3
+            if club: s["mw"] *= CLUB_M; s["w"] *= CLUB_M
+            fp = DR * (CARRY_P if new else 1.0) * (CLUB_P if club else 1.0)
+            f3 = DR * (CARRY_3 if new else 1.0) * (CLUB_3 if club else 1.0) * (GAP_3 if gap else 1.0)
+            for k in PSH:
+                s["P" + k] = s["P" + k] * fp + r[k]
+            for k in ("a3", "min"):
+                s["3" + k] = s["3" + k] * f3 + r[k]
             self.ps[pid] = season
             s["mw"] *= DM; s["w"] *= DM
-            for k in BASE + ["min"] + SHOT:
+            for k in BASE + ["min"]:
                 s[k] *= DRB if k == "reb" else DR
             s["minr"] *= DRB      # v3.53: the minutes behind the rebounds rate, on the rebounds memory
             s["a3L"] *= D3; s["m3L"] *= D3
             s["mw"] += r["min"]; s["w"] += 1; s["min"] += r["min"]; s["minr"] += r["min"]; s["n"] += 1
-            for k in BASE + SHOT:
+            for k in BASE:
                 s[k] += r[k]
             s["a3L"] += r["a3"]; s["m3L"] += r["m3"]
-            L = self.last[pid]
             for k in BASE + ["min"]:
                 L[k].append(float(r[k]))
             L["meta"].append((r["gd"], o)); L["team"].append(t); L["start"].append(bool(r["starter"]))

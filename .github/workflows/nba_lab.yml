@@ -49,7 +49,8 @@ jobs:
           set -euo pipefail
           cd /home/claude/props/src
           { echo "# NBA lab read"; echo; echo "Commit $GITHUB_SHA"; } > "$RUNNER_TEMP/read.md"
-          if ! { python3 nba_round_proj.py "$RUNNER_TEMP/proj" && python3 nba_round_read.py "$RUNNER_TEMP/proj" "$RUNNER_TEMP/close" /home/claude/props/out/fshadow.json; } >> "$RUNNER_TEMP/read.md" 2> "$RUNNER_TEMP/read.err"; then
+          if ! { echo "# OLD FORM SETTINGS" && OLD_FORM=1 python3 nba_round_proj.py "$RUNNER_TEMP/proj" && python3 nba_round_read.py "$RUNNER_TEMP/proj" "$RUNNER_TEMP/close" \
+              && echo "# NEW FORM SETTINGS (v4.36.0)" && python3 nba_round_proj.py "$RUNNER_TEMP/proj" && python3 nba_round_read.py "$RUNNER_TEMP/proj" "$RUNNER_TEMP/close"; } >> "$RUNNER_TEMP/read.md" 2> "$RUNNER_TEMP/read.err"; then
             echo "STOPPED: $(tail -n 1 "$RUNNER_TEMP/read.err" | sed 's/:.*//' | cut -c1-60) $(grep -o 'line [0-9]*' "$RUNNER_TEMP/read.err" | tail -n 1)" >> "$RUNNER_TEMP/read.md"
           fi
           cat "$RUNNER_TEMP/read.md" >> "$GITHUB_STEP_SUMMARY"

@@ -67,7 +67,7 @@ def main():
         r = BY.get((day, key)); bet = {b: x for b, x in q.items() if b in CFG["bet_books"]}
         if r is None or not bet or not r.y_min > 0: continue
         im = {b: imp(mkt, x[0], (1 / dec(x[1])) / (1 / dec(x[1]) + 1 / dec(x[2]))) for b, x in q.items()}
-        R.append(dict(date=day, mkt=mkt, r=r, bet=bet, mm=float(np.median(list(im.values()))), nb=len(im) - 1, mu=getattr(r, "mu_" + mkt), y=getattr(r, mkt), season=r.season))
+        R.append(dict(date=day, mkt=mkt, r=r, bet=bet, q=q, mm=float(np.median(list(im.values()))), nb=len(im) - 1, mu=getattr(r, "mu_" + mkt), y=getattr(r, mkt), season=r.season))
     print(f"\nprops matched: {len(R):,} on {len({x['date'] for x in R})} days ({dict(C.Counter(int(x['season']) for x in R))})")
     cen = {}
     g = C.defaultdict(list)
@@ -96,7 +96,7 @@ def main():
                 for sd, a, l, ca, cl, px in (("Over", po, pu, co, cu, o), ("Under", pu, po, cu, co, u)):
                     p = a / (a + l); edge = p - 1 / dec(px); ev = a * (dec(px) - 1) - l; adj = ev * (conf * (.85 if edge >= .10 else 1) if ev > 0 else 1)
                     if not (CFG["min_odds"] <= px <= CFG["max_odds"] and CFG["min_edge"] <= edge <= CFG["max_edge"] and adj >= CFG["min_adj_ev"] and ca / (ca + cl) - 1 / dec(px) <= CFG["hold_edge"]["NBA"]): continue
-                    if best is None or adj > best["adj"]: best = dict(date=x["date"], season=x["season"], mkt=mkt, side=sd, line=li, px=px, p=p, adj=adj, y=x["y"], book=b, id=r.pid)
+                    if best is None or adj > best["adj"]: best = dict(date=x["date"], season=x["season"], mkt=mkt, side=sd, line=li, px=px, p=p, adj=adj, y=x["y"], book=b, id=r.pid, same=float(np.median([v[0] for k2, v in x["q"].items() if k2 != b])) == li)
             if best and best["y"] != best["line"]: rows.append(best)
         z = pd.DataFrame(rows); z["win"] = ((z.y > z.line) == (z.side == "Over")).astype(int); z["pl"] = np.where(z.win == 1, z.px.map(dec) - 1, -1.0)
         for s in (2026, 2027):
@@ -111,6 +111,17 @@ def main():
             print(row(q[(q.mkt == "ast") & (q.date < med)], "ast first half")); print(row(q[(q.mkt == "ast") & (q.date >= med)], "ast second half"))
             for lab, mk in (("three a day, all three markets", ("pts", "reb", "ast")), ("three a day, no assists", ("pts", "reb")), ("three a day, threes in for assists", ("pts", "reb", "fg3"))):
                 t = q[q.mkt.isin(mk)].sort_values("adj", ascending=False).drop_duplicates(["date", "id"]).groupby("date").head(3); print(row(t, lab))
+            if s == 2026 and w >= .2:      # file 90, part D: checks 1, 2, 3 and 5
+                f = q[q.mkt == "fg3"]; ds = sorted(f.date.unique()); h = ds[len(ds) // 2]
+                print(f"\n### Threes checks, weight {w:.2f}\n" + HEAD); print(row(f[f.date < h], "first half")); print(row(f[f.date >= h], "second half"))
+                print(row(f[f.side == "Over"], "overs")); print(row(f[f.side == "Under"], "unders"))
+                for b in sorted(f.book.unique()): print(row(f[f.book != b], f"without {b} ({int((f.book == b).sum())} sides)"))
+                print(row(f[f.same], "same line as the others")); print(row(f[~f.same.astype(bool)], "a different line"))
+                for lab, mk in (("three a day, no threes", ("pts", "reb", "ast")), ("three a day, threes added", ("pts", "reb", "ast", "fg3"))):
+                    print(row(q[q.mkt.isin(mk)].sort_values("adj", ascending=False).drop_duplicates(["date", "id"]).groupby("date").head(3), lab))
+            if s == 2027:
+                for lab, mk in (("three a day, no threes", ("pts", "reb", "ast")), ("three a day, threes added", ("pts", "reb", "ast", "fg3"))):
+                    print(row(q[q.mkt.isin(mk)].sort_values("adj", ascending=False).drop_duplicates(["date", "id"]).groupby("date").head(3), lab))
     if FS and os.path.exists(FS):
         S = [x for x in json.load(open(FS)) if x["scope"] == "best" and x["status"] in ("won", "lost")]
         print("\n## The combined fair price shadow book, best price\n" + HEAD)

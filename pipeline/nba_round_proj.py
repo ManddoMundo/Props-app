@@ -6,6 +6,8 @@ import numpy as np, pandas as pd
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import nba
 from common import fit_dispersion, norm, pid_str
+if os.environ.get('OLD_FORM'):      # the build before v4.36.0
+    nba.CLUB_M = nba.CLUB_P = nba.CLUB_3 = nba.GAP_3 = 1.0; nba.CARRY_P = nba.CARRY_3 = nba.CARRY
 D, OUT = nba.D, sys.argv[1] if len(sys.argv) > 1 else "."
 B = nba.BASE
 
