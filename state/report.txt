@@ -1,47 +1,47 @@
-bets 137, open 3
-  all            67-54  hit 55.4%  units +3.00  dollars +71.93  avg model prob 57.3%
+bets 137, open 2
+  all            67-55  hit 54.9%  units +2.00  dollars +46.93  avg model prob 57.3%
   best bets      16-16  hit 50.0%  units -2.66  dollars -56.89  avg model prob 56.8%
-  edge lane      62-53  hit 53.9%  units +2.41  dollars +57.32  avg model prob 56.0%
+  edge lane      62-54  hit 53.4%  units +1.41  dollars +32.32  avg model prob 56.0%
   confident      5-1  hit 83.3%  units +0.58  dollars +14.61  avg model prob 81.1%
-  NBA            62-50  hit 55.4%  units +3.18  dollars +91.26  avg model prob 56.7%
+  NBA            62-51  hit 54.9%  units +2.18  dollars +66.26  avg model prob 56.7%
   NFL            5-4  hit 55.6%  units -0.18  dollars -19.33  avg model prob 64.5%
-  ast            33-33  hit 50.0%  units -1.80  dollars +28.57  avg model prob 53.9%
+  ast            33-34  hit 49.3%  units -2.80  dollars +3.57  avg model prob 53.9%
   pass_yds       1-1  hit 50.0%  units -0.47  dollars +12.83  avg model prob 72.7%
   pts            14-9  hit 60.9%  units +1.43  dollars +42.39  avg model prob 61.6%
   reb            15-8  hit 65.2%  units +3.54  dollars +20.30  avg model prob 59.8%
   rec_yds        3-2  hit 60.0%  units +0.42  dollars -32.10  avg model prob 62.2%
   rush_yds       1-1  hit 50.0%  units -0.13  dollars -0.07  avg model prob 62.1%
   AAA            26-26  hit 50.0%  units -1.40  dollars -47.23  avg model prob 57.7%
-  AA             16-14  hit 53.3%  units +2.61  dollars +89.81  avg model prob 54.8%
+  AA             16-15  hit 51.6%  units +1.61  dollars +64.81  avg model prob 54.9%
   A              14-9  hit 60.9%  units +0.73  dollars +3.00  avg model prob 55.6%
   BBB            6-4  hit 60.0%  units +0.47  dollars +11.74  avg model prob 52.0%
   closing line value: 75 bets tracked, average +1.4%, beat the close on 45
 proof (reporting only; the standing test is in the RUNBOOK):
   closing line value: 75 tracked, average +1.41%, spread 9.3%, t 1.31 (needs 3 on 200+ bets). At this average it takes about 393 tracked bets. Status: in progress
-  flat return a bet: 121 graded, average +4.9%, spread 96%, t 0.56. Results alone need about 5587 bets to show a 3% edge and 2012 for 5%, which is why the closing line is the test
-  a normal bad run, edge lane, 44 days replayed 4,000 times at the stakes placed: half the time the worst drop from a high is $267 or more, 1 time in 20 it is $596 or more (119% of the $500 lane); ending result 5th percentile -439, median +68 dollars
+  flat return a bet: 122 graded, average +4.0%, spread 96%, t 0.46. Results alone need about 5595 bets to show a 3% edge and 2015 for 5%, which is why the closing line is the test
+  a normal bad run, edge lane, 44 days replayed 4,000 times at the stakes placed: half the time the worst drop from a high is $282 or more, 1 time in 20 it is $623 or more (125% of the $500 lane); ending result 5th percentile -474, median +41 dollars
   retest, still cleared      3-6  units -6.44  later line -2.1% on 9
   retest, no longer cleared  14-9  units +5.20  later line +2.4% on 23
-  retest, no line to retest  21-13  units +3.92  later line +6.1% on 18
+  retest, no line to retest  21-14  units +2.92  later line +5.9% on 19
 calibration (every graded side; said -> happened):
-  all days: 55226 sides, Brier 0.2478 (desk 0.2481 against the books' 0.2478 on the 38372 with both prices), average gap 0.5 points
+  all days: 55412 sides, Brier 0.2478 (desk 0.2481 against the books' 0.2478 on the 38504 with both prices), average gap 0.5 points
     said 30% (287): happened 40%, +9.5
-    said 39% (1986): happened 38%, -1.0
-    said 44% (3981): happened 46%, +1.5
-    said 48% (13792): happened 48%, +0.0
-    said 52% (23677): happened 52%, +0.1
-    said 56% (7478): happened 54%, -1.3
-    said 61% (3521): happened 61%, +0.5
-    said 69% (504): happened 64%, -4.2
-  last 14 days: 21208 sides, Brier 0.2475 (desk 0.2476 against the books' 0.2478 on the 14392 with both prices), average gap 0.3 points
+    said 39% (1990): happened 38%, -1.0
+    said 44% (3994): happened 46%, +1.6
+    said 48% (13841): happened 48%, +0.0
+    said 52% (23762): happened 52%, +0.1
+    said 56% (7502): happened 54%, -1.3
+    said 61% (3529): happened 61%, +0.5
+    said 69% (507): happened 64%, -4.1
+  last 14 days: 21394 sides, Brier 0.2475 (desk 0.2477 against the books' 0.2478 on the 14524 with both prices), average gap 0.3 points
     said 30% (90): happened 36%, +5.6
-    said 39% (698): happened 38%, -1.8
-    said 44% (1494): happened 45%, +0.6
-    said 48% (5318): happened 49%, +0.1
-    said 52% (9231): happened 52%, -0.1
-    said 56% (2881): happened 55%, -0.4
-    said 61% (1319): happened 61%, +0.8
-    said 69% (177): happened 67%, -1.4
+    said 39% (702): happened 38%, -1.8
+    said 44% (1507): happened 45%, +0.7
+    said 48% (5367): happened 49%, +0.1
+    said 52% (9316): happened 52%, -0.1
+    said 56% (2905): happened 55%, -0.5
+    said 61% (1327): happened 61%, +0.8
+    said 69% (180): happened 67%, -1.4
   edge inside the playable window (3 to 12 points): 476 sides, Brier 0.2477 (desk 0.2532 against the books' 0.2506 on the 372 with both prices), average gap 5.3 points
     said 39% (4): happened 25%, -14.1
     said 44% (14): happened 57%, +12.9
@@ -164,9 +164,9 @@ COMBINED FAIR PRICE, SHADOW BOOK (tracking only; settings fixed from 2025-26; ju
 days logged: 26, first 2026-11-29, last 2026-12-26
 Best price at any of the seven books
   US books only        logged  123 (39 unders)  graded  115  won 47.8%  return -0.9% a unit (-1.1 units)  | against the later price on 89: +1.28%, beat it 65%
-  + over shift         logged  319 (308 unders)  graded  303  won 44.6%  return -9.9% a unit (-30.0 units)  | against the later price on 247: +0.29%, beat it 52%
+  + over shift         logged  319 (308 unders)  graded  304  won 44.4%  return -10.2% a unit (-31.0 units)  | against the later price on 247: +0.29%, beat it 52%
   + Pinnacle + model   logged  177 (76 unders)  graded  169  won 45.0%  return -8.1% a unit (-13.8 units)  | against the later price on 128: +1.52%, beat it 64%
-  + all three          logged  454 (438 unders)  graded  427  won 52.0%  return +3.6% a unit (+15.3 units)  | against the later price on 340: -0.05%, beat it 46%
+  + all three          logged  454 (438 unders)  graded  428  won 51.9%  return +3.3% a unit (+14.3 units)  | against the later price on 340: -0.05%, beat it 46%
 Hard Rock only
   US books only        no sides yet
   + over shift         logged    9 (9 unders)  graded    9  won 33.3%  return -27.2% a unit (-2.5 units)  | against the later price on 6: -0.68%, beat it 50%
