@@ -46,7 +46,8 @@ class Desk(unittest.TestCase):
         self.assertFalse(daily.eligible(dict(base, lg="NFL", mkt="rec_yds")))      # NFL: paused since v3.54 (and holds at 12 points)
         self.assertFalse(daily.eligible(dict(base, edgec=0.26)))                   # NBA holds at 25
         self.assertFalse(daily.eligible(dict(base, edge=0.13)))                    # the edge ceiling is 12 in both leagues
-        self.assertFalse(daily.eligible(dict(base, mkt="fg3")))                    # a market on trial
+        self.assertTrue(daily.eligible(dict(base, mkt="fg3")))                     # v4.36.0: threes are a pick market
+        self.assertFalse(daily.eligible(dict(base, mkt="pra")))                    # a market on trial
         self.assertFalse(daily.eligible(dict(base, flags=["questionable"])))
         self.assertFalse(daily.eligible(dict(base, nb=1)))                         # no market check
         self.assertFalse(daily.eligible(dict(base, mn=18.0)))
@@ -216,6 +217,20 @@ class Desk(unittest.TestCase):
         self.assertEqual(one(["XX@YY"]), {})                                       # a game that is not on the slate says nothing
         two = {"A": ("josh allen", "BUF", 15), "B": ("josh allen", "IND", 15)}      # same name: the quote is the other man's
         self.assertEqual(f(two, S, {"josh allen": ["BUF@DEN"]}), {})
+
+    def test_form_memory(self):
+        # v4.36.0: a first game for a new club cuts the points, threes and minutes history; rebounds and assists rates do not notice
+        import nba
+        P = {"G": dict(pts=.5, reb=.1, ast=.1, fg3=.05)}; SP = {"G": dict(v2=.25, v3=.15, vf=.1, p2=.5, p3=.35, pf=.8)}
+        row = dict(pid="1", starter=True, min=30.0, pts=30, reb=5, ast=6, fg3=3, a2=15.0, m2=9.0, a3=8.0, m3=3.0, fa=4.0, fm=3.0)
+        def feat(clubs):
+            S = nba.State(P, dict(pts=110., reb=44., ast=26., fg3=12.), SP)
+            for i, t in enumerate(clubs): S.update(2027, t, "OPP", [dict(row, gd=f"2026-11-{i + 1:02d}", min=30.0 if i < 10 else 15.0)])
+            return S.player_feat("1", "G")
+        stay, move = feat(["AAA"] * 11), feat(["AAA"] * 10 + ["BBB"])
+        self.assertLess(move["m"], stay["m"])                       # the 15 minutes at the new club count for more
+        self.assertNotAlmostEqual(move["r_pts"], stay["r_pts"], places=3)
+        self.assertEqual((move["r_reb"], move["r_ast"]), (stay["r_reb"], stay["r_ast"]))
 
 
 if __name__ == "__main__":

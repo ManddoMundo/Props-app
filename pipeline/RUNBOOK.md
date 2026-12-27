@@ -85,6 +85,8 @@ See the scheduled task prompt. Rules that always hold:
 - Tested and rejected in v1.4: NBA back to back and home or away factors (no gain on unseen games).
 - The page is the product now: type, motion and the case file layout live in index.src.html. Fonts load from Google Fonts (Ultra, Besley, Sometype Mono, Doto). Keep motion on transform and opacity and keep the reduced motion block working.
 - NBA: no rest or back to back adjustment, no home and away split, no defense by position, no pace by opponent beyond team totals.
+- NBA form memory (v4.36.0, project file 90): points and threes keep their own history in nba.py, cut when a player changes clubs (CLUB_P, CLUB_3, minutes CLUB_M), at a new season (CARRY_P, CARRY_3) and, for threes, after GAP_DAYS out (GAP_3). Rebounds and assists rates failed the same test and stay on CARRY alone. Chosen on 2021-22 to 2024-25. 2025-26 and 2026-27 are used up for these settings. Watch players back from 45+ days: the exam had them slightly worse.
+- NBA threes are a pick market since v4.36.0. Read at 100 graded threes picks: below zero flat, take "fg3" out of `CFG["pick_markets"]`.
 - NBA rate memory (v3.53): rebounds per minute use a 20-game half-life (HLRB in nba.py), every other rate 15 (HLR). Retest with lab `hl_bt.py <reb> <ast>`, choosing on 2024-25 only. Watch next: the NBA hold band (centred model 12 to 25 points from break-even) went 35-51 through Nov 23, almost all on one night; it needs 200 sides before the hold moves.
 - NFL: no weather, no snap or route share (snap counts are now downloaded: data/nfl_snaps_2026.csv), yardage curve may be too skewed for low volume players.
 - Odds pass through a summarising fetch tool. Treat any odd looking number as suspect.
@@ -105,7 +107,7 @@ See the scheduled task prompt. Rules that always hold:
 - Schedule (US Eastern, the script checks the clock so daylight time needs no edit): late morning for the day's lines and injuries, early evening for closing lines, Sunday midday for the afternoon NFL games. Files: `data/lines/<LG>_<date>.txt.enc`, `data/lines/<LG>_<date>_close<HH>.txt.enc`, `data/news/<LG>_<date>.txt.enc`.
 - Credits: one per market per game. Full tier (500 or more credits left since v4.2.2, FULL_MIN in relay_pull.py; it was 3000): NBA 8 markets, NFL 9, every game today, NFL games in the next 30 hours, the whole NFL week on Wednesday, capped at 450 a run. Lite tier (under 500): three markets, four games, no closing pull. Under 150 left it pulls injuries only.
 - Closing lines: `daily.py relay` also saves any `_close` file for the date. Feed it to `python3 daily.py close <date> <LG> "<label>" <file>` on the next run that has open bets from that date still ungraded.
-- New markets are on trial. Threes, the combos, attempts, completions, catches and touchdowns are priced, shown and graded in the audit. The desk does not pick from them until the weekly review adds a market to `CFG["pick_markets"]` with at least 200 graded sides behind it.
+- New markets are on trial. The combos, attempts, completions, catches and touchdowns are priced, shown and graded in the audit. The desk does not pick from them until the weekly review adds a market to `CFG["pick_markets"]` with at least 200 graded sides behind it.
 
 ## Page notes (v1.7)
 - Dropdowns: keep writing plain `<select>` markup with an `aria-label`. The page upgrades every select it finds into its own picker (`enhance()`, run by a MutationObserver) and the select still fires `change`. Option text is split at " · " into a bold part and a small part.

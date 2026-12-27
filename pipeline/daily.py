@@ -64,7 +64,11 @@ CFG = dict(bankroll=500.0, unit=25.0,    # v3.7: $500 a lane (edge plays and con
            # v3.19: restores the v1.6 guard the RUNBOOK describes (it had dropped out of the code). Model picks (edge plays and
            # leans) come only from these markets; the rest are on trial: priced, shown and graded in the audit, not picked until a
            # market has 200 graded sides and the weekly review adds it here. The confident lane follows the books, not the model.
-           pick_markets={"NBA": ["pts", "reb", "ast"], "NFL": ["rec_yds", "rush_yds", "pass_yds"]},
+           # v4.36.0: NBA threes come off trial (project file 90, part D). The desk's own rule on 2025-26 closing prices, projections made
+           # only from earlier games: 144-102, +20.3% a unit (95% range +8% to +33%); above zero in both halves, on overs and unders, with
+           # any one book left out and on the same line as the others. This season's midday prices: 45-44, +5.8%, at 1 point of edge or
+           # more, too few to prove anything. Read again at 100 graded threes picks. To undo: take "fg3" out of the list.
+           pick_markets={"NBA": ["pts", "reb", "ast", "fg3"], "NFL": ["rec_yds", "rush_yds", "pass_yds"]},
            cal_w0=0.25, cal_w_n0=150,        # prior weight on the model vs the market, and how many graded lines that prior is worth
            # v4.25.0 (weekly review, Dec 15): a learned lean correction. In these markets the books' own prices carry a steady
            # over/under lean (NBA assists: the books' no-vig over chance averaged 49.6% on 1,479 graded props, overs hit 52.9%).
