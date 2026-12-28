@@ -1,105 +1,88 @@
 {
- "updated_utc": "2026-12-28 01:38",
- "et": "2026-12-27 20:38",
- "run_started_et": "2026-12-27 15:03",
- "requests": 1292,
+ "updated_utc": "2026-12-28 01:39",
+ "et": "2026-12-27 20:39",
+ "run_started_et": "2026-12-27 20:38",
+ "requests": 40,
  "every_minutes": 15.0,
  "run_minutes": 345.0,
  "leagues": {
   "NBA": {
-   "pulls": 29,
-   "files": 29,
-   "changed": 605891,
+   "pulls": 1,
+   "files": 1,
+   "changed": 3255,
    "last": {
-    "et": "2026-12-27 20:38:00",
+    "et": "2026-12-27 20:38:38",
     "kind": "delta",
     "games": 7,
-    "on_board": 22433,
-    "changed": 5411,
+    "on_board": 21885,
+    "changed": 3255,
     "books": {
-     "betmgm": 82,
-     "draftkings": 422,
-     "fanatics": 1116,
-     "fanduel": 1224,
-     "hardrockbet": 73,
-     "kalshi": 495,
-     "novig": 811,
-     "polymarket": 348,
-     "prophetx": 769,
-     "betrivers": 15
+     "draftkings": 11,
+     "fanatics": 501,
+     "hardrockbet": 59,
+     "kalshi": 183,
+     "novig": 778,
+     "polymarket": 206,
+     "prophetx": 771,
+     "betmgm": 29,
+     "fanduel": 114
     },
-    "file": "NBA_2026-12-27_203800.txt.gz.enc",
+    "file": "NBA_2026-12-27_203838.txt.gz.enc",
     "names": {
-     "relay_known": 294,
-     "rewritten": 18,
-     "new": 6,
-     "new_list": [
-      "Bub Carrington",
-      "Carlton Carrington",
-      "Jarace Walker",
-      "Jayson Kent",
-      "Jock Landale",
-      "Malik Monk"
-     ]
+     "relay_known": 297,
+     "rewritten": 1,
+     "new": 0,
+     "new_list": []
     }
    }
   },
   "NFL": {
-   "pulls": 29,
-   "files": 29,
-   "changed": 111438,
+   "pulls": 1,
+   "files": 1,
+   "changed": 429,
    "last": {
-    "et": "2026-12-27 20:38:03",
+    "et": "2026-12-27 20:38:52",
     "kind": "delta",
     "games": 17,
-    "on_board": 11868,
-    "changed": 457,
+    "on_board": 11877,
+    "changed": 429,
     "books": {
-     "kalshi": 65,
-     "novig": 159,
-     "polymarket": 120,
-     "prophetx": 81,
-     "fanatics": 6,
-     "hardrockbet": 18
+     "kalshi": 46,
+     "novig": 106,
+     "polymarket": 69,
+     "prophetx": 133,
+     "fanatics": 53
     },
-    "file": "NFL_2026-12-27_203803.txt.gz.enc",
+    "file": "NFL_2026-12-27_203852.txt.gz.enc",
     "names": {
      "relay_known": 581,
-     "rewritten": 21,
-     "new": 11,
+     "rewritten": 10,
+     "new": 3,
      "new_list": [
-      "Jordan James",
       "No Td Scorer",
-      "Tyren Montgomery",
-      "sr367364 Defense",
-      "sr4386 Defense",
-      "sr4389 Defense",
-      "sr4390 Defense",
-      "sr4392 Defense",
       "sr4419 Defense",
-      "sr4422 Defense",
       "sr4426 Defense"
      ]
     }
    }
   },
   "CBB": {
-   "pulls": 29,
-   "files": 29,
-   "changed": 11792,
+   "pulls": 1,
+   "files": 1,
+   "changed": 171,
    "last": {
-    "et": "2026-12-27 20:38:08",
+    "et": "2026-12-27 20:39:03",
     "kind": "delta",
     "games": 12,
     "on_board": 2083,
-    "changed": 272,
+    "changed": 171,
     "books": {
-     "kalshi": 97,
-     "novig": 77,
-     "polymarket": 65,
-     "prophetx": 31
+     "kalshi": 58,
+     "novig": 68,
+     "polymarket": 24,
+     "prophetx": 21
     },
-    "file": "CBB_2026-12-27_203808.txt.gz.enc",
+    "file": "CBB_2026-12-27_203903.txt.gz.enc",
     "names": {
      "relay_known": 355,
      "rewritten": 0,
