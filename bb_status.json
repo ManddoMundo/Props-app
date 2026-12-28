@@ -1,69 +1,70 @@
 {
- "updated_utc": "2026-12-28 05:28",
- "et": "2026-12-28 00:28",
+ "updated_utc": "2026-12-28 05:43",
+ "et": "2026-12-28 00:43",
  "run_started_et": "2026-12-27 20:38",
- "requests": 669,
+ "requests": 705,
  "every_minutes": 15.0,
  "run_minutes": 345.0,
  "leagues": {
   "NBA": {
-   "pulls": 17,
-   "files": 17,
-   "changed": 53151,
+   "pulls": 18,
+   "files": 18,
+   "changed": 58988,
    "last": {
-    "et": "2026-12-28 00:28:00",
+    "et": "2026-12-28 00:43:00",
     "kind": "delta",
     "games": 4,
-    "on_board": 7675,
-    "changed": 4821,
+    "on_board": 9467,
+    "changed": 5837,
     "books": {
-     "betmgm": 9,
-     "draftkings": 263,
-     "fanatics": 946,
-     "fanduel": 679,
-     "hardrockbet": 500,
-     "kalshi": 671,
-     "novig": 422,
-     "polymarket": 436,
-     "prophetx": 862,
-     "betrivers": 3
+     "betmgm": 4,
+     "draftkings": 294,
+     "fanatics": 933,
+     "fanduel": 998,
+     "hardrockbet": 452,
+     "kalshi": 454,
+     "novig": 664,
+     "pinnacle": 16,
+     "polymarket": 477,
+     "prophetx": 1501
     },
-    "file": "NBA_2026-12-28_002800.txt.gz.enc",
+    "file": "NBA_2026-12-28_004300.txt.gz.enc",
     "names": {
      "relay_known": 294,
      "rewritten": 1,
-     "new": 0,
-     "new_list": []
+     "new": 1,
+     "new_list": [
+      "Will Richard"
+     ]
     }
    }
   },
   "NFL": {
-   "pulls": 17,
-   "files": 17,
-   "changed": 53696,
+   "pulls": 18,
+   "files": 18,
+   "changed": 56134,
    "last": {
-    "et": "2026-12-28 00:28:00",
+    "et": "2026-12-28 00:43:00",
     "kind": "delta",
     "games": 17,
-    "on_board": 16952,
-    "changed": 4150,
+    "on_board": 17025,
+    "changed": 2438,
     "books": {
-     "betmgm": 48,
-     "draftkings": 500,
-     "fanatics": 766,
-     "hardrockbet": 337,
-     "kalshi": 239,
-     "novig": 729,
-     "pinnacle": 83,
-     "polymarket": 344,
-     "prophetx": 595,
-     "betrivers": 2,
-     "fanduel": 245
+     "betmgm": 2,
+     "betrivers": 1,
+     "hardrockbet": 211,
+     "kalshi": 301,
+     "novig": 617,
+     "polymarket": 176,
+     "prophetx": 525,
+     "draftkings": 180,
+     "fanatics": 232,
+     "pinnacle": 18
     },
-    "file": "NFL_2026-12-28_002800.txt.gz.enc",
+    "file": "NFL_2026-12-28_004300.txt.gz.enc",
     "names": {
      "relay_known": 576,
-     "rewritten": 24,
+     "rewritten": 27,
      "new": 8,
      "new_list": [
       "Cade Klubnik",
@@ -79,22 +80,27 @@
    }
   },
   "CBB": {
-   "pulls": 17,
-   "files": 17,
-   "changed": 12739,
+   "pulls": 18,
+   "files": 18,
+   "changed": 13504,
    "last": {
-    "et": "2026-12-28 00:28:02",
+    "et": "2026-12-28 00:43:02",
     "kind": "delta",
     "games": 12,
-    "on_board": 2636,
-    "changed": 736,
+    "on_board": 2639,
+    "changed": 765,
     "books": {
-     "kalshi": 79,
-     "novig": 260,
-     "polymarket": 156,
-     "prophetx": 238
+     "kalshi": 105,
+     "novig": 198,
+     "polymarket": 143,
+     "prophetx": 271,
+     "betrivers": 5,
+     "hardrockbet": 4,
+     "draftkings": 25,
+     "betmgm": 1,
+     "fanatics": 2
     },
-    "file": "CBB_2026-12-28_002802.txt.gz.enc",
+    "file": "CBB_2026-12-28_004302.txt.gz.enc",
     "names": {
      "relay_known": 344,
      "rewritten": 0,
