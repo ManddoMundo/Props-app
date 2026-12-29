@@ -1,32 +1,35 @@
 {
- "updated_utc": "2026-12-29 01:32",
- "et": "2026-12-28 20:32",
+ "updated_utc": "2026-12-29 01:47",
+ "et": "2026-12-28 20:47",
  "run_started_et": "2026-12-28 20:31",
- "requests": 91,
+ "requests": 182,
  "every_minutes": 15.0,
  "run_minutes": 345.0,
  "leagues": {
   "NBA": {
-   "pulls": 1,
-   "files": 1,
-   "changed": 3204,
+   "pulls": 2,
+   "files": 2,
+   "changed": 12518,
    "last": {
-    "et": "2026-12-28 20:31:53",
+    "et": "2026-12-28 20:46:53",
     "kind": "delta",
     "games": 11,
-    "on_board": 34224,
-    "changed": 3204,
+    "on_board": 34222,
+    "changed": 9314,
     "books": {
-     "fanatics": 529,
-     "fanduel": 723,
-     "hardrockbet": 11,
-     "kalshi": 321,
-     "novig": 738,
-     "pinnacle": 10,
-     "polymarket": 319,
-     "prophetx": 535
+     "betmgm": 185,
+     "betrivers": 309,
+     "draftkings": 1120,
+     "fanatics": 733,
+     "fanduel": 874,
+     "hardrockbet": 193,
+     "kalshi": 852,
+     "novig": 1910,
+     "pinnacle": 24,
+     "polymarket": 781,
+     "prophetx": 2204
     },
-    "file": "NBA_2026-12-28_203153.txt.gz.enc",
+    "file": "NBA_2026-12-28_204653.txt.gz.enc",
     "names": {
      "relay_known": 296,
      "rewritten": 7,
@@ -39,27 +42,26 @@
    }
   },
   "NFL": {
-   "pulls": 1,
-   "files": 1,
-   "changed": 328,
+   "pulls": 2,
+   "files": 2,
+   "changed": 2325,
    "last": {
-    "et": "2026-12-28 20:32:12",
+    "et": "2026-12-28 20:46:58",
     "kind": "delta",
     "games": 16,
-    "on_board": 24632,
-    "changed": 328,
+    "on_board": 24278,
+    "changed": 1997,
     "books": {
-     "kalshi": 36,
-     "novig": 88,
-     "polymarket": 130,
-     "prophetx": 53,
-     "hardrockbet": 12,
-     "draftkings": 1
+     "hardrockbet": 33,
+     "kalshi": 294,
+     "novig": 623,
+     "polymarket": 335,
+     "prophetx": 324
     },
-    "file": "NFL_2026-12-28_203212.txt.gz.enc",
+    "file": "NFL_2026-12-28_204658.txt.gz.enc",
     "names": {
      "relay_known": 576,
-     "rewritten": 20,
+     "rewritten": 21,
      "new": 13,
      "new_list": [
       "Cade Klubnik",
@@ -80,36 +82,41 @@
    }
   },
   "CBB": {
-   "pulls": 1,
-   "files": 1,
-   "changed": 787,
+   "pulls": 2,
+   "files": 2,
+   "changed": 2973,
    "last": {
-    "et": "2026-12-28 20:32:30",
+    "et": "2026-12-28 20:47:04",
     "kind": "delta",
-    "games": 60,
-    "on_board": 8305,
-    "changed": 787,
+    "games": 61,
+    "on_board": 8596,
+    "changed": 2186,
     "books": {
-     "betmgm": 8,
-     "draftkings": 25,
-     "fanatics": 7,
-     "kalshi": 132,
-     "novig": 359,
-     "pinnacle": 10,
-     "polymarket": 153,
-     "prophetx": 90
+     "betmgm": 23,
+     "betrivers": 4,
+     "draftkings": 285,
+     "fanatics": 59,
+     "fanduel": 9,
+     "hardrockbet": 3,
+     "kalshi": 326,
+     "novig": 786,
+     "pinnacle": 75,
+     "polymarket": 450,
+     "prophetx": 138
     },
-    "file": "CBB_2026-12-28_203230.txt.gz.enc",
+    "file": "CBB_2026-12-28_204704.txt.gz.enc",
     "names": {
      "relay_known": 352,
      "rewritten": 2,
-     "new": 5,
+     "new": 7,
      "new_list": [
       "Chance Gladden",
       "Elzie Harrington",
       "Honor Huff",
       "Jeremiah Cherry",
-      "Nolan Adekunle"
+      "Nolan Adekunle",
+      "Somtochukwu Cyril",
+      "Zymicah Wilkins"
      ]
     }
    }
