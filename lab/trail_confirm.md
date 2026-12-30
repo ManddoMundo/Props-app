@@ -2,9 +2,9 @@ NBA: spread rows read as signed (1878 of 2195 fit the moneyline)
 NBA: 83413 rows, graded 96%, filled 74%, with a close 81%
 NFL: spread rows read as signed (620 of 709 fit the moneyline)
 NFL: 16643 rows, graded 98%, filled 85%, with a close 82%
-college games tied to a final score: 345 of 404
+college games tied to a final score: 399 of 404
 CBB: spread rows read as signed (6557 of 6748 fit the moneyline)
-CBB: 16252 rows, graded 86%, filled 85%, with a close 96%
+CBB: 16252 rows, graded 99%, filled 85%, with a close 96%
 
 ## 1 MAIN: NBA props, exchanges 5%+
 `lg=='NBA' and fam=='prop' and lead=='X' and th==0.05 and stale==0`
@@ -60,8 +60,77 @@ CBB: 16252 rows, graded 86%, filled 85%, with a close 96%
 `lg=='CBB' and mkt=='spreads' and lead=='X' and th==0.03 and stale==0`
 | | Seen | Filled and graded | Record | Return | Above zero | Units | Value at the close | Market's move |
 |---|---|---|---|---|---|---|---|---|
-| all | 337 | 223 | 98-125 | -6.7% | 23% | -14.9 | +2.53% (t +11.4, 243) | +0.61% (t +2.5) |
-| Hard Rock | 141 | 105 | 40-65 | -14.1% | 11% | -14.8 | +2.83% (t +5.2, 110) | +0.58% (t +2.8) |
+| all | 337 | 260 | 115-145 | -5.5% | 23% | -14.3 | +2.53% (t +11.4, 243) | +0.61% (t +2.5) |
+| Hard Rock | 141 | 122 | 47-75 | -12.6% | 11% | -15.3 | +2.83% (t +5.2, 110) | +0.58% (t +2.8) |
 | first half of these days | 179 | 140 | 58-82 | -12.2% | 10% | -17.0 | +2.38% (t +7.7, 134) | +0.55% (t +2.8) |
-| over / listed side | 181 | 131 | 57-74 | -4.5% | 31% | -6.0 | +2.68% (t +6.2, 132) | +0.10% (t +0.4) |
-| under / other side | 156 | 92 | 41-51 | -9.7% | 25% | -8.9 | +2.34% (t +5.9, 111) | +1.75% (t +4.3) |
+| over / listed side | 181 | 149 | 64-85 | -4.7% | 28% | -7.0 | +2.68% (t +6.2, 132) | +0.10% (t +0.4) |
+| under / other side | 156 | 111 | 51-60 | -6.6% | 30% | -7.3 | +2.34% (t +5.9, 111) | +1.75% (t +4.3) |
+
+## How firm: NBA props, exchanges 5%+, all
+
+- 896 sides, +3.0%. By day: 87% above zero over 13, 5% low -1.3%. By game: 80% above zero over 108, 5% low -2.6%. By player: 82% above zero over 671, 5% low -2.4%
+- exchanges said 54.2%, needed 51.1%, won 52.8%
+- first side only for each player: 671, 365-306, +6.7%. By game: 97% above zero over 108, 5% low +0.7%
+- without the best day (2026-12-18, +13.4 on 95): 801, +1.6%
+- without the best 3 games (+22.5): 860, +0.5%
+- has a closing price: 684, +1.5%; none: 212, +7.7%
+- markets: assists 157 -2%; points 168 -1%; points_assists 19 -32%; points_rebounds 24 +3%; points_rebounds_assists 85 +14%; rebounds 288 +8%; rebounds_assists 41 -8%; threes 114 +4%
+- books: betmgm 205 -6%; betrivers 414 +3%; draftkings 162 +4%; fanatics 30 +1%; fanduel 31 +51%; hardrockbet 54 +2%
+
+## How firm: NBA props, exchanges 5%+, unders
+
+- 731 sides, +5.0%. By day: 99% above zero over 13, 5% low +1.1%. By game: 92% above zero over 107, 5% low -1.1%. By player: 90% above zero over 566, 5% low -1.5%
+- exchanges said 54.3%, needed 51.2%, won 54.0%
+- first side only for each player: 566, 312-254, +8.0%. By game: 98% above zero over 107, 5% low +1.7%
+- without the best day (2026-12-18, +10.6 on 72): 659, +3.9%
+- without the best 3 games (+20.5): 698, +2.3%
+- has a closing price: 556, +3.0%; none: 175, +11.1%
+- markets: assists 122 -7%; points 124 +0%; points_assists 13 -44%; points_rebounds 14 +36%; points_rebounds_assists 70 +22%; rebounds 263 +11%; rebounds_assists 35 +1%; threes 90 +1%
+- books: betmgm 154 +1%; betrivers 340 +3%; draftkings 149 +7%; fanatics 14 +18%; fanduel 22 +47%; hardrockbet 52 -2%
+
+## How firm: NBA props, exchanges 5%+, overs
+
+- 165 sides, -6.0%. By day: 22% above zero over 13, 5% low -19.5%. By game: 22% above zero over 88, 5% low -19.3%. By player: 24% above zero over 156, 5% low -19.3%
+- exchanges said 53.5%, needed 50.4%, won 47.3%
+- first side only for each player: 156, 73-83, -7.0%. By game: 19% above zero over 88, 5% low -19.2%
+- without the best day (2026-12-20, +4.2 on 8): 157, -8.9%
+- without the best 3 games (+9.3): 154, -12.4%
+- has a closing price: 128, -5.2%; none: 37, -8.7%
+- markets: assists 35 +16%; points 44 -6%; points_assists 6 -6%; points_rebounds 10 -43%; points_rebounds_assists 15 -24%; rebounds 25 -19%; rebounds_assists 6 -63%; threes 24 +15%
+- books: betmgm 51 -27%; betrivers 74 +4%; draftkings 13 -31%; fanatics 16 -15%; fanduel 9 +60%; hardrockbet 2 +112%
+
+## How firm: NFL props, exchanges 5%+, all
+
+- 203 sides, +15.3%. By day: 100% above zero over 9, 5% low +6.5%. By game: 99% above zero over 31, 5% low +3.8%. By player: 98% above zero over 153, 5% low +3.3%
+- exchanges said 54.0%, needed 50.8%, won 58.6%
+- first side only for each player: 153, 87-66, +13.0%. By game: 98% above zero over 31, 5% low +2.4%
+- without the best day (2026-12-27, +9.1 on 32): 171, +12.8%
+- without the best 3 games (+17.5): 180, +7.5%
+- has a closing price: 130, +11.6%; none: 73, +21.8%
+- days: 12-17 5 for +0.8; 12-19 18 for -2.0; 12-20 76 for +5.8; 12-21 9 for +0.8; 12-24 11 for +8.7; 12-25 28 for +7.3; 12-26 17 for +0.1; 12-27 32 for +9.1; 12-28 7 for +0.5
+- markets: pass_attempts 18 +30%; pass_completions 10 -4%; pass_tds 9 -0%; pass_yds 13 -13%; reception_yds 53 +29%; receptions 37 +14%; rush_attempts 27 +20%; rush_yds 36 +6%
+- books: betmgm 16 +43%; betrivers 84 +22%; draftkings 37 +27%; fanatics 21 -25%; fanduel 30 -17%; hardrockbet 15 +42%
+
+## How firm: NFL props, exchanges 5%+, unders
+
+- 137 sides, +18.6%. By day: 99% above zero over 9, 5% low +5.8%. By game: 100% above zero over 30, 5% low +6.0%. By player: 98% above zero over 111, 5% low +3.5%
+- exchanges said 53.5%, needed 50.4%, won 59.9%
+- first side only for each player: 111, 63-48, +14.3%. By game: 97% above zero over 30, 5% low +1.7%
+- without the best day (2026-12-25, +8.1 on 12): 125, +13.9%
+- without the best 3 games (+15.1): 119, +8.7%
+- has a closing price: 88, +13.6%; none: 49, +27.7%
+- days: 12-17 3 for +0.8; 12-19 17 for -1.0; 12-20 61 for +4.3; 12-21 4 for +0.0; 12-24 7 for +7.0; 12-25 12 for +8.1; 12-26 12 for -0.5; 12-27 18 for +8.1; 12-28 3 for -1.2
+- markets: pass_attempts 13 +5%; pass_completions 8 +20%; pass_tds 5 -3%; pass_yds 7 +7%; reception_yds 34 +17%; receptions 31 +14%; rush_attempts 20 +25%; rush_yds 19 +40%
+- books: betmgm 9 +27%; betrivers 54 +22%; draftkings 29 +28%; fanatics 17 -7%; fanduel 17 -10%; hardrockbet 11 +55%
+
+## How firm: NFL props, exchanges 5%+, overs
+
+- 66 sides, +8.3%. By day: 97% above zero over 9, 5% low +0.9%. By game: 78% above zero over 22, 5% low -9.6%. By player: 76% above zero over 59, 5% low -11.7%
+- exchanges said 55.0%, needed 51.8%, won 56.1%
+- first side only for each player: 59, 34-25, +10.8%. By game: 82% above zero over 22, 5% low -8.8%
+- without the best day (2026-12-28, +1.7 on 4): 62, +6.1%
+- without the best 3 games (+7.6): 56, -3.8%
+- has a closing price: 42, +7.5%; none: 24, +9.6%
+- days: 12-17 2 for -0.0; 12-19 1 for -1.0; 12-20 15 for +1.5; 12-21 5 for +0.8; 12-24 4 for +1.6; 12-25 16 for -0.8; 12-26 5 for +0.6; 12-27 14 for +1.0; 12-28 4 for +1.7
+- markets: pass_attempts 5 +95%; pass_completions 2 -100%; pass_tds 4 +3%; pass_yds 6 -38%; reception_yds 19 +49%; receptions 6 +13%; rush_attempts 7 +4%; rush_yds 17 -32%
+- books: betmgm 7 +63%; betrivers 30 +22%; draftkings 8 +19%; fanatics 4 -100%; fanduel 13 -26%; hardrockbet 4 +7%
