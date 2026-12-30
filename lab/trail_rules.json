@@ -1,0 +1,6 @@
+{"1 MAIN: NBA props, exchanges 5%+": "lg=='NBA' and fam=='prop' and lead=='X' and th==0.05 and stale==0",
+ "2 NBA props, exchanges 5%+, Pinnacle does not disagree": "lg=='NBA' and fam=='prop' and lead=='X' and th==0.05 and stale==0 and not (pv<0)",
+ "3 NBA props, exchanges 5%+, -100 or shorter": "lg=='NBA' and fam=='prop' and lead=='X' and th==0.05 and stale==0 and px<=100",
+ "4 NBA props, other books 3%+": "lg=='NBA' and fam=='prop' and lead=='C' and th==0.03 and stale==0",
+ "5 NFL props, exchanges 5%+": "lg=='NFL' and fam=='prop' and lead=='X' and th==0.05 and stale==0",
+ "6 College spreads, exchanges 3%+": "lg=='CBB' and mkt=='spreads' and lead=='X' and th==0.03 and stale==0"}
