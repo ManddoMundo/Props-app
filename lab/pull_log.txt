@@ -1,0 +1,8 @@
+history: credits spent 11343, remaining 21692, days with lines saved so far 359, games 2099, errors 0
+history: morning props days 37, game line days 72
+history: early props (24h) days 64, games 284, rows 69814, Hard Rock rows 8049
+ - early props (24h): every day in the seasons asked for is saved.
+history: credits spent 8510, remaining 13182, days with lines saved so far 389, games 2311, errors 0
+history: morning props days 37, game line days 72
+history: early props (24h) days 64, games 284, rows 69814, Hard Rock rows 8049
+ - closing props: every day in the seasons asked for is saved.
