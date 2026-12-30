@@ -41,23 +41,27 @@ def results():
 def sides(lg, day, G, C, R):
     out = []
     for (nm, mk), B in G.items():
-        x = B.get("novig"); f = fair(x, 1.05) if x else None
-        if f is None: continue
+        X = {}
+        for e in ("novig", "prophetx"):
+            q = B.get(e); f = fair(q, 1.05) if q else None
+            if f is not None: X.setdefault(q[0], []).append(f)
         best = None
         for b in SOFT:
             q = B.get(b)
-            if not q or q[0] != x[0] or fair(q, 1.12) is None: continue
+            if not q or q[0] not in X or fair(q, 1.12) is None: continue
+            f = sum(X[q[0]]) / len(X[q[0]])
             for s, p in ((0, f), (1, 1 - f)):
                 px = q[1 + s]; v = p * dec(px) - 1
-                if -160 <= px <= 150 and 0 <= v <= .15 and (best is None or v > best["v"]): best = dict(s=s, p=p, px=px, v=v, book=b)
+                if -160 <= px <= 150 and 0 <= v <= .15 and (best is None or v > best["v"]): best = dict(s=s, p=p, px=px, v=v, book=b, l=q[0])
         if best is None: continue
-        r = R.get((lg, day, nm)); y = r[1].get(mk) if r else None; w = None if y is None or y != y or y == x[0] else float((y > x[0]) == (best["s"] == 0))
+        L0 = best["l"]
+        r = R.get((lg, day, nm)); y = r[1].get(mk) if r else None; w = None if y is None or y != y or y == L0 else float((y > L0) == (best["s"] == 0))
         z = C.get((nm, mk), {}); c = mv = None
         for who, hi in (("pinnacle", 1.10), ("novig", 1.05)):
             q = z.get(who); o = B.get(who)
-            if q and o and q[0] == x[0] == o[0] and fair(q, hi) and fair(o, hi):
+            if q and o and q[0] == L0 == o[0] and fair(q, hi) and fair(o, hi):
                 a, b0 = fair(q, hi), fair(o, hi); c = a if best["s"] == 0 else 1 - a; mv = (a - b0) * (1 if best["s"] == 0 else -1); break
-        lm = [q[0] for k, q in z.items() if k in SOFT]; lm = (np.median(lm) - x[0]) * (1 if best["s"] == 0 else -1) if lm else None
+        lm = [q[0] for k, q in z.items() if k in SOFT]; lm = (np.median(lm) - L0) * (1 if best["s"] == 0 else -1) if lm else None
         out.append(dict(best, lg=lg, day=day, mk=mk, nm=nm, gid=r[0] if r else None, w=w, be=1 / dec(best["px"]), pl=None if w is None else dec(best["px"]) - 1 if w else -1.0, clv=None if c is None else c * dec(best["px"]) - 1, mv=mv, lm=lm))
     return out
 
@@ -78,20 +82,21 @@ def line(F, lab):
 def main():
     R = results(); A = {}; have = {}
     for p in sorted(glob.glob(ROOT + "/data/history/*.enc")):
-        m = re.match(r"(NBA|NFL)_(\d{4}-\d\d-\d\d)(_am|_e72)?\.txt\.enc$", os.path.basename(p))
+        m = re.match(r"(NBA|NFL)_(\d{4}-\d\d-\d\d)(_am|_e72|_e24)?\.txt\.enc$", os.path.basename(p))
         if m and m[2] < TOP: have[(m[1], m[2], m[3] or "")] = read(p)
     n = {}
     for (lg, d, k), G in have.items():
-        s = (lg, "this" if d >= "2026-08-01" else "last", k); a = n.setdefault(s, [0, 0, 0]); a[0] += 1; a[1] += len(G); a[2] += sum("novig" in B for B in G.values())
+        s = (lg, "this" if d >= "2026-08-01" else "last", k); a = n.setdefault(s, [0, 0, 0]); a[0] += 1; a[1] += len(G); a[2] += sum("novig" in B or "prophetx" in B for B in G.values())
         A.setdefault((lg, k), []).extend(sides(lg, d, G, have.get((lg, d, ""), {}) if k else {}, R))
-    print("# The exchange rule on the saved price files, games before Dec 2, 2026\n\n| League, season, snapshot | Days | Props | With Novig |\n|---|---|---|---|")
+    print("# The exchange rule on the saved price files, games before Dec 2, 2026\n\n| League, season, snapshot | Days | Props | With an exchange |\n|---|---|---|---|")
     for s, a in sorted(n.items()): print(f"| {s[0]} {s[1]} {s[2] or 'close'} | {a[0]} | {a[1]} | {a[2]} |")
     for (lg, k), r in sorted(A.items()):
-        F = pd.DataFrame(r); print(f"\n## {lg} {dict(_e72='72 hours out', _am='11:30 AM').get(k, '10 minutes out')}\n| | Seen | Graded | Record | Return | Above zero, by game | Novig said / needed / won | Value at the close | Market's move | Line moved toward to against |\n|---|---|---|---|---|---|---|---|---|---|")
+        F = pd.DataFrame(r); print(f"\n## {lg} {dict(_e72='72 hours out', _e24='24 hours out', _am='11:30 AM').get(k, '10 minutes out')}\n| | Seen | Graded | Record | Return | Above zero, by game | Exchanges said / needed / won | Value at the close | Market's move | Line moved toward to against |\n|---|---|---|---|---|---|---|---|---|---|")
         if not len(F): print("| none | | | | | | | | | |"); continue
         for th in (0, .01, .02, .03, .05): print(line(F[F.v >= th], f"{th:.0%}+"))
         q = F[F.v >= .05]; print(line(q[q.day < "2026-08-01"], "5%+ last season")); print(line(q[q.day >= "2026-08-01"], "5%+ this season")); print(line(q[q.s == 0], "5%+ overs")); print(line(q[q.s == 1], "5%+ unders")); print(line(q[q.book == "hardrockbet"], "5%+ Hard Rock"))
-        q = F[F.v >= .03]; print(line(q[q.s == 0], "3%+ overs")); print(line(q[q.s == 1], "3%+ unders"))
+        for s_, n_ in ((0, "overs"), (1, "unders")): print(line(F[(F.v < .02) & (F.s == s_)], f"control, 0 to 2%, {n_}"))
+        q = F[F.v >= .03]; print(line(q[q.book == "hardrockbet"], "3%+ Hard Rock")); print(line(q[q.s == 0], "3%+ overs")); print(line(q[q.s == 1], "3%+ unders"))
 
 
 main()

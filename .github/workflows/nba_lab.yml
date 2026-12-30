@@ -64,7 +64,10 @@ jobs:
           for l in NBA NFL CBB; do f=$(ls lab/trail-$l-*.pkl.enc | head -1); openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -md sha256 -pass env:RELAY_PASS -in "$f" | gunzip > "$RUNNER_TEMP/p/$l.pkl"; done
           cd pipeline; O=look; A=""; [ -f ../lab/trail_rules.json ] && { O=confirm; A=../lab/trail_rules.json; }
           python3 trail_read.py "$RUNNER_TEMP/p" $O $A > "$RUNNER_TEMP/r.md" 2> "$RUNNER_TEMP/e" || { echo "STOPPED $(grep -o 'line [0-9]*' "$RUNNER_TEMP/e" | tail -1) $(tail -n 1 "$RUNNER_TEMP/e" | cut -c1-90)" >> "$RUNNER_TEMP/r.md"; }
+          git fetch -q --depth 1 origin bb-trail && git worktree add -q --detach "$RUNNER_TEMP/trail" FETCH_HEAD
+          timeout 1500 python3 trail_parity.py "$RUNNER_TEMP/trail/data/trail" "$RUNNER_TEMP/p" > ../lab/trail_parity.md 2> "$RUNNER_TEMP/e" || echo "STOPPED $(tail -n 1 "$RUNNER_TEMP/e" | cut -c1-120)" >> ../lab/trail_parity.md
+          git worktree remove --force "$RUNNER_TEMP/trail"
           python3 trail_hist.py .. > ../lab/trail_hist.md 2> "$RUNNER_TEMP/e" || echo "STOPPED $(grep -o 'line [0-9]*' "$RUNNER_TEMP/e" | tail -1) $(tail -n 1 "$RUNNER_TEMP/e" | cut -c1-90)" >> ../lab/trail_hist.md
           cp "$RUNNER_TEMP/r.md" ../lab/trail_$O.md; cd ..; git config user.name fair-line-lab; git config user.email actions@users.noreply.github.com
-          git add lab/trail_$O.md lab/trail_hist.md; git commit -qm "lab: trail $O ($GITHUB_RUN_NUMBER)" --allow-empty; for t in 1 2 3; do git pull -q --rebase origin nba-lab && git push -q origin HEAD:nba-lab && break; sleep 5; done
+          git add lab/trail_$O.md lab/trail_hist.md lab/trail_parity.md; git commit -qm "lab: trail $O ($GITHUB_RUN_NUMBER)" --allow-empty; for t in 1 2 3; do git pull -q --rebase origin nba-lab && git push -q origin HEAD:nba-lab && break; sleep 5; done
           rm -rf "$RUNNER_TEMP/p"
