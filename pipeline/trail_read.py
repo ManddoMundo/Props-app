@@ -70,6 +70,10 @@ def grade(lg, raw, R, G):
     ref = lambda c, k: c.get("P", c.get("C" if k != "C" else "C", c.get("X")))
     F["cf"] = [ref(c, k) for c, k in zip(F.cl, F.lead)]; F["of"] = [(a.get("P") if "P" in c else a.get("C") if "C" in c else a.get("X")) for a, c in zip(F["all"], F.cl)]
     F["clv"] = [np.nan if f is None else f * dec(p) - 1 for f, p in zip(F.cf, F.px)]; F["mv"] = [np.nan if f is None or o is None else f - o for f, o in zip(F.cf, F.of)]
+    F["agree"] = [len(a) >= 2 and min(a.values()) * dec(p) > 1.0 for a, p in zip(F["all"], F.px)]
+    F["cv"] = [a["C"] * dec(p) - 1 if "C" in a else np.nan for a, p in zip(F["all"], F.px)]; F["pv"] = [a["P"] * dec(p) - 1 if "P" in a else np.nan for a, p in zip(F["all"], F.px)]
+    F["lnd"] = [np.nan if m is None or m2 is None else (m2 - m) * (1 if z == 0 else -1) for m, m2, z in zip(F.ml, F.ml2, F.s)]
+    F["off"] = [np.nan if m is None else (m - l) * (1 if z == 0 else -1) for m, l, z in zip(F.ml, F.ln, F.s)]
     F["hrs"] = (F.start - F.t) / 3600; F["lg"] = lg; return F
 
 
@@ -108,13 +112,20 @@ def main():
             for ld in "PXC":
                 for th in (0.0, .01, .02, .03, .05):
                     for sl in (0, 1): print(line(z[(z.lead == ld) & (z.th == th) & (z.stale == sl)], f"{NM[ld]} {th:.0%}+{' stale' if sl else ''}"))
-            for ld in "PC":
-                y = z[(z.lead == ld) & (z.th == .02) & (z.stale == 0)]; print(f"\n{NM[ld]} 2%+, cut\n" + HEAD)
+            for ld, th0 in (("P", .02), ("X", .03), ("X", .05), ("C", .02)):
+                y = z[(z.lead == ld) & (z.th == th0) & (z.stale == 0)]; print(f"\n{NM[ld]} {th0:.0%}+, cut\n" + HEAD)
+                if len(y) < 30: continue
+                print(line(y[y.day <= "2026-12-08"], "Dec 2 to 8")); print(line(y[y.day > "2026-12-08"], "Dec 9 to 15"))
+                print(line(y[y.cv >= 0], "other books see value too")); print(line(y[y.cv < 0], "other books see none")); print(line(y[y.cv.isna()], "under 3 other books on the line"))
+                print(line(y[y.pv >= 0], "Pinnacle sees value too")); print(line(y[y.pv < 0], "Pinnacle sees none"))
+                print(line(y[y.off.abs() < .01], "main line")); print(line(y[y.off >= .5], "easier than the main line")); print(line(y[y.off <= -.5], "harder than the main line"))
+                print(line(y[y.px < -130], "price under -130")); print(line(y[(y.px >= -130) & (y.px <= -100)], "-130 to -100")); print(line(y[y.px > 0], "plus money"))
+                v = y[(y.fill == True) & y.lnd.notna()]; print(f"| middle line after: toward {int((v.lnd > 0).sum())}, against {int((v.lnd < 0).sum())}, same {int((v.lnd == 0).sum())} | | | | | | | | |")
                 for b in sorted(y.book.unique()): print(line(y[y.book == b], b))
                 for a, b in ((0, 2), (2, 6), (6, 12), (12, 200)): print(line(y[(y.hrs >= a) & (y.hrs < b)], f"{a} to {b} hours out"))
                 for m in sorted(y.mkt.unique()): print(line(y[y.mkt == m], m))
                 print(line(y[y.s == 0], "over / listed side")); print(line(y[y.s == 1], "under / other side"))
-                print(line(y[[len(a) >= 2 and min(v for v in a.values()) * dec(p) > 1.0 for a, p in zip(y["all"], y.px)]], "every leader agrees"))
+                print(line(y[y.agree], "every leader agrees"))
 
 
 if __name__ == "__main__": main()
