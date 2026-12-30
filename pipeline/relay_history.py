@@ -26,7 +26,7 @@ SEASONS = [x for x in (os.environ.get("SEASONS") or "this,last").lower().replace
 WHAT = [x for x in (os.environ.get("WHAT") or "close").lower().replace(" ", "").split(",") if x in ("close", "morning", "games", "early")] or ["close"]
 AM_LEAGUES = [x for x in (os.environ.get("AM_LEAGUES") or "NBA").upper().replace(" ", "").split(",") if x in ("NFL", "NBA")]      # morning props: the NFL desk is paused
 EARLY_H = max(12, min(168, int(float(os.environ.get("EARLY_HOURS") or 72))))      # hours before kickoff for the early snapshot
-EARLY_FLOOR = 30000                                         # the early job stops when the account is down to this
+EARLY_FLOOR = int(float(os.environ.get("EARLY_FLOOR") or 30000))                                         # the early job stops when the account is down to this
 EARLY_BOOK = f"early{EARLY_H}"
 JOB = "close"                                               # the job running now; budget_left() reads it
 GBOOKS = ["hardrockbet", "draftkings", "fanduel", "betmgm", "williamhill_us", "betrivers", "fanatics", "pinnacle", "novig", "kalshi"]      # the daily job's ten, same cost as one
@@ -43,7 +43,7 @@ SPORT = {"NBA": "basketball_nba", "NFL": "americanfootball_nfl"}
 # v4.2.8: Pinnacle takes Polymarket's place, the same ten the daily job has pulled since v3.49. Ten books cost the same as one.
 BOOKS = ["hardrockbet", "draftkings", "fanduel", "betmgm", "williamhill_us", "betrivers", "fanatics", "pinnacle", "novig", "kalshi"]
 # before this season the exchanges had no props in the feed, so their two places go to Pinnacle. Still ten or fewer: same cost.
-BOOKS_OLD = BOOKS[:7] + ["pinnacle", "novig"]
+BOOKS_OLD = BOOKS[:7] + ["pinnacle", "novig"] + (["prophetx"] if os.environ.get("OLD_PROPHETX") else [])      # v4.37.0: still ten books, the same cost
 SEVEN_ONLY = False                                          # set if the API refuses a book name: fall back to the seven sportsbooks
 T0 = time.time()
 LOCK = threading.Lock()
@@ -230,7 +230,7 @@ def fetch_game(lg, day, e, am=False, early=False):
             ev, snap = j.get("data") or {}, str(j.get("timestamp") or "")
             break
         except RuntimeError as x:
-            if attempt == 1 and "bookmaker" in str(x).lower() and len(bk) > 7:
+            if attempt == 1 and "bookmaker" in str(x).lower() and len(bk) > 7 and not os.environ.get("OLD_PROPHETX"):
                 SEVEN_ONLY = True
                 continue
             with LOCK:

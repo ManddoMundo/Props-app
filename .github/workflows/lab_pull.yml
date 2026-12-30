@@ -1,0 +1,41 @@
+# Fair Line lab: one-time history pull Armanddo approved Dec 30, 2026 (project file 95). Runs only when this file is pushed to nba-lab.
+# Last season's NFL props 24 hours out (with Novig and ProphetX), then NBA closes from Nov 26. Leaves RESERVE credits for the daily job.
+# Saves encrypted files only. A day already saved is never pulled twice. This spends credits: do not touch it without his yes.
+name: Lab history pull
+on:
+  push:
+    branches: [nba-lab]
+    paths: [".github/workflows/lab_pull.yml"]
+permissions:
+  contents: write
+concurrency:
+  group: lab-history-pull
+  cancel-in-progress: false
+jobs:
+  pull:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    env: { ODDS_API_KEY: "${{ secrets.ODDS_API_KEY }}", RELAY_PASS: "${{ secrets.RELAY_PASS }}", RESERVE: "9000", EARLY_FLOOR: "9000", EARLY_HOURS: "24", OLD_PROPHETX: "1" }
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: nba-lab }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: One game first
+        run: |
+          set -euo pipefail
+          CAP=95 WHAT=early SEASONS=last LEAGUES=NFL MINUTES=5 python3 pipeline/relay_history.py
+          f=$(ls data/history/NFL_*_e24.txt.enc | head -1)
+          openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -md sha256 -pass env:RELAY_PASS -in "$f" | grep -v '^#' | cut -d'|' -f1 | sort | uniq -c > lab/pull_probe.txt
+          grep -q novig lab/pull_probe.txt
+      - name: The rest
+        run: |
+          set -uo pipefail
+          CAP=12500 WHAT=early SEASONS=last LEAGUES=NFL MINUTES=60 python3 pipeline/relay_history.py | tee lab/pull_log.txt
+          CAP=11000 WHAT=close SEASONS=this LEAGUES=NBA SINCE_NBA=2026-11-26 MINUTES=60 python3 pipeline/relay_history.py | tee -a lab/pull_log.txt
+      - name: Save
+        if: always()
+        run: |
+          git config user.name fair-line-lab; git config user.email actions@users.noreply.github.com
+          git add data/history/*.enc history_status.json lab/pull_*.txt; git commit -qm "lab: history pull (encrypted)" --allow-empty
+          for t in 1 2 3 4 5; do git pull -q --rebase origin nba-lab && git push -q origin HEAD:nba-lab && break; sleep 6; done
