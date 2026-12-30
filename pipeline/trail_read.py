@@ -90,6 +90,28 @@ def line(F, lab):
     return f"| {lab} | {n0} | {len(q)} | {w}-{len(q) - w} | {q.pl.mean():+.1%} | {np.mean(b > 0):.0%} | {q.pl.sum():+.1f} | {c:+.2%} (t {tc:+.1f}, {nc}) | {m:+.2%} (t {tm:+.1f}) |"
 
 
+def boot(q, by):
+    g = q.groupby(by).pl.agg(["sum", "count"]).values; ix = rng.integers(0, len(g), (4000, len(g))); b = g[ix, 0].sum(1) / g[ix, 1].sum(1); return f"{np.mean(b > 0):.0%} above zero over {len(g)}, 5% low {np.percentile(b, 5):+.1%}"
+
+
+def firm(A):
+    """After the confirm read: how firm is it. Describes, does not choose."""
+    for F in A:
+        if F.lg.iloc[0] == "CBB": continue
+        for nm, z in (("all", F), ("unders", F[F.s == 1]), ("overs", F[F.s == 0])):
+            q = z[(z.fam == "prop") & (z.lead == "X") & (z.th == .05) & (z.stale == 0) & (z.fill == True) & z.pl.notna()].copy(); lg = F.lg.iloc[0]
+            if len(q) < 20: continue
+            q["one"] = q.day + q["sub"]; q["be"] = [1 / dec(p) for p in q.px]; print(f"\n## How firm: {lg} props, exchanges 5%+, {nm}\n")
+            print(f"- {len(q)} sides, {q.pl.mean():+.1%}. By day: {boot(q, 'day')}. By game: {boot(q, 'gid')}. By player: {boot(q, 'one')}")
+            print(f"- exchanges said {q.p.mean():.1%}, needed {q.be.mean():.1%}, won {q.w.mean():.1%}")
+            f = q.sort_values("t").drop_duplicates("one"); print(f"- first side only for each player: {len(f)}, {int(f.w.sum())}-{len(f) - int(f.w.sum())}, {f.pl.mean():+.1%}. By game: {boot(f, 'gid')}")
+            d = q.groupby("day").pl.agg(["sum", "count"]); b = d["sum"].idxmax(); r = q[q.day != b]; print(f"- without the best day ({b}, {d.loc[b, 'sum']:+.1f} on {int(d.loc[b, 'count'])}): {len(r)}, {r.pl.mean():+.1%}")
+            g = q.groupby("gid").pl.sum().sort_values(ascending=False); r = q[~q.gid.isin(g.index[:3])]; print(f"- without the best 3 games ({g.iloc[:3].sum():+.1f}): {len(r)}, {r.pl.mean():+.1%}")
+            c = q[q.clv.notna()]; r = q[q.clv.isna()]; print(f"- has a closing price: {len(c)}, {c.pl.mean():+.1%}; none: {len(r)}, {r.pl.mean():+.1%}")
+            if lg == "NFL": print("- days: " + "; ".join(f"{i[5:]} {int(v['count'])} for {v['sum']:+.1f}" for i, v in d.iterrows()))
+            print("- markets: " + "; ".join(f"{i[7:]} {len(v)} {v.pl.mean():+.0%}" for i, v in q.groupby("mkt"))); print("- books: " + "; ".join(f"{i} {len(v)} {v.pl.mean():+.0%}" for i, v in q.groupby("book")))
+
+
 HEAD = "| | Seen | Filled and graded | Record | Return | Above zero | Units | Value at the close | Market's move |\n|---|---|---|---|---|---|---|---|---|"
 NM = dict(P="Pinnacle", X="exchanges", C="other books")
 
@@ -103,6 +125,7 @@ def main():
     F = pd.concat(A)
     if len(sys.argv) > 3:
         for nm, q in json.load(open(sys.argv[3])).items(): print("\n## " + nm + f"\n`{q}`\n" + HEAD); z = F.query(q); print(line(z, "all")); print(line(z[z.book == "hardrockbet"], "Hard Rock")); print(line(z[z.day < sorted(z.day.unique())[len(z.day.unique()) // 2]], "first half of these days")) if len(z) else None; print(line(z[z.s == 0], "over / listed side")); print(line(z[z.s == 1], "under / other side"))
+        firm(A)
         return
     for lg in ("NBA", "NFL", "CBB"):
         for fam in ("prop", "game"):
