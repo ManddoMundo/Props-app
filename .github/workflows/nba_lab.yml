@@ -50,7 +50,7 @@ jobs:
       - name: Public results
         run: |
           set -e
-          mkdir -p /home/claude/props/data; cd /home/claude/props/data; B=https://github.com/nflverse/nflverse-data/releases/download; M=https://raw.githubusercontent.com/sportsdataverse/hoopR-mbb-data/main/mbb
+          sudo mkdir -p /home/claude/props/data /home/claude/props/out; sudo chown -R "$USER" /home/claude; cd /home/claude/props/data; B=https://github.com/nflverse/nflverse-data/releases/download; M=https://raw.githubusercontent.com/sportsdataverse/hoopR-mbb-data/main/mbb
           g(){ curl -sSfL --retry 3 -o "$1" "$2"; }
           g nba_pb_2027.parquet https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_nba_player_boxscores/player_box_2027.parquet
           g nfl_games.csv https://raw.githubusercontent.com/nflverse/nfldata/master/data/games.csv; g nfl_pw_2026.csv $B/stats_player/stats_player_week_2026.csv
