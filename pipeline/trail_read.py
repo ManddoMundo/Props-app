@@ -112,6 +112,17 @@ def firm(A):
             print("- markets: " + "; ".join(f"{i[7:]} {len(v)} {v.pl.mean():+.0%}" for i, v in q.groupby("mkt"))); print("- books: " + "; ".join(f"{i} {len(v)} {v.pl.mean():+.0%}" for i, v in q.groupby("book")))
 
 
+def ctrl(A):
+    print("\n# Control: is it only the under, and Hard Rock alone")
+    for F in A:
+        lg = F.lg.iloc[0]; z = F[(F.fam == ("game" if lg == "CBB" else "prop")) & (F.lead == "X") & (F.stale == 0)]; print(f"\n## {lg}\n" + HEAD); b = z[z.th == 0]
+        for s, n in ((1, "under / other side"), (0, "over / listed side")):
+            for lo, hi in ((0, .02), (.02, .05), (.05, 1)):
+                y = z[(z.th == .05) & (z.s == s)] if lo == .05 else b[(b.v >= lo) & (b.v < hi) & (b.s == s)]; print(line(y, f"{n}, first value {lo:.0%} to {hi:.0%}" if hi < 1 else f"{n}, 5%+"))
+        for th in (0, .01, .02, .03, .05): print(line(z[(z.th == th) & (z.book == "hardrockbet")], f"Hard Rock {th:.0%}+"))
+        for th in (0, .02): print(line(F[(F.fam == "prop") & (F.lead == "P") & (F.stale == 0) & (F.th == th) & (F.s == 1)], f"Pinnacle leader, unders {th:.0%}+"))
+
+
 HEAD = "| | Seen | Filled and graded | Record | Return | Above zero | Units | Value at the close | Market's move |\n|---|---|---|---|---|---|---|---|---|"
 NM = dict(P="Pinnacle", X="exchanges", C="other books")
 
@@ -125,7 +136,7 @@ def main():
     F = pd.concat(A)
     if len(sys.argv) > 3:
         for nm, q in json.load(open(sys.argv[3])).items(): print("\n## " + nm + f"\n`{q}`\n" + HEAD); z = F.query(q); print(line(z, "all")); print(line(z[z.book == "hardrockbet"], "Hard Rock")); print(line(z[z.day < sorted(z.day.unique())[len(z.day.unique()) // 2]], "first half of these days")) if len(z) else None; print(line(z[z.s == 0], "over / listed side")); print(line(z[z.s == 1], "under / other side"))
-        firm(A)
+        firm(A); ctrl(A)
         return
     for lg in ("NBA", "NFL", "CBB"):
         for fam in ("prop", "game"):
