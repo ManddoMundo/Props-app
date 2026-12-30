@@ -1,65 +1,68 @@
-# Fair Line lab: NBA improvement round (project file 90, parts B and C). Runs only on a push to the nba-lab branch.
-# Reads the closing files and the shadow book, writes ONE file of counts and averages (lab/nba_loop2.md) back to nba-lab.
-# No pick, no price, no player name, no credits. main, the books branch and the app are never written.
+# Fair Line lab: the price trail (project file 94). Runs only on a push to the nba-lab branch. READ ONLY on the trail, the books and main.
+# Writes totals (lab/trail_*.md) and one ENCRYPTED working file a league back to nba-lab. No pick, no credits.
 name: NBA lab read
 on:
   push:
     branches: [nba-lab]
-    paths: ["pipeline/nba_round_*.py", ".github/workflows/nba_lab.yml"]
+    paths: ["pipeline/trail_*.py", "lab/trail_rules.json", ".github/workflows/nba_lab.yml"]
 permissions:
   contents: write
 concurrency:
   group: nba-lab-read
   cancel-in-progress: false
 jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix: { lg: [NBA, NFL, CBB] }
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: nba-lab }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - id: key
+        run: echo "k=trail-${{ matrix.lg }}-$(sha256sum pipeline/trail_scan.py | cut -c1-16)" >> "$GITHUB_OUTPUT"
+      - id: have
+        run: test -f "lab/${{ steps.key.outputs.k }}.pkl.enc" && echo "y=1" >> "$GITHUB_OUTPUT" || echo "y=0" >> "$GITHUB_OUTPUT"
+      - name: Walk the trail
+        if: steps.have.outputs.y == '0'
+        env: { RELAY_PASS: "${{ secrets.RELAY_PASS }}" }
+        run: |
+          set -euo pipefail
+          git fetch -q --depth 1 origin bb-trail && git worktree add -q --detach trail FETCH_HEAD
+          python3 pipeline/trail_scan.py trail/data/trail ${{ matrix.lg }} "$RUNNER_TEMP/x.pkl"
+          gzip -9 "$RUNNER_TEMP/x.pkl"; openssl enc -aes-256-cbc -pbkdf2 -iter 200000 -md sha256 -salt -pass env:RELAY_PASS -in "$RUNNER_TEMP/x.pkl.gz" -out "$RUNNER_TEMP/x.enc"; rm "$RUNNER_TEMP/x.pkl.gz"
+          git worktree remove --force trail; git config user.name fair-line-lab; git config user.email actions@users.noreply.github.com
+          git rm -q --ignore-unmatch "lab/trail-${{ matrix.lg }}-*.pkl.enc"; cp "$RUNNER_TEMP/x.enc" "lab/${{ steps.key.outputs.k }}.pkl.enc"; git add lab; git commit -qm "lab: trail ${{ matrix.lg }} (encrypted)"
+          for t in 1 2 3 4 5; do git pull -q --rebase origin nba-lab && git push -q origin HEAD:nba-lab && break; sleep 7; done
   read:
+    needs: scan
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
-        with:
-          ref: nba-lab
+        with: { ref: nba-lab }
       - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-      - name: Open the books (read only)
-        env:
-          RELAY_PASS: ${{ secrets.RELAY_PASS }}
-        run: bash pipeline/site_job.sh open
-      - name: Public box scores
+        with: { python-version: "3.12" }
+      - run: pip install -q numpy pandas pyarrow scipy
+      - name: Public results
         run: |
-          set -euo pipefail
-          S=https://github.com/sportsdataverse/sportsdataverse-data/releases/download
-          cd /home/claude/props/data
-          for y in 2025 2026 2027; do curl -sSfL --retry 3 -o nba_pb_$y.parquet $S/espn_nba_player_boxscores/player_box_$y.parquet; done
-      - name: Open the NBA closing files (temporary folder, never the repository)
-        env:
-          RELAY_PASS: ${{ secrets.RELAY_PASS }}
-        run: |
-          set -euo pipefail
-          mkdir -p "$RUNNER_TEMP/close" "$RUNNER_TEMP/proj"; n=0
-          for f in data/history/NBA_*.txt.enc; do
-            b=$(basename "${f%.enc}")
-            case "$b" in *_am.txt) continue;; esac
-            openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -md sha256 -pass env:RELAY_PASS -in "$f" -out "$RUNNER_TEMP/close/$b"; n=$((n+1))
-          done
-          echo "closing files opened: $n"
+          set -e
+          mkdir -p /home/claude/props/data; cd /home/claude/props/data; B=https://github.com/nflverse/nflverse-data/releases/download; M=https://raw.githubusercontent.com/sportsdataverse/hoopR-mbb-data/main/mbb
+          g(){ curl -sSfL --retry 3 -o "$1" "$2"; }
+          g nba_pb_2027.parquet https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_nba_player_boxscores/player_box_2027.parquet
+          g nfl_games.csv https://raw.githubusercontent.com/nflverse/nfldata/master/data/games.csv; g nfl_pw_2026.csv $B/stats_player/stats_player_week_2026.csv
+          g cbb_sched_2027.parquet $M/schedules/parquet/mbb_schedule_2027.parquet; g cbb_pbox_2027.parquet $M/player_box/parquet/player_box_2027.parquet
       - name: Read
+        env: { RELAY_PASS: "${{ secrets.RELAY_PASS }}" }
         run: |
-          set -euo pipefail
-          cd /home/claude/props/src
-          { echo "# NBA lab read"; echo; echo "Commit $GITHUB_SHA"; } > "$RUNNER_TEMP/read.md"
-          for t in old new; do mkdir -p "$RUNNER_TEMP/$t"; cp "$GITHUB_WORKSPACE/lab/proj_$t.parquet" "$RUNNER_TEMP/$t/nba_round_proj.parquet"; cp "$GITHUB_WORKSPACE/lab/disp_$t.json" "$RUNNER_TEMP/$t/nba_round_disp.json"; done
-          if ! { python3 nba_round_cmp.py "$RUNNER_TEMP/old" "$RUNNER_TEMP/new" "$RUNNER_TEMP/close"; } >> "$RUNNER_TEMP/read.md" 2> "$RUNNER_TEMP/read.err"; then
-            echo "STOPPED: $(tail -n 1 "$RUNNER_TEMP/read.err" | sed 's/:.*//' | cut -c1-60) $(grep -o 'line [0-9]*' "$RUNNER_TEMP/read.err" | tail -n 1)" >> "$RUNNER_TEMP/read.md"
-          fi
-          cat "$RUNNER_TEMP/read.md" >> "$GITHUB_STEP_SUMMARY"
-      - name: Save the totals to the lab branch
-        run: |
-          set -euo pipefail
-          mkdir -p lab && cp "$RUNNER_TEMP/read.md" lab/nba_loop2.md
-          git config user.name "fair-line-lab"; git config user.email "actions@users.noreply.github.com"
-          git add lab/nba_loop2.md && git commit -qm "NBA lab read" && git push -q origin HEAD:nba-lab
-      - name: Remove the readable files
-        if: always()
-        run: rm -rf "$RUNNER_TEMP/close" "$RUNNER_TEMP/proj" "$RUNNER_TEMP/read.err"
+          set -uo pipefail
+          git pull -q origin nba-lab; mkdir -p "$RUNNER_TEMP/p"
+          for l in NBA NFL CBB; do f=$(ls lab/trail-$l-*.pkl.enc | head -1); openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -md sha256 -pass env:RELAY_PASS -in "$f" | gunzip > "$RUNNER_TEMP/p/$l.pkl"; done
+          cd pipeline; O=look; A=""; [ -f ../lab/trail_rules.json ] && { O=confirm; A=../lab/trail_rules.json; }
+          python3 trail_read.py "$RUNNER_TEMP/p" $O $A > "$RUNNER_TEMP/r.md" 2> "$RUNNER_TEMP/e" || { echo "STOPPED $(grep -o 'line [0-9]*' "$RUNNER_TEMP/e" | tail -1) $(tail -n 1 "$RUNNER_TEMP/e" | cut -c1-90)" >> "$RUNNER_TEMP/r.md"; }
+          cp "$RUNNER_TEMP/r.md" ../lab/trail_$O.md; cd ..; git config user.name fair-line-lab; git config user.email actions@users.noreply.github.com
+          git add lab/trail_$O.md; git commit -qm "lab: trail $O ($GITHUB_RUN_NUMBER)" --allow-empty; for t in 1 2 3; do git pull -q --rebase origin nba-lab && git push -q origin HEAD:nba-lab && break; sleep 5; done
+          rm -rf "$RUNNER_TEMP/p"
