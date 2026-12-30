@@ -1,0 +1,25 @@
+name: Lab lane rehearsal
+on:
+  push:
+    branches: [nba-lab]
+    paths: [".github/workflows/lab_lane.yml"]
+permissions:
+  contents: write
+jobs:
+  go:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: nba-lab }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q numpy pandas pyarrow
+      - env: { RELAY_PASS: "${{ secrets.RELAY_PASS }}" }
+        run: |
+          R=$RUNNER_TEMP/r; mkdir -p $R/state; export R FL_OUT=$RUNNER_TEMP/out/ FL_DATA=$RUNNER_TEMP/ D=$(TZ=America/New_York date +%F); export Y=$(TZ=America/New_York date -d yesterday +%F); L=$PWD/lab/lane_rehearsal.md
+          git clone -q --depth 1 --filter=blob:none --no-checkout --single-branch -b bb-trail "https://github.com/${GITHUB_REPOSITORY}.git" /tmp/fl_trail
+          (cd /tmp/fl_trail && git sparse-checkout set --no-cone "/data/trail/CBB_$Y*" && git checkout -q)
+          sed -n '/v4.37.0: exchange value/,/valuelane.py report/p' lab/site_job_rehearsal.sh > pipeline/blk.sh; cd pipeline
+          (for i in 1 2; do time bash blk.sh; done; cat $R/state/report.txt; ls -la $FL_OUT) > $L 2>&1; rm blk.sh; cd ..
+          git config user.name fair-line-lab; git config user.email actions@users.noreply.github.com; git add lab/lane_rehearsal.md; git commit -qm "lab: lane rehearsal"; git pull -q --rebase origin nba-lab; git push -q origin HEAD:nba-lab
