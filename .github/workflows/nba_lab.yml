@@ -53,7 +53,8 @@ jobs:
           sudo mkdir -p /home/claude/props/data /home/claude/props/out; sudo chown -R "$USER" /home/claude; cd /home/claude/props/data; B=https://github.com/nflverse/nflverse-data/releases/download; M=https://raw.githubusercontent.com/sportsdataverse/hoopR-mbb-data/main/mbb
           g(){ curl -sSfL --retry 3 -o "$1" "$2"; }
           g nba_pb_2027.parquet https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_nba_player_boxscores/player_box_2027.parquet
-          g nfl_games.csv https://raw.githubusercontent.com/nflverse/nfldata/master/data/games.csv; g nfl_pw_2026.csv $B/stats_player/stats_player_week_2026.csv
+          g nfl_games.csv https://raw.githubusercontent.com/nflverse/nfldata/master/data/games.csv; g nfl_pw_2026.csv $B/stats_player/stats_player_week_2026.csv; g nfl_pw_2025.csv $B/stats_player/stats_player_week_2025.csv
+          g nba_pb_2026.parquet https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_nba_player_boxscores/player_box_2026.parquet
           g cbb_sched_2027.parquet $M/schedules/parquet/mbb_schedule_2027.parquet; g cbb_pbox_2027.parquet $M/player_box/parquet/player_box_2027.parquet
       - name: Read
         env: { RELAY_PASS: "${{ secrets.RELAY_PASS }}" }
@@ -63,6 +64,7 @@ jobs:
           for l in NBA NFL CBB; do f=$(ls lab/trail-$l-*.pkl.enc | head -1); openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -md sha256 -pass env:RELAY_PASS -in "$f" | gunzip > "$RUNNER_TEMP/p/$l.pkl"; done
           cd pipeline; O=look; A=""; [ -f ../lab/trail_rules.json ] && { O=confirm; A=../lab/trail_rules.json; }
           python3 trail_read.py "$RUNNER_TEMP/p" $O $A > "$RUNNER_TEMP/r.md" 2> "$RUNNER_TEMP/e" || { echo "STOPPED $(grep -o 'line [0-9]*' "$RUNNER_TEMP/e" | tail -1) $(tail -n 1 "$RUNNER_TEMP/e" | cut -c1-90)" >> "$RUNNER_TEMP/r.md"; }
+          python3 trail_hist.py .. > ../lab/trail_hist.md 2> "$RUNNER_TEMP/e" || echo "STOPPED $(grep -o 'line [0-9]*' "$RUNNER_TEMP/e" | tail -1) $(tail -n 1 "$RUNNER_TEMP/e" | cut -c1-90)" >> ../lab/trail_hist.md
           cp "$RUNNER_TEMP/r.md" ../lab/trail_$O.md; cd ..; git config user.name fair-line-lab; git config user.email actions@users.noreply.github.com
-          git add lab/trail_$O.md; git commit -qm "lab: trail $O ($GITHUB_RUN_NUMBER)" --allow-empty; for t in 1 2 3; do git pull -q --rebase origin nba-lab && git push -q origin HEAD:nba-lab && break; sleep 5; done
+          git add lab/trail_$O.md lab/trail_hist.md; git commit -qm "lab: trail $O ($GITHUB_RUN_NUMBER)" --allow-empty; for t in 1 2 3; do git pull -q --rebase origin nba-lab && git push -q origin HEAD:nba-lab && break; sleep 5; done
           rm -rf "$RUNNER_TEMP/p"
