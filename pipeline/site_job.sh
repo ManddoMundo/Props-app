@@ -138,6 +138,10 @@ rm -rf /tmp/fl_trail; Y=$(TZ=America/New_York date -d yesterday +%F)
   && cd /tmp/fl_trail && git sparse-checkout set --no-cone "/data/trail/CBB_$Y*" "/data/trail/CBB_$D*" && timeout 120 git checkout -q ) || echo "SHADOW TRAIL NOT READ: the totals log uses the relay's pull"
 FL_TRAIL=/tmp/fl_trail timeout 420 python3 shadows.py run "$D" || echo "SHADOW LOGS FAILED (tracking only; nothing else is affected)"
 timeout 60 python3 shadows.py report >> "$R/state/report.txt" || echo "SHADOW REPORT FAILED"
+# v4.37.0: exchange value lanes (valuelane.py). Tracking only, its own file, never fatal. NBA and NFL pulls of yesterday and today come from the same trail copy.
+( set +e; export GIT_TERMINAL_PROMPT=0; cd /tmp/fl_trail && git sparse-checkout set --no-cone "/data/trail/NBA_$Y*" "/data/trail/NBA_$D*" "/data/trail/NFL_$Y*" "/data/trail/NFL_$D*" && timeout 150 git checkout -q ) || echo "VALUE LANES: trail not read this run"
+FL_TRAIL=/tmp/fl_trail FL_VALUE_SECONDS=150 timeout 240 python3 valuelane.py run "$D" || echo "VALUE LANES FAILED (tracking only; nothing else is affected)"
+timeout 60 python3 valuelane.py report >> "$R/state/report.txt" || echo "VALUE LANES REPORT FAILED"
 timeout 60 python3 gline.py summary "$R/state/summary.json" || echo "GAME PRICE SUMMARY FAILED"
 # v4.24.3: a small public file for the iPhone Home Screen widget (record, last results, latest tickets). Display only, reads the books and never changes them, never fatal.
 timeout 60 python3 widget_feed.py "$R/docs/widget.json" "$R/state/summary.json" || echo "WIDGET FEED FAILED"

@@ -295,6 +295,12 @@ GitHub starts scheduled runs late and drops some. lines.yaml adds second and thi
 - Polymarket wallet board: directional filter (`min_dir_ratio = 0.70`, `max_trades_game = 50`) drops arb bots & flat scalpers; CLV prefers Pinnacle close when available; own-board graduation requires `min_games = 60`, `min_neff = 40`, `min_t_clv = 2.0`, `min_cohort = 3` (paginated leaderboard `limit=50` stands in until then). Check `summary.json` `poly.shapes` and `poly.errors` after first live run.
 - Testing: run `python3 test_gline.py` (unittest suite covering math, power/additive de-vig, push EV, B2B collisions, neutral flips, in-play guards, Polymarket alt-total/arb-bot/adversarial trades, and full NBA+NFL lifecycle) before any upload.
 
+## Exchange value lanes (valuelane.py, v4.37.0)
+- Tracking only. `site_job.sh` runs `valuelane.py run <date>` after the shadow logs, then `report` into `state/report.txt`. Never fatal. Nothing reads its file for a pick.
+- It reads the NBA and NFL files on the bb-trail branch. The first pull of a day holds the whole board, so a run starts at the first pull of the last counted day and only counts pulls it has not seen. A missed run is caught up by the next one, up to a day back. A longer hole is listed as days missed.
+- The rules (project files 94 to 96) are constants at the top of the file, frozen Dec 30, 2026. Do not tune them on the lane's record. A changed rule is a new lane with its own start date.
+- Test: `python3 test_valuelane.py`.
+
 ## Combined fair price, shadow book (fairshadow.py, v4.2.9)
 - Tracking only. `site_job.sh` calls it: `log <date>` at midday after the game price lane, `close <date> <label> <file>` in the evening run (NBA_<date>_pm_today.txt) and in a lineups run with a fresh late pull (NBA_<date>_late_today.txt), then `grade` and `report` in the report step. The book is out/fshadow.json, saved with the encrypted state. Each call is time-limited and never fatal.
 - It reads out/priced/NBA_<date>.json (the desk's centred projection) and out/lines/NBA_<date>_today.txt (the seven sportsbooks and Pinnacle). It writes nothing else. It must never write history.json or audit.json.

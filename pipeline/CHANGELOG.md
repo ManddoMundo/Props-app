@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-12-30 v4.37.0 Three exchange value lanes in the daily report (TRACKING ONLY. No model, price formula, pick rule, stake, past bet or `history.json` changes, and nothing changes on the page)
+Why: Armanddo, Dec 30, asked for a loop until the project makes money. Of six price rules tested on the BestBook trail one passed (project files 94 and 95), and he said yes to tracking it live and to spending leftover credits on last season's prices.
+What: `valuelane.py` compares each soft book's prop price with the middle of Novig and ProphetX at the same line and logs a side only if the price is still there at the next pull, 15 minutes later.
+- A: NFL props worth 5% or more at any of six books. B: NBA props, the same. C: NBA and NFL props worth 3% or more at Hard Rock alone.
+- Games from Dec 31, 2026 on. Each is read at 200 graded sides: above zero in 95% of day resamples, value left at the close (t 2 or more), and the market not moving against the sides (t above -2). A pass starts nothing by itself.
+- Its file is out/value_lane.json inside the encrypted books. The lines are at the end of `state/report.txt`.
+Also saved: NBA closing props Nov 27 to Dec 29 and 2025-26 NFL props 24 hours before kickoff, both encrypted (19,853 credits, 13,182 left until the reset on the 1st).
+Checked: over Dec 22 to 27, in pieces, it logged the same 749 sides as the tested one-pass version, with the same side and line every time. test_valuelane.py passes.
+Files: `valuelane.py`, `test_valuelane.py`, `site_job.sh`, `RUNBOOK.md`, `CHANGELOG.md`, `VERSION`, `data/history`, `history_status.json`.
+
 ## 2026-12-27 v4.36.0 Old form counts for less after a player changes clubs, and the desk may bet NBA threes (MODEL CHANGE to NBA points, threes and minutes, and a PICK POLICY change. No stake, cap, edge bar, past bet or `history.json` changes)
 Why: Armanddo, Dec 27, on a cold NBA stretch (one win in the last seven assist picks, 0-4 on Dec 26): "Take the lead on this and just make the model better". Rules were written before scoring in project file 90. Four things were tested, two passed.
 PASSED 1, form memory (`nba.py`):
