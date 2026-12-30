@@ -1,63 +1,66 @@
 {
- "updated_utc": "2026-12-30 06:28",
- "et": "2026-12-30 01:28",
+ "updated_utc": "2026-12-30 06:43",
+ "et": "2026-12-30 01:43",
  "run_started_et": "2026-12-29 20:38",
- "requests": 2291,
+ "requests": 2415,
  "every_minutes": 15.0,
  "run_minutes": 345.0,
  "leagues": {
   "NBA": {
-   "pulls": 25,
-   "files": 25,
-   "changed": 204797,
+   "pulls": 26,
+   "files": 26,
+   "changed": 213730,
    "last": {
-    "et": "2026-12-30 01:28:00",
+    "et": "2026-12-30 01:43:00",
     "kind": "delta",
     "games": 15,
-    "on_board": 22788,
-    "changed": 7977,
+    "on_board": 24207,
+    "changed": 8933,
     "books": {
      "betmgm": 2,
-     "fanatics": 1871,
-     "hardrockbet": 477,
-     "kalshi": 535,
-     "novig": 1421,
-     "pinnacle": 23,
-     "polymarket": 812,
-     "prophetx": 1970,
-     "draftkings": 36,
-     "fanduel": 750
+     "draftkings": 241,
+     "fanatics": 2178,
+     "fanduel": 680,
+     "hardrockbet": 504,
+     "kalshi": 610,
+     "novig": 1642,
+     "pinnacle": 28,
+     "polymarket": 870,
+     "prophetx": 2033,
+     "betrivers": 21
     },
-    "file": "NBA_2026-12-30_012800.txt.gz.enc",
+    "file": "NBA_2026-12-30_014300.txt.gz.enc",
     "names": {
      "relay_known": 297,
      "rewritten": 6,
-     "new": 0,
-     "new_list": []
+     "new": 1,
+     "new_list": [
+      "Georges Niang"
+     ]
     }
    }
   },
   "NFL": {
-   "pulls": 25,
-   "files": 25,
-   "changed": 159411,
+   "pulls": 26,
+   "files": 26,
+   "changed": 163350,
    "last": {
-    "et": "2026-12-30 01:28:05",
+    "et": "2026-12-30 01:43:05",
     "kind": "delta",
     "games": 16,
-    "on_board": 54872,
-    "changed": 4558,
+    "on_board": 55604,
+    "changed": 3939,
     "books": {
-     "betrivers": 278,
-     "draftkings": 176,
-     "hardrockbet": 91,
-     "kalshi": 334,
-     "novig": 1392,
-     "polymarket": 942,
-     "prophetx": 737,
-     "fanatics": 564
+     "betrivers": 37,
+     "hardrockbet": 114,
+     "kalshi": 230,
+     "novig": 1065,
+     "polymarket": 584,
+     "prophetx": 700,
+     "fanatics": 1101,
+     "draftkings": 58
     },
-    "file": "NFL_2026-12-30_012805.txt.gz.enc",
+    "file": "NFL_2026-12-30_014305.txt.gz.enc",
     "names": {
      "relay_known": 576,
      "rewritten": 26,
@@ -100,37 +103,46 @@
    }
   },
   "CBB": {
-   "pulls": 25,
-   "files": 25,
-   "changed": 96823,
+   "pulls": 26,
+   "files": 26,
+   "changed": 99744,
    "last": {
-    "et": "2026-12-30 01:28:12",
+    "et": "2026-12-30 01:43:13",
     "kind": "delta",
     "games": 90,
-    "on_board": 11834,
-    "changed": 2288,
+    "on_board": 12259,
+    "changed": 2921,
     "books": {
-     "kalshi": 167,
-     "novig": 481,
-     "polymarket": 728,
-     "prophetx": 887,
-     "betmgm": 3,
-     "fanatics": 1,
-     "pinnacle": 18
+     "kalshi": 599,
+     "novig": 549,
+     "polymarket": 429,
+     "prophetx": 925,
+     "betmgm": 8,
+     "draftkings": 360,
+     "fanduel": 3,
+     "fanatics": 4,
+     "pinnacle": 29,
+     "betrivers": 2,
+     "hardrockbet": 2
     },
-    "file": "CBB_2026-12-30_012812.txt.gz.enc",
+    "file": "CBB_2026-12-30_014313.txt.gz.enc",
     "names": {
      "relay_known": 356,
      "rewritten": 2,
-     "new": 7,
+     "new": 12,
      "new_list": [
       "Ade Popoola",
       "Braeden Carrington",
+      "Filip Borovicanin",
       "Jake Wilkins",
       "Jordan Ross",
       "Michael Cooper",
+      "Mike Nwoko",
       "Noah Meeusen",
-      "Nojus Indrusaitis"
+      "Nojus Indrusaitis",
+      "Tru Washington",
+      "Victor Valdes",
+      "Vincent Iwuchukwu"
      ]
     }
    }
