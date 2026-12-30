@@ -1,73 +1,63 @@
 {
- "updated_utc": "2026-12-30 01:38",
- "et": "2026-12-29 20:38",
- "run_started_et": "2026-12-29 14:58",
- "requests": 3775,
+ "updated_utc": "2026-12-30 01:39",
+ "et": "2026-12-29 20:39",
+ "run_started_et": "2026-12-29 20:38",
+ "requests": 91,
  "every_minutes": 15.0,
  "run_minutes": 345.0,
  "leagues": {
   "NBA": {
-   "pulls": 31,
-   "files": 31,
-   "changed": 631932,
+   "pulls": 1,
+   "files": 1,
+   "changed": 1178,
    "last": {
-    "et": "2026-12-29 20:38:00",
+    "et": "2026-12-29 20:38:40",
     "kind": "delta",
     "games": 9,
-    "on_board": 27952,
-    "changed": 6651,
+    "on_board": 27984,
+    "changed": 1178,
     "books": {
-     "betmgm": 299,
-     "betrivers": 223,
-     "fanatics": 1361,
-     "fanduel": 1251,
-     "hardrockbet": 108,
-     "kalshi": 310,
-     "novig": 948,
-     "pinnacle": 47,
-     "polymarket": 459,
-     "prophetx": 1072,
-     "draftkings": 467
+     "betmgm": 115,
+     "fanatics": 39,
+     "hardrockbet": 17,
+     "kalshi": 141,
+     "novig": 363,
+     "polymarket": 143,
+     "prophetx": 204,
+     "fanduel": 141
     },
-    "file": "NBA_2026-12-29_203800.txt.gz.enc",
+    "file": "NBA_2026-12-29_203840.txt.gz.enc",
     "names": {
-     "relay_known": 298,
-     "rewritten": 14,
-     "new": 4,
-     "new_list": [
-      "Gabe Vincent",
-      "Kasparas Jakucionis",
-      "Kasparas Jaku\u010dionis",
-      "Scotty Pippen Jr."
-     ]
+     "relay_known": 300,
+     "rewritten": 6,
+     "new": 0,
+     "new_list": []
     }
    }
   },
   "NFL": {
-   "pulls": 31,
-   "files": 31,
-   "changed": 145918,
+   "pulls": 1,
+   "files": 1,
+   "changed": 1534,
    "last": {
-    "et": "2026-12-29 20:38:01",
+    "et": "2026-12-29 20:38:54",
     "kind": "delta",
     "games": 16,
-    "on_board": 46816,
-    "changed": 2809,
+    "on_board": 46833,
+    "changed": 1534,
     "books": {
-     "betrivers": 39,
-     "hardrockbet": 27,
-     "kalshi": 310,
-     "novig": 659,
-     "polymarket": 516,
-     "prophetx": 510,
-     "draftkings": 251,
-     "fanatics": 438,
-     "fanduel": 22
+     "kalshi": 293,
+     "novig": 437,
+     "polymarket": 325,
+     "prophetx": 117,
+     "draftkings": 1,
+     "fanatics": 292,
+     "hardrockbet": 1
     },
-    "file": "NFL_2026-12-29_203801.txt.gz.enc",
+    "file": "NFL_2026-12-29_203854.txt.gz.enc",
     "names": {
      "relay_known": 576,
-     "rewritten": 26,
+     "rewritten": 24,
      "new": 26,
      "new_list": [
       "Cade Klubnik",
@@ -101,44 +91,40 @@
    }
   },
   "CBB": {
-   "pulls": 31,
-   "files": 31,
-   "changed": 163151,
+   "pulls": 1,
+   "files": 1,
+   "changed": 1695,
    "last": {
-    "et": "2026-12-29 20:38:03",
+    "et": "2026-12-29 20:39:07",
     "kind": "delta",
     "games": 62,
-    "on_board": 14620,
-    "changed": 3246,
+    "on_board": 14617,
+    "changed": 1695,
     "books": {
-     "betmgm": 24,
-     "betrivers": 21,
-     "draftkings": 138,
-     "fanatics": 136,
-     "fanduel": 22,
-     "hardrockbet": 22,
-     "kalshi": 458,
-     "novig": 810,
-     "polymarket": 690,
-     "prophetx": 604,
-     "pinnacle": 93
+     "betmgm": 13,
+     "betrivers": 16,
+     "draftkings": 77,
+     "fanatics": 68,
+     "fanduel": 15,
+     "hardrockbet": 11,
+     "kalshi": 179,
+     "novig": 557,
+     "polymarket": 437,
+     "prophetx": 256,
+     "pinnacle": 19
     },
-    "file": "CBB_2026-12-29_203803.txt.gz.enc",
+    "file": "CBB_2026-12-29_203907.txt.gz.enc",
     "names": {
-     "relay_known": 363,
-     "rewritten": 17,
-     "new": 10,
+     "relay_known": 365,
+     "rewritten": 9,
+     "new": 6,
      "new_list": [
       "Ade Popoola",
       "Darrell Harrington",
       "Fynn Schott",
       "Jeremiah Cherry",
-      "Kameron Taylor",
       "Noah Meeusen",
-      "Solomon Callaghan",
-      "Somtochukwu Cyril",
-      "Taison Chatman",
-      "Will Hornseth"
+      "Taison Chatman"
      ]
     }
    }
