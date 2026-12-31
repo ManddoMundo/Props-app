@@ -1,35 +1,35 @@
 {
- "updated_utc": "2026-12-31 11:21",
- "et": "2026-12-31 06:21",
+ "updated_utc": "2026-12-31 11:36",
+ "et": "2026-12-31 06:36",
  "run_started_et": "2026-12-31 03:51",
- "requests": 1125,
+ "requests": 1225,
  "every_minutes": 15.0,
  "run_minutes": 345.0,
  "leagues": {
   "NBA": {
-   "pulls": 11,
-   "files": 11,
-   "changed": 173285,
+   "pulls": 12,
+   "files": 12,
+   "changed": 191504,
    "last": {
-    "et": "2026-12-31 06:21:08",
+    "et": "2026-12-31 06:36:08",
     "kind": "delta",
     "games": 15,
-    "on_board": 59968,
-    "changed": 20308,
+    "on_board": 59926,
+    "changed": 18219,
     "books": {
-     "draftkings": 4851,
-     "fanatics": 4222,
-     "fanduel": 1892,
-     "hardrockbet": 301,
-     "kalshi": 1156,
-     "novig": 2459,
-     "pinnacle": 47,
-     "polymarket": 907,
-     "prophetx": 3680,
-     "betrivers": 69,
-     "betmgm": 420
+     "draftkings": 1149,
+     "fanatics": 3541,
+     "fanduel": 3020,
+     "hardrockbet": 384,
+     "kalshi": 1127,
+     "novig": 3826,
+     "pinnacle": 106,
+     "polymarket": 1091,
+     "prophetx": 2953,
+     "betmgm": 5,
+     "betrivers": 742
     },
-    "file": "NBA_2026-12-31_062108.txt.gz.enc",
+    "file": "NBA_2026-12-31_063608.txt.gz.enc",
     "names": {
      "relay_known": 303,
      "rewritten": 12,
@@ -42,27 +42,27 @@
    }
   },
   "NFL": {
-   "pulls": 11,
-   "files": 11,
-   "changed": 84702,
+   "pulls": 12,
+   "files": 12,
+   "changed": 90808,
    "last": {
-    "et": "2026-12-31 06:21:12",
+    "et": "2026-12-31 06:36:13",
     "kind": "delta",
     "games": 16,
-    "on_board": 70155,
-    "changed": 6084,
+    "on_board": 70180,
+    "changed": 6106,
     "books": {
-     "fanatics": 486,
-     "fanduel": 91,
-     "hardrockbet": 1718,
-     "kalshi": 463,
-     "novig": 1198,
-     "pinnacle": 1,
-     "polymarket": 676,
-     "prophetx": 1260,
-     "betmgm": 114
+     "betmgm": 67,
+     "betrivers": 56,
+     "fanatics": 310,
+     "fanduel": 1,
+     "hardrockbet": 29,
+     "kalshi": 766,
+     "novig": 2143,
+     "polymarket": 1018,
+     "prophetx": 1691
     },
-    "file": "NFL_2026-12-31_062112.txt.gz.enc",
+    "file": "NFL_2026-12-31_063613.txt.gz.enc",
     "names": {
      "relay_known": 574,
      "rewritten": 24,
@@ -107,29 +107,26 @@
    }
   },
   "CBB": {
-   "pulls": 11,
-   "files": 11,
-   "changed": 24696,
+   "pulls": 12,
+   "files": 12,
+   "changed": 27284,
    "last": {
-    "et": "2026-12-31 06:21:18",
+    "et": "2026-12-31 06:36:18",
     "kind": "delta",
     "games": 66,
-    "on_board": 10695,
-    "changed": 2413,
+    "on_board": 10910,
+    "changed": 2588,
     "books": {
-     "kalshi": 275,
-     "novig": 549,
-     "polymarket": 749,
-     "prophetx": 735,
-     "fanatics": 16,
+     "kalshi": 247,
+     "novig": 684,
+     "polymarket": 504,
+     "prophetx": 731,
+     "draftkings": 337,
      "betmgm": 3,
-     "betrivers": 3,
-     "draftkings": 52,
-     "fanduel": 3,
-     "hardrockbet": 9,
-     "pinnacle": 19
+     "fanatics": 1,
+     "pinnacle": 29
     },
-    "file": "CBB_2026-12-31_062118.txt.gz.enc",
+    "file": "CBB_2026-12-31_063618.txt.gz.enc",
     "names": {
      "relay_known": 367,
      "rewritten": 0,
@@ -143,9 +140,7 @@
    }
   }
  },
- "errors": [
-  "CBB TNST @ USI: HTTP 404 {\"error\":\"no such event\"}"
- ],
+ "errors": [],
  "notes": [],
  "save_failures": []
 }
