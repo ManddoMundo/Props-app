@@ -1,44 +1,45 @@
 {
- "updated_utc": "2026-12-31 00:13",
- "et": "2026-12-30 19:13",
+ "updated_utc": "2026-12-31 00:28",
+ "et": "2026-12-30 19:28",
  "run_started_et": "2026-12-30 14:59",
- "requests": 2852,
+ "requests": 2961,
  "every_minutes": 15.0,
  "run_minutes": 345.0,
  "leagues": {
   "NBA": {
-   "pulls": 22,
-   "files": 22,
-   "changed": 371607,
+   "pulls": 23,
+   "files": 23,
+   "changed": 388194,
    "last": {
-    "et": "2026-12-30 19:13:00",
+    "et": "2026-12-30 19:28:00",
     "kind": "delta",
-    "games": 15,
-    "on_board": 50984,
-    "changed": 24289,
+    "games": 14,
+    "on_board": 47481,
+    "changed": 16587,
     "books": {
-     "betmgm": 622,
-     "betrivers": 554,
-     "draftkings": 2458,
-     "fanatics": 3718,
-     "fanduel": 3411,
-     "hardrockbet": 914,
-     "kalshi": 1521,
-     "novig": 2642,
-     "pinnacle": 85,
-     "polymarket": 1434,
-     "prophetx": 2988
+     "betmgm": 441,
+     "betrivers": 698,
+     "draftkings": 381,
+     "fanatics": 2860,
+     "fanduel": 2324,
+     "hardrockbet": 322,
+     "kalshi": 1717,
+     "novig": 2425,
+     "pinnacle": 66,
+     "polymarket": 1060,
+     "prophetx": 4126
     },
-    "file": "NBA_2026-12-30_191300.txt.gz.enc",
+    "file": "NBA_2026-12-30_192800.txt.gz.enc",
     "names": {
      "relay_known": 298,
-     "rewritten": 10,
-     "new": 6,
+     "rewritten": 11,
+     "new": 7,
      "new_list": [
       "Al Horford",
       "Alijah Martin",
       "Bryce McGowens",
       "Bub Carrington",
+      "Cody Williams",
       "Deandre Ayton",
       "Khris Middleton"
      ]
@@ -46,29 +47,29 @@
    }
   },
   "NFL": {
-   "pulls": 22,
-   "files": 22,
-   "changed": 167296,
+   "pulls": 23,
+   "files": 23,
+   "changed": 177716,
    "last": {
-    "et": "2026-12-30 19:13:03",
+    "et": "2026-12-30 19:28:03",
     "kind": "delta",
     "games": 16,
-    "on_board": 68358,
-    "changed": 7014,
+    "on_board": 68403,
+    "changed": 10420,
     "books": {
-     "hardrockbet": 174,
-     "kalshi": 499,
-     "novig": 2177,
-     "pinnacle": 1,
-     "polymarket": 1107,
-     "prophetx": 1418,
-     "fanatics": 856,
-     "draftkings": 563,
-     "fanduel": 25,
-     "betmgm": 80,
-     "betrivers": 30
+     "betrivers": 488,
+     "draftkings": 560,
+     "fanatics": 2028,
+     "hardrockbet": 159,
+     "kalshi": 405,
+     "novig": 2103,
+     "pinnacle": 36,
+     "polymarket": 935,
+     "prophetx": 3193,
+     "fanduel": 185,
+     "betmgm": 197
     },
-    "file": "NFL_2026-12-30_191303.txt.gz.enc",
+    "file": "NFL_2026-12-30_192803.txt.gz.enc",
     "names": {
      "relay_known": 581,
      "rewritten": 24,
@@ -113,28 +114,29 @@
    }
   },
   "CBB": {
-   "pulls": 22,
-   "files": 22,
-   "changed": 102824,
+   "pulls": 23,
+   "files": 23,
+   "changed": 106746,
    "last": {
-    "et": "2026-12-30 19:13:08",
+    "et": "2026-12-30 19:28:08",
     "kind": "delta",
-    "games": 78,
-    "on_board": 12519,
-    "changed": 3611,
+    "games": 76,
+    "on_board": 12632,
+    "changed": 3922,
     "books": {
-     "betmgm": 65,
-     "draftkings": 194,
-     "fanatics": 147,
-     "kalshi": 529,
-     "novig": 1131,
-     "polymarket": 687,
-     "prophetx": 476,
-     "pinnacle": 92,
-     "fanduel": 7,
-     "hardrockbet": 25
+     "betmgm": 31,
+     "betrivers": 53,
+     "draftkings": 196,
+     "fanatics": 269,
+     "fanduel": 79,
+     "hardrockbet": 88,
+     "kalshi": 532,
+     "novig": 1157,
+     "pinnacle": 117,
+     "polymarket": 927,
+     "prophetx": 416
     },
-    "file": "CBB_2026-12-30_191308.txt.gz.enc",
+    "file": "CBB_2026-12-30_192808.txt.gz.enc",
     "names": {
      "relay_known": 375,
      "rewritten": 21,
@@ -161,9 +163,7 @@
    }
   }
  },
- "errors": [
-  "CBB detroit_u @ wisc_milwaukee: HTTP 404 {\"error\":\"no such event\"}"
- ],
+ "errors": [],
  "notes": [],
  "save_failures": []
 }
