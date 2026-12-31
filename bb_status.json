@@ -1,68 +1,69 @@
 {
- "updated_utc": "2026-12-31 17:52",
- "et": "2026-12-31 12:52",
+ "updated_utc": "2026-12-31 17:58",
+ "et": "2026-12-31 12:58",
  "run_started_et": "2026-12-31 09:22",
- "requests": 1995,
+ "requests": 2127,
  "every_minutes": 15.0,
  "run_minutes": 345.0,
  "leagues": {
   "NBA": {
-   "pulls": 15,
-   "files": 15,
-   "changed": 284169,
+   "pulls": 16,
+   "files": 16,
+   "changed": 294327,
    "last": {
-    "et": "2026-12-31 12:52:09",
+    "et": "2026-12-31 12:58:00",
     "kind": "delta",
     "games": 15,
-    "on_board": 67129,
-    "changed": 18444,
+    "on_board": 67144,
+    "changed": 10158,
     "books": {
-     "betmgm": 389,
-     "betrivers": 1019,
-     "draftkings": 2136,
-     "fanatics": 3400,
-     "fanduel": 2533,
-     "hardrockbet": 378,
-     "kalshi": 866,
-     "novig": 2972,
-     "polymarket": 1064,
-     "prophetx": 3499
+     "betmgm": 58,
+     "betrivers": 502,
+     "draftkings": 845,
+     "fanatics": 1208,
+     "fanduel": 2039,
+     "hardrockbet": 191,
+     "kalshi": 391,
+     "novig": 2103,
+     "polymarket": 512,
+     "prophetx": 2131
     },
-    "file": "NBA_2026-12-31_125209.txt.gz.enc",
+    "file": "NBA_2026-12-31_125800.txt.gz.enc",
     "names": {
      "relay_known": 303,
      "rewritten": 13,
-     "new": 3,
+     "new": 4,
      "new_list": [
       "Cody Williams",
       "Marvin Bagley III",
-      "Tidjane Salaun"
+      "Tidjane Salaun",
+      "Tidjane Sala\u00fcn"
      ]
     }
    }
   },
   "NFL": {
-   "pulls": 15,
-   "files": 15,
-   "changed": 159702,
+   "pulls": 16,
+   "files": 16,
+   "changed": 163422,
    "last": {
-    "et": "2026-12-31 12:52:14",
+    "et": "2026-12-31 12:58:05",
     "kind": "delta",
     "games": 16,
-    "on_board": 70608,
-    "changed": 9446,
+    "on_board": 70615,
+    "changed": 3720,
     "books": {
-     "betrivers": 687,
-     "draftkings": 1291,
-     "fanatics": 2764,
-     "hardrockbet": 226,
-     "kalshi": 504,
-     "novig": 1642,
-     "polymarket": 730,
-     "prophetx": 1239,
-     "betmgm": 199
+     "betrivers": 228,
+     "draftkings": 77,
+     "hardrockbet": 93,
+     "kalshi": 239,
+     "novig": 918,
+     "polymarket": 425,
+     "prophetx": 908,
+     "fanatics": 751,
+     "betmgm": 35
     },
-    "file": "NFL_2026-12-31_125214.txt.gz.enc",
+    "file": "NFL_2026-12-31_125805.txt.gz.enc",
     "names": {
      "relay_known": 574,
      "rewritten": 26,
@@ -107,28 +108,28 @@
    }
   },
   "CBB": {
-   "pulls": 15,
-   "files": 15,
-   "changed": 63349,
+   "pulls": 16,
+   "files": 16,
+   "changed": 66097,
    "last": {
-    "et": "2026-12-31 12:52:20",
+    "et": "2026-12-31 12:58:11",
     "kind": "delta",
     "games": 98,
-    "on_board": 14809,
-    "changed": 4624,
+    "on_board": 14587,
+    "changed": 2748,
     "books": {
-     "betmgm": 35,
-     "betrivers": 115,
-     "draftkings": 656,
-     "fanatics": 300,
-     "hardrockbet": 111,
-     "kalshi": 441,
-     "novig": 739,
-     "polymarket": 740,
-     "prophetx": 1051,
-     "fanduel": 79
+     "betmgm": 8,
+     "draftkings": 204,
+     "fanatics": 261,
+     "kalshi": 292,
+     "novig": 431,
+     "polymarket": 552,
+     "prophetx": 695,
+     "betrivers": 40,
+     "hardrockbet": 65,
+     "fanduel": 41
     },
-    "file": "CBB_2026-12-31_125220.txt.gz.enc",
+    "file": "CBB_2026-12-31_125811.txt.gz.enc",
     "names": {
      "relay_known": 367,
      "rewritten": 2,
@@ -142,7 +143,9 @@
    }
   }
  },
- "errors": [],
+ "errors": [
+  "CBB TNST @ USI: HTTP 404 {\"error\":\"no such event\"}"
+ ],
  "notes": [],
  "save_failures": []
 }
