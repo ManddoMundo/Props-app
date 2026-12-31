@@ -1,73 +1,65 @@
 {
- "updated_utc": "2026-12-31 01:38",
- "et": "2026-12-30 20:38",
- "run_started_et": "2026-12-30 14:59",
- "requests": 3671,
+ "updated_utc": "2026-12-31 01:40",
+ "et": "2026-12-30 20:40",
+ "run_started_et": "2026-12-30 20:38",
+ "requests": 96,
  "every_minutes": 15.0,
  "run_minutes": 345.0,
  "leagues": {
   "NBA": {
-   "pulls": 30,
-   "files": 30,
-   "changed": 503219,
+   "pulls": 1,
+   "files": 1,
+   "changed": 8433,
    "last": {
-    "et": "2026-12-30 20:38:00",
+    "et": "2026-12-30 20:38:56",
     "kind": "delta",
     "games": 12,
-    "on_board": 40648,
-    "changed": 23927,
+    "on_board": 41345,
+    "changed": 8433,
     "books": {
-     "betmgm": 229,
-     "betrivers": 470,
-     "draftkings": 1753,
-     "fanatics": 4923,
-     "fanduel": 3298,
-     "hardrockbet": 1518,
-     "kalshi": 1309,
-     "novig": 2989,
-     "pinnacle": 199,
-     "polymarket": 1614,
-     "prophetx": 4304
+     "draftkings": 1258,
+     "fanatics": 1997,
+     "fanduel": 1102,
+     "hardrockbet": 234,
+     "kalshi": 321,
+     "novig": 1040,
+     "polymarket": 431,
+     "prophetx": 1853,
+     "betrivers": 62,
+     "betmgm": 21
     },
-    "file": "NBA_2026-12-30_203800.txt.gz.enc",
+    "file": "NBA_2026-12-30_203856.txt.gz.enc",
     "names": {
-     "relay_known": 298,
-     "rewritten": 16,
-     "new": 7,
+     "relay_known": 303,
+     "rewritten": 10,
+     "new": 1,
      "new_list": [
-      "Al Horford",
-      "Alijah Martin",
-      "Bryce McGowens",
-      "Bub Carrington",
-      "Cody Williams",
-      "Deandre Ayton",
-      "Khris Middleton"
+      "Cody Williams"
      ]
     }
    }
   },
   "NFL": {
-   "pulls": 30,
-   "files": 30,
-   "changed": 216754,
+   "pulls": 1,
+   "files": 1,
+   "changed": 1206,
    "last": {
-    "et": "2026-12-30 20:38:03",
+    "et": "2026-12-30 20:39:18",
     "kind": "delta",
     "games": 16,
-    "on_board": 69083,
-    "changed": 6400,
+    "on_board": 69088,
+    "changed": 1206,
     "books": {
-     "draftkings": 537,
-     "fanatics": 883,
-     "hardrockbet": 46,
-     "kalshi": 452,
-     "novig": 1758,
-     "polymarket": 1021,
-     "prophetx": 1466,
-     "betmgm": 132,
-     "fanduel": 21
+     "draftkings": 19,
+     "fanatics": 122,
+     "kalshi": 65,
+     "novig": 386,
+     "polymarket": 241,
+     "prophetx": 361,
+     "hardrockbet": 5,
+     "betrivers": 1
     },
-    "file": "NFL_2026-12-30_203803.txt.gz.enc",
+    "file": "NFL_2026-12-30_203918.txt.gz.enc",
     "names": {
      "relay_known": 581,
      "rewritten": 24,
@@ -112,56 +104,41 @@
    }
   },
   "CBB": {
-   "pulls": 30,
-   "files": 30,
-   "changed": 125560,
+   "pulls": 1,
+   "files": 1,
+   "changed": 1775,
    "last": {
-    "et": "2026-12-30 20:38:07",
+    "et": "2026-12-30 20:39:39",
     "kind": "delta",
     "games": 64,
-    "on_board": 7840,
-    "changed": 2805,
+    "on_board": 7969,
+    "changed": 1775,
     "books": {
-     "kalshi": 442,
-     "novig": 772,
-     "polymarket": 709,
-     "prophetx": 617,
-     "fanatics": 51,
-     "pinnacle": 36,
-     "betmgm": 11,
-     "draftkings": 130,
-     "fanduel": 11
+     "kalshi": 315,
+     "novig": 477,
+     "polymarket": 472,
+     "prophetx": 275,
+     "fanatics": 45,
+     "draftkings": 25,
+     "betmgm": 6,
+     "pinnacle": 17,
+     "hardrockbet": 11,
+     "fanduel": 2
     },
-    "file": "CBB_2026-12-30_203807.txt.gz.enc",
+    "file": "CBB_2026-12-30_203939.txt.gz.enc",
     "names": {
-     "relay_known": 375,
-     "rewritten": 21,
-     "new": 16,
+     "relay_known": 376,
+     "rewritten": 2,
+     "new": 2,
      "new_list": [
-      "Ade Popoola",
-      "Amir Lindsey",
-      "Darius Ratliff",
-      "Efrem Johnson",
-      "Elhadji Dame Sarr",
-      "Ishan Sharma",
-      "Jack Whitbourn",
-      "KJ Lewis",
-      "Lateef Patrick Jr.",
-      "Michael Nwoko",
       "Na'jai Hines",
-      "Noah Meeusen",
-      "Samis Calderon",
-      "Trey Green",
-      "Tyrone Riley IV",
-      "Vincent Iwuchukwu"
+      "Samis Calderon"
      ]
     }
    }
   }
  },
- "errors": [
-  "CBB arkansas_little_rock @ stetson: HTTP 404 {\"error\":\"no such event\"}"
- ],
+ "errors": [],
  "notes": [],
  "save_failures": []
 }
