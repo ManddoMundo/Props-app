@@ -1185,15 +1185,15 @@
   "remaining": 99891,
   "used": 109
  },
- "updated_utc": "2027-01-01 16:27",
- "et": "2027-01-01 11:27",
- "kind": "midday",
- "tier": "full",
- "spent": 100,
- "errors": [],
- "notes": [
-  "CBB props: none posted"
+ "updated_utc": "2027-01-01 22:57",
+ "et": "2027-01-01 17:57",
+ "kind": "evening",
+ "tier": "unknown",
+ "spent": 0,
+ "errors": [
+  "The Odds API did not accept the request: HTTP 401 {\"message\":\"API key is deactivated. This could be due to cancelation or a failed payment\",\"error_code\":\"DEACTIVATED_KEY\",\"details_url\":\"https://the-odds-api.com/liveapi/guides/v4/api-error-codes.html#"
  ],
+ "notes": [],
  "main_line_check": {
   "players": 3904,
   "multi": 543,
