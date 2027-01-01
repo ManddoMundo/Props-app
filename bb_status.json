@@ -1,73 +1,68 @@
 {
- "updated_utc": "2027-01-01 01:43",
- "et": "2026-12-31 20:43",
- "run_started_et": "2026-12-31 15:04",
- "requests": 2294,
+ "updated_utc": "2027-01-01 01:44",
+ "et": "2026-12-31 20:44",
+ "run_started_et": "2026-12-31 20:44",
+ "requests": 49,
  "every_minutes": 15.0,
  "run_minutes": 345.0,
  "leagues": {
   "NBA": {
-   "pulls": 31,
-   "files": 31,
-   "changed": 311432,
+   "pulls": 1,
+   "files": 1,
+   "changed": 2631,
    "last": {
-    "et": "2026-12-31 20:43:00",
+    "et": "2026-12-31 20:44:04",
     "kind": "delta",
     "games": 7,
-    "on_board": 13196,
-    "changed": 7663,
+    "on_board": 13298,
+    "changed": 2631,
     "books": {
-     "betmgm": 356,
-     "betrivers": 279,
-     "draftkings": 622,
-     "fanatics": 1348,
-     "fanduel": 1366,
-     "hardrockbet": 357,
-     "kalshi": 477,
-     "novig": 915,
-     "pinnacle": 76,
-     "polymarket": 432,
-     "prophetx": 1001
+     "betmgm": 269,
+     "draftkings": 496,
+     "fanatics": 562,
+     "fanduel": 173,
+     "hardrockbet": 49,
+     "kalshi": 134,
+     "novig": 459,
+     "pinnacle": 1,
+     "polymarket": 204,
+     "prophetx": 240
     },
-    "file": "NBA_2026-12-31_204300.txt.gz.enc",
+    "file": "NBA_2026-12-31_204404.txt.gz.enc",
     "names": {
      "relay_known": 305,
-     "rewritten": 11,
-     "new": 3,
+     "rewritten": 2,
+     "new": 1,
      "new_list": [
-      "Sergio De Larrea",
-      "Sergio de Larrea Asenjo",
-      "Trendon Watford"
+      "Sergio de Larrea Asenjo"
      ]
     }
    }
   },
   "NFL": {
-   "pulls": 31,
-   "files": 31,
-   "changed": 299298,
+   "pulls": 1,
+   "files": 1,
+   "changed": 2090,
    "last": {
-    "et": "2026-12-31 20:43:00",
+    "et": "2026-12-31 20:44:19",
     "kind": "delta",
     "games": 15,
-    "on_board": 69381,
-    "changed": 5839,
+    "on_board": 69394,
+    "changed": 2090,
     "books": {
-     "kalshi": 986,
-     "novig": 1200,
-     "polymarket": 761,
-     "prophetx": 1705,
-     "draftkings": 511,
-     "hardrockbet": 144,
-     "fanatics": 392,
-     "betmgm": 39,
-     "betrivers": 43
+     "betrivers": 592,
+     "kalshi": 208,
+     "novig": 360,
+     "polymarket": 197,
+     "prophetx": 694,
+     "hardrockbet": 27,
+     "fanatics": 8
     },
-    "file": "NFL_2026-12-31_204300.txt.gz.enc",
+    "file": "NFL_2026-12-31_204419.txt.gz.enc",
     "names": {
      "relay_known": 574,
-     "rewritten": 26,
-     "new": 37,
+     "rewritten": 24,
+     "new": 35,
      "new_list": [
       "Each of Brock Bowers & Trey McBride",
       "Each of Jaxon Smith-Njigba & Tetairoa McMillan",
@@ -88,9 +83,7 @@
       "sr4392 Defense",
       "sr4393 Defense",
       "sr4412 Defense",
-      "sr4413 Defense",
       "sr4415 Defense",
-      "sr4416 Defense",
       "sr4417 Defense",
       "sr4418 Defense",
       "sr4419 Defense",
@@ -111,44 +104,36 @@
    }
   },
   "CBB": {
-   "pulls": 31,
-   "files": 31,
-   "changed": 60578,
+   "pulls": 1,
+   "files": 1,
+   "changed": 648,
    "last": {
-    "et": "2026-12-31 20:43:03",
+    "et": "2026-12-31 20:44:36",
     "kind": "delta",
-    "games": 22,
-    "on_board": 2637,
-    "changed": 1169,
+    "games": 23,
+    "on_board": 2826,
+    "changed": 648,
     "books": {
-     "betrivers": 24,
-     "draftkings": 72,
-     "kalshi": 171,
-     "novig": 301,
-     "polymarket": 187,
-     "prophetx": 301,
-     "betmgm": 9,
-     "fanatics": 33,
-     "hardrockbet": 54,
-     "pinnacle": 15
+     "draftkings": 25,
+     "kalshi": 134,
+     "novig": 172,
+     "polymarket": 111,
+     "prophetx": 78,
+     "betmgm": 1
     },
-    "file": "CBB_2026-12-31_204303.txt.gz.enc",
+    "file": "CBB_2026-12-31_204436.txt.gz.enc",
     "names": {
      "relay_known": 367,
-     "rewritten": 3,
-     "new": 5,
-     "new_list": [
-      "Dillon Battie",
-      "Kenyon Giles",
-      "Na'jai Hines",
-      "Oswin Erhunmwunse",
-      "Samis Calderon"
-     ]
+     "rewritten": 0,
+     "new": 0,
+     "new_list": []
     }
    }
   }
  },
- "errors": [],
+ "errors": [
+  "CBB cornell_big @ gonzaga: HTTP 404 {\"error\":\"no such event\"}"
+ ],
  "notes": [],
  "save_failures": []
 }
