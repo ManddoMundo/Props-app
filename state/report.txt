@@ -185,12 +185,12 @@ Hard Rock only
 College paper test (tracking only) since 2026-12-01: first line 86-97-0, -20.57 units, line moved toward the pick 43 of 56 | closing line 85-91-0, -15.28 units | open 0
 College props shadow book (tracking only) since 2026-12-01: 1417 graded of 500 needed, model side 781-636 -1.89 units, average miss 3.47 against the line's 3.48, 18 open
 College prop picks (tracking only; model 10% or more above the books on its side): 335-245 +34.69 units | overs 17-20 -6.14 | unders 318-225 +40.83 | at Hard Rock 47-42 -5.59 | 8 open
-COLLEGE TOTALS AT THE FIRST LINE (shadow, not staked) since 2026-12-21: 225 graded, 15 open. A side counts at 3+ points off.
+COLLEGE TOTALS AT THE FIRST LINE (shadow, not staked) since 2026-12-21: 226 graded, 18 open. A side counts at 3+ points off.
   shipped, Hard Rock when logged     3-3 (50.0%)  -0.31 units, -5.2% a bet  | line moved toward 4, against 1, +3.58 points (t 0.9)
   v2, Hard Rock when logged          6-4 (60.0%)  +1.42 units, +14.2% a bet  | line moved toward 4, against 3, -0.65 points (t -0.7)
   shipped, market's first line       16-7 (69.6%)  +7.55 units, +32.8% a bet  | line moved toward 15, against 7, +2.70 points (t 3.8)
   v2, market's first line            22-14 (61.1%)  +6.00 units, +16.7% a bet  | line moved toward 25, against 8, +2.68 points (t 5.8)
-  average miss on 225 games: shipped 12.98, v2 12.95, first line 13.08
+  average miss on 226 games: shipped 12.99, v2 12.96, first line 13.09
   READ, shipped at Hard Rock's price: 6 of 300 sides. Pass needs 52.4% or better, a positive return, and the line moving toward the sides with t of 2 or more
   READ, v2 at Hard Rock's price: 10 of 300 sides. Pass needs 52.4% or better, a positive return, and the line moving toward the sides with t of 2 or more
 COLLEGE GAME PRICES (shadow, not staked) since 2026-12-21: Hard Rock against the other books, the same rules as the NBA and NFL lane. 3 sides logged, 3 graded
@@ -199,7 +199,7 @@ COLLEGE GAME PRICES (shadow, not staked) since 2026-12-21: Hard Rock against the
   spreads                            2-0 (100.0%)  +1.82 units, +90.9% a bet
   totals                             none graded yet
   against the later price on 3: value +2.32% (part of it is built in), the market's own chance moved +0.02 points, toward 2, against 1, t 0.0
-  fair number check on 604 markets: log loss 0.6344 against Hard Rock's own 0.6347
+  fair number check on 607 markets: log loss 0.6338 against Hard Rock's own 0.6343
   READ: 3 of 200 graded sides with a later price. Pass is the NBA and NFL lane's own promotion test, and the market's chance must not have moved against the sides (t above -2)
 NFL SIX-POINT TEASER LEGS (shadow, not staked) since 2026-12-21. A leg has to win 73.9% for a two-leg teaser at -120 to break even
   underdogs +1.5 to +2.5, last line  1-1 (50.0%), 3 open
