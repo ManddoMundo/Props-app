@@ -212,10 +212,10 @@ NFL TOTALS AT THE FIRST LINE (shadow, not staked) since 2026-12-21: 17 graded, 1
   blind under, same games            6-2 (75.0%)  +3.50 units, +43.7% a bet  | line moved toward 2, against 4, -0.19 points (t -0.7)
   READ: 8 of 150 sides. Pass needs 52.4% or better, a positive return, more units than the blind under, and the line moving toward the sides with t of 2 or more
 EXCHANGE VALUE LANES (shadow, not staked), games from 2026-12-31. A price worth more than the middle of Novig and ProphetX says, still there 15 minutes later
-  A NFL props, 5%+, any of six books           1-4  flat units -2.66  per bet -53.2%  32 seen, 12 gone before the next pull, 19 open
+  A NFL props, 5%+, any of six books           1-4  flat units -2.66  per bet -53.2%  34 seen, 13 gone before the next pull, 21 open
       at Hard Rock 0-1  flat units -1.00
       READ: 5 of 200 graded sides
-  B NBA props, 5%+, any of six books           none graded yet  110 seen, 44 gone before the next pull, 110 open
+  B NBA props, 5%+, any of six books           none graded yet  124 seen, 46 gone before the next pull, 124 open
       READ: 0 of 200 graded sides
-  C Hard Rock only, NBA and NFL props, 3%+     0-1  flat units -1.00  per bet -100.0%  51 seen, 19 gone before the next pull, 45 open
+  C Hard Rock only, NBA and NFL props, 3%+     0-1  flat units -1.00  per bet -100.0%  61 seen, 20 gone before the next pull, 55 open
       READ: 1 of 200 graded sides
