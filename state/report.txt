@@ -25,24 +25,24 @@ proof (reporting only; the standing test is in the RUNBOOK):
   retest, no longer cleared  19-11  units +6.43  later line +1.3% on 30
   retest, no line to retest  23-17  units +1.83  later line +5.5% on 23
 calibration (every graded side; said -> happened):
-  all days: 64296 sides, Brier 0.2476 (desk 0.2477 against the books' 0.2475 on the 44732 with both prices), average gap 0.7 points
-    said 30% (324): happened 38%, +7.4
-    said 39% (2257): happened 38%, -1.5
-    said 44% (4647): happened 46%, +1.4
-    said 48% (16145): happened 48%, -0.3
-    said 52% (27560): happened 52%, +0.3
-    said 56% (8726): happened 54%, -1.3
-    said 61% (4053): happened 61%, +0.8
-    said 69% (584): happened 65%, -3.6
-  last 14 days: 22584 sides, Brier 0.2470 (desk 0.2467 against the books' 0.2468 on the 15580 with both prices), average gap 1.0 points
-    said 30% (99): happened 28%, -1.7
-    said 40% (691): happened 36%, -3.8
-    said 44% (1634): happened 46%, +1.6
-    said 48% (5765): happened 48%, -0.7
-    said 52% (9714): happened 52%, +0.5
-    said 56% (3100): happened 54%, -1.6
-    said 61% (1367): happened 63%, +2.1
-    said 69% (214): happened 69%, +0.6
+  all days: 64394 sides, Brier 0.2476 (desk 0.2477 against the books' 0.2475 on the 44784 with both prices), average gap 0.7 points
+    said 30% (325): happened 38%, +7.6
+    said 39% (2261): happened 38%, -1.6
+    said 44% (4654): happened 46%, +1.4
+    said 48% (16161): happened 48%, -0.3
+    said 52% (27611): happened 52%, +0.3
+    said 56% (8738): happened 54%, -1.3
+    said 61% (4059): happened 61%, +0.8
+    said 69% (585): happened 65%, -3.7
+  last 14 days: 22682 sides, Brier 0.2470 (desk 0.2467 against the books' 0.2468 on the 15632 with both prices), average gap 1.0 points
+    said 30% (100): happened 29%, -1.0
+    said 40% (695): happened 36%, -4.0
+    said 44% (1641): happened 46%, +1.6
+    said 48% (5781): happened 48%, -0.7
+    said 52% (9765): happened 52%, +0.5
+    said 56% (3112): happened 54%, -1.6
+    said 61% (1373): happened 63%, +2.2
+    said 69% (215): happened 69%, +0.3
   edge inside the playable window (3 to 12 points): 502 sides, Brier 0.2485 (desk 0.2531 against the books' 0.2506 on the 386 with both prices), average gap 4.6 points
     said 39% (6): happened 33%, -6.1
     said 44% (14): happened 57%, +12.9
@@ -86,20 +86,20 @@ shadow book (flat 1 unit a side, 11-16 to 12-31):
   cleared: beat the close    19-17  hit 52.8%  model said 54.9%  break-even 50.8%  flat units +0.81  per bet +2.2%  vs close +6.0%, beat it 36 of 36  vs Pinnacle +4.0%, beat it 21 of 22
   cleared: lost to the close 12-15  hit 44.4%  model said 54.8%  break-even 50.3%  flat units -3.26  per bet -12.1%  vs close -4.3%, beat it 0 of 27  vs Pinnacle -4.0%, beat it 2 of 12
   anytime touchdowns, apart  38-210  hit 15.3%  model said 19.1%  break-even 13.7%  flat units -12.79  per bet -5.2%
-market lane (books only, no model; 1018 sides priced the v3.45 way, 34 rebuilt from older files):
-  de-vig: plain split files  437-403  hit 52.0%  books said 54.0%  break-even 52.0%  flat units +2.72  per bet +0.3%  vs close +2.0%, beat it 423 of 607  vs Pinnacle +2.6%, beat it 239 of 318
-  de-vig: power method files 485-437  hit 52.6%  books said 54.6%  break-even 52.8%  flat units -2.19  per bet -0.2%  vs close +1.5%, beat it 439 of 674  vs Pinnacle +2.0%, beat it 246 of 349
+market lane (books only, no model; 1020 sides priced the v3.45 way, 34 rebuilt from older files):
+  de-vig: plain split files  439-403  hit 52.1%  books said 54.0%  break-even 52.0%  flat units +4.64  per bet +0.6%  vs close +2.0%, beat it 425 of 609  vs Pinnacle +2.6%, beat it 241 of 320
+  de-vig: power method files 487-437  hit 52.7%  books said 54.5%  break-even 52.8%  flat units -0.27  per bet -0.0%  vs close +1.5%, beat it 441 of 676  vs Pinnacle +2.1%, beat it 248 of 351
     only the plain split     49-47  hit 51.0%  books said 50.1%  break-even 48.9%  flat units +5.52  per bet +5.7%  vs close +1.0%, beat it 52 of 76  vs Pinnacle +2.3%, beat it 33 of 43
     only the power method    97-81  hit 54.5%  books said 54.9%  break-even 54.4%  flat units +0.60  per bet +0.3%  vs close -0.9%, beat it 68 of 143  vs Pinnacle -0.0%, beat it 40 of 74
-  all filed                  437-403  hit 52.0%  books said 54.0%  break-even 52.0%  flat units +2.72  per bet +0.3%  vs close +2.0%, beat it 423 of 607  vs Pinnacle +2.6%, beat it 239 of 318
-    beat fair by 1 to 2      323-302  hit 51.7%  books said 53.3%  break-even 51.9%  flat units -0.83  per bet -0.1%  vs close +1.5%, beat it 317 of 466  vs Pinnacle +1.9%, beat it 176 of 243
-    beat fair by 2 to 3      69-63  hit 52.3%  books said 54.3%  break-even 52.0%  flat units +1.31  per bet +1.0%  vs close +2.6%, beat it 68 of 93  vs Pinnacle +3.5%, beat it 38 of 46
+  all filed                  439-403  hit 52.1%  books said 54.0%  break-even 52.0%  flat units +4.64  per bet +0.6%  vs close +2.0%, beat it 425 of 609  vs Pinnacle +2.6%, beat it 241 of 320
+    beat fair by 1 to 2      324-302  hit 51.8%  books said 53.2%  break-even 51.9%  flat units +0.22  per bet +0.0%  vs close +1.5%, beat it 318 of 467  vs Pinnacle +1.9%, beat it 177 of 244
+    beat fair by 2 to 3      70-63  hit 52.6%  books said 54.3%  break-even 52.0%  flat units +2.18  per bet +1.6%  vs close +2.6%, beat it 69 of 94  vs Pinnacle +3.6%, beat it 39 of 47
     beat fair by 3 and up    45-38  hit 54.2%  books said 58.9%  break-even 53.3%  flat units +2.24  per bet +2.7%  vs close +6.3%, beat it 38 of 48  vs Pinnacle +6.5%, beat it 25 of 29
-    top 3 a day              61-59  hit 50.8%  books said 56.2%  break-even 52.2%  flat units -2.32  per bet -1.9%  vs close +4.1%, beat it 65 of 93  vs Pinnacle +4.9%, beat it 35 of 42
-    not questionable         410-374  hit 52.3%  books said 54.0%  break-even 52.0%  flat units +7.97  per bet +1.0%  vs close +2.2%, beat it 394 of 555  vs Pinnacle +2.8%, beat it 225 of 296
+    top 3 a day              61-59  hit 50.8%  books said 56.2%  break-even 52.2%  flat units -2.25  per bet -1.9%  vs close +4.1%, beat it 65 of 93  vs Pinnacle +5.0%, beat it 36 of 43
+    not questionable         412-374  hit 52.4%  books said 53.9%  break-even 52.0%  flat units +9.89  per bet +1.3%  vs close +2.2%, beat it 396 of 557  vs Pinnacle +2.8%, beat it 227 of 298
     the model cleared it too 18-15  hit 54.5%  books said 55.8%  break-even 52.9%  flat units +0.69  per bet +2.1%  vs close +5.0%, beat it 20 of 26  vs Pinnacle +1.3%, beat it 10 of 13
-    the model passed         419-388  hit 51.9%  books said 53.9%  break-even 52.0%  flat units +2.04  per bet +0.3%  vs close +1.9%, beat it 403 of 581  vs Pinnacle +2.6%, beat it 229 of 305
-    beat the close           217-206  hit 51.3%  books said 53.8%  break-even 52.0%  flat units -3.11  per bet -0.7%  vs close +5.0%, beat it 423 of 423  vs Pinnacle +4.6%, beat it 217 of 239
+    the model passed         421-388  hit 52.0%  books said 53.9%  break-even 52.0%  flat units +3.96  per bet +0.5%  vs close +1.9%, beat it 405 of 583  vs Pinnacle +2.6%, beat it 231 of 307
+    beat the close           219-206  hit 51.5%  books said 53.8%  break-even 52.0%  flat units -1.19  per bet -0.3%  vs close +5.0%, beat it 425 of 425  vs Pinnacle +4.6%, beat it 219 of 241
     lost to the close        93-91  hit 50.5%  books said 54.3%  break-even 52.6%  flat units -6.57  per bet -3.6%  vs close -4.9%, beat it 0 of 184  vs Pinnacle -3.7%, beat it 22 of 79
     NBA ast                  46-47  hit 49.5%  books said 52.7%  break-even 51.1%  flat units -3.75  per bet -4.0%  vs close +1.3%, beat it 53 of 74  vs Pinnacle +2.5%, beat it 29 of 37
     NBA fg3                  30-26  hit 53.6%  books said 50.1%  break-even 48.6%  flat units +5.77  per bet +10.3%  vs close +1.0%, beat it 28 of 41  vs Pinnacle +1.2%, beat it 20 of 28
@@ -115,8 +115,8 @@ market lane (books only, no model; 1018 sides priced the v3.45 way, 34 rebuilt f
     NFL pass_yds             4-12  hit 25.0%  books said 55.0%  break-even 53.0%  flat units -8.56  per bet -53.5%  vs close +0.6%, beat it 3 of 6  vs Pinnacle +1.1%, beat it 3 of 6
     NFL rec                  9-1  hit 90.0%  books said 51.8%  break-even 50.1%  flat units +8.07  per bet +80.7%  vs close +2.3%, beat it 2 of 3  vs Pinnacle +2.4%, beat it 2 of 3
     NFL rec_yds              49-38  hit 56.3%  books said 56.4%  break-even 52.2%  flat units +7.72  per bet +8.9%  vs close +3.9%, beat it 26 of 38  vs Pinnacle +3.5%, beat it 22 of 30
-    NFL rush_att             1-4  hit 20.0%  books said 51.0%  break-even 48.7%  flat units -2.80  per bet -56.0%  vs close +3.6%, beat it 1 of 2  vs Pinnacle +3.4%, beat it 2 of 2
-    NFL rush_yds             29-22  hit 56.9%  books said 55.6%  break-even 53.2%  flat units +3.72  per bet +7.3%  vs close +4.0%, beat it 24 of 30  vs Pinnacle +4.0%, beat it 24 of 30
+    NFL rush_att             2-4  hit 33.3%  books said 50.9%  break-even 48.7%  flat units -1.75  per bet -29.2%  vs close +5.2%, beat it 2 of 3  vs Pinnacle +3.5%, beat it 3 of 3
+    NFL rush_yds             30-22  hit 57.7%  books said 55.6%  break-even 53.3%  flat units +4.59  per bet +8.8%  vs close +4.1%, beat it 25 of 31  vs Pinnacle +4.2%, beat it 25 of 31
   all filed (older, rebuilt) 17-17  hit 50.0%  books said 53.6%  break-even 51.9%  flat units -1.56  per bet -4.6%
     beat fair by 1 to 2 (older, rebuilt) 11-15  hit 42.3%  books said 52.5%  break-even 51.1%  flat units -4.51  per bet -17.3%
     beat fair by 2 to 3 (older, rebuilt) 4-1  hit 80.0%  books said 56.8%  break-even 54.4%  flat units +2.31  per bet +46.2%
@@ -138,12 +138,12 @@ market lane (books only, no model; 1018 sides priced the v3.45 way, 34 rebuilt f
     NFL rush_yds (older, rebuilt) 1-0  hit 100.0%  books said 55.0%  break-even 53.5%  flat units +0.87  per bet +87.0%
 GAME PRICE LANE (v4.2 shadow, not staked). Hard Rock's price against the sharp-weighted market.
   no sides logged yet
-  fair number check, 896 graded Hard Rock markets (1792 sides): log-loss 0.67135 vs HR 0.67185 | Brier 0.23956 vs HR 0.23977
-    value -100% to -4%: 1093 sides, hit 46.3% (avg EV -5.9%), return -4.1%
-    value -4% to +0%: 696 sides, hit 55.6% (avg EV -2.9%), return -3.9%
+  fair number check, 899 graded Hard Rock markets (1798 sides): log-loss 0.67083 vs HR 0.6713 | Brier 0.23934 vs HR 0.23953
+    value -100% to -4%: 1097 sides, hit 46.3% (avg EV -5.9%), return -4.1%
+    value -4% to +0%: 698 sides, hit 55.6% (avg EV -2.9%), return -4.0%
     value +0% to +2%: 3 sides, hit 100.0% (avg EV +0.3%), return +90.9%
-  FL EXCHANGES (shadow): novig 25-38 (-15.69u, 8 open, CLV +0.9%/66); kalshi 23-22 (-1.94u, 7 open, CLV -1.1%/51)
-  does the fair chance come true (1 canonical side/market): said 51% hit 48% [45-52%] (643); said 58% hit 57% [42-71%] (40); said 65% hit 60% [50-70%] (96); said 78% hit 77% [69-84%] (117)
+  FL EXCHANGES (shadow): novig 25-38 (-15.69u, 8 open, CLV +0.9%/66); kalshi 24-22 (-0.86u, 6 open, CLV -1.1%/51)
+  does the fair chance come true (1 canonical side/market): said 51% hit 49% [45-52%] (645); said 58% hit 57% [42-71%] (40); said 65% hit 60% [50-70%] (96); said 78% hit 77% [69-84%] (118)
   PROMOTION TEST: not met
     -- graded sides: 0 (needs >= 200)
     -- closed sides: 0 (needs >= 200)
@@ -151,7 +151,7 @@ GAME PRICE LANE (v4.2 shadow, not staked). Hard Rock's price against the sharp-w
     -- clustered CLV t-stat: None (needs >= 2.0)
     -- share that beat the close: None (needs >= 0.5)
     -- ROI z-score guard: None (needs >= -2.0)
-POLYMARKET WALLET BOARD (v4.2 tracking only). 2303 wallets seen, 16 with 60+ directional NFL/NBA games.
+POLYMARKET WALLET BOARD (v4.2 tracking only). 2304 wallets seen, 16 with 60+ directional NFL/NBA games.
   last pull: 2026-12-31 21:15 ET, tracked list: 150 wallets from Polymarket sports leaderboard; errors: none
   0x051a..1db9  games 60 (Neff 33, NBA 54, NFL 6)  dollars 155,969  CLV +3.87% (t=+1.66, post +1.39%)  result -20.58%
   0xbb64..db86  games 73 (Neff 36, NBA 63, NFL 10)  dollars 128,452  CLV +1.81% (t=+1.72, post +1.33%)  result -9.19%
@@ -207,14 +207,15 @@ NFL SIX-POINT TEASER LEGS (shadow, not staked) since 2026-12-21. A leg has to wi
   the same at the first line logged  2-1 (66.7%)
   favorites -7.5 to -8.5, last line  2-0 (100.0%), 1 open
   READ: 2 of 100 underdog legs (about two seasons)
-NFL TOTALS AT THE FIRST LINE (shadow, not staked) since 2026-12-21: 16 graded, 16 open. A side counts at 2+ points off Hard Rock's first total we see
+NFL TOTALS AT THE FIRST LINE (shadow, not staked) since 2026-12-21: 17 graded, 15 open. A side counts at 2+ points off Hard Rock's first total we see
   our side                           3-5 (37.5%)  -2.27 units, -28.4% a bet  | line moved toward 2, against 4, -0.19 points (t -0.7)
   blind under, same games            6-2 (75.0%)  +3.50 units, +43.7% a bet  | line moved toward 2, against 4, -0.19 points (t -0.7)
   READ: 8 of 150 sides. Pass needs 52.4% or better, a positive return, more units than the blind under, and the line moving toward the sides with t of 2 or more
 EXCHANGE VALUE LANES (shadow, not staked), games from 2026-12-31. A price worth more than the middle of Novig and ProphetX says, still there 15 minutes later
-  A NFL props, 5%+, any of six books           none graded yet  32 seen, 12 gone before the next pull, 32 open
+  A NFL props, 5%+, any of six books           1-4  flat units -2.66  per bet -53.2%  32 seen, 12 gone before the next pull, 19 open
+      at Hard Rock 0-1  flat units -1.00
+      READ: 5 of 200 graded sides
+  B NBA props, 5%+, any of six books           none graded yet  110 seen, 44 gone before the next pull, 110 open
       READ: 0 of 200 graded sides
-  B NBA props, 5%+, any of six books           none graded yet  107 seen, 44 gone before the next pull, 107 open
-      READ: 0 of 200 graded sides
-  C Hard Rock only, NBA and NFL props, 3%+     none graded yet  50 seen, 18 gone before the next pull, 50 open
-      READ: 0 of 200 graded sides
+  C Hard Rock only, NBA and NFL props, 3%+     0-1  flat units -1.00  per bet -100.0%  51 seen, 19 gone before the next pull, 45 open
+      READ: 1 of 200 graded sides
