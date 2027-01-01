@@ -1,35 +1,35 @@
 {
- "updated_utc": "2027-01-01 15:52",
- "et": "2027-01-01 10:52",
+ "updated_utc": "2027-01-01 16:07",
+ "et": "2027-01-01 11:07",
  "run_started_et": "2027-01-01 09:22",
- "requests": 1284,
+ "requests": 1464,
  "every_minutes": 15.0,
  "run_minutes": 345.0,
  "leagues": {
   "NBA": {
-   "pulls": 7,
-   "files": 7,
-   "changed": 78176,
+   "pulls": 8,
+   "files": 8,
+   "changed": 90771,
    "last": {
-    "et": "2027-01-01 10:52:15",
+    "et": "2027-01-01 11:07:15",
     "kind": "delta",
     "games": 16,
-    "on_board": 40402,
-    "changed": 12921,
+    "on_board": 40366,
+    "changed": 12595,
     "books": {
-     "betmgm": 102,
-     "draftkings": 2589,
-     "fanatics": 2869,
-     "hardrockbet": 212,
-     "kalshi": 796,
-     "novig": 2034,
-     "polymarket": 636,
-     "prophetx": 2262,
-     "fanduel": 1060,
-     "pinnacle": 76,
-     "betrivers": 109
+     "betmgm": 139,
+     "fanatics": 2539,
+     "fanduel": 1176,
+     "hardrockbet": 250,
+     "kalshi": 735,
+     "novig": 1902,
+     "pinnacle": 121,
+     "polymarket": 646,
+     "prophetx": 2565,
+     "draftkings": 1809,
+     "betrivers": 499
     },
-    "file": "NBA_2027-01-01_105215.txt.gz.enc",
+    "file": "NBA_2027-01-01_110715.txt.gz.enc",
     "names": {
      "relay_known": 303,
      "rewritten": 10,
@@ -44,28 +44,29 @@
    }
   },
   "NFL": {
-   "pulls": 7,
-   "files": 7,
-   "changed": 51274,
+   "pulls": 8,
+   "files": 8,
+   "changed": 61614,
    "last": {
-    "et": "2027-01-01 10:52:17",
+    "et": "2027-01-01 11:07:17",
     "kind": "delta",
     "games": 15,
-    "on_board": 71452,
-    "changed": 9684,
+    "on_board": 71471,
+    "changed": 10340,
     "books": {
-     "draftkings": 216,
-     "fanatics": 1689,
-     "fanduel": 156,
-     "hardrockbet": 146,
-     "kalshi": 897,
-     "novig": 3776,
-     "polymarket": 862,
-     "prophetx": 1695,
-     "pinnacle": 12,
-     "betmgm": 102
+     "draftkings": 315,
+     "fanatics": 2387,
+     "fanduel": 524,
+     "hardrockbet": 173,
+     "kalshi": 850,
+     "novig": 1960,
+     "polymarket": 827,
+     "prophetx": 2236,
+     "betmgm": 154,
+     "betrivers": 760,
+     "pinnacle": 6
     },
-    "file": "NFL_2027-01-01_105217.txt.gz.enc",
+    "file": "NFL_2027-01-01_110717.txt.gz.enc",
     "names": {
      "relay_known": 573,
      "rewritten": 25,
@@ -111,34 +112,38 @@
    }
   },
   "CBB": {
-   "pulls": 7,
-   "files": 7,
-   "changed": 9247,
+   "pulls": 8,
+   "files": 8,
+   "changed": 10839,
    "last": {
-    "et": "2027-01-01 10:52:19",
+    "et": "2027-01-01 11:07:19",
     "kind": "delta",
-    "games": 147,
-    "on_board": 4977,
-    "changed": 1437,
+    "games": 146,
+    "on_board": 5075,
+    "changed": 1592,
     "books": {
-     "fanduel": 14,
-     "kalshi": 154,
-     "novig": 413,
-     "polymarket": 251,
-     "prophetx": 245,
-     "betmgm": 11,
-     "draftkings": 138,
-     "pinnacle": 53,
-     "fanatics": 109,
-     "betrivers": 27,
-     "hardrockbet": 16
+     "draftkings": 159,
+     "fanduel": 46,
+     "kalshi": 178,
+     "novig": 390,
+     "polymarket": 348,
+     "prophetx": 275,
+     "betmgm": 12,
+     "fanatics": 108,
+     "pinnacle": 62
     },
-    "file": "CBB_2027-01-01_105219.txt.gz.enc",
+    "file": "CBB_2027-01-01_110719.txt.gz.enc",
     "names": {
      "relay_known": 364,
      "rewritten": 0,
-     "new": 0,
-     "new_list": []
+     "new": 5,
+     "new_list": [
+      "Derek Dixon",
+      "Killyan Toure",
+      "Ryan Prather Jr.",
+      "Tamin Lipsey",
+      "Tre Singleton"
+     ]
     }
    }
   }
